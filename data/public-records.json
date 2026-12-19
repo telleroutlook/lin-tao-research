@@ -1737,5 +1737,19 @@
     "recordUrl": "https://zenodo.org/records/25415754",
     "externalPdf": "https://zenodo.org/records/25415754/files/P-195_Manuscript.pdf?download=1",
     "supplement_url": "https://zenodo.org/records/25415754#files"
+  },
+  {
+    "source": "Zenodo",
+    "key": "25417011",
+    "doi": "10.5281/zenodo.25417011",
+    "title": "Calibration and sample limits for local vacuum discrimination of Maxwell and Proca fields",
+    "date": "2026-12-19",
+    "type": "preprint",
+    "description": "The paper compares Maxwell and light Proca vacuum states with one controlled local field-strength Weyl operation per preparation. It bounds sample requirements and identifies when calibration uncertainty makes the two hypotheses indistinguishable for a single-profile experiment.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25417011",
+    "externalPdf": "https://zenodo.org/records/25417011/files/P-197_Manuscript.pdf?download=1",
+    "supplement_url": "https://zenodo.org/records/25417011#files"
   }
 ]
