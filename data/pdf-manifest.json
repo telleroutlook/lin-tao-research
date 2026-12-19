@@ -1036,5 +1036,12 @@
     "sha256": "7487b691eeb772dd95663e8c6b13fb3775f70c1fdaff0dde9aa2c25261fe62e7",
     "urls": [],
     "bundled": "preprints-202610.2592.v1.pdf"
+  },
+  "202609.2488.v1": {
+    "path": "fulltext/preprints-202609.2488.v1.pdf",
+    "bytes": 248538,
+    "sha256": "7f1046695585dafe3f1bf84a2e8efc0c692d2a922304690dcc51ef2db8a413ce",
+    "urls": [],
+    "bundled": "preprints-202609.2488.v1.pdf"
   }
 }
