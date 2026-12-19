@@ -619,14 +619,6 @@
       "https://zenodo.org/api/records/22241591/files/P-001_Finite_Li_Statistic_Collisions.pdf/content"
     ]
   },
-  "2612.02295v1": {
-    "path": "fulltext/hexagon-2612.02295v1.pdf",
-    "sha256": "13e4615645c41857080f9ad3a98345a235e4c82e5e0b32e462300439d0c385c1",
-    "bytes": 446331,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/hexagon-2612.02295v1.pdf"
-    ]
-  },
   "2612.02693v1": {
     "path": "fulltext/hexagon-2612.02693v1.pdf",
     "sha256": "9fca1a86c9c9fe79cdb8aa69f5f459e7683d316af33db67e11cb851e03e7b4f5",

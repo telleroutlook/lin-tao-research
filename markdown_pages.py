@@ -25,13 +25,17 @@ def link(label, target, origin):
 def render_paper(work, origin, record_url):
     paper = work["official"]
     title = md_inline(work["title"])
+    notice = work.get("correctionNotice")
     out = [
         f"# {title}", "",
         "Lin Tao · Independent Researcher · Shanghai, China",
         "", f"- Published: {work['displaydate']}",
         f"- Canonical page: {link('research page', work['url'], origin)}",
-        f"- Official record: {link(paper['source'], record_url, origin)}",
+        f"- {'Historical record' if notice else 'Official record'}: {link(paper['source'], record_url, origin)}",
     ]
+    if notice:
+        out.extend(["", "## Correction pending", "", notice])
+        return "\n".join(out) + "\n"
     if paper.get("doi"):
         doi = paper["doi"]
         out.append(f"- DOI: {link(doi, 'https://doi.org/'+doi, origin)}")

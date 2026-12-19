@@ -1117,11 +1117,12 @@
     "title": "A cyclotomic support bound for residual inertia of abelian varieties, with a sharp example at 83",
     "date": "2026-12-15",
     "type": "preprint",
-    "description": "We give a necessary condition on the simultaneous occurrence of residual inertial characters of an abelian variety over ℚₚ that attains semistable reduction over a tamely ramified extension. The condition uses the cyclotomic support of one characteristic polynomial of the finite descent action on the semiabelian special fibre. A finite-flat coefficient extension by direct products preserves its annihilator, even when a scalar action on an individual generic-fibre subquotient need not extend to an integral model. At p=83, the condition and a circle spacing argument show that four prescribed level-one characters, up to an arbitrary common inertial twist, cannot occur in dimensions at most five. A six-dimensional example attaining the bound is obtained by deforming a primitive cyclotomic factor of a superspecial Jacobian, using polarized equivariant Serre–Tate theory and an explicit valuation calculation on the descended torsion. We also record the construction for odd n≥3 dividing p+1. The statements concern inertial semisimplifications, not specified representations of the full local or global Galois group.",
+    "description": "",
     "license": "cc-by-4.0",
     "version": "v1",
     "recordUrl": "https://hexagonmath.org/2612.02295v1",
-    "description_kind": "author_abstract"
+    "description_kind": "correction_notice",
+    "correction_notice": "A correction to Section 3.3 is pending on Hexagon. Downloads of the earlier manuscript are paused. The original Hexagon record is retained for version history."
   },
   {
     "source": "Hexagon",

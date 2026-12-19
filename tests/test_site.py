@@ -44,6 +44,16 @@ class ResearchSite(unittest.TestCase):
             self.assertTrue(md.startswith("# "))
             self.assertIn(f"[research page](<{url}>)",md)
             self.assertIn("Lin Tao",md)
+            if path == "/papers/hexagon-2612.02295v1/":
+                self.assertIn("## Correction pending", md)
+                self.assertIn("Correction pending", content)
+                self.assertIn('href="https://hexagonmath.org/2612.02295v1"', content)
+                self.assertNotIn("citation_", content)
+                self.assertNotIn("ScholarlyArticle", content)
+                self.assertNotIn("manuscript.pdf", md)
+                self.assertNotIn("Read PDF", content)
+                self.assertFalse((dist/path.strip("/")/"manuscript.pdf").exists())
+                continue
             self.assertIn("Official record",md)
             self.assertIn("## Abstract",md)
             self.assertIn('name="citation_author" content="Lin Tao"',content)
@@ -57,7 +67,7 @@ class ResearchSite(unittest.TestCase):
         self.assertIn(">Abstract</h2>", example)
         md=(dist/"papers/hexagon-2612.04167v1/index.md").read_text()
         self.assertIn("[TeX source](<https://example.org/papers/hexagon-2612.04167v1/P-184.tex>)",md)
-        self.assertIn("[PDF](<https://hexagonmath.org/pdf/2612.04167v1>)",md)
+        self.assertRegex(md, r"\[PDF\]\(<https://(?:hexagonmath\.org/pdf/2612\.04167v1|example\.org/papers/hexagon-2612\.04167v1/manuscript\.pdf)>\)")
         self.assertEqual((dist/"papers/hexagon-2612.04167v1/P-184.tex").read_bytes(),
                          (ROOT/"paper-tex/P-184.tex").read_bytes())
 

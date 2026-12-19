@@ -55,7 +55,7 @@ def line_date(v):
  from datetime import date
  try:return date.fromisoformat(v).strftime('%d %b %Y').lstrip('0')
  except:return v
-selected_keys={x['key'] for group in g for x in group}
+selected_keys={x['key'] for group in g for x in group if not x.get('correction_notice')}
 files=mirror(selected_keys)
 for group in g:
  first=group[0];first['group']=group.copy();first['topic']=category(first['title'])
@@ -67,6 +67,7 @@ for group in g:
  first['official']=official
  first['displaydate']=official['date']
  first['abstract']=clean(official.get('description',''))
+ first['correctionNotice']=clean(official.get('correction_notice',''))
  first['abstractLabel']='Abstract' if official.get('description_kind')=='author_abstract' else 'Research summary'
  first['pdfSource']=official
  workslink='/papers/'+first['slug']+'/'
@@ -81,15 +82,15 @@ for group in g:
   media=files.get(alt['key'])
   if media: first['pdfSource']=alt
  first['pdf']=''
- first['outerPdf']=official.get('externalPdf','')
- if media:
+ first['outerPdf']='' if first['correctionNotice'] else official.get('externalPdf','')
+ if media and not first['correctionNotice']:
   name='manuscript.pdf'
   shutil.copyfile(media, root/name)
   first['pdf']=workslink+name
   first['pdfBytes']=media.stat().st_size
  first['tex']=''
  tex=official.get('public_tex','')
- if tex:
+ if tex and not first['correctionNotice']:
   if not re.fullmatch(r'[A-Za-z0-9_.-]+\.tex',tex) or '..' in tex:
    raise ValueError('Invalid public TeX filename')
   raw=(Path('paper-tex')/tex).read_bytes()
@@ -116,13 +117,16 @@ for w in works:
  root=dist/w['url'].strip('/')
  root.mkdir(parents=True,exist_ok=True)
  absblocks=''.join(f'<p>{P(k)}</p>' for k in w['abstract'].split('\n') if k.strip()) or '<p>See the original record for the abstract and manuscript.</p>'
+ notice=w['correctionNotice']
+ if notice: absblocks=f'<p class="caution">{P(notice)}</p>'
  of=w['official']; doi='https://doi.org/'+of['doi'] if of['doi'] else ''; ref=w.get('pdfSource')
  pdf=w.get('pdf') or w.get('outerPdf','')
  texlink=f'<a class="button" href="{P(w['tex'])}" download>Download TeX</a>' if w.get('tex') else ''
- supp=f'<a class="button" href="{P(of['supplement_url'])}">Publisher source &amp; supporting files</a>' if of.get('supplement_url') else ''
+ supp=f'<a class="button" href="{P(of['supplement_url'])}">Publisher source &amp; supporting files</a>' if of.get('supplement_url') and not notice else ''
  dl=f'<a class="button primary" href="{P(pdf)}">Read PDF</a>' if pdf else ''
  doi_cls='button' if pdf else 'button primary'
  av=(f'<a class="{doi_cls}" href="{P(source_page(w))}">Latest published record ({P(w["version"])})</a>' if w.get('corrected') else (f'<a class="{doi_cls}" href="{P(doi)}">Original DOI</a>' if doi else f'<a class="{doi_cls}" href="{P(source_page(of))}">Published record</a>'))
+ if notice: av=f'<a class="button secondary" href="{P(source_page(of))}">Historical publisher record</a>'
  source_anchors=[]; seen=set()
  for rec in w['group']:
   pair=(rec['source'],source_page(rec))
@@ -144,10 +148,10 @@ for w in works:
  if not preview and w['pdf'] and w['pdfBytes']<=5_000_000:
   extra+=prop('citation_pdf_url',origin+w['pdf'])
  extra+='<script type="application/ld+json">'+json.dumps(webmeta,ensure_ascii=False).replace('<','\\u003c')+'</script>'
- if preview: extra=''
- source_note=('<p class="caution">Author abstract and related files are available on the original record.</p>' if w['abstractLabel']=='Research summary' else '')
- body=f'''<main id="content" class="wrap paperpage"><a class="back" href="/#papers">Back to all papers</a><p class="kicker">{P(names[w['topic']])}</p><h1>{P(w['title'])}</h1><p class="byline">Lin Tao</p><p class="meta">Independent Researcher, Shanghai, China · {P(line_date(w['displaydate']))} · {type_label(w)}</p><div class="paper-actions">{dl}{av}{texlink}{supp}</div><section class="abstract" aria-labelledby="abstract-title"><h2 id="abstract-title">{P(w['abstractLabel'])}</h2>{absblocks}{source_note}</section><section class="records"><h2>Source records</h2><ul>{''.join(source_anchors)}</ul>{attr}</section></main>'''
- (root/'index.html').write_text(page(w['title']+' | Lin Tao',w['abstract'][:170].replace('\n',' ') or w['title'],w['url'],body,extra))
+ if preview or notice: extra=''
+ source_note=('<p class="caution">Author abstract and related files are available on the original record.</p>' if w['abstractLabel']=='Research summary' and not notice else '')
+ body=f'''<main id="content" class="wrap paperpage"><a class="back" href="/#papers">Back to all papers</a><p class="kicker">{P(names[w['topic']])}</p><h1>{P(w['title'])}</h1><p class="byline">Lin Tao</p><p class="meta">Independent Researcher, Shanghai, China · {P(line_date(w['displaydate']))} · {type_label(w)}</p><div class="paper-actions">{dl}{av}{texlink}{supp}</div><section class="abstract" aria-labelledby="abstract-title"><h2 id="abstract-title">{P('Correction pending' if notice else w['abstractLabel'])}</h2>{absblocks}{source_note}</section><section class="records"><h2>Source records</h2><ul>{''.join(source_anchors)}</ul>{attr}</section></main>'''
+ (root/'index.html').write_text(page(w['title']+' | Lin Tao',(notice or w['abstract'])[:170].replace('\n',' ') or w['title'],w['url'],body,extra))
  (root/'index.md').write_text(render_paper(w,origin,source_page(of)),encoding='utf-8')
 featured=[]
 for term in ['Gravitational','Frobenius Coordinates','Identical Meter-Position','Reflection Positivity']:
