@@ -1,604 +1,11 @@
 {
-  "23882305": {
-    "path": "fulltext/zenodo-23882305.pdf",
-    "sha256": "520e55e13c7831c6e570d567ab9637ea1c5cb7a3b166e2180206e6b835b42843",
-    "bytes": 566845,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-23882305.pdf",
-      "https://zenodo.org/api/records/23882305/files/P-063_Independent_Frobenius_Coordinates_GSp4.pdf/content"
-    ],
-    "bundled": "zenodo-23882305.pdf"
-  },
-  "23073288": {
-    "path": "fulltext/zenodo-23073288.pdf",
-    "sha256": "21dd2e29430616ae359992148ca50194d4afd89c30a3981d10bf27647dc1b6a9",
-    "bytes": 326181,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-23073288.pdf",
-      "https://zenodo.org/api/records/23073288/files/P-066_An_Exact_Tangential_Gradient_Phase_Diagram_and_Pointwise_Full_Pencil_Spectral_Obstructions_in_a_Two_Tensor_Gravity_Model.pdf/content"
-    ],
-    "bundled": "zenodo-23073288.pdf"
-  },
-  "25286773": {
-    "path": "fulltext/zenodo-25286773.pdf",
-    "sha256": "b68e53ebd4a2e04b651e2ccb169b855d94f5a7c95e7bf8e4cab86679d073b59b",
-    "bytes": 468136,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-25286773.pdf"
-    ]
-  },
-  "23006558": {
-    "path": "fulltext/zenodo-23006558.pdf",
-    "sha256": "e3642c680a34069f2596dcaed0f780851237fd377c969d9cf7322fdafe8bdc0f",
-    "bytes": 527150,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-23006558.pdf",
-      "https://zenodo.org/api/records/23006558/files/F02_paper_v1.7_2026-09-28.pdf/content"
-    ]
-  },
-  "22989392": {
-    "path": "fulltext/zenodo-22989392.pdf",
-    "sha256": "7f1046695585dafe3f1bf84a2e8efc0c692d2a922304690dcc51ef2db8a413ce",
-    "bytes": 248538,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22989392.pdf",
-      "https://zenodo.org/api/records/22989392/files/C06_Paper_Draft_SelfContained_v5_2026-09-27.pdf/content"
-    ]
-  },
-  "22954737": {
-    "path": "fulltext/zenodo-22954737.pdf",
-    "sha256": "595ff850a9d8462bc37398b1998ad1a30b0098052a475b0c13fbd6f821c09da3",
-    "bytes": 437964,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22954737.pdf",
-      "https://zenodo.org/api/records/22954737/files/P-062_Microlocal_Labels_for_the_Non_Tempered_Theta10_Packet_An_Explicit_Four_Object_Classification_Across_Pure_Inner_Forms.pdf/content"
-    ]
-  },
-  "22948799": {
-    "path": "fulltext/zenodo-22948799.pdf",
-    "sha256": "59c0c0a2d7ebb4846be1776fe4a9258328e9a1c9e60a5bab212cb845ea4a27ff",
-    "bytes": 423963,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22948799.pdf",
-      "https://zenodo.org/api/records/22948799/files/P-061_Defect_Two_V4_Positivity_for_Powers_of_Ordinary_Abelian_Sixfolds.pdf/content"
-    ]
-  },
-  "22948332": {
-    "path": "fulltext/zenodo-22948332.pdf",
-    "sha256": "284b928f5a9fe214c6a7cce5e5f81c1224c8af6480e1cbc6eaa4e701f92bda73",
-    "bytes": 249087,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22948332.pdf",
-      "https://zenodo.org/api/records/22948332/files/P-060_An_Explicit_Rigid_Transfer_Sign_for_the_Inner_Form_of_GSp4_and_Two_Member_Packet_Reconstruction.pdf/content"
-    ]
-  },
-  "22937457": {
-    "path": "fulltext/zenodo-22937457.pdf",
-    "sha256": "bb281db31a6e08eaf7cad9ecd010351bfda21ec69d2a21f11be965c128faf10f",
-    "bytes": 401475,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22937457.pdf",
-      "https://zenodo.org/api/records/22937457/files/P-059_Minimum_Constraint_Architecture_and_a_Local_Covariant_Two_Tensor_Parent_for_a_Regular_Black_Hole_Geometry.pdf/content"
-    ]
-  },
-  "22931244": {
-    "path": "fulltext/zenodo-22931244.pdf",
-    "sha256": "92a2d7c42b754f072e74e62a9b35831d525b38dad38ecdc14a0e52b97a5e2676",
-    "bytes": 441332,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22931244.pdf",
-      "https://zenodo.org/api/records/22931244/files/B05_106II_Full_Manuscript_r11_EvidenceLocked_2026-09-24.pdf/content"
-    ]
-  },
-  "22913044": {
-    "path": "fulltext/zenodo-22913044.pdf",
-    "sha256": "67ead214467728662a5aa55cae34be2eae1938b6e5c931969ca017ce5a9a49f7",
-    "bytes": 374559,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22913044.pdf",
-      "https://zenodo.org/api/records/22913044/files/P-057_Preferred_Foliation_Selection_and_Controlled_Two_Tensor_Parent_Obstructions_for_a_Regular_Black_Hole_Geometry.pdf/content"
-    ]
-  },
-  "22908595": {
-    "path": "fulltext/zenodo-22908595.pdf",
-    "sha256": "d94bc5efa62f5a1eeccd400a7c8fabc68240615b8a0702875f5a6369d8f3759f",
-    "bytes": 265310,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22908595.pdf",
-      "https://zenodo.org/api/records/22908595/files/P-056_Certified_Nonblocking_Geometry_for_Successor_Factor_Polynomial_Carriers.pdf/content"
-    ]
-  },
-  "22887577": {
-    "path": "fulltext/zenodo-22887577.pdf",
-    "sha256": "5bba09eb3ccc95bbbbfed05b4d079448f3316e8e506ba552aad54000520a966e",
-    "bytes": 379195,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22887577.pdf",
-      "https://zenodo.org/api/records/22887577/files/P-055_Spherical_Casimir_Ownership_and_Scalar_Lift_Obstruction.pdf/content"
-    ]
-  },
-  "22843141": {
-    "path": "fulltext/zenodo-22843141.pdf",
-    "sha256": "f7d3fb8cfc0d4a31775129f371d43b967d4a31ae12724d46c18a7baa61de7297",
-    "bytes": 428672,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22843141.pdf",
-      "https://zenodo.org/api/records/22843141/files/P-054_Certified_Stratified_Phase_Diagrams_for_Finite_Hopkins_Lithography.pdf/content"
-    ]
-  },
-  "22829596": {
-    "path": "fulltext/zenodo-22829596.pdf",
-    "sha256": "1fb71bbb78c0ccb0c5faecc559dfcfb4fa600445583e60bc1cc000a92a24fc3a",
-    "bytes": 251007,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22829596.pdf",
-      "https://zenodo.org/api/records/22829596/files/P-053_Sharp_Holder_Stability_Diagonal_Collision_Points_v3_FINAL.pdf/content"
-    ]
-  },
-  "22824926": {
-    "path": "fulltext/zenodo-22824926.pdf",
-    "sha256": "6b03c1ddb6570240f577ba48ae6a9bc3b97a5d9f6dcefffee30386e724dfac1d",
-    "bytes": 389928,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22824926.pdf",
-      "https://zenodo.org/api/records/22824926/files/P-052_Resource_Dependency_and_Conditional_Reconstruction_in_Entanglement_Weighted_Causal_Emergence.pdf/content"
-    ]
-  },
-  "22824421": {
-    "path": "fulltext/zenodo-22824421.pdf",
-    "sha256": "3fc3af6a1fe656f4b23995d2010dfef21129f8e85536ba71520e0f2926657f87",
-    "bytes": 323368,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22824421.pdf",
-      "https://zenodo.org/api/records/22824421/files/P-051_Quantitative_Instability_of_Homometric_Sets_on_Cyclic_Groups.pdf/content"
-    ]
-  },
-  "22763987": {
-    "path": "fulltext/zenodo-22763987.pdf",
-    "sha256": "31189d4ee161c53a5ad5b9ca1c7ae9ed59bf14482ae7a8b5008cd27a0354a7a3",
-    "bytes": 336714,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22763987.pdf",
-      "https://zenodo.org/api/records/22763987/files/P-004_Collective_Screening_Real_Mesh_Obstructions_SelfContained_Revision_2026-09-15.pdf/content"
-    ]
-  },
-  "22763928": {
-    "path": "fulltext/zenodo-22763928.pdf",
-    "sha256": "d180141c4bfde09577dd4a2d7d3d69fac18d0cbe6369354bfe6becb8e6588f64",
-    "bytes": 267249,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22763928.pdf",
-      "https://zenodo.org/api/records/22763928/files/P-028_When_the_Pilot_Audits_the_Tool_SelfContained_Revision_2026-09-15.pdf/content"
-    ]
-  },
-  "22763906": {
-    "path": "fulltext/zenodo-22763906.pdf",
-    "sha256": "58f026a7a979e1f3febe8d4c1910eda532e544f76caf8370293bbe3c145cbe2a",
-    "bytes": 348272,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22763906.pdf",
-      "https://zenodo.org/api/records/22763906/files/P-027_Symplectic_Monodromy_Horizontal_Sato_Tate_SelfContained_Revision_2026-09-15.pdf/content"
-    ]
-  },
-  "22763884": {
-    "path": "fulltext/zenodo-22763884.pdf",
-    "sha256": "9a9e3571b8f4b256969474328a02b879a257955c7cde97da67dfcd6c1fa34eeb",
-    "bytes": 309344,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22763884.pdf",
-      "https://zenodo.org/api/records/22763884/files/P-018_Primitive_Quotient_Gap_Packing_SelfContained_Revision_2026-09-15.pdf/content"
-    ]
-  },
-  "22763868": {
-    "path": "fulltext/zenodo-22763868.pdf",
-    "sha256": "0d6d3fd8b0016014fcced91f038c15a1530d4b25d23714bafba81660326ff090",
-    "bytes": 406075,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22763868.pdf",
-      "https://zenodo.org/api/records/22763868/files/P-016_Terminal_HighFrequency_QuadraticRoot_SelfContained_Revision_2026-09-15.pdf/content"
-    ]
-  },
-  "25286750": {
-    "path": "fulltext/zenodo-25286750.pdf",
-    "sha256": "16f18a9f9967841178546db7eb6bfe019bd1a1cc60a8246e13a2dbfa4352769e",
-    "bytes": 518932,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-25286750.pdf"
-    ]
-  },
-  "22763635": {
-    "path": "fulltext/zenodo-22763635.pdf",
-    "sha256": "8fc4d06bb6795f0dd93f642d1261f036744c10ef2c04846030b9db18f31c7979",
-    "bytes": 497185,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22763635.pdf",
-      "https://zenodo.org/api/records/22763635/files/P-042_Fourth_Moment_K3_Genus_Two_Modular_Packet_Revision_2026-09-15.pdf/content"
-    ]
-  },
-  "22763587": {
-    "path": "fulltext/zenodo-22763587.pdf",
-    "sha256": "061b76f457345b86bdba62ecc16b779a4702e01487fc2541006d21f30c92b81d",
-    "bytes": 412708,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22763587.pdf",
-      "https://zenodo.org/api/records/22763587/files/P-031_Pre_Cauchy_Barriers_Signed_Quadratic_Root_Packets_SelfContained_Revision_2026-09-15.pdf/content"
-    ]
-  },
-  "22763564": {
-    "path": "fulltext/zenodo-22763564.pdf",
-    "sha256": "71a8de35a76b34b91c6eb77164d0515c89d38a799c14850330bb8ba365472173",
-    "bytes": 410146,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22763564.pdf",
-      "https://zenodo.org/api/records/22763564/files/P-024_Finite_Scale_Weil_Positivity_SelfContained_Revision_2026-09-15.pdf/content"
-    ]
-  },
-  "22763526": {
-    "path": "fulltext/zenodo-22763526.pdf",
-    "sha256": "8b4e4435f51798800454afbeba9230c4511f39754b3cfe496b8afe267c7f5ec0",
-    "bytes": 468169,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22763526.pdf",
-      "https://zenodo.org/api/records/22763526/files/P-015_Terminal_D4_Packet_Rank_Six_Arithmetic_Magic_SelfContained_Revision_2026-09-15.pdf/content"
-    ]
-  },
-  "22763462": {
-    "path": "fulltext/zenodo-22763462.pdf",
-    "sha256": "781287b702b0de25aca13e8e538f83b3477c853ddfcb70e74270c8697a7d31b1",
-    "bytes": 358071,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22763462.pdf",
-      "https://zenodo.org/api/records/22763462/files/P-014_Sparse_Burst_Mesoscopic_Screening_SelfContained_Revision_2026-09-15.pdf/content"
-    ]
-  },
-  "22763402": {
-    "path": "fulltext/zenodo-22763402.pdf",
-    "sha256": "ff12f323b7c48d949254f2ed068049af8e77a4178ee3e03568a8ea140002e199",
-    "bytes": 291775,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22763402.pdf",
-      "https://zenodo.org/api/records/22763402/files/P-005_Critical_Effective_Rank_Sparse_Bursts_SelfContained_Revision_2026-09-15.pdf/content"
-    ]
-  },
-  "22761470": {
-    "path": "fulltext/zenodo-22761470.pdf",
-    "sha256": "992192e5e01fc5f75d3e0627084822bb8060baf4185b8e76b68edb0571f8d480",
-    "bytes": 408052,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22761470.pdf",
-      "https://zenodo.org/api/records/22761470/files/P-050_Spectral_Capacity_and_Edge_Bulk_Laws_for_Berezin_Quantization.pdf/content"
-    ]
-  },
-  "22759986": {
-    "path": "fulltext/zenodo-22759986.pdf",
-    "sha256": "2ae858c8faac47b9d348020410fbfe11f056d26fb2e9565f2ac1349e87294c16",
-    "bytes": 403258,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22759986.pdf",
-      "https://zenodo.org/api/records/22759986/files/P-041_Ordered_Box_Moment_Geometry_Finite_Information_Stability_SelfContained_Revision_2026-09-15.pdf/content"
-    ]
-  },
-  "22759972": {
-    "path": "fulltext/zenodo-22759972.pdf",
-    "sha256": "e29a4b6b98faa2fedc31135188a124763b4ae968902449f39258e7551e6e3859",
-    "bytes": 281079,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22759972.pdf",
-      "https://zenodo.org/api/records/22759972/files/P-035_Finite_Spectral_Data_Real_Rooted_Entire_Function_SelfContained_Revision_2026-09-15.pdf/content"
-    ]
-  },
-  "22759963": {
-    "path": "fulltext/zenodo-22759963.pdf",
-    "sha256": "7122d0e4ae94b124ba4e85460ab63fd66aab9e91c11c2baa093ba9f6b47d7e2a",
-    "bytes": 294039,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22759963.pdf",
-      "https://zenodo.org/api/records/22759963/files/P-012_Reflection_Positivity_Projection_Coarse_Graining_SelfContained_Revision_2026-09-15.pdf/content"
-    ]
-  },
-  "22759943": {
-    "path": "fulltext/zenodo-22759943.pdf",
-    "sha256": "d7072a09216f819f072a69cce96dd37eaf8ec7e6008be8093f5ce1c716249417",
-    "bytes": 274355,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22759943.pdf",
-      "https://zenodo.org/api/records/22759943/files/P-034_Exact_Finite_Observation_Collisions_SelfContained_Revision_2026-09-15.pdf/content"
-    ]
-  },
-  "22759641": {
-    "path": "fulltext/zenodo-22759641.pdf",
-    "sha256": "2cca51d4dd72642b74ce2dc9d5d478574da6b51e312ec5664fcec53465229321",
-    "bytes": 451980,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22759641.pdf",
-      "https://zenodo.org/api/records/22759641/files/P-039_SelfContained_Revision_2026-09-15.pdf/content"
-    ]
-  },
-  "22759624": {
-    "path": "fulltext/zenodo-22759624.pdf",
-    "sha256": "717b5271eeeab9354c37ca49a06efef7f4272b56bf1656926165fdf767f1b7eb",
-    "bytes": 420499,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22759624.pdf",
-      "https://zenodo.org/api/records/22759624/files/P-003_SelfContained_Correctness_Revision_2026-09-15.pdf/content"
-    ]
-  },
-  "22759595": {
-    "path": "fulltext/zenodo-22759595.pdf",
-    "sha256": "0ce6cf0f18ae9eecbd92bf4d3ce49603d4bce005d32387c3e94fb2b59dc7ba9f",
-    "bytes": 335208,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22759595.pdf",
-      "https://zenodo.org/api/records/22759595/files/P-030_SelfContained_Revision_2026-09-15.pdf/content"
-    ]
-  },
-  "22759585": {
-    "path": "fulltext/zenodo-22759585.pdf",
-    "sha256": "2b20eff752ab4fc136a412334c3a045ff8d95e2040f19a021facd616ad7012c5",
-    "bytes": 386218,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22759585.pdf",
-      "https://zenodo.org/api/records/22759585/files/P-029_SelfContained_Revision_2026-09-15.pdf/content"
-    ]
-  },
-  "22759576": {
-    "path": "fulltext/zenodo-22759576.pdf",
-    "sha256": "2ad13c0b2d26454e4fe5f19683a812e99acee993b95b54f0c8507fa3fab31f1f",
-    "bytes": 410255,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22759576.pdf",
-      "https://zenodo.org/api/records/22759576/files/P-021_SelfContained_Revision_2026-09-15.pdf/content"
-    ]
-  },
-  "22759568": {
-    "path": "fulltext/zenodo-22759568.pdf",
-    "sha256": "a91cc801d7da7f25f430cdeb9d2b1e65cf6af9b7117dc3e631e5627c11116078",
-    "bytes": 251699,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22759568.pdf",
-      "https://zenodo.org/api/records/22759568/files/P-002_SelfContained_Revision_2026-09-15.pdf/content"
-    ]
-  },
-  "22753184": {
-    "path": "fulltext/zenodo-22753184.pdf",
-    "sha256": "b29d455539229b66eb73648dc2006387458bf6d5c1e10c5f975f5908b187ac68",
-    "bytes": 351820,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22753184.pdf",
-      "https://zenodo.org/api/records/22753184/files/P-011_Prime_Power_Activation_Geometry_SelfContained_2026-09-14.pdf/content"
-    ]
-  },
-  "22753121": {
-    "path": "fulltext/zenodo-22753121.pdf",
-    "sha256": "90bfa9e3b841c68788cbfa208c96eafc499dc666be5b5bf234f6e79ae6c3bd64",
-    "bytes": 444079,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22753121.pdf",
-      "https://zenodo.org/api/records/22753121/files/P-007_Finite_Wall_Riesz_SelfContained_2026-09-14.pdf/content"
-    ]
-  },
-  "22753061": {
-    "path": "fulltext/zenodo-22753061.pdf",
-    "sha256": "2373c11b66feda3778c61c8be0c618efe376318a61d7347c4517c2828c98aeab",
-    "bytes": 356372,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22753061.pdf",
-      "https://zenodo.org/api/records/22753061/files/P-010_Multiplicative_Excursion_Walls_SelfContained_2026-09-14.pdf/content"
-    ]
-  },
-  "22753025": {
-    "path": "fulltext/zenodo-22753025.pdf",
-    "sha256": "144f85405c73ac73c0cb9388f420e9a25e81ce3dfa26fffe33e829f3533c6f88",
-    "bytes": 307733,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22753025.pdf",
-      "https://zenodo.org/api/records/22753025/files/P-017_Virtual_Composite_Modes_SelfContained_2026-09-14.pdf/content"
-    ]
-  },
-  "22752972": {
-    "path": "fulltext/zenodo-22752972.pdf",
-    "sha256": "404bc7596bc79dfb2dd44b50e5a840c404ad823e40917621b31e4becbaa7316a",
-    "bytes": 346878,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22752972.pdf",
-      "https://zenodo.org/api/records/22752972/files/P-006_Exact_Activation_Rank_SelfContained_2026-09-14.pdf/content"
-    ]
-  },
-  "22734739": {
-    "path": "fulltext/zenodo-22734739.pdf",
-    "sha256": "add63d5b1f2098ec201afd3a86052185b3bab8e225b1588dc925acbc45b23b83",
-    "bytes": 401131,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22734739.pdf",
-      "https://zenodo.org/api/records/22734739/files/P-049_Passive_Observer_Fibers_in_Two_Level_Quantum_Dynamics_Local_Rigidity_Global_Ambiguity_and_Controlled_Active_Completion.pdf/content"
-    ]
-  },
-  "22734676": {
-    "path": "fulltext/zenodo-22734676.pdf",
-    "sha256": "37948eb3e28b3b51ef1198d5f40c8676e095348f1e92142b953ea0f4096df861",
-    "bytes": 358574,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22734676.pdf",
-      "https://zenodo.org/api/records/22734676/files/P-048_Sharp_Logarithmic_Retained_Score_Laws_for_Local_Decoders_in_Critical_Planar_Ising_Models.pdf/content"
-    ]
-  },
-  "25286677": {
-    "path": "fulltext/zenodo-25286677.pdf",
-    "sha256": "e0e655050180739b50af5dcef52e9c45016ef23ba47e294c7474f08093af7452",
-    "bytes": 374579,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-25286677.pdf"
-    ]
-  },
-  "22671515": {
-    "path": "fulltext/zenodo-22671515.pdf",
-    "sha256": "3489b683fb36666604b6c7784d2b8c2d41bd1b91768a7be977212c4fb9b6d718",
-    "bytes": 316255,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22671515.pdf",
-      "https://zenodo.org/api/records/22671515/files/P-047_Saturated_Clark_Quota_Carriers_S14_Monodromy_and_High_Genus_Arithmetic_Finiteness.pdf/content"
-    ]
-  },
-  "22670528": {
-    "path": "fulltext/zenodo-22670528.pdf",
-    "sha256": "6e7a9d989b6947b1238a3127bbbc6f7fe51a1256f451227e76a0fd2bd1f103ed",
-    "bytes": 342912,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22670528.pdf",
-      "https://zenodo.org/api/records/22670528/files/P-046_Verification_Supplement_for_Carrier_Birth_Primitive_Renewal_and_Extension_Frustration.pdf/content"
-    ]
-  },
-  "22670265": {
-    "path": "fulltext/zenodo-22670265.pdf",
-    "sha256": "1282f303e545961d75d0f4ab41e212302039365e2b6e090ff42c79c95390097e",
-    "bytes": 385551,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22670265.pdf",
-      "https://zenodo.org/api/records/22670265/files/P-045_Pre_Polar_Signed_Ownership_Affine_Obstructions_and_Terminal_Source_Tangent_Transport_in_a_Five_Wall_Quadratic_Moving_Incidence_Model.pdf/content"
-    ]
-  },
-  "22670073": {
-    "path": "fulltext/zenodo-22670073.pdf",
-    "sha256": "13aae9dc09e1d8888f1a66413c3acea5ea1a65fe7f7a03ceaa3a222f1f9c94e0",
-    "bytes": 321790,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22670073.pdf",
-      "https://zenodo.org/api/records/22670073/files/P-044_Scale_Reset_Reinsertion_and_Canonical_Escape_Obstructions_in_Strict_Shifted_Laguerre_Zero_Geometry.pdf/content"
-    ]
-  },
-  "22669897": {
-    "path": "fulltext/zenodo-22669897.pdf",
-    "sha256": "594cf66602d16aaef45cfb6a5e7584ada754f13cd886c1d83a80785dd8910c56",
-    "bytes": 508473,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22669897.pdf",
-      "https://zenodo.org/api/records/22669897/files/P-043_Operator_Gram_Sensing_at_Vanishing_Visibility_Holder_Minimax_Laws_and_Coherent_Heterodyne_Seclusion.pdf/content"
-    ]
-  },
-  "22265211": {
-    "path": "fulltext/zenodo-22265211.pdf",
-    "sha256": "035d6a2dc923035fbc88f141a0e8a37bd80538b41eddf83529c1cef6b8f2895c",
-    "bytes": 409468,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22265211.pdf",
-      "https://zenodo.org/api/records/22265211/files/P-026_Native_Radix_Collision_Geometry.pdf/content"
-    ]
-  },
-  "22263256": {
-    "path": "fulltext/zenodo-22263256.pdf",
-    "sha256": "a681feb80fb9f17ebdd008bc959a103fd163e7190be29c51d52fd809ae71ce8b",
-    "bytes": 352434,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22263256.pdf",
-      "https://zenodo.org/api/records/22263256/files/P-023_First_Prime_Window_Structural_Lemmas.pdf/content"
-    ]
-  },
-  "22262528": {
-    "path": "fulltext/zenodo-22262528.pdf",
-    "sha256": "6a9286884f93495ce7b36b76ad36ee7023b82b0e8450d66e698417d1950af91c",
-    "bytes": 368123,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22262528.pdf",
-      "https://zenodo.org/api/records/22262528/files/QGS_Finite_Channel_Dirac_Tomography_Flagship_Final_Audited.pdf/content"
-    ]
-  },
-  "22246398": {
-    "path": "fulltext/zenodo-22246398.pdf",
-    "sha256": "aface896f8855868ffa588b96b4be7e62e4c6a65bf947101fc7e9b09cb551746",
-    "bytes": 444239,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22246398.pdf",
-      "https://zenodo.org/api/records/22246398/files/P-038_Spectral_Exclusion_Riemann_Zero_Operators.pdf/content"
-    ]
-  },
-  "22246340": {
-    "path": "fulltext/zenodo-22246340.pdf",
-    "sha256": "834c36b5a39ba1c188a9aec99a1801711f71bbca91cd54a9fb58d2ec6ff71c3d",
-    "bytes": 559094,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22246340.pdf",
-      "https://zenodo.org/api/records/22246340/files/P-037_Minkowski_Bounds_Pasten_Arithmetic_Derivative_Lattices.pdf/content"
-    ]
-  },
-  "22246289": {
-    "path": "fulltext/zenodo-22246289.pdf",
-    "sha256": "dae9dd4549faec4d485bc3b554726cc00d8703dc03bf00529f42f1b55d95caa3",
-    "bytes": 309897,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22246289.pdf",
-      "https://zenodo.org/api/records/22246289/files/P-036_Quantitative_Prolate_Proxy_Estimates.pdf/content"
-    ]
-  },
-  "22246238": {
-    "path": "fulltext/zenodo-22246238.pdf",
-    "sha256": "9dcfac1b0995465fef1028d3ca5ea58f7cc794982b61fe9973fab0b1acdd447a",
-    "bytes": 306289,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22246238.pdf",
-      "https://zenodo.org/api/records/22246238/files/P-033_Correlation_Generated_Factorability.pdf/content"
-    ]
-  },
-  "22246141": {
-    "path": "fulltext/zenodo-22246141.pdf",
-    "sha256": "ff915a880b04aeafb35a1952837d0661fc8552fdc38c4bec134347255a455471",
-    "bytes": 313421,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22246141.pdf",
-      "https://zenodo.org/api/records/22246141/files/P-032_Arithmetic_Resolvent_Heat_Kernel_Xi.pdf/content"
-    ]
-  },
-  "22244439": {
-    "path": "fulltext/zenodo-22244439.pdf",
-    "sha256": "6df87f6d3bba05698e2906b5808f6e3b57072ef2d0f78e97be0823241d461a1e",
-    "bytes": 399810,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22244439.pdf",
-      "https://zenodo.org/api/records/22244439/files/P-009_Mesoscopic_Blindness_Riesz_Polarization.pdf/content"
-    ]
-  },
-  "22243957": {
-    "path": "fulltext/zenodo-22243957.pdf",
-    "sha256": "a27c16ef39dfdd7c537862093f3b9dea26164dad9126cda76b63e0deac061623",
-    "bytes": 326626,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22243957.pdf",
-      "https://zenodo.org/api/records/22243957/files/P-008_Frey_3Isogeny_Six_Linear_Radical_Bound_Integrated.pdf/content"
-    ]
-  },
-  "22242861": {
-    "path": "fulltext/zenodo-22242861.pdf",
-    "sha256": "8ce18536f875695f17a51b2a92b9a59caa34f0b5feaf67e898a9fb66ba5236da",
-    "bytes": 389359,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22242861.pdf",
-      "https://zenodo.org/api/records/22242861/files/P-019_YM_RP_Loop_Space_Research_Report.pdf/content"
-    ]
-  },
-  "22242781": {
-    "path": "fulltext/zenodo-22242781.pdf",
-    "sha256": "d9cb69b77ad457a652e4e30e1b50ff999bbb7d3dcb0520e750c9d772c4a3834b",
-    "bytes": 375876,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22242781.pdf",
-      "https://zenodo.org/api/records/22242781/files/P-020_Canonical_Bounded_Pair_Defects.pdf/content"
-    ]
-  },
-  "22242628": {
-    "path": "fulltext/zenodo-22242628.pdf",
-    "sha256": "49bc4343bfc057ba20626b897663dbe86d80a4be9ae2670bb4a2798e3fc2f286",
-    "bytes": 389441,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22242628.pdf",
-      "https://zenodo.org/api/records/22242628/files/P-022_Arithmetic_Magic_Reciprocal_Qudit.pdf/content"
-    ]
-  },
-  "22242506": {
-    "path": "fulltext/zenodo-22242506.pdf",
-    "sha256": "ba2afe8ba3d92d6dd3571f0d2ed8cacc9609d0d2131d40f5acfceee4ec519777",
-    "bytes": 418183,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22242506.pdf",
-      "https://zenodo.org/api/records/22242506/files/P-025_Exact_Kummer_Surface_Energy_BetaHalf.pdf/content"
+  "22241591": {
+    "path": "fulltext/zenodo-22241591.pdf",
+    "sha256": "47072456db06ecd6f848881a3381ecf650fa7238edd283b323507219120a11ab",
+    "bytes": 527685,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22241591.pdf",
+      "https://zenodo.org/api/records/22241591/files/P-001_Finite_Li_Statistic_Collisions.pdf/content"
     ]
   },
   "22242139": {
@@ -610,21 +17,606 @@
       "https://zenodo.org/api/records/22242139/files/P-013_Shifted_Laguerre_Partial_Resolutions_Rev1_3.pdf/content"
     ]
   },
-  "22241591": {
-    "path": "fulltext/zenodo-22241591.pdf",
-    "sha256": "47072456db06ecd6f848881a3381ecf650fa7238edd283b323507219120a11ab",
-    "bytes": 527685,
+  "22242506": {
+    "path": "fulltext/zenodo-22242506.pdf",
+    "sha256": "ba2afe8ba3d92d6dd3571f0d2ed8cacc9609d0d2131d40f5acfceee4ec519777",
+    "bytes": 418183,
     "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22241591.pdf",
-      "https://zenodo.org/api/records/22241591/files/P-001_Finite_Li_Statistic_Collisions.pdf/content"
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22242506.pdf",
+      "https://zenodo.org/api/records/22242506/files/P-025_Exact_Kummer_Surface_Energy_BetaHalf.pdf/content"
     ]
   },
-  "2612.02693v1": {
-    "path": "fulltext/hexagon-2612.02693v1.pdf",
-    "sha256": "9fca1a86c9c9fe79cdb8aa69f5f459e7683d316af33db67e11cb851e03e7b4f5",
-    "bytes": 369301,
+  "22242628": {
+    "path": "fulltext/zenodo-22242628.pdf",
+    "sha256": "49bc4343bfc057ba20626b897663dbe86d80a4be9ae2670bb4a2798e3fc2f286",
+    "bytes": 389441,
     "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/hexagon-2612.02693v1.pdf"
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22242628.pdf",
+      "https://zenodo.org/api/records/22242628/files/P-022_Arithmetic_Magic_Reciprocal_Qudit.pdf/content"
+    ]
+  },
+  "22242781": {
+    "path": "fulltext/zenodo-22242781.pdf",
+    "sha256": "d9cb69b77ad457a652e4e30e1b50ff999bbb7d3dcb0520e750c9d772c4a3834b",
+    "bytes": 375876,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22242781.pdf",
+      "https://zenodo.org/api/records/22242781/files/P-020_Canonical_Bounded_Pair_Defects.pdf/content"
+    ]
+  },
+  "22242861": {
+    "path": "fulltext/zenodo-22242861.pdf",
+    "sha256": "8ce18536f875695f17a51b2a92b9a59caa34f0b5feaf67e898a9fb66ba5236da",
+    "bytes": 389359,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22242861.pdf",
+      "https://zenodo.org/api/records/22242861/files/P-019_YM_RP_Loop_Space_Research_Report.pdf/content"
+    ]
+  },
+  "22243957": {
+    "path": "fulltext/zenodo-22243957.pdf",
+    "sha256": "a27c16ef39dfdd7c537862093f3b9dea26164dad9126cda76b63e0deac061623",
+    "bytes": 326626,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22243957.pdf",
+      "https://zenodo.org/api/records/22243957/files/P-008_Frey_3Isogeny_Six_Linear_Radical_Bound_Integrated.pdf/content"
+    ]
+  },
+  "22244439": {
+    "path": "fulltext/zenodo-22244439.pdf",
+    "sha256": "6df87f6d3bba05698e2906b5808f6e3b57072ef2d0f78e97be0823241d461a1e",
+    "bytes": 399810,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22244439.pdf",
+      "https://zenodo.org/api/records/22244439/files/P-009_Mesoscopic_Blindness_Riesz_Polarization.pdf/content"
+    ]
+  },
+  "22246141": {
+    "path": "fulltext/zenodo-22246141.pdf",
+    "sha256": "ff915a880b04aeafb35a1952837d0661fc8552fdc38c4bec134347255a455471",
+    "bytes": 313421,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22246141.pdf",
+      "https://zenodo.org/api/records/22246141/files/P-032_Arithmetic_Resolvent_Heat_Kernel_Xi.pdf/content"
+    ]
+  },
+  "22246238": {
+    "path": "fulltext/zenodo-22246238.pdf",
+    "sha256": "9dcfac1b0995465fef1028d3ca5ea58f7cc794982b61fe9973fab0b1acdd447a",
+    "bytes": 306289,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22246238.pdf",
+      "https://zenodo.org/api/records/22246238/files/P-033_Correlation_Generated_Factorability.pdf/content"
+    ]
+  },
+  "22246289": {
+    "path": "fulltext/zenodo-22246289.pdf",
+    "sha256": "dae9dd4549faec4d485bc3b554726cc00d8703dc03bf00529f42f1b55d95caa3",
+    "bytes": 309897,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22246289.pdf",
+      "https://zenodo.org/api/records/22246289/files/P-036_Quantitative_Prolate_Proxy_Estimates.pdf/content"
+    ]
+  },
+  "22246340": {
+    "path": "fulltext/zenodo-22246340.pdf",
+    "sha256": "834c36b5a39ba1c188a9aec99a1801711f71bbca91cd54a9fb58d2ec6ff71c3d",
+    "bytes": 559094,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22246340.pdf",
+      "https://zenodo.org/api/records/22246340/files/P-037_Minkowski_Bounds_Pasten_Arithmetic_Derivative_Lattices.pdf/content"
+    ]
+  },
+  "22246398": {
+    "path": "fulltext/zenodo-22246398.pdf",
+    "sha256": "aface896f8855868ffa588b96b4be7e62e4c6a65bf947101fc7e9b09cb551746",
+    "bytes": 444239,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22246398.pdf",
+      "https://zenodo.org/api/records/22246398/files/P-038_Spectral_Exclusion_Riemann_Zero_Operators.pdf/content"
+    ]
+  },
+  "22262528": {
+    "path": "fulltext/zenodo-22262528.pdf",
+    "sha256": "6a9286884f93495ce7b36b76ad36ee7023b82b0e8450d66e698417d1950af91c",
+    "bytes": 368123,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22262528.pdf",
+      "https://zenodo.org/api/records/22262528/files/QGS_Finite_Channel_Dirac_Tomography_Flagship_Final_Audited.pdf/content"
+    ]
+  },
+  "22263256": {
+    "path": "fulltext/zenodo-22263256.pdf",
+    "sha256": "a681feb80fb9f17ebdd008bc959a103fd163e7190be29c51d52fd809ae71ce8b",
+    "bytes": 352434,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22263256.pdf",
+      "https://zenodo.org/api/records/22263256/files/P-023_First_Prime_Window_Structural_Lemmas.pdf/content"
+    ]
+  },
+  "22265211": {
+    "path": "fulltext/zenodo-22265211.pdf",
+    "sha256": "035d6a2dc923035fbc88f141a0e8a37bd80538b41eddf83529c1cef6b8f2895c",
+    "bytes": 409468,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22265211.pdf",
+      "https://zenodo.org/api/records/22265211/files/P-026_Native_Radix_Collision_Geometry.pdf/content"
+    ]
+  },
+  "22669897": {
+    "path": "fulltext/zenodo-22669897.pdf",
+    "sha256": "594cf66602d16aaef45cfb6a5e7584ada754f13cd886c1d83a80785dd8910c56",
+    "bytes": 508473,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22669897.pdf",
+      "https://zenodo.org/api/records/22669897/files/P-043_Operator_Gram_Sensing_at_Vanishing_Visibility_Holder_Minimax_Laws_and_Coherent_Heterodyne_Seclusion.pdf/content"
+    ]
+  },
+  "22670073": {
+    "path": "fulltext/zenodo-22670073.pdf",
+    "sha256": "13aae9dc09e1d8888f1a66413c3acea5ea1a65fe7f7a03ceaa3a222f1f9c94e0",
+    "bytes": 321790,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22670073.pdf",
+      "https://zenodo.org/api/records/22670073/files/P-044_Scale_Reset_Reinsertion_and_Canonical_Escape_Obstructions_in_Strict_Shifted_Laguerre_Zero_Geometry.pdf/content"
+    ]
+  },
+  "22670265": {
+    "path": "fulltext/zenodo-22670265.pdf",
+    "sha256": "1282f303e545961d75d0f4ab41e212302039365e2b6e090ff42c79c95390097e",
+    "bytes": 385551,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22670265.pdf",
+      "https://zenodo.org/api/records/22670265/files/P-045_Pre_Polar_Signed_Ownership_Affine_Obstructions_and_Terminal_Source_Tangent_Transport_in_a_Five_Wall_Quadratic_Moving_Incidence_Model.pdf/content"
+    ]
+  },
+  "22670528": {
+    "path": "fulltext/zenodo-22670528.pdf",
+    "sha256": "6e7a9d989b6947b1238a3127bbbc6f7fe51a1256f451227e76a0fd2bd1f103ed",
+    "bytes": 342912,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22670528.pdf",
+      "https://zenodo.org/api/records/22670528/files/P-046_Verification_Supplement_for_Carrier_Birth_Primitive_Renewal_and_Extension_Frustration.pdf/content"
+    ]
+  },
+  "22671515": {
+    "path": "fulltext/zenodo-22671515.pdf",
+    "sha256": "3489b683fb36666604b6c7784d2b8c2d41bd1b91768a7be977212c4fb9b6d718",
+    "bytes": 316255,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22671515.pdf",
+      "https://zenodo.org/api/records/22671515/files/P-047_Saturated_Clark_Quota_Carriers_S14_Monodromy_and_High_Genus_Arithmetic_Finiteness.pdf/content"
+    ]
+  },
+  "22734676": {
+    "path": "fulltext/zenodo-22734676.pdf",
+    "sha256": "37948eb3e28b3b51ef1198d5f40c8676e095348f1e92142b953ea0f4096df861",
+    "bytes": 358574,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22734676.pdf",
+      "https://zenodo.org/api/records/22734676/files/P-048_Sharp_Logarithmic_Retained_Score_Laws_for_Local_Decoders_in_Critical_Planar_Ising_Models.pdf/content"
+    ]
+  },
+  "22734739": {
+    "path": "fulltext/zenodo-22734739.pdf",
+    "sha256": "add63d5b1f2098ec201afd3a86052185b3bab8e225b1588dc925acbc45b23b83",
+    "bytes": 401131,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22734739.pdf",
+      "https://zenodo.org/api/records/22734739/files/P-049_Passive_Observer_Fibers_in_Two_Level_Quantum_Dynamics_Local_Rigidity_Global_Ambiguity_and_Controlled_Active_Completion.pdf/content"
+    ]
+  },
+  "22752972": {
+    "path": "fulltext/zenodo-22752972.pdf",
+    "sha256": "404bc7596bc79dfb2dd44b50e5a840c404ad823e40917621b31e4becbaa7316a",
+    "bytes": 346878,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22752972.pdf",
+      "https://zenodo.org/api/records/22752972/files/P-006_Exact_Activation_Rank_SelfContained_2026-09-14.pdf/content"
+    ]
+  },
+  "22753025": {
+    "path": "fulltext/zenodo-22753025.pdf",
+    "sha256": "144f85405c73ac73c0cb9388f420e9a25e81ce3dfa26fffe33e829f3533c6f88",
+    "bytes": 307733,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22753025.pdf",
+      "https://zenodo.org/api/records/22753025/files/P-017_Virtual_Composite_Modes_SelfContained_2026-09-14.pdf/content"
+    ]
+  },
+  "22753061": {
+    "path": "fulltext/zenodo-22753061.pdf",
+    "sha256": "2373c11b66feda3778c61c8be0c618efe376318a61d7347c4517c2828c98aeab",
+    "bytes": 356372,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22753061.pdf",
+      "https://zenodo.org/api/records/22753061/files/P-010_Multiplicative_Excursion_Walls_SelfContained_2026-09-14.pdf/content"
+    ]
+  },
+  "22753121": {
+    "path": "fulltext/zenodo-22753121.pdf",
+    "sha256": "90bfa9e3b841c68788cbfa208c96eafc499dc666be5b5bf234f6e79ae6c3bd64",
+    "bytes": 444079,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22753121.pdf",
+      "https://zenodo.org/api/records/22753121/files/P-007_Finite_Wall_Riesz_SelfContained_2026-09-14.pdf/content"
+    ]
+  },
+  "22753184": {
+    "path": "fulltext/zenodo-22753184.pdf",
+    "sha256": "b29d455539229b66eb73648dc2006387458bf6d5c1e10c5f975f5908b187ac68",
+    "bytes": 351820,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22753184.pdf",
+      "https://zenodo.org/api/records/22753184/files/P-011_Prime_Power_Activation_Geometry_SelfContained_2026-09-14.pdf/content"
+    ]
+  },
+  "22759568": {
+    "path": "fulltext/zenodo-22759568.pdf",
+    "sha256": "a91cc801d7da7f25f430cdeb9d2b1e65cf6af9b7117dc3e631e5627c11116078",
+    "bytes": 251699,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22759568.pdf",
+      "https://zenodo.org/api/records/22759568/files/P-002_SelfContained_Revision_2026-09-15.pdf/content"
+    ]
+  },
+  "22759576": {
+    "path": "fulltext/zenodo-22759576.pdf",
+    "sha256": "2ad13c0b2d26454e4fe5f19683a812e99acee993b95b54f0c8507fa3fab31f1f",
+    "bytes": 410255,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22759576.pdf",
+      "https://zenodo.org/api/records/22759576/files/P-021_SelfContained_Revision_2026-09-15.pdf/content"
+    ]
+  },
+  "22759585": {
+    "path": "fulltext/zenodo-22759585.pdf",
+    "sha256": "2b20eff752ab4fc136a412334c3a045ff8d95e2040f19a021facd616ad7012c5",
+    "bytes": 386218,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22759585.pdf",
+      "https://zenodo.org/api/records/22759585/files/P-029_SelfContained_Revision_2026-09-15.pdf/content"
+    ]
+  },
+  "22759595": {
+    "path": "fulltext/zenodo-22759595.pdf",
+    "sha256": "0ce6cf0f18ae9eecbd92bf4d3ce49603d4bce005d32387c3e94fb2b59dc7ba9f",
+    "bytes": 335208,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22759595.pdf",
+      "https://zenodo.org/api/records/22759595/files/P-030_SelfContained_Revision_2026-09-15.pdf/content"
+    ]
+  },
+  "22759624": {
+    "path": "fulltext/zenodo-22759624.pdf",
+    "sha256": "717b5271eeeab9354c37ca49a06efef7f4272b56bf1656926165fdf767f1b7eb",
+    "bytes": 420499,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22759624.pdf",
+      "https://zenodo.org/api/records/22759624/files/P-003_SelfContained_Correctness_Revision_2026-09-15.pdf/content"
+    ]
+  },
+  "22759641": {
+    "path": "fulltext/zenodo-22759641.pdf",
+    "sha256": "2cca51d4dd72642b74ce2dc9d5d478574da6b51e312ec5664fcec53465229321",
+    "bytes": 451980,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22759641.pdf",
+      "https://zenodo.org/api/records/22759641/files/P-039_SelfContained_Revision_2026-09-15.pdf/content"
+    ]
+  },
+  "22759943": {
+    "path": "fulltext/zenodo-22759943.pdf",
+    "sha256": "d7072a09216f819f072a69cce96dd37eaf8ec7e6008be8093f5ce1c716249417",
+    "bytes": 274355,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22759943.pdf",
+      "https://zenodo.org/api/records/22759943/files/P-034_Exact_Finite_Observation_Collisions_SelfContained_Revision_2026-09-15.pdf/content"
+    ]
+  },
+  "22759963": {
+    "path": "fulltext/zenodo-22759963.pdf",
+    "sha256": "7122d0e4ae94b124ba4e85460ab63fd66aab9e91c11c2baa093ba9f6b47d7e2a",
+    "bytes": 294039,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22759963.pdf",
+      "https://zenodo.org/api/records/22759963/files/P-012_Reflection_Positivity_Projection_Coarse_Graining_SelfContained_Revision_2026-09-15.pdf/content"
+    ]
+  },
+  "22759972": {
+    "path": "fulltext/zenodo-22759972.pdf",
+    "sha256": "e29a4b6b98faa2fedc31135188a124763b4ae968902449f39258e7551e6e3859",
+    "bytes": 281079,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22759972.pdf",
+      "https://zenodo.org/api/records/22759972/files/P-035_Finite_Spectral_Data_Real_Rooted_Entire_Function_SelfContained_Revision_2026-09-15.pdf/content"
+    ]
+  },
+  "22759986": {
+    "path": "fulltext/zenodo-22759986.pdf",
+    "sha256": "2ae858c8faac47b9d348020410fbfe11f056d26fb2e9565f2ac1349e87294c16",
+    "bytes": 403258,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22759986.pdf",
+      "https://zenodo.org/api/records/22759986/files/P-041_Ordered_Box_Moment_Geometry_Finite_Information_Stability_SelfContained_Revision_2026-09-15.pdf/content"
+    ]
+  },
+  "22761470": {
+    "path": "fulltext/zenodo-22761470.pdf",
+    "sha256": "992192e5e01fc5f75d3e0627084822bb8060baf4185b8e76b68edb0571f8d480",
+    "bytes": 408052,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22761470.pdf",
+      "https://zenodo.org/api/records/22761470/files/P-050_Spectral_Capacity_and_Edge_Bulk_Laws_for_Berezin_Quantization.pdf/content"
+    ]
+  },
+  "22763402": {
+    "path": "fulltext/zenodo-22763402.pdf",
+    "sha256": "ff12f323b7c48d949254f2ed068049af8e77a4178ee3e03568a8ea140002e199",
+    "bytes": 291775,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22763402.pdf",
+      "https://zenodo.org/api/records/22763402/files/P-005_Critical_Effective_Rank_Sparse_Bursts_SelfContained_Revision_2026-09-15.pdf/content"
+    ]
+  },
+  "22763462": {
+    "path": "fulltext/zenodo-22763462.pdf",
+    "sha256": "781287b702b0de25aca13e8e538f83b3477c853ddfcb70e74270c8697a7d31b1",
+    "bytes": 358071,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22763462.pdf",
+      "https://zenodo.org/api/records/22763462/files/P-014_Sparse_Burst_Mesoscopic_Screening_SelfContained_Revision_2026-09-15.pdf/content"
+    ]
+  },
+  "22763526": {
+    "path": "fulltext/zenodo-22763526.pdf",
+    "sha256": "8b4e4435f51798800454afbeba9230c4511f39754b3cfe496b8afe267c7f5ec0",
+    "bytes": 468169,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22763526.pdf",
+      "https://zenodo.org/api/records/22763526/files/P-015_Terminal_D4_Packet_Rank_Six_Arithmetic_Magic_SelfContained_Revision_2026-09-15.pdf/content"
+    ]
+  },
+  "22763564": {
+    "path": "fulltext/zenodo-22763564.pdf",
+    "sha256": "71a8de35a76b34b91c6eb77164d0515c89d38a799c14850330bb8ba365472173",
+    "bytes": 410146,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22763564.pdf",
+      "https://zenodo.org/api/records/22763564/files/P-024_Finite_Scale_Weil_Positivity_SelfContained_Revision_2026-09-15.pdf/content"
+    ]
+  },
+  "22763587": {
+    "path": "fulltext/zenodo-22763587.pdf",
+    "sha256": "061b76f457345b86bdba62ecc16b779a4702e01487fc2541006d21f30c92b81d",
+    "bytes": 412708,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22763587.pdf",
+      "https://zenodo.org/api/records/22763587/files/P-031_Pre_Cauchy_Barriers_Signed_Quadratic_Root_Packets_SelfContained_Revision_2026-09-15.pdf/content"
+    ]
+  },
+  "22763635": {
+    "path": "fulltext/zenodo-22763635.pdf",
+    "sha256": "8fc4d06bb6795f0dd93f642d1261f036744c10ef2c04846030b9db18f31c7979",
+    "bytes": 497185,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22763635.pdf",
+      "https://zenodo.org/api/records/22763635/files/P-042_Fourth_Moment_K3_Genus_Two_Modular_Packet_Revision_2026-09-15.pdf/content"
+    ]
+  },
+  "22763868": {
+    "path": "fulltext/zenodo-22763868.pdf",
+    "sha256": "0d6d3fd8b0016014fcced91f038c15a1530d4b25d23714bafba81660326ff090",
+    "bytes": 406075,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22763868.pdf",
+      "https://zenodo.org/api/records/22763868/files/P-016_Terminal_HighFrequency_QuadraticRoot_SelfContained_Revision_2026-09-15.pdf/content"
+    ]
+  },
+  "22763884": {
+    "path": "fulltext/zenodo-22763884.pdf",
+    "sha256": "9a9e3571b8f4b256969474328a02b879a257955c7cde97da67dfcd6c1fa34eeb",
+    "bytes": 309344,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22763884.pdf",
+      "https://zenodo.org/api/records/22763884/files/P-018_Primitive_Quotient_Gap_Packing_SelfContained_Revision_2026-09-15.pdf/content"
+    ]
+  },
+  "22763906": {
+    "path": "fulltext/zenodo-22763906.pdf",
+    "sha256": "58f026a7a979e1f3febe8d4c1910eda532e544f76caf8370293bbe3c145cbe2a",
+    "bytes": 348272,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22763906.pdf",
+      "https://zenodo.org/api/records/22763906/files/P-027_Symplectic_Monodromy_Horizontal_Sato_Tate_SelfContained_Revision_2026-09-15.pdf/content"
+    ]
+  },
+  "22763928": {
+    "path": "fulltext/zenodo-22763928.pdf",
+    "sha256": "d180141c4bfde09577dd4a2d7d3d69fac18d0cbe6369354bfe6becb8e6588f64",
+    "bytes": 267249,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22763928.pdf",
+      "https://zenodo.org/api/records/22763928/files/P-028_When_the_Pilot_Audits_the_Tool_SelfContained_Revision_2026-09-15.pdf/content"
+    ]
+  },
+  "22763987": {
+    "path": "fulltext/zenodo-22763987.pdf",
+    "sha256": "31189d4ee161c53a5ad5b9ca1c7ae9ed59bf14482ae7a8b5008cd27a0354a7a3",
+    "bytes": 336714,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22763987.pdf",
+      "https://zenodo.org/api/records/22763987/files/P-004_Collective_Screening_Real_Mesh_Obstructions_SelfContained_Revision_2026-09-15.pdf/content"
+    ]
+  },
+  "22824421": {
+    "path": "fulltext/zenodo-22824421.pdf",
+    "sha256": "3fc3af6a1fe656f4b23995d2010dfef21129f8e85536ba71520e0f2926657f87",
+    "bytes": 323368,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22824421.pdf",
+      "https://zenodo.org/api/records/22824421/files/P-051_Quantitative_Instability_of_Homometric_Sets_on_Cyclic_Groups.pdf/content"
+    ]
+  },
+  "22824926": {
+    "path": "fulltext/zenodo-22824926.pdf",
+    "sha256": "6b03c1ddb6570240f577ba48ae6a9bc3b97a5d9f6dcefffee30386e724dfac1d",
+    "bytes": 389928,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22824926.pdf",
+      "https://zenodo.org/api/records/22824926/files/P-052_Resource_Dependency_and_Conditional_Reconstruction_in_Entanglement_Weighted_Causal_Emergence.pdf/content"
+    ]
+  },
+  "22829596": {
+    "path": "fulltext/zenodo-22829596.pdf",
+    "sha256": "1fb71bbb78c0ccb0c5faecc559dfcfb4fa600445583e60bc1cc000a92a24fc3a",
+    "bytes": 251007,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22829596.pdf",
+      "https://zenodo.org/api/records/22829596/files/P-053_Sharp_Holder_Stability_Diagonal_Collision_Points_v3_FINAL.pdf/content"
+    ]
+  },
+  "22843141": {
+    "path": "fulltext/zenodo-22843141.pdf",
+    "sha256": "f7d3fb8cfc0d4a31775129f371d43b967d4a31ae12724d46c18a7baa61de7297",
+    "bytes": 428672,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22843141.pdf",
+      "https://zenodo.org/api/records/22843141/files/P-054_Certified_Stratified_Phase_Diagrams_for_Finite_Hopkins_Lithography.pdf/content"
+    ]
+  },
+  "22887577": {
+    "path": "fulltext/zenodo-22887577.pdf",
+    "sha256": "5bba09eb3ccc95bbbbfed05b4d079448f3316e8e506ba552aad54000520a966e",
+    "bytes": 379195,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22887577.pdf",
+      "https://zenodo.org/api/records/22887577/files/P-055_Spherical_Casimir_Ownership_and_Scalar_Lift_Obstruction.pdf/content"
+    ]
+  },
+  "22908595": {
+    "path": "fulltext/zenodo-22908595.pdf",
+    "sha256": "d94bc5efa62f5a1eeccd400a7c8fabc68240615b8a0702875f5a6369d8f3759f",
+    "bytes": 265310,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22908595.pdf",
+      "https://zenodo.org/api/records/22908595/files/P-056_Certified_Nonblocking_Geometry_for_Successor_Factor_Polynomial_Carriers.pdf/content"
+    ]
+  },
+  "22913044": {
+    "path": "fulltext/zenodo-22913044.pdf",
+    "sha256": "67ead214467728662a5aa55cae34be2eae1938b6e5c931969ca017ce5a9a49f7",
+    "bytes": 374559,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22913044.pdf",
+      "https://zenodo.org/api/records/22913044/files/P-057_Preferred_Foliation_Selection_and_Controlled_Two_Tensor_Parent_Obstructions_for_a_Regular_Black_Hole_Geometry.pdf/content"
+    ]
+  },
+  "22931244": {
+    "path": "fulltext/zenodo-22931244.pdf",
+    "sha256": "92a2d7c42b754f072e74e62a9b35831d525b38dad38ecdc14a0e52b97a5e2676",
+    "bytes": 441332,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22931244.pdf",
+      "https://zenodo.org/api/records/22931244/files/B05_106II_Full_Manuscript_r11_EvidenceLocked_2026-09-24.pdf/content"
+    ]
+  },
+  "22937457": {
+    "path": "fulltext/zenodo-22937457.pdf",
+    "sha256": "bb281db31a6e08eaf7cad9ecd010351bfda21ec69d2a21f11be965c128faf10f",
+    "bytes": 401475,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22937457.pdf",
+      "https://zenodo.org/api/records/22937457/files/P-059_Minimum_Constraint_Architecture_and_a_Local_Covariant_Two_Tensor_Parent_for_a_Regular_Black_Hole_Geometry.pdf/content"
+    ]
+  },
+  "22948332": {
+    "path": "fulltext/zenodo-22948332.pdf",
+    "sha256": "284b928f5a9fe214c6a7cce5e5f81c1224c8af6480e1cbc6eaa4e701f92bda73",
+    "bytes": 249087,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22948332.pdf",
+      "https://zenodo.org/api/records/22948332/files/P-060_An_Explicit_Rigid_Transfer_Sign_for_the_Inner_Form_of_GSp4_and_Two_Member_Packet_Reconstruction.pdf/content"
+    ]
+  },
+  "22948799": {
+    "path": "fulltext/zenodo-22948799.pdf",
+    "sha256": "59c0c0a2d7ebb4846be1776fe4a9258328e9a1c9e60a5bab212cb845ea4a27ff",
+    "bytes": 423963,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22948799.pdf",
+      "https://zenodo.org/api/records/22948799/files/P-061_Defect_Two_V4_Positivity_for_Powers_of_Ordinary_Abelian_Sixfolds.pdf/content"
+    ]
+  },
+  "22954737": {
+    "path": "fulltext/zenodo-22954737.pdf",
+    "sha256": "595ff850a9d8462bc37398b1998ad1a30b0098052a475b0c13fbd6f821c09da3",
+    "bytes": 437964,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22954737.pdf",
+      "https://zenodo.org/api/records/22954737/files/P-062_Microlocal_Labels_for_the_Non_Tempered_Theta10_Packet_An_Explicit_Four_Object_Classification_Across_Pure_Inner_Forms.pdf/content"
+    ]
+  },
+  "22989392": {
+    "path": "fulltext/zenodo-22989392.pdf",
+    "sha256": "7f1046695585dafe3f1bf84a2e8efc0c692d2a922304690dcc51ef2db8a413ce",
+    "bytes": 248538,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-22989392.pdf",
+      "https://zenodo.org/api/records/22989392/files/C06_Paper_Draft_SelfContained_v5_2026-09-27.pdf/content"
+    ]
+  },
+  "23006558": {
+    "path": "fulltext/zenodo-23006558.pdf",
+    "sha256": "e3642c680a34069f2596dcaed0f780851237fd377c969d9cf7322fdafe8bdc0f",
+    "bytes": 527150,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-23006558.pdf",
+      "https://zenodo.org/api/records/23006558/files/F02_paper_v1.7_2026-09-28.pdf/content"
+    ]
+  },
+  "23073288": {
+    "path": "fulltext/zenodo-23073288.pdf",
+    "sha256": "21dd2e29430616ae359992148ca50194d4afd89c30a3981d10bf27647dc1b6a9",
+    "bytes": 326181,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-23073288.pdf",
+      "https://zenodo.org/api/records/23073288/files/P-066_An_Exact_Tangential_Gradient_Phase_Diagram_and_Pointwise_Full_Pencil_Spectral_Obstructions_in_a_Two_Tensor_Gravity_Model.pdf/content"
+    ],
+    "bundled": "zenodo-23073288.pdf"
+  },
+  "23882305": {
+    "path": "fulltext/zenodo-23882305.pdf",
+    "sha256": "520e55e13c7831c6e570d567ab9637ea1c5cb7a3b166e2180206e6b835b42843",
+    "bytes": 566845,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-23882305.pdf",
+      "https://zenodo.org/api/records/23882305/files/P-063_Independent_Frobenius_Coordinates_GSp4.pdf/content"
+    ],
+    "bundled": "zenodo-23882305.pdf"
+  },
+  "25286677": {
+    "path": "fulltext/zenodo-25286677.pdf",
+    "sha256": "e0e655050180739b50af5dcef52e9c45016ef23ba47e294c7474f08093af7452",
+    "bytes": 374579,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-25286677.pdf"
+    ]
+  },
+  "25286750": {
+    "path": "fulltext/zenodo-25286750.pdf",
+    "sha256": "16f18a9f9967841178546db7eb6bfe019bd1a1cc60a8246e13a2dbfa4352769e",
+    "bytes": 518932,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-25286750.pdf"
+    ]
+  },
+  "25286773": {
+    "path": "fulltext/zenodo-25286773.pdf",
+    "sha256": "b68e53ebd4a2e04b651e2ccb169b855d94f5a7c95e7bf8e4cab86679d073b59b",
+    "bytes": 468136,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-25286773.pdf"
     ]
   },
   "25292844": {
@@ -891,14 +883,6 @@
       "https://lin-tao-research.workspace-627779.chatgpt.site/papers/zenodo-25363507/P-104_Manuscript.pdf"
     ]
   },
-  "2612.03659v1": {
-    "path": "fulltext/hexagon-2612.03659v1.pdf",
-    "sha256": "e87522e7a91bd249026dd5a616c3857f3acb223407e1c1e2f56eb195b6e5d691",
-    "bytes": 306177,
-    "urls": [
-      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/hexagon-2612.03659v1.pdf"
-    ]
-  },
   "25366602": {
     "path": "papers/zenodo-25366602/P-181_Manuscript.pdf",
     "sha256": "610ebb5d8506107de1efc426a590ee6692f41f50dd6ab3a12c2d7d3500c2e6d4",
@@ -937,6 +921,37 @@
     "bytes": 281726,
     "urls": [
       "https://lin-tao-research.workspace-627779.chatgpt.site/papers/zenodo-25370530/P-078_Manuscript.pdf"
+    ]
+  },
+  "25406826": {
+    "path": "fulltext/zenodo-25406826.pdf",
+    "bytes": 248944,
+    "sha256": "b9e317674fad3eb214b0733331287b90b2b5151ad9277d886aded11397ec610a",
+    "urls": [],
+    "bundled": "zenodo-25406826.pdf"
+  },
+  "25415123": {
+    "path": "fulltext/zenodo-25415123.pdf",
+    "sha256": "d7832fd4a89b6db86b2603d6a1bc3daa27b55169c2ab211cf96178c3858604b0",
+    "bytes": 357780,
+    "urls": [
+      "https://zenodo.org/records/25415123/files/P-196_Manuscript.pdf?download=1"
+    ]
+  },
+  "2612.02693v1": {
+    "path": "fulltext/hexagon-2612.02693v1.pdf",
+    "sha256": "9fca1a86c9c9fe79cdb8aa69f5f459e7683d316af33db67e11cb851e03e7b4f5",
+    "bytes": 369301,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/hexagon-2612.02693v1.pdf"
+    ]
+  },
+  "2612.03659v1": {
+    "path": "fulltext/hexagon-2612.03659v1.pdf",
+    "sha256": "e87522e7a91bd249026dd5a616c3857f3acb223407e1c1e2f56eb195b6e5d691",
+    "bytes": 306177,
+    "urls": [
+      "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/hexagon-2612.03659v1.pdf"
     ]
   },
   "2612.04169v1": {
@@ -1035,12 +1050,5 @@
     "sha256": "7f1046695585dafe3f1bf84a2e8efc0c692d2a922304690dcc51ef2db8a413ce",
     "urls": [],
     "bundled": "preprints-202609.2488.v1.pdf"
-  },
-  "25406826": {
-    "path": "fulltext/zenodo-25406826.pdf",
-    "bytes": 248944,
-    "sha256": "b9e317674fad3eb214b0733331287b90b2b5151ad9277d886aded11397ec610a",
-    "urls": [],
-    "bundled": "zenodo-25406826.pdf"
   }
 }
