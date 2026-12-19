@@ -938,6 +938,14 @@
       "https://zenodo.org/records/25415123/files/P-196_Manuscript.pdf?download=1"
     ]
   },
+  "25415754": {
+    "path": "fulltext/zenodo-25415754.pdf",
+    "sha256": "63c0be822765464e21818e036f038ca433e3c891d4b68c827c779b7b4f16d282",
+    "bytes": 383757,
+    "urls": [
+      "https://zenodo.org/records/25415754/files/P-195_Manuscript.pdf?download=1"
+    ]
+  },
   "2612.02693v1": {
     "path": "fulltext/hexagon-2612.02693v1.pdf",
     "sha256": "9fca1a86c9c9fe79cdb8aa69f5f459e7683d316af33db67e11cb851e03e7b4f5",
