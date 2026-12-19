@@ -1919,5 +1919,20 @@
     "recordUrl": "https://zenodo.org/records/25419339",
     "externalPdf": "https://zenodo.org/records/25419339/files/P-210_Manuscript.pdf?download=1",
     "supplement_url": "https://zenodo.org/records/25419339#files"
+  },
+  {
+    "source": "Zenodo",
+    "key": "25419967",
+    "doi": "10.5281/zenodo.25419967",
+    "title": "Conserved gravitational response before and beyond a simple plane-wave caustic",
+    "date": "2026-12-19",
+    "type": "preprint",
+    "description": "A vacuum plane wave has a nonzero local tensor tail, yet a compact conserved source and a compact conserved detector do not always register it. For strictly chronological windows in a causally convex, caustic-free normal neighborhood of a constant-profile Brinkmann wave, complete phase-slice identities force the retarded metric response to be locally pure gauge on the detector window for every compact conserved source. On a fixed constant-profile plateau the cancellation can fail beyond the first simple focus. For a specified Fourier-retarded continuation an exact spin-two differential identity gives compact conserved sources and detectors with a nonzero pairing away from the continued null front. The same fixed readout persists under small sup-norm changes of the smooth trace-free profile, including changes of polarization. The post-focus result is an existence theorem for the specified continuation and for mathematical conserved smearings.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25419967",
+    "externalPdf": "https://zenodo.org/records/25419967/files/P-202_Manuscript.pdf?download=1",
+    "supplement_url": "https://zenodo.org/records/25419967#files"
   }
 ]
