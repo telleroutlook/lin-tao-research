@@ -45,15 +45,9 @@ class ResearchSite(unittest.TestCase):
             self.assertIn(f"[research page](<{url}>)",md)
             self.assertIn("Lin Tao",md)
             if path == "/papers/hexagon-2612.02295v1/":
-                self.assertIn("## Correction pending", md)
-                self.assertIn("Correction pending", content)
-                self.assertIn('href="https://hexagonmath.org/2612.02295v1"', content)
-                self.assertNotIn("citation_", content)
-                self.assertNotIn("ScholarlyArticle", content)
-                self.assertNotIn("manuscript.pdf", md)
-                self.assertNotIn("Read PDF", content)
-                self.assertFalse((dist/path.strip("/")/"manuscript.pdf").exists())
-                continue
+                self.assertIn('href="https://hexagonmath.org/2612.02295v2"', content)
+                self.assertIn("https://hexagonmath.org/2612.02295v2", md)
+                self.assertNotIn("Correction pending", content)
             self.assertIn("Official record",md)
             self.assertIn("## Abstract",md)
             self.assertIn('name="citation_author" content="Lin Tao"',content)
