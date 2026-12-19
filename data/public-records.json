@@ -1723,5 +1723,19 @@
     "recordUrl": "https://zenodo.org/records/25415123",
     "externalPdf": "https://zenodo.org/records/25415123/files/P-196_Manuscript.pdf?download=1",
     "supplement_url": "https://zenodo.org/records/25415123#files"
+  },
+  {
+    "source": "Zenodo",
+    "key": "25415754",
+    "doi": "10.5281/zenodo.25415754",
+    "title": "One-particle identification from stress expectations and from axial energy density",
+    "date": "2026-12-19",
+    "type": "preprint",
+    "description": "For a massive free scalar field, the paper distinguishes what full stress-tensor data and axisymmetric energy-density data can identify about a one-particle state. It gives indistinguishable mixed-state examples and conditional finite-window stability bounds.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25415754",
+    "externalPdf": "https://zenodo.org/records/25415754/files/P-195_Manuscript.pdf?download=1",
+    "supplement_url": "https://zenodo.org/records/25415754#files"
   }
 ]
