@@ -1687,5 +1687,23 @@
     "public_tex": "P-160.tex",
     "public_tex_sha256": "f4251f7c3bc5dd68f7b3aec312515cf8a1a9c6a1c4f7acf6bd9c83816aef8c68",
     "supplement_url": "https://hexagonmath.org/src/2612.04164v1"
+  },
+  {
+    "source": "Zenodo",
+    "key": "25406826",
+    "doi": "10.5281/zenodo.25406826",
+    "concept": "10.5281/zenodo.25406825",
+    "title": "A five-word test of three-state classical memory",
+    "date": "2026-12-19",
+    "type": "preprint",
+    "description": "Two fixed qubit controls each produce terminal probabilities that one three-state stochastic model, using the same preparation and readout, exactly reproduces for every repetition count. But for the empty word and the first four powers of the alternating block, every fixed three-state stochastic model misses at least one qubit probability by strictly more than 59/250. The proof uses a recurrence valid for arbitrary stochastic matrices and a finite integer count at large trace. This is a bound on a single homogeneous model, not a bound on mixtures of such models or arbitrary classical systems. For fitting only the five terminal probabilities the optimum is bracketed by 59/250 and 1/4.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "description_kind": "author_abstract",
+    "recordUrl": "https://zenodo.org/records/25406826",
+    "externalPdf": "https://zenodo.org/records/25406826/files/P-190_Manuscript.pdf?download=1",
+    "public_tex": "P-190.tex",
+    "public_tex_sha256": "b52f23af82240de52eda4aa52a68f9fd5cabe544713f3818f58562dafe0fd544",
+    "supplement_url": "https://zenodo.org/records/25406826/files/P-190_Supplementary.zip?download=1"
   }
 ]

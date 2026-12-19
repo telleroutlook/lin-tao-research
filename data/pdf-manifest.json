@@ -1043,5 +1043,12 @@
     "sha256": "7f1046695585dafe3f1bf84a2e8efc0c692d2a922304690dcc51ef2db8a413ce",
     "urls": [],
     "bundled": "preprints-202609.2488.v1.pdf"
+  },
+  "25406826": {
+    "path": "fulltext/zenodo-25406826.pdf",
+    "bytes": 248944,
+    "sha256": "b9e317674fad3eb214b0733331287b90b2b5151ad9277d886aded11397ec610a",
+    "urls": [],
+    "bundled": "zenodo-25406826.pdf"
   }
 }

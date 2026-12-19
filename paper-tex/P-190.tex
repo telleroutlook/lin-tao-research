@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\title{A five-word test of three-state classical memory}
+\author{Lin Tao\\[2pt]\small Independent Researcher, Shanghai, China\\
+\small\href{mailto:teller.lin@outlook.com}{teller.lin@outlook.com}\enspace
+\href{https://orcid.org/0009-0004-1291-515X}{ORCID: 0009-0004-1291-515X}}
+\hypersetup{pdfauthor={Lin Tao}}
+\date{December 19, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two fixed qubit controls each produce terminal probabilities that one three-state stochastic model, using the same preparation and readout, exactly reproduces for every repetition count. But for the empty word and the first four powers of the alternating block, every fixed three-state stochastic model misses at least one qubit probability by strictly more than \(59/250\). The proof uses a recurrence valid for arbitrary stochastic matrices and a finite integer count at large trace. This is a bound on a single homogeneous model, not a bound on mixtures of such models or arbitrary classical systems. For fitting only the five terminal probabilities the optimum is bracketed by \(59/250\) and \(1/4\).
+\end{abstract}
+\noindent\textbf{Keywords.} Classical memory, dimension witness, stochastic matrices, qubit dynamics, positive realization.
+
+\section{Protocol and classical model}
+Every run starts from the same preparation and ends with one binary measurement. The sequence between them consists of chosen letters \(A,B\), with no intermediate measurement or feedback. A classical model is a fixed probability row vector \(\mu\), two arbitrary row-stochastic matrices \(T_A,T_B\) of size three, and a fixed response column \(0\le f\le1\). The matrices may change the memory, and need not commute, be irreducible, or be diagonalizable. Read words in chronological order. For block repetitions set \(P=T_AT_B\) and \(q_k=\mu P^k f\). Smaller models embed by adding unreachable states. Additional hidden variables that select an entire matrix pair between runs are not allowed by this null.
+
+Choose unit vectors
+\[
+ c=(1-2\sqrt2)/3,\quad a=(1,0,0),\quad b=(c,\sqrt{1-c^2},0),\quad
+ r=(a-b)/\sqrt{2-2c}.
+\]
+Prepare \(\rho=(I+r\cdot\sigma)/2\), read out the effect \(\rho\), and choose controls \(U_n=\exp[-i(\pi/3)n\cdot\sigma]\), \(n=a,b\). Because \((a\cdot r)^2=(b\cdot r)^2=(1-c)/2\), the probability for either single-letter repetition is \(1\) for multiples of three and \(h=(2+\sqrt2)/4\) otherwise. The same initial state \(0\), response \((1,h,h)^T\), and positive and negative three-cycles for \(A,B\) reproduce both entire single-letter families. These cycles are not imposed on other classical models.
+
+The scalar part of \(U_bU_a\) as a unit quaternion is \((1-3c)/4=1/\sqrt2\); the vector part is \(\sqrt3(a+b)/4+3(b\times a)/4\) with the convention \(U=sI-i v\cdot\sigma\). This vector is perpendicular to \(r\), so \(AB\) induces a right-angle Bloch rotation about an axis perpendicular to \(r\). Its five probabilities, including the empty word, are
+\[
+ (p_0,p_1,p_2,p_3,p_4)=(1,1/2,0,1/2,1).
+\]
+
+\section{A uniform finite error bound}
+The minimum of \(\max_{0\le k\le4}|\mu P^k f-p_k|\) over three-state row-stochastic \(P\), probability rows \(\mu\), and \(0\le f\le1\) lies in \((59/250,1/4]\). The lower bound holds for every pair \(T_A,T_B\) because their product is row-stochastic.
+We prove \(\max_{0\le k\le4}|q_k-p_k|>59/250\) for every row-stochastic \(P\), \(\mu\), and \(f\), even without the constraints of the single-letter tests. Suppose the errors are at most this threshold. Then \(q_0,q_4\ge .764\), \(q_1,q_3\in[.264,.736]\), and \(q_2\le .236\). All decimals below are exact. Set \(t=\operatorname{tr}P-1\in[-1,2]\) and \(D=\det P\). The characteristic polynomial is \((z-1)(z^2-tz+D)\). Positivity and Cauchy--Schwarz give
+\[
+ 1+t^2-2D=\operatorname{tr}P^2\ge\sum_i P_{ii}^2\ge(1+t)^2/3,
+ \qquad D\le (1-t+t^2)/3.
+\]
+By Cayley--Hamilton the differences \(d_j=q_{j+1}-q_j\) satisfy \(d_{j+2}=t d_{j+1}-D d_j\). Put \(x=q_0-q_1>0,\ y=q_1-q_2>0\); then \(x\le.736,\ x+y\le1\).
+
+\paragraph{Negative \(t=-u\).} For \(0<u\le.70\), eliminate \(q_3\) to obtain
+\[
+ q_4=(1-u)Dq_0+u(1-u+D)q_1+(1+u^2-u-D)q_2 .
+\]
+The derivative in \(D\) is \((1-u)x+y>0\). Substitute \(D_*=(1+u+u^2)/3\); the coefficients are then nonnegative. It follows that
+\[
+ q_4\le g(u)=\tfrac13[1-u^3+.736u(4-2u+u^2)+.472(1-u)^2].
+\]
+The derivative satisfies \(3g'(u)=2-2u-.792u^2>0\) in this interval, and \(g(.70)=95477/125000<.764\). For \(u\in[.70,1]\), put \(z=D-u\le(1-u)^2/3\le.03\). The recurrence gives
+\[
+ q_4=(1-u)q_3+u q_1+z(q_1-q_2)\le.736+.736\cdot.03<.764 .
+\]
+Neither step assumes the determinant is nonnegative.
+
+\paragraph{\(0\le t\le1\).} Since \(d_2=Dx-ty>0\), one has \(0<D\le1/3\). The recurrence gives
+\[
+ .528\le q_4-q_2=(1+t)Dx+[D-t(1+t)]y .
+\]
+For \(t\le1/2\), both coefficients are at most \(1/2\), giving at most \(1/2\). For \(t\ge1/2\), the second is negative, giving at most \(2(.736)/3<.528\).
+
+\paragraph{\(1\le t\le2\).} Write \(P\) as the convex combination of the identity and the six deterministic maps \(E_{ij}\) that send \(i\) to \(j\ne i\) and fix all other states. Their weights are \(t-1\) and \(P_{ij}\), respectively; this follows from the off-diagonal sum \(2-t\). Use four independent draws from these maps. Conditional on the multiset, its 24 labeled orders are equally likely, retaining multiplicity for repetitions. For a given starting state, let \(N_k\) be the vector of terminal counts after \(k\) maps over those orders. The exact enumeration in the supplement gives
+\[
+ \max_{\text{multiset, start}}\sum_i(N_4(i)-N_2(i))_+=12 .
+\]
+There are \(\binom{10}{4}=210\) multisets and three starts. For each of the 630 cases, \texttt{verify.py} explicitly applies each order to its starting state, subtracts one at the second-step state and adds one at the fourth-step state, then checks the maximum. Since \(f_i\in[0,1]\), averaging gives \(q_4-q_2\le12/24\), a contradiction. This count introduces no approximation to the stochastic weights.
+
+These cases cover the full parameter space, which is compact; the five-word minimum is strictly greater than \(59/250\). A three-cycle started at state 0 with response \((.75,.75,0)\) attains error \(1/4\) for the five alternating words. This upper bound does not impose fitting the single-letter records. The first four of the five words alone can be fitted exactly by the deterministic trajectory \(0\to1\to2\to1\) and response \((1,1/2,0)\). No general minimality for other word sets is asserted.
+
+\section{Operational use and scope}
+Let \(\widehat p_k\) be measured means and suppose \(|\widehat p_k-m_k|\le s_k\) simultaneously for the actual terminal means \(m_k\). If an implementation is within a total-variation preparation error \(a\), uniformly bounded response error \(b\), and calibrated stepwise row total-variation errors \(e_j\) of a common homogeneous model, the accumulated terminal deviation from that ideal model is at most \(a+b+\sum_{j=1}^{2k}e_j\) by stochastic contraction and telescoping. The triangle inequality then bounds each candidate model's error relative to \(p_k\). Every common homogeneous model within the given calibration bounds is excluded if
+\[
+ \max_k\bigl(|\widehat p_k-p_k|+s_k+a+b+\textstyle\sum_{j=1}^{2k}e_j\bigr)\le59/250 .
+\]
+For this test, establish the calibration bounds independently of the terminal records under test. For \(N\) independent Bernoulli shots per word, simultaneous coverage at least \(1-\alpha\) follows with \(s_k=\sqrt{\log(10/\alpha)/(2N)}\). No experiment is reported.
+
+\section{Relation to existing witnesses}
+Wolf--P\'erez-Garc\'ia~\cite{wolf} already give the single-terminal-observable model and spectral dimensional constraints under repeated controls. Ambainis--Yakary\i lmaz~\cite{ambainis} use rotations for unary promise separation, and Bia\l ecki et al.~\cite{bialecki} study dimension tests with repeated delays. For the alternating sequence here the \(3\times3\) Hankel determinant equals \(-1/2\) and the full sequence has a three-dimensional signed linear realization (one constant and two rotation coordinates). The obstruction is therefore positive dynamical realization, not ordinary linear rank. The closest algebraic overlap is Kadlec~\cite{kadlec}, who also uses the three-state trace--determinant estimate, Cayley--Hamilton and blocking, for linear witnesses of multi-time correlations. We use five terminal means from separate batches and a different finite-error feasibility test; we do not inherit immunity to mixing. The narrow contribution is the explicit finite bound and its jointly single-letter-compatible calibration, not the oscillatory mechanism or a general priority claim.
+\section*{Declarations}
+\textbf{Funding.} This research received no external funding.
+
+\textbf{Data availability.} No datasets were used. The supplementary Python script reproduces the finite integer count and rational bounds.
+
+\textbf{AI assistance.} OpenAI Codex assisted with manuscript revision, literature comparison, proof checking, and preparation and validation of the supplementary script.
+
+\textbf{Conflicts of interest.} The author declares no conflict of interest.
+
+\begin{thebibliography}{9}
+\bibitem{wolf}
+M. M. Wolf and D. P\'erez-Garc\'ia, Assessing quantum dimensionality from observable dynamics,
+\emph{Phys. Rev. Lett.} \textbf{102}, 190504 (2009).
+\href{https://doi.org/10.1103/PhysRevLett.102.190504}{DOI}.
+
+\bibitem{ambainis}
+A. Ambainis and A. Yakary\i lmaz, Superiority of exact quantum automata for promise problems,
+\href{https://arxiv.org/abs/1101.3837}{arXiv:1101.3837} (2011).
+
+\bibitem{bialecki}
+T. Bia\l ecki, T. Rybotycki, J. Batle, and A. Bednorz, Quantum dimension witness with a single repeated operation,
+\emph{Phys. Rev. A} \textbf{109}, L020201 (2024).
+\href{https://doi.org/10.1103/PhysRevA.109.L020201}{DOI}.
+
+\bibitem{kadlec}
+R. Kadlec, Mixture-immune linear dimension witnesses for finite-state classical memory: Lean 4 \(\Omega_3\) algebra, exact-rational dyadic certificates, and period-2-safe superconducting hardware audits,
+\href{https://hexagonmath.org/pdf/2612.01022v1}{HexagonMath 2612.01022v1} (2026), section III.
+\end{thebibliography}
+\end{document}
