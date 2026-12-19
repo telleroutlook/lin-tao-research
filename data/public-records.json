@@ -1717,12 +1717,13 @@
     "title": "Sharp boundary discrimination and tunable return fronts in a dimerized Majorana chain",
     "date": "2026-12-19",
     "type": "preprint",
-    "description": "The paper compares two semi-infinite dimerized Majorana chains with the same first L cells and different tails. It gives a matching exponential rate for early boundary-return discrimination and shows how a positive four-bond seam changes the first ballistic return envelope from order L^(-1/3) to L^(-2/3).",
+    "description": "We compare two semi-infinite dimerized Majorana chains with the same first L cells. The first stays topological; the second has a reversed, topologically trivial tail, joined without cutting any bond. For each fixed observation time per cell below the maximal-velocity round-trip threshold, the supremum of the difference between their normalized boundary return amplitudes has a matching exponential rate. This rate is an explicit two-branch function. A fractional-linear resolvent identity retains both continuum and point-spectrum contributions, and a tilted Laplace argument gives the lower bound without assuming the endpoint itself has a nonzero leading signal. The result gives the deterministic precision threshold, on the exponential scale, for discriminating this specified pair. In a time window of width proportional to L^(1/3) around the first ballistic return, the original seam has an Airy envelope of order L^(−1/3). A strictly positive four-bond impedance-matched seam with the same reversed tail cancels the complex leading coefficient at the maximal group velocity. Its first return has an Airy derivative envelope of order L^(−2/3).",
     "license": "cc-by-4.0",
     "version": "v1",
     "recordUrl": "https://zenodo.org/records/25415123",
     "externalPdf": "https://zenodo.org/records/25415123/files/P-196_Manuscript.pdf?download=1",
-    "supplement_url": "https://zenodo.org/records/25415123#files"
+    "supplement_url": "https://zenodo.org/records/25415123#files",
+    "description_kind": "author_abstract"
   },
   {
     "source": "Zenodo",
@@ -1731,12 +1732,13 @@
     "title": "One-particle identification from stress expectations and from axial energy density",
     "date": "2026-12-19",
     "type": "preprint",
-    "description": "For a massive free scalar field, the paper distinguishes what full stress-tensor data and axisymmetric energy-density data can identify about a one-particle state. It gives indistinguishable mixed-state examples and conditional finite-window stability bounds.",
+    "description": "We study one-particle identification in a massive free scalar field from vacuum-normal-ordered stress expectations on spacetime. Complete tensor data determine every smooth compact- momentum pure packet up to phase, even against arbitrary density operators in the same momentum ball. Nevertheless two orthogonal finite-rank mixed states can have equal stress at every point, equal momentum probabilities and mean energy, and a finite wave-packet measurement that distinguishes them with certainty. We also prove a separate scalar-data theorem: for two axisymmetric pure packets, one fixed laboratory energy density T₀₀ already determines the ray. The scalar-data argument uses imaginary-spacetime continuation to control phase currents and a weighted-support argument to join phases across disconnected momentum components. For a bounded observation diamond, a Sobolev-constrained prior with slack gives a logarithmic minimax lower bound; exact uniqueness is not a power-law stability guarantee. In a subclass with separated momentum bands and a prepared reference of known shape but unknown positive amplitude, we obtain a sharp minimax rate of order [log log(1/ε)/log(1/ε)]^s for deterministic error ε and Sobolev order s > 0, under the stated slack and support conditions. The same record yields an energy estimate that resolves the reference-amplitude ambiguity.",
     "license": "cc-by-4.0",
     "version": "v1",
     "recordUrl": "https://zenodo.org/records/25415754",
     "externalPdf": "https://zenodo.org/records/25415754/files/P-195_Manuscript.pdf?download=1",
-    "supplement_url": "https://zenodo.org/records/25415754#files"
+    "supplement_url": "https://zenodo.org/records/25415754#files",
+    "description_kind": "author_abstract"
   },
   {
     "source": "Zenodo",
@@ -1745,12 +1747,13 @@
     "title": "Calibration and sample limits for local vacuum discrimination of Maxwell and Proca fields",
     "date": "2026-12-19",
     "type": "preprint",
-    "description": "The paper compares Maxwell and light Proca vacuum states with one controlled local field-strength Weyl operation per preparation. It bounds sample requirements and identifies when calibration uncertainty makes the two hypotheses indistinguishable for a single-profile experiment.",
+    "description": "We compare the Maxwell and light Proca vacua with one local controlled field-strength Weyl operation per independent vacuum preparation. The experiment repeats one nominal test two-form, with a fixed but unknown calibration error. If the calibration radius is of lower order than the mass, the optimal number of preparations for a fixed error tolerance scales as the inverse mass squared. If the calibration radius divided by mass diverges, every single-profile design has exactly coincident probe channels for admissible calibrations under the two hypotheses. The overlap holds even if the realized profiles must keep the full nominal support. A support-relative shell estimate and a purely longitudinal Proca response at a Maxwell-null profile prove these assertions.",
     "license": "cc-by-4.0",
     "version": "v1",
     "recordUrl": "https://zenodo.org/records/25417011",
     "externalPdf": "https://zenodo.org/records/25417011/files/P-197_Manuscript.pdf?download=1",
-    "supplement_url": "https://zenodo.org/records/25417011#files"
+    "supplement_url": "https://zenodo.org/records/25417011#files",
+    "description_kind": "author_abstract"
   },
   {
     "source": "Hexagon",
@@ -1761,10 +1764,11 @@
     "version": "v1",
     "key": "2612.04293v1",
     "title": "Time-dependent effective range and cyclic memory in finite-time radial scattering",
-    "description": "Derives a time-dependent effective-range correction to finite-time radial scattering and exhibits cyclic memory beyond frozen scattering parameters.",
+    "description": "We derive the first correction to finite-time zero-range evolution for real radial, finite-range Schrödinger potentials that follow a smooth path of simple zero-energy resonances. The rescaled inverse scattering length fixes the leading Robin problem. At order L⁻¹ the exterior correction is determined by the history of the resonant effective range: besides the time derivative of the boundary amplitude, a term proportional to the time derivative of the range is required. Direct inner–outer matching and a unitary error estimate give an O(L^(−3/2)) remainder for fixed smooth exterior packets. Equal inverse-length and range histories therefore give equal exterior complex amplitudes to first order despite different evolving interiors. A finite pulse in two explicit spherical wells has a nonzero baseline-subtracted complex amplitude difference proportional to the range difference. At exact resonance, a smooth cycle with the same scattering length, effective range, and shape coefficient as a stationary control changes the return probability at order L⁻³, with an O(L⁻⁴) remainder.",
     "recordUrl": "https://hexagonmath.org/2612.04293v1",
     "externalPdf": "https://hexagonmath.org/pdf/2612.04293v1",
-    "supplement_url": "https://hexagonmath.org/src/2612.04293v1"
+    "supplement_url": "https://hexagonmath.org/src/2612.04293v1",
+    "description_kind": "author_abstract"
   },
   {
     "source": "Hexagon",
@@ -1775,10 +1779,11 @@
     "version": "v1",
     "key": "2612.04295v1",
     "title": "No unconditional vacuum entanglement from four kicks with a common local interval",
-    "description": "Proves that two strictly spacelike laboratories with a common two-kick interval and matched spatial profiles cannot extract unconditional vacuum entanglement in the specified model.",
+    "description": "Can shifting one laboratory's clock enable vacuum-entanglement extraction in a four-kick protocol? We consider two static laboratories in the 3+1-dimensional massless scalar vacuum. Both use translated copies of one smooth nonnegative radial spatial profile and two instantaneous local couplings separated by the same local interval. The clock offset, coupling strengths and Hermitian generators on finite-dimensional probes are arbitrary, subject to strict spacelike separation of the complete cross-laboratory supports. We prove that all unconditional outputs from initially product probes are separable. Swapping the two coordinates of one site's cross block gives a positive matrix bounded by a reflected synchronous block. A uniform noise inequality with a rational certificate yields an explicit shared-displacement Gaussian product model preserving all ordered Weyl expectations. The result does not address unequal local intervals, different profiles, extra kicks, or postselection.",
     "recordUrl": "https://hexagonmath.org/2612.04295v1",
     "externalPdf": "https://hexagonmath.org/pdf/2612.04295v1",
-    "supplement_url": "https://hexagonmath.org/src/2612.04295v1"
+    "supplement_url": "https://hexagonmath.org/src/2612.04295v1",
+    "description_kind": "author_abstract"
   },
   {
     "source": "Hexagon",
@@ -1789,10 +1794,11 @@
     "version": "v1",
     "key": "2612.04296v1",
     "title": "The total energy cost of hiding a compact spatial direction from a finite-time Klein–Gordon laboratory",
-    "description": "Establishes the sharp asymptotic energy scale needed to mask a compact spatial dimension from a finite-time Klein–Gordon laboratory.",
+    "description": "How much excitation energy can conceal a periodic spatial direction from a local laboratory? We compare a massive real Klein–Gordon field in Minkowski spacetime with its periodic counterpart of circumference L. A ball of radius ℓ is observed for time T, leaving positive slack δ = L − 2ℓ − T before the first winding signal. Each incident state is independently chosen, globally normal and Hadamard. At fixed mass, circumference and radius, the least possible maximum of the two vacuum-subtracted mean energies for identical laboratory Weyl restrictions grows as Θ(L/δ²) as δ tends to zero. We construct matching coherent mixtures and prove a converse for arbitrary admissible states by summing over transverse modes. At a sufficiently small coefficient of this energy scale, a finite randomized menu of calibrated Weyl cosine effects gives a uniform probability gap with logarithmic independent-copy complexity in the inverse error tolerance. The menu varies with the slack. Under any fixed spacetime H⁴ control bound, one pair of states suppresses all such contrasts uniformly. Preparation may extend beyond the laboratory.",
     "recordUrl": "https://hexagonmath.org/2612.04296v1",
     "externalPdf": "https://hexagonmath.org/pdf/2612.04296v1",
-    "supplement_url": "https://hexagonmath.org/src/2612.04296v1"
+    "supplement_url": "https://hexagonmath.org/src/2612.04296v1",
+    "description_kind": "author_abstract"
   },
   {
     "source": "Hexagon",
@@ -1803,10 +1809,11 @@
     "version": "v1",
     "key": "2612.04297v1",
     "title": "Free-invisible tidal histories and cubic identification on vacuum plane waves",
-    "description": "Constructs distinct vacuum plane waves with identical free endpoint transfer and studies their identification using switched cubic scalar interactions.",
+    "description": "We study what complex tree-level scalar cubic measurements reveal about vacuum sandwich plane waves beyond their free endpoint transfer. We construct arbitrarily weak, distinct linearly polarized tidal histories with identical symplectic and metaplectic endpoint data. A common switched cubic interaction separates them using normalized wave packets chosen for the pair. On the kernel of the flat free-transfer derivative, allowing both tidal polarizations, the spatially homogeneous experiment is injective precisely when the incoming momentum band intersects the sum of the outgoing bands. A fixed compact spatial aperture gives injectivity on any three nonempty open bands. For bounded affine frequencies, exact free moments and a compactly supported tidal perturbation in an H^s ball of radius M, the deterministic L² reconstruction error has order M[log log(M/ε)/log(M/ε)]^s as the supremum complex packet noise ε tends to zero relative to M. For a specified annular geometry reaching arbitrarily large affine frequencies, we obtain an algebraic upper bound.",
     "recordUrl": "https://hexagonmath.org/2612.04297v1",
     "externalPdf": "https://hexagonmath.org/pdf/2612.04297v1",
-    "supplement_url": "https://hexagonmath.org/src/2612.04297v1"
+    "supplement_url": "https://hexagonmath.org/src/2612.04297v1",
+    "description_kind": "author_abstract"
   },
   {
     "source": "Hexagon",
@@ -1817,10 +1824,11 @@
     "version": "v1",
     "key": "2612.04298v1",
     "title": "Sharp gap-dependent Chern certification from a fixed grid of projectors",
-    "description": "Determines the sharp gap-dependent precision needed to distinguish Chern sectors from lower-band projectors on a fixed grid under finite Fourier-degree assumptions.",
+    "description": "We study whether lower-band projectors on a fixed 16 × 16 Brillouin-zone grid identify the continuum Chern number of a two-band Hamiltonian. Each component of the Bloch vector has coordinate Fourier degree at most one, including diagonal hops, and the Bloch radius lies in [γ, 1] throughout the torus. As the lower radius bound γ tends to zero, the minimum grid separation between different Chern sectors in operator norm is Θ(γ^(7/4)). The lower estimate uses sampling of the cross product together with sign-sensitive interpolation along two coordinate circles. A pair of admissible trigonometric-polynomial Hamiltonians with different continuum degrees attains the exponent. Only projectors are measured; the gap and range assumptions are independent promises. The exponent sets the worst-case deterministic precision required for identification.",
     "recordUrl": "https://hexagonmath.org/2612.04298v1",
     "externalPdf": "https://hexagonmath.org/pdf/2612.04298v1",
-    "supplement_url": "https://hexagonmath.org/src/2612.04298v1"
+    "supplement_url": "https://hexagonmath.org/src/2612.04298v1",
+    "description_kind": "author_abstract"
   },
   {
     "source": "Zenodo",
@@ -1829,12 +1837,13 @@
     "title": "Sharp single-shot phase discrimination with a finite independent reference",
     "date": "2026-12-19",
     "type": "preprint",
-    "description": "Determines the sharp small-angle discrimination coefficient for two bosonic modes with independent preparations, separate photon budgets and no external phase standard.",
+    "description": "We distinguish a small phase rotation from the identity using two equal-frequency bosonic modes, with a pure product preparation, separate mean photon budgets and no external phase standard. A common phase twirl leaves coherence within fixed total-number sectors. We prove that the optimal one-shot total-variation distance is √(EₛEᵣ)|θ| + O_{Eₛ,Eᵣ}(|θ|^(5/3)) for fixed positive budgets. The upper bound holds for every angle using only first moments. A known vacuum–Fock product family, with independently adjusted weights and an angle-dependent excitation number, reaches the sharp coefficient without postselection. Every fixed product has strictly smaller slope when both budgets are positive.",
     "license": "cc-by-4.0",
     "version": "v1",
     "recordUrl": "https://zenodo.org/records/25417541",
     "externalPdf": "https://zenodo.org/records/25417541/files/P-194_Manuscript.pdf?download=1",
-    "supplement_url": "https://zenodo.org/records/25417541#files"
+    "supplement_url": "https://zenodo.org/records/25417541#files",
+    "description_kind": "author_abstract"
   },
   {
     "source": "Zenodo",
@@ -1843,12 +1852,13 @@
     "title": "Detecting a small scalar mass in a local vacuum",
     "date": "2026-12-19",
     "type": "preprint",
-    "description": "Determines the small-mass order of optimal local discrimination between massive and massless scalar vacua on a ball, and isolates its rank-one infrared contribution.",
+    "description": "We compare massive and massless scalar vacua on the common time-zero Weyl algebra of a ball in three spatial dimensions. For fixed ball radius and small mass, the optimal equal- prior discrimination advantage over all bounded local effects is of order (mR)² log(1/(mR)). A single bounded Weyl effect gives the lower bound. The upper bound separates an explicit rank-one infrared covariance defect from a Hilbert–Schmidt localized canonical squeeze and a trace-class remainder. Adding a random spatially constant field shift to the massive state reduces the residual local state norm to order (mR)². We address neither an independently smeared spacetime-algebra identification nor an optimal leading coefficient.",
     "license": "cc-by-4.0",
     "version": "v1",
     "recordUrl": "https://zenodo.org/records/25418106",
     "externalPdf": "https://zenodo.org/records/25418106/files/P-205_Manuscript.pdf?download=1",
-    "supplement_url": "https://zenodo.org/records/25418106#files"
+    "supplement_url": "https://zenodo.org/records/25418106#files",
+    "description_kind": "author_abstract"
   },
   {
     "source": "Zenodo",
@@ -1857,12 +1867,13 @@
     "title": "Local discrimination of massive Dirac vacua with different twists",
     "date": "2026-12-19",
     "type": "preprint",
-    "description": "Determines the local single-copy discrimination scale for massive Dirac vacua with distinct boundary twists, uniformly as the twists coalesce.",
+    "description": "On ℝ^(d−1) × S¹_L we compare free positive-mass Dirac vacua for two boundary twists through their restrictions to a fixed bounded equal-time region. The best single-copy binary separation is of order |e^(iθ₁) − e^(iθ₂)| L^(−d/2) e^(−mL), uniformly even for coalescing twists. The first winding pair gives a trace-norm expansion of the number covariance. A single normalized local mode occupation attains the lower order, while the mixed fermionic Gaussian distance inequality controls every local effect. Periodic versus antiperiodic spin structures and opposite external flat holonomies select distinct spin channels of the same formula.",
     "license": "cc-by-4.0",
     "version": "v1",
     "recordUrl": "https://zenodo.org/records/25418107",
     "externalPdf": "https://zenodo.org/records/25418107/files/P-206_Manuscript.pdf?download=1",
-    "supplement_url": "https://zenodo.org/records/25418107#files"
+    "supplement_url": "https://zenodo.org/records/25418107#files",
+    "description_kind": "author_abstract"
   },
   {
     "source": "Zenodo",
@@ -1871,11 +1882,12 @@
     "title": "Optimal Local Flux Discrimination in an Interacting Dimer Ring",
     "date": "2026-12-19",
     "type": "preprint",
-    "description": "Computes the leading optimal local discrimination of two fluxes in an interacting dimer ring in a specified weak-hopping regime.",
+    "description": "We compute the leading optimal advantage for distinguishing zero from half-quantum flux through an interacting spinless-fermion ring using only two adjacent dimers. The flux seam is outside the block. A winding rule and an exact imaginary-time kernel give four links in the leading reduced density matrix and a closed coefficient for all local charge-preserving measurements. A connected expansion controls the relative remainder uniformly when the weak hopping r and the number N of dimers satisfy 0 < r ≤ N⁻²², with error O(N^(−1/2)). The method does not give the sharp rate for large rings at fixed nonzero hopping.",
     "license": "cc-by-4.0",
     "version": "v1",
     "recordUrl": "https://zenodo.org/records/25418109",
     "externalPdf": "https://zenodo.org/records/25418109/files/P-208_Manuscript.pdf?download=1",
-    "supplement_url": "https://zenodo.org/records/25418109#files"
+    "supplement_url": "https://zenodo.org/records/25418109#files",
+    "description_kind": "author_abstract"
   }
 ]
