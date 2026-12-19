@@ -47,6 +47,20 @@ class ResearchSite(unittest.TestCase):
         self.assertEqual((dist/"papers/hexagon-2612.04167v1/P-184.tex").read_bytes(),
                          (ROOT/"paper-tex/P-184.tex").read_bytes())
 
+    def test_bundled_manuscript_and_archive_attribution(self):
+        self.build({"SITE_URL": "https://example.org"})
+        root=ROOT/"dist/papers"
+        pre=root/"preprints-202612.1644.v1"
+        prov=(pre/"index.html").read_text()
+        self.assertIn("Author-supplied manuscript PDF", prov)
+        self.assertIn('name="citation_pdf_url"', prov)
+        self.assertEqual((pre/"manuscript.pdf").read_bytes(),
+                         (ROOT/"paper-pdf/preprints-202612.1644.v1.pdf").read_bytes())
+        arc=root/"zenodo-23882305"
+        self.assertIn('https://zenodo.org/records/23882305', (arc/"index.html").read_text())
+        self.assertEqual((arc/"manuscript.pdf").read_bytes(),
+                         (ROOT/"paper-pdf/zenodo-23882305.pdf").read_bytes())
+
     def test_workers_production_domain_and_preview(self):
         dist=ROOT/"dist"
         self.build({"WORKERS_CI":"1","WORKERS_CI_BRANCH":"main"})

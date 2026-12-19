@@ -73,6 +73,12 @@ for group in g:
  root=dist/workslink.strip('/')
  root.mkdir(parents=True,exist_ok=True)
  media=files.get(official['key'])
+ if not media and official.get('same_release_mirror'):
+  alt=next((x for x in group if x['key']==official['same_release_mirror']),None)
+  if not alt or not official.get('doi') or alt.get('doi')!=official['doi']:
+   raise ValueError('Mirror does not match published DOI: '+official['key'])
+  media=files.get(alt['key'])
+  if media: first['pdfSource']=alt
  first['pdf']=''
  first['outerPdf']=official.get('externalPdf','')
  if media:
@@ -124,7 +130,11 @@ for w in works:
   identifier=(f'<a href="https://doi.org/{P(rec["doi"])}">{P(rec["doi"])}</a>' if rec.get('doi') else P(rec.get('identifier','')))
   source_anchors.append(f'<li><a href="{P(source_page(rec))}">{P(label)}</a>'+(f' · {identifier}' if identifier else '')+'</li>')
  license_note=('<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>' if ref.get('license','').lower()=='cc0-1.0' else '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>')
- attr=f'<p class="caution">Unchanged public PDF from <a href="{P(source_page(ref))}">{P(ref["source"])}</a>, {license_note}.</p>' if w['pdf'] else ''
+ if w['pdf'] and ref.get('pdf_kind')=='author_manuscript':
+  attr=f'<p class="caution">Author-supplied manuscript PDF. See the <a href="{P(source_page(ref))}">official record</a> for the posted version.</p>'
+ else:
+  attr=f'<p class="caution">Unchanged public PDF from <a href="{P(source_page(ref))}">{P(ref["source"])}</a>, {license_note}.</p>' if w['pdf'] else ''
+
  webmeta={'@context':'https://schema.org','@type':'ScholarlyArticle','headline':w['title'],'author':{'@type':'Person','name':'Lin Tao','sameAs':[ORCID,SCHOLAR]},'datePublished':w['displaydate'],'identifier':doi or of.get('identifier'),'url':origin+w['url']}
  if w['abstract'] and w['abstractLabel']=='Abstract':webmeta['abstract']=w['abstract']
  if w['pdf']:webmeta['encoding']={'@type':'MediaObject','contentUrl':origin+w['pdf'],'encodingFormat':'application/pdf'}

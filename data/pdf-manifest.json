@@ -6,7 +6,8 @@
     "urls": [
       "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-23882305.pdf",
       "https://zenodo.org/api/records/23882305/files/P-063_Independent_Frobenius_Coordinates_GSp4.pdf/content"
-    ]
+    ],
+    "bundled": "zenodo-23882305.pdf"
   },
   "23073288": {
     "path": "fulltext/zenodo-23073288.pdf",
@@ -15,7 +16,8 @@
     "urls": [
       "https://lin-tao-research.workspace-627779.chatgpt.site/fulltext/zenodo-23073288.pdf",
       "https://zenodo.org/api/records/23073288/files/P-066_An_Exact_Tangential_Gradient_Phase_Diagram_and_Pointwise_Full_Pencil_Spectral_Obstructions_in_a_Two_Tensor_Gravity_Model.pdf/content"
-    ]
+    ],
+    "bundled": "zenodo-23073288.pdf"
   },
   "25286773": {
     "path": "fulltext/zenodo-25286773.pdf",
@@ -976,5 +978,63 @@
     "urls": [
       "https://hexagonmath.org/pdf/2612.04164v1"
     ]
+  },
+  "2612.04118v1": {
+    "path": "fulltext/hexagon-2612.04118v1.pdf",
+    "sha256": "f1617752adbb41e77b2d25bd11afef06ad8d365ff1db52b089080edcb06788ae",
+    "bytes": 265245,
+    "urls": [
+      "https://hexagonmath.org/pdf/2612.04118v1"
+    ],
+    "bundled": "2612.04118v1.pdf"
+  },
+  "202612.1644.v1": {
+    "path": "fulltext/preprints-202612.1644.v1.pdf",
+    "bytes": 377433,
+    "sha256": "7e41f2d7e4db2ffa9bb911ac72d23362b60e1860b6a1ba25093417f145d0237a",
+    "urls": [],
+    "bundled": "preprints-202612.1644.v1.pdf"
+  },
+  "202612.1275.v1": {
+    "path": "fulltext/preprints-202612.1275.v1.pdf",
+    "bytes": 357636,
+    "sha256": "937de6428aeba52523b40b326f63116944923f486e6e1a0e09edb20bb0bd1a55",
+    "urls": [],
+    "bundled": "preprints-202612.1275.v1.pdf"
+  },
+  "202611.1098.v1": {
+    "path": "fulltext/preprints-202611.1098.v1.pdf",
+    "bytes": 850122,
+    "sha256": "cfd792e80376c5ae9b99a8ffb321add5e27421b2122b71bd6163697e8e912dfd",
+    "urls": [],
+    "bundled": "preprints-202611.1098.v1.pdf"
+  },
+  "202611.0750.v1": {
+    "path": "fulltext/preprints-202611.0750.v1.pdf",
+    "bytes": 791562,
+    "sha256": "60c44440730e5348fe9bb21093d0895e17a9762a45a1f8714626e401b7733949",
+    "urls": [],
+    "bundled": "preprints-202611.0750.v1.pdf"
+  },
+  "202611.0547.v1": {
+    "path": "fulltext/preprints-202611.0547.v1.pdf",
+    "bytes": 192292,
+    "sha256": "f53838af50c838fd09de630b37638ab16b8f6ee50c507bd7dbdca82e355f5613",
+    "urls": [],
+    "bundled": "preprints-202611.0547.v1.pdf"
+  },
+  "202610.3130.v1": {
+    "path": "fulltext/preprints-202610.3130.v1.pdf",
+    "bytes": 171054,
+    "sha256": "123dff9a20f893262e1daec3ff50cdb2fc3783edbf4dfe3ca744e5cf37edc0f4",
+    "urls": [],
+    "bundled": "preprints-202610.3130.v1.pdf"
+  },
+  "202610.2592.v1": {
+    "path": "fulltext/preprints-202610.2592.v1.pdf",
+    "bytes": 603069,
+    "sha256": "7487b691eeb772dd95663e8c6b13fb3775f70c1fdaff0dde9aa2c25261fe62e7",
+    "urls": [],
+    "bundled": "preprints-202610.2592.v1.pdf"
   }
 }

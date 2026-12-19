@@ -991,7 +991,9 @@
     "type": "preprint",
     "description": "<jats:p>Can a complete position-measurement likelihood, the full covariance matrix of the meter, and its mean energy determine the increase in system energy in rare accepted measurement records? We answer negatively within an exactly specified oscillator—pointer translation interaction. For a vacuum oscillator and a finite-kinetic-energy pointer, the conditional excitation is governed by the Gaussian convolution of the pointer's local kinetic density, divided by the record density. We construct pure non-Gaussian pointers with identical Gaussian position distributions, identical position POVMs for every input, identical first and second moments, and identical mean heating, but whose optimal conditional energy grows as \\( [\\log(1/p)]^d \\) for any prescribed integer \\( d\\ge2 \\) as the acceptance probability \\( p \\) vanishes. We derive the leading coefficient, the exact optimizer for sufficiently small \\( p \\), and a finite-probability comparison between cubic and quartic phase preparations. Moreover, allowing the pointer to vary within the same fixed-covariance class yields a sharp, substantially larger \\( 1/p \\) envelope, whose supremum is approached by localizing the excess kinetic density in the far tails. These results distinguish a fixed-device asymptotic from a uniform resource-constrained bound. We give a finite-probability test protocol and its calibration requirements. All predictions are for the specified controlled interaction; they are not experimental observations or a claim about every implementation of the same POVM.</jats:p>",
     "license": "CC-BY-4.0",
-    "description_kind": "author_abstract"
+    "description_kind": "author_abstract",
+    "pdf_kind": "author_manuscript",
+    "recordUrl": "https://www.preprints.org/manuscript/202612.1275/v1"
   },
   {
     "source": "Preprints.org",
@@ -1002,7 +1004,9 @@
     "type": "preprint",
     "description": "<jats:p>Let $p=41$ and consider the integral chamber-glued parahoric source $J_{\\mathrm{geom}}$ and hyperspecial target lattice $L_K$ associated with a specified principal series of $GSp_4(Q_{41})$. We determine the $H$-fixed subspace of the residual kernel of the summation map $J_{\\mathrm{geom}}/41J_{\\mathrm{geom}}\\to L_K/41L_K$, where $H$ is the elementary abelian Klingen unipotent quotient. We establish an integral comparison of the original 42-leaf source with its normalized presentation, a restricted Bockstein criterion, and an integral identification of the target relation lattice with a three-step intertwiner image. The source class in the 40-dimensional Levi constituent has two diagonal components. Their target contributions combine as $g_Y^{\\mathrm{diag}}=g_Y^{(v=5)}+\\Delta$ with $\\Delta=-41e_2+41e_{1054}$ modulo $41^2$; although the isolated single-channel target is obstructed, the diagonal target has an explicit preimage under the relation matrix. Together with the corresponding $20$-dimensional constituent, this yields $V_{41}^{H}\\cong X_{20}\\oplus Y_{40},\\qquad \\dim_{F_{41}}V_{41}^{H}=60.$ The argument is confined to $p=41$. The integral source and Levi-module statements needed for this conclusion are proved within the appendices. Reproducible finite-ring computations and falsification tests are supplied separately as supporting evidence.</jats:p>",
     "license": "CC-BY-4.0",
-    "description_kind": "author_abstract"
+    "description_kind": "author_abstract",
+    "pdf_kind": "author_manuscript",
+    "recordUrl": "https://www.preprints.org/manuscript/202611.1098/v1"
   },
   {
     "source": "Preprints.org",
@@ -1013,7 +1017,9 @@
     "type": "preprint",
     "description": "<jats:p>For an odd prime \\( p\\ge41 \\), let \\( H\\cong(\\mathbb Z/p)^2 \\) be the elementary abelian Klingen unipotent quotient and \\( L\\cong\\mathbb F_p^\\times\\times \\mathrm{GL}_2(\\mathbb F_p) \\) the Klingen Levi group acting on two truncated polynomial shear towers \\( P_{\\le19}(19) \\) (20 simple layers, dimension 210) and \\( P_{\\le39}(39) \\) (40 simple layers, dimension 820) sharing the twist \\( \\chi=\\chi_{(58,0,1)} \\). We establish four main results that hold independently of any modulo-\\( p^2 \\) target-lattice descent: (1) an explicit divided-power Borel cohomology reduction determining the complete \\( Ext^1_{k[H\\rtimes L]} \\) quiver across all \\( 60\\times60=3{,}600 \\) ordered pairs of simple layers (Theorem 5.3) together with its general even-parameter extension law for \\( m_0\\ge2 \\), \\( p\\ge2m_0+1 \\) (Theorem 6.2), proving that cross-tower extensions vanish everywhere except at the collision prime \\( p=2m_0+1 \\) on the unique unordered pair \\( \\{(m_0-1,0),(2m_0-1,m_0)\\} \\), where a parameterized Bruhat--Steinberg 1-cocycle spans a one-dimensional class in both orientations; (2) a prime-uniform source-cohomology decomposition for the normalized leaf norm-line model, proving \\( \\operatorname{rank}_k\\delta_p=4p-56 \\) and \\( H^1(H,J_{\\rm norm})[p]\\cong X_{20}\\oplus Y_{40} \\) for every legal prime \\( p\\ge41 \\), with \\( Y_{40} \\) rotating into the diagonal of channels 1 and 3 at \\( p=41 \\) (Theorem 4.18); (3) an integral extension rigidity theorem and sharp orbit-invariant criterion (Theorems 4.4 and 4.8) combined with a first-principles parahoric point-orbit proof at p=41 establishing \\( J_{\\rm geom}\\simeq J_{\\rm norm} \\) as \\( \\mathbb Z_{41}[H\\rtimes L] \\)-extensions and hence \\( H^1(H,J_{\\rm geom})[41]\\cong X_{20}\\oplus Y_{40} \\) (Theorem 4.10}, Corollary 4.19, and Appendix B); and (4) a prime-uniform torus-weight census, rank-one coroot-collision polynomial adjoint identity \\( B(B-(p-1)I)=pI \\), power-rank decay law, and 45-stratum dimension formula (Theorems 3.1, 3.2, and 3.4). Target-side modulo-\\( p^2 \\) relation identities (\\( p^2L_K=C_6+p^2\\Lambda_\\mu \\)), transported target cocycles (\\( g_Y+\\Delta \\)), and the dimension of the original geometric target fixed space \\( V_{41}^H \\) belong to a separate target-side study and are not claimed here.</jats:p>",
     "license": "CC-BY-4.0",
-    "description_kind": "author_abstract"
+    "description_kind": "author_abstract",
+    "pdf_kind": "author_manuscript",
+    "recordUrl": "https://www.preprints.org/manuscript/202611.0750/v1"
   },
   {
     "source": "Preprints.org",
@@ -1024,7 +1030,9 @@
     "type": "preprint",
     "description": "<jats:p>Let \\(p&gt;3\\), \\(k=\\overline{\\mathbb{F}}_p\\), and \\(K=\\mathbf{Q}_p\\). For the reduced symplectic Emerton--Gee component indexed by the regular non-Steinberg Serre weight \\(\\sigma_{p,d,c}=F(p-2+d,p-2;c)\\), where \\(1\\le d\\le p-2\\) and \\(c\\) is an arbitrary central-weight representative, we establish a geometric restriction injection \\[ \\Gamma(\\mathcal{C}_{\\sigma_{p,d,c}},\\mathcal{O})\\hookrightarrow k[D^{\\pm1},q^{\\pm1}]. \\] The corresponding spherical mod-\\(p\\) Hecke algebra is \\(k[U,V,Z^{\\pm1}]\\). Consequently the global-function ring has transcendence degree at most two, whereas the Hecke algebra has transcendence degree three; the two are not isomorphic even as abstract \\(k\\)-algebras. The proof uses the full, non-split \\(\\mathrm{GL}\\) source in Lee's construction of symplectic components, invariance of unframed Siegel extensions under scalar contraction, extension of the split Levi map from a schematically dense open, and the repeated-inertia symmetry combined with Lee's non-Steinberg \\(\\mathrm{GL}\\) Satake injection. We make explicit why the endpoint \\(d=p-2\\) is permitted. No exact presentation of the symplectic global-function ring, and no categorical Hecke action, is asserted.</jats:p>",
     "license": "CC-BY-4.0",
-    "description_kind": "author_abstract"
+    "description_kind": "author_abstract",
+    "pdf_kind": "author_manuscript",
+    "recordUrl": "https://www.preprints.org/manuscript/202611.0547/v1"
   },
   {
     "source": "Preprints.org",
@@ -1035,7 +1043,9 @@
     "type": "preprint",
     "description": "<jats:p>We study representations of a rank-two elementary abelian group equipped with a compatible Levi action. In a specified range of degrees, symmetric powers with a shear action have an explicit socle filtration and a cyclic presentation. A recovery theorem shows that a finite representation with prescribed fixed vectors and first multiplication rank is one of these truncated shear modules. A cohomological criterion reduces the verification of the first multiplication map to excluding one constituent. For a specified local coefficient system in an unnormalized principal series of GSp4 (Q83), we identify the actual integral source, face maps and target lattice with complete finite coordinates. Integral cohomology and exact target certificates establish the fixed-space and character conditions of the recovery criterion. The resulting residual kernel has dimension 820, socle layers 40, 39, . . . , 1, and an explicit cyclic group-algebra presentation. This is a local result for the specified coefficient system; it makes no assertion about a global connecting-map image or other primes.</jats:p>",
     "license": "CC-BY-4.0",
-    "description_kind": "author_abstract"
+    "description_kind": "author_abstract",
+    "pdf_kind": "author_manuscript",
+    "recordUrl": "https://www.preprints.org/manuscript/202610.3130/v1"
   },
   {
     "source": "Preprints.org",
@@ -1046,7 +1056,8 @@
     "type": "preprint",
     "description": "<jats:p>On the strongly 7-generic ordinary Enns-Lee deformation chart for \\( GSp₄(ℚ_p) \\) with fixed similitude, we prove that the reductions of two divided Frobenius units are algebraically independent and have linearly independent differentials at the reference point. The proof gives integral chart coordinates and an invertible formal change of parameters. Prescribing two generator values in Herzig's freely presented weight Hecke algebra then defines an algebra map whose kernel is exactly the chosen central specialization. We call this a prescribed spectral map: compatibility with the spherical Hecke action on a Serre-weight multiplicity space is not proved. Under the stated deformation-comparison and congruent-patching inputs, the units descend to the fixed-similitude formal germ of the selected Emerton-Gee component; their extension to the full completion is a pullback along a reference-similitude retraction. Allowing the prescribed central value to vary with the unramified similitude gives an injective three-generator Laurent polynomial map on that germ, and the twist-compatible pushforward of the divided Frobenius units gives a second such map on the same germ with the same fixed-similitude specialization. A separate, source-relative calculation compares layer depth two with valuation exponent one for a specified finite-group intertwiner normalization. That weighted layer calculation is not needed for the coordinate-independence theorem; the same appendix's principal-series multiplicity-freeness is a separate input to the descent argument. The published patched roof uses the same filtration data; its compatibility with the literal counting formula remains an explicit normalization obligation. No global-functions theorem or spectral Satake compatibility theorem is claimed.</jats:p>",
     "license": "CC-BY-4.0",
-    "description_kind": "author_abstract"
+    "description_kind": "author_abstract",
+    "same_release_mirror": "23882305"
   },
   {
     "source": "Preprints.org",
@@ -1057,7 +1068,9 @@
     "type": "preprint",
     "description": "<jats:p>We compute the global functions on an explicit family of ordinary Serre-weight components of the symplectic Emerton--Gee stack over \\(\\mathbf{Q}_p\\). For symmetric ordered inertial exponents with adjacent gaps \\(r,s,r\\), we assume \\(r,s\\ge7\\) and \\(2r+s\\le p-4\\) (in particular \\(p\\ge29\\)). The global ring is a polynomial algebra in two variables and an invertible similitude coordinate, and its restriction to the split torus agrees with the characteristic-\\(p\\) Satake transform. The proof combines Siegel and Klingen component morphisms with global integral prefix functions pulled back from a matched \\(\\mathrm{GL}_4\\) component. A separate comparison concerns the divided Frobenius coordinates on suitable patched ordinary deformation germs. Under the stronger bounds \\(r,s\\ge8\\) and \\(2r+s\\le p-8\\) (in particular \\(p\\ge37\\)), at specified points with trivial unramified diagonal parameters the intrinsic completed-global restriction is split injective. Its two coordinates and the two divided Frobenius coordinates form part of a regular parameter system on the framed residual ring. The corresponding formal fraction fields are linearly disjoint; every nonconstant meromorphic function in the prescribed local spectral coordinates is transcendental over the completed-global field. Thus the intrinsic global comparison and the prescribed local spectral map have different formal images. This second comparison is conditional on a patched input, namely the existence of a suitable globalization of the seed carrying a congruent patched pair at every patching place; whether the seeds studied here admit such globalizations is not established in this paper, and §S7.1 records the precise status of this input, including a candidate route through the globalization construction of Enns-Lee.</jats:p>",
     "license": "CC-BY-4.0",
-    "description_kind": "author_abstract"
+    "description_kind": "author_abstract",
+    "pdf_kind": "author_manuscript",
+    "recordUrl": "https://www.preprints.org/manuscript/202610.2592/v1"
   },
   {
     "source": "Preprints.org",
@@ -1068,7 +1081,8 @@
     "type": "preprint",
     "description": "<jats:p>We analyze the tangential sector of the exact finite-radius background of the P-059 parent action of a gravity model with two tensorial degrees of freedom, inside its deposited Hamiltonian–Dirac reduction, and we certify every claim by exact number-field computation. The paper delivers one exact classification and one exact obstruction, joined by a diagnostic, and it states the logical type of each result explicitly. (1) Exact tangential gradient phase diagram (region level). The tangential gradient coefficient factorizes as G_tan = (k²/4)·Π²·(W² − Y²) with exact normalization, and its shape splits into two explicit affine factors of a; the failing a-set at each (s, α) is therefore a single interval or ray with closed-form endpoints, organizing the (s, α)-plane into exactly three occupied regions plus an empty region. The negative-gradient region is nonempty (explicit rational witness), with a complete exact enumeration of the failure islands and rays. (2) Pointwise finite-frequency spectral obstruction (constrained parent and relaxed quotient; certified dictionary). From the constrained parent's frozen 10×10 assembly, two exact spectral objects are analyzed side by side: the parent pencil P10 itself, and the relaxed quotient pencil P9 obtained by an invertible multiplier reparametrization followed by the specialization δ = 0 and the drop of one constraint row. The organizing correction of this part: the multiplier difference δ = (λ_A − λ_B)/2 is not a gauge direction — P10(e)·g_gauge = (0, 2e, −2e, 0⁷)ᵀ, and the constraint dynamics forces δ = (c₀·G_r/2)·y on any parent solution with e ≠ 0 — so the gauge-fixed systems cannot stand in for the parent, and the parent pencil is analyzed directly. At all fourteen frozen-dictionary points, in either sign convention and at two wavenumber freezes (the deposited two-slot point and the consistent single-mode slice k_X² = κ = 1), the classification is obtained exactly over the number field K_s = Q(u)/(u⁴ − s): the parent is a regular pencil, det P10 = e³·q̃ with q̃ of degree 2, square-free, both roots real and negative — exactly two nonzero modes, both nonoscillatory (ω² &amp;lt; 0), both decaying; the relaxed quotient has det P9 = e³·q₃ with q₃ of degree 3, all three roots real, signature (N₊, N₋) = (1, 2) at ten points and (0, 3) at four; and gcd(q₃, q̃) is a constant — the quotient's nonzero spectrum is disjoint from the parent's, so the quotient is neither the parent's spectrum nor a superset of it. The obstruction verdict is common to both objects: no oscillatory (real-frequency) tangential mode exists at any certified point; the only real frequency is the zero-frequency constraint sector (in the parent's e = 0 kernel: a two-dimensional gauge/multiplier/auxiliary plane plus one algebraically slaved static deformation). The quotient pencil is a regular quadratic eigenvalue problem with a singular leading coefficient: its twelve infinite eigenvalues (grade-2 count 18 − 6 = 12) are the algebraic constraint/descriptor structure, not missed propagating modes, and the classification delivered is finite-eigenvalue. A new exact lemma certifies that the frozen assembly is mixed-order and carries no weighted-homogeneity (principal-symbol scaling) identity, so this second result is a pointwise finite-wavenumber, finite-frequency spectral obstruction — not a principal-characteristic theorem, and no PDE-level hyperbolicity verdict is claimed or implied. The diagnostic: the one-pair T2 block is positive at every scan point, and the contrast is structural — the quotient pencil carries a nonconservative odd-in-frequency velocity coupling (not a conservative gyroscopic one), so no ω²-type reconstruction equals it. Exact divisibility certificates over the frozen assembly show that the constant-ratio exceptional locus is exactly the zero-frequency sector for both signs of the ratio (a reduction/reconstruction obstruction carried by the parent-derived relaxed quotient assembly, explaining why no quotient-level ω²-type reconstruction can succeed); the corresponding spectral obstruction of the fully unreduced parent P10 itself is established independently, by the direct exact parent analysis (det P10 = e³·q̃ with both nonzero modes nonoscillatory), not by lifting the quotient's structure. Every verdict is pointwise-exact (exact polynomial determinants, Euclid square-freeness, Sturm counts over K_s); the region-level statements of result (1) are exact semialgebraic consequences of the certified factorizations. No open-region full-system spectral verdict, no principal-characteristic claim, no claim resting on real roots alone, and no sign-convention-structural claim is made anywhere.</jats:p>",
     "license": "CC-BY-4.0",
-    "description_kind": "author_abstract"
+    "description_kind": "author_abstract",
+    "same_release_mirror": "23073288"
   },
   {
     "source": "Preprints.org",
@@ -1088,10 +1102,11 @@
     "title": "Hadamard Extendibility Under Compact Causal Preparation: Finite-Energy Counterexamples and Selection Bounds",
     "date": "2026-12-16",
     "type": "preprint",
-    "description": "This preprint studies whether states prepared or observed in a restricted spacetime region admit a global Hadamard extension. It gives finite-energy counterexamples and derives selection bounds under a compact causal preparation hypothesis. The counterexamples and conditional bounds do not establish that all finite-energy states extend.",
+    "description": "Finite energy and smooth mean stress need not ensure Hadamard extendibility across a regular null boundary. We construct positive Gaussian mixtures of coherent displacements of the four-dimensional massless scalar vacuum on the chronological past of a point. The old hyperboloidal Cauchy surface is complete, and both the old energy flux and ambient Hamiltonian expectation are finite and arbitrarily small.\n\nOn a nonvertex boundary patch the mean stress and Wick square extend smoothly, but the two-point function has no Hadamard extension. Smooth approximants converge in energy and trace norm and agree exactly on each fixed compact interior region. We also give a finite-rank extension criterion and a conditional compact-preparation result on a specified globally hyperbolic extension: exterior probability domination and old-region Hadamard regularity imply ambient Hadamard regularity.\n\nAt fixed compact support and common extending reference, this yields relative closure when selection probabilities have a uniform positive lower bound. A remote smeared field detects a preparation obstruction for the example. The optimal normalized classical total-variation error at fixed success probability is the established hockey-stick divergence; we evaluate its Gaussian specialization and small-error asymptotic as a necessary quantum selection bound, without claiming quantum attainability.\n\nAll results concern fixed backgrounds, not self-consistent gravitational collapse.",
     "version": "v1",
-    "recordUrl": "https://www.preprints.org/manuscript/202612.1644",
-    "description_kind": "summary"
+    "recordUrl": "https://www.preprints.org/manuscript/202612.1644/v1",
+    "description_kind": "author_abstract",
+    "pdf_kind": "author_manuscript"
   },
   {
     "source": "Hexagon",
@@ -1100,11 +1115,11 @@
     "title": "A cyclotomic support bound for residual inertia of abelian varieties, with a sharp example at 83",
     "date": "2026-12-15",
     "type": "preprint",
-    "description": "A necessary condition based on cyclotomic support constrains which residual inertial characters can occur together in tamely potentially semistable abelian varieties. At p = 83, four specified characters require dimension at least six, and a six-dimensional construction attains the bound. The results concern inertial semisimplifications, not representations of the full local or global Galois group.",
+    "description": "We give a necessary condition on the simultaneous occurrence of residual inertial characters of an abelian variety over ℚₚ that attains semistable reduction over a tamely ramified extension. The condition uses the cyclotomic support of one characteristic polynomial of the finite descent action on the semiabelian special fibre. A finite-flat coefficient extension by direct products preserves its annihilator, even when a scalar action on an individual generic-fibre subquotient need not extend to an integral model. At p=83, the condition and a circle spacing argument show that four prescribed level-one characters, up to an arbitrary common inertial twist, cannot occur in dimensions at most five. A six-dimensional example attaining the bound is obtained by deforming a primitive cyclotomic factor of a superspecial Jacobian, using polarized equivariant Serre–Tate theory and an explicit valuation calculation on the descended torsion. We also record the construction for odd n≥3 dividing p+1. The statements concern inertial semisimplifications, not specified representations of the full local or global Galois group.",
     "license": "cc-by-4.0",
     "version": "v1",
     "recordUrl": "https://hexagonmath.org/2612.02295v1",
-    "description_kind": "summary"
+    "description_kind": "author_abstract"
   },
   {
     "source": "Hexagon",
@@ -1113,11 +1128,11 @@
     "title": "Geometry and Two-Sided Budget Stability of the Slit–Circle Contact Arc",
     "date": "2026-12-16",
     "type": "preprint",
-    "description": "For an obstacle problem on a slit and the unit circle, the circle Riesz measure is supported on a single nondegenerate arc at every intermediate budget. The arcs are strictly nested, and their half-width obeys a two-sided Lipschitz bound on each compact interior budget interval. The paper does not claim uniform endpoint constants or a pointwise endpoint density law.",
+    "description": "Fix $0<b<1$, the slit $I=[0,b]$, and the unit circle $C$. We study the actual upper-semicontinuous subharmonic envelope with obstacle $0$ on $I$, obstacle $1$ on $C$, and logarithmic growth coefficient $\\kappa$. For every fixed intermediate budget $\\kappa_d<\\kappa<K_b$, we prove that the support of the actual circle Riesz measure is exactly one nondegenerate closed arc centered at $-1$. Its half-width is continuous and nondecreasing in $\\kappa$, with limits $0$ and $\\pi$ at the lower and upper thresholds. The proof uses an obstacle-preserving one-sided reflection comparison, a direct submean pasting argument on the reflection axis, the true full-contact radial jump at $K_b$, and analytic continuation of the normal-derivative jump to rule out silent contact subarcs. A global bounded-potential argument gives atomlessness throughout the full parameter range. We also prove that the circle density is strictly increasing from either endpoint toward the center on the open contact arc. The arcs are strictly nested and their half-width satisfies a two-sided Lipschitz budget law on every compact interior interval. The quantitative proof uses the actual circle Dirichlet-to-Neumann system, half-order torsion, a local square-root expansion with a submean sign test, and tangent-disk Harnack. No endpoint-uniform constants, finite-degree attainability, or pointwise endpoint density law are asserted.",
     "license": "cc-by-4.0",
     "version": "v1",
     "recordUrl": "https://hexagonmath.org/2612.02693v1",
-    "description_kind": "summary"
+    "description_kind": "author_abstract"
   },
   {
     "source": "Zenodo",
@@ -1526,7 +1541,7 @@
     "license": "cc-by-4.0",
     "version": "v1",
     "recordUrl": "https://hexagonmath.org/2612.03659v1",
-    "description_kind": "summary"
+    "description_kind": "author_abstract"
   },
   {
     "source": "Zenodo",
@@ -1597,10 +1612,10 @@
     "title": "A mean-energy crossover for double-null stress averages",
     "date": "2026-12-19",
     "type": "preprint",
-    "description": "For a massive free scalar field in four dimensions, this work compares the negative double-null stress average under two laboratory-energy budgets. A fixed budget yields a leading inverse-square-root law as one null width narrows. When the budget grows inversely with width, a scaled variational limit retains both Wick kernels and recovers the fixed-budget coefficient at small scaled budgets. A correlation witness separates every finite scaled budget from the unrestricted infimum.",
+    "description": "We study two regimes of a vacuum-subtracted double-null stress average for a four-dimensional massive free scalar. At fixed mean laboratory energy the leading negative term has an explicit coefficient multiplying the inverse square root of the shrinking null width, with bounded additive error. At an energy cap inversely proportional to that width, the scaled infimum instead converges to a width-independent variational problem retaining both Wick kernels. Its small-budget coefficient agrees with the fixed-energy law, including in a joint limit. A correlation witness shows that no finite scaled cap reaches the unrestricted bottom.",
     "version": "v1",
     "recordUrl": "https://hexagonmath.org/2612.04118v1",
-    "description_kind": "summary",
+    "description_kind": "author_abstract",
     "externalPdf": "https://hexagonmath.org/pdf/2612.04118v1"
   },
   {

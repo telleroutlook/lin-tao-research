@@ -33,6 +33,14 @@ def mirror(keys):
         digest = row["sha256"]
         if not re.fullmatch(r"[a-f0-9]{64}", digest):
             raise ValueError(f"Invalid hash for {key}")
+        bundled = row.get("bundled")
+        if bundled:
+            if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*\.pdf", bundled) or ".." in bundled:
+                raise ValueError(f"Invalid bundled PDF name for {key}")
+            p = Path("paper-pdf") / bundled
+            if not p.is_file() or not verified(p.read_bytes(), row):
+                raise ValueError(f"Missing or invalid bundled PDF for {key}")
+            return key, p
         target = cache / (digest + ".pdf")
         if target.is_file() and verified(target.read_bytes(), row):
             return key, target
