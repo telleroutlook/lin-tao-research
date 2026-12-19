@@ -1,0 +1,549 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={A Three-Phase Law and the Sharp First-Moment Endpoint for Late-Time Negative Energy under Total-Energy Moment Constraints},pdfauthor={Lin Tao}}
+\setlist{nosep}
+\setlength{\emergencystretch}{3em}
+\numberwithin{equation}{section}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\operatorname{HS}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\Om}{\Omega}
+\newcommand{\dd}{\,d}
+\newcommand{\one}{\mathbf 1}
+\title{A Three-Phase Law and the Sharp First-Moment Endpoint for Late-Time Negative Energy under Total-Energy Moment Constraints}
+\author{Lin Tao\\Independent Researcher, Shanghai, China\\\texttt{teller.lin@outlook.com}\\ORCID: 0009-0004-1291-515X}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the free massless minimally coupled real Klein--Gordon field in four-dimensional Minkowski spacetime, we study the most negative fixed-window energy density measured by a uniformly linearly accelerated observer, subject to a fixed moment bound on the actual total laboratory energy. If $\eta$ is the rapidity of the translated sampling window and $p\geq1$ is fixed, the optimal negative magnitude has three regimes: $\Theta(e^{-p\eta/2})$ for $1\leq p<2$, $\Theta(\sqrt{1+\eta}\,e^{-\eta})$ for $p=2$, and $\Theta(e^{-\eta})$ for $p>2$. At the endpoint $p=1$, we also obtain the sharp coefficient
+\[
+\lim_{\eta\to\infty}e^{\eta/2}\mathcal N_{1,M}(\eta)
+=2\sqrt M\,\left\|(h_+(p)+h_+(q))^{-1/2}A_g\right\|_{\mathrm{Sym}^2\mathcal H},
+\]
+where $A_g=P_2Q_g\Omega$ is the actual vacuum-to-two-particle Fock vector. The three-phase upper bound uses finite-dimensional Williamson comparison only as an algebraic inequality for the uncentered covariance, followed by a Takagi split into a vacuum-coherence block and a classical positive remainder. An explicit binned finite-rank compression argument passes this comparison to the actual mollified local quadratic form without assuming that finite-rank projections commute with the continuous Hamiltonian, without replacing the admissible state by a Gaussian state, and without assuming that projected states are Hadamard. The endpoint coefficient requires a separate hard/soft decomposition and is not obtained by interpolation from the three phase orders. Matching lower bounds are constructed from smooth compact-momentum finite-particle states. No leading constants for $p\ne1$, Gaussian optimality, or uniformity across the transition at $p=2$ are claimed.
+\end{abstract}
+\noindent\textbf{Keywords.} negative energy, acceleration, total energy moments, quantum inequalities.
+
+\section{Problem and theorem}
+Work in four-dimensional Minkowski spacetime with signature $(+---)$ and $c=\hbar=1$. Let $\phi$ be the free massless minimally coupled real Klein--Gordon field. Fix $a>0$, the uniformly accelerated orbit
+\[
+ X(s)=a^{-1}(\sinh as,\cosh as,0,0),
+\]
+its Fermi--Walker tetrad $e_A(s)$, and a real $g\in C_c^\infty(\mathbb R)$ with $\int g(s)^2\dd s=1$. Translate the same proper-time sampling window to $\tau_0$ and set $\eta=a\tau_0$. The observable $Q_\eta$ is the sampled vacuum-normal-ordered energy density in that tetrad. The state class consists of all global Minkowski-Fock-normal Hadamard states, with no particle-number, momentum-support, or Gaussian-state restriction.
+
+In instantaneous comoving momentum variables $p=r(1,\mathbf n)$, $r>0$, put
+\[
+ h_+(p)=\frac{r+p_x}{2},\qquad h_-(p)=\frac{r-p_x}{2},\qquad
+ H_\eta(p)=e^\eta h_+(p)+e^{-\eta}h_-(p).
+\]
+The laboratory Hamiltonian on Fock space is $d\Gamma(H_\eta)$. For fixed $p\geq1$ and $M>0$, define
+\[
+ \mathcal N_{p,M}(\eta):=-\inf_{\rho}\Tr(\rho Q_\eta),\qquad
+ \Tr\rho\,[d\Gamma(H_\eta)]^p\leq M^p.
+\]
+This is a moment of the actual nonnegative total energy. It is not a variance and is not $\Tr\rho\,d\Gamma(H_\eta^p)$.
+
+\newtheorem{theorem}{Theorem}
+\begin{theorem}[Three-phase law]\label{thm:main}
+For every fixed $p\geq1$, $M>0$, $a>0$, and fixed normalized sampling function $g$, there are constants $0<c_{p,M}\leq C_{p,M}<\infty$ and $\eta_*$ such that, for $\eta\geq\eta_*$,
+\[
+ \mathcal N_{p,M}(\eta)\asymp_{p,M}
+ \begin{cases}
+ e^{-p\eta/2},&1\leq p<2,\\[2pt]
+ \sqrt{1+\eta}\,e^{-\eta},&p=2,\\[2pt]
+ e^{-\eta},&p>2.
+ \end{cases}
+\]
+The constants may depend on the fixed sampling data and acceleration. Apart from the first moment below, no leading coefficient, no uniformity as $p\to2$ or $p\to\infty$, and no Gaussian minimizing state are asserted.
+\end{theorem}
+
+The transition at $p=2$ is an angular-integrability threshold. Below it, the weighted angular integral is integrable away from the collinear corner; at the threshold it develops a logarithm; above it, the dominant contribution comes from the shrinking near-collinear region where the laboratory energy is of order one.
+
+For the first-moment endpoint, write $\mathcal N_{1,M}$ for the same variational problem with the fixed constraint $\operatorname{Tr}\rho\,d\Gamma(H_\eta)\leq M$. The additional sharp statement is
+\begin{equation}\label{eq:p1sharp}
+\lim_{\eta\to\infty}e^{\eta/2}\mathcal N_{1,M}(\eta)
+=2\sqrt M\,\left\|(h_+(p)+h_+(q))^{-1/2}A_g\right\|_{\mathrm{Sym}^2\mathcal H},
+\end{equation}
+with the normalization of $A_g$ fixed in Section~\ref{sec:lower}. The limit is for each fixed $M>0$; no variable-budget limit is taken.
+
+\section{Moment transfer from the total Hamiltonian}
+Let $\gamma$ and $\alpha$ denote the centered one-particle and anomalous covariances of an admissible state. On the $n$-particle sector, for nonnegative one-particle energies $H_i$ and $q\geq1$,
+\[
+ \sum_{i=1}^n H_i^q\leq\left(\sum_{i=1}^n H_i\right)^q.
+\]
+Spectral truncation and monotone convergence therefore give
+\[
+ \Tr(H_\eta^q\gamma)=\Tr\rho\,d\Gamma(H_\eta^q)
+ \leq\Tr\rho\,[d\Gamma(H_\eta)]^q.
+\]
+For $1\leq q\leq p$, Lyapunov monotonicity of moments in the state yields
+\begin{equation}
+ \Tr(H_\eta^q\gamma)\leq M^q.\label{eq:moments}
+\end{equation}
+In particular, $\Tr(H_\eta\gamma)\leq M$ for every $p\geq1$. These are consequences of the total-energy moment constraint, not additional assumptions and not particle-number bounds.
+
+\section{Finite-dimensional covariance comparison}
+We first work on a finite-dimensional real canonical phase space. Let $V$ be the \emph{uncentered} symmetrized quadrature second-moment matrix. The centered covariance obeys the uncertainty relation, and adding the real positive mean outer product preserves
+\[
+ V+i\Omega/2\geq0.
+\]
+Finite-dimensional Williamson normal form gives
+\[
+ V=S\,\operatorname{diag}(\nu_1,\nu_1,\ldots,\nu_d,\nu_d)S^T,
+ \qquad \nu_j\geq\tfrac12,
+\]
+with $S$ real symplectic. Set
+\[
+ V_0=S\,\operatorname{diag}(\tfrac12,\tfrac12,\ldots,\tfrac12,\tfrac12)S^T.
+\]
+Then $0\leq V_0\leq V$. The truncated observable is a sum/integral of vacuum-normal-ordered real squares. Its real coefficient Gram matrix is positive semidefinite, so contraction with $V-V_0$ gives
+\begin{equation}
+ Q_N(V)\geq Q_N(V_0),\label{eq:williamson}
+\end{equation}
+with the same vacuum subtraction. The comparison is made with the uncentered $V$; the mean contribution is retained in the positive difference.
+
+The induced complex covariances satisfy $0\leq\gamma_0\leq\gamma_N$. Thus all positive one-particle moment bounds inherited from \eqref{eq:moments} also hold for $\gamma_0$. Equation \eqref{eq:williamson} is only an algebraic comparison on a finite-dimensional compression. It does not assert that the comparison pure covariance has the original total-energy moment or that its Gaussian state belongs to the original variational class.
+
+For the finite-dimensional pure covariance, passive Takagi/Bloch--Messiah decomposition gives a unitary $U$ and $n_j\geq0$ with
+\[
+ \gamma_0=U\operatorname{diag}(n_j)U^*,\qquad
+ \alpha_0=U\operatorname{diag}(\sqrt{n_j(1+n_j)})U^T.
+\]
+Write
+\[
+ \alpha_0=\alpha_v+\alpha_c,
+\quad \alpha_v=U\operatorname{diag}(\sqrt{n_j})U^T,
+\quad \alpha_c=U\operatorname{diag}(d_j)U^T,
+\]
+where
+\[
+ d_j=\sqrt{n_j(1+n_j)}-\sqrt{n_j},\qquad 0\leq d_j\leq n_j.
+\]
+The last inequality follows by squaring $\sqrt{n_j(1+n_j)}\leq n_j+\sqrt{n_j}$, or directly from $n_j\geq0$. In each Takagi mode the real covariance block made from the number contribution $n_j$ and residual anomalous contribution $d_j$ has eigenvalues $n_j+d_j$ and $n_j-d_j$, both nonnegative. Hence $(\gamma_0,\alpha_c)$ is a classical positive covariance with zero CCR offset. Its contraction with the actual real Gram of the sampled squares is nonnegative. The number term and $\alpha_c$ must be retained together; discarding either separately would not be justified.
+
+The only potentially negative term is $\alpha_v$. It factors as
+\[
+ \alpha_v=K_0\overline{\gamma_0}^{1/2},\qquad K_0=UU^T,
+ \qquad K_0^T=K_0,\quad K_0^*K_0=1.
+\]
+The symmetry $\alpha_v^T=\alpha_v$ is essential below.
+
+\section{Weighted upper bound and the three angular regimes}
+Put $w=e^{-\eta}$. Let $B_\eta$ be the symmetric pair-creation kernel in the quadratic-form convention. The smooth compact sampling window gives the same-sign nonstationary-phase estimate
+\begin{equation}
+ |B_\eta(p,q)|\leq C_Nrs(1+r+s)^{-N}
+ \label{eq:kerneldecay}
+\end{equation}
+for every $N$, uniformly in directions and $\eta$. The actual two-particle Fock vector is $A_g=P_2Q_g\Omega$; its normalization is fixed in Section~\ref{sec:lower}.
+
+Choose an increasing weight $W$ by
+\begin{equation}
+ W(H)^2=\begin{cases}
+ H^p,&1\leq p\leq2,\\
+ H+H^q,&p>2,\quad q=\min(p,3).
+ \end{cases}\label{eq:weight}
+\end{equation}
+For $p\leq2$, \eqref{eq:moments} gives $\Tr(W(H_\eta)^2\gamma_0)\leq M^p$. For $p>2$, using $q=1$ and $q=\min(p,3)$ gives
+\[
+ \Tr((H_\eta+H_\eta^q)\gamma_0)\leq M+M^q.
+\]
+Constants below may depend on fixed $p,M,a,g$.
+
+Order the symmetric pair kernel by the larger value of the step weight $W(h)$ on its two legs. Write $B=B_>+B_>^T$, assigning half of each equal-bin block to each side. In finite dimension put $D=W(h)$ and $G=\overline{\gamma_0}^{1/2}$. Since $\alpha_v=K_0G$ is symmetric,
+\[
+ \Tr(B\alpha_v)=2\Tr(B_>K_0G).
+\]
+The exact finite-dimensional trace identity and its Hilbert--Schmidt factorization are
+\begin{align}
+ \Tr(B_>K_0G)
+ &=\Tr(D^{-1}B_>K_0GD),\label{eq:traceid}\\
+ |\Tr(B_>K_0G)|
+ &\leq\|D^{-1}B_>K_0\|_2\|GD\|_2\nonumber\\
+ &=\|D^{-1}B_>\|_2\,[\Tr(D^2\overline{\gamma_0})]^{1/2}.
+ \label{eq:HSbound}
+\end{align}
+The first equality in \eqref{eq:traceid} is simply cyclicity with the final $D$ moved to the front; no commutation of $K_0$ with $D$ is used. The second line uses the unitary property of $K_0$. The second factor is bounded by the moment estimates. 
+
+On the continuum, use the dyadic laboratory step $h$ with $h\leq H_\eta\leq2h$. Since $W$ is increasing and has fixed power growth on each regime, $W(h)$ and $W(H_\eta)$ are comparable with constants depending only on $p$. The order is defined by the step values before compression. If the two momenta lie in different bins, the higher bin has the larger step weight; if they lie in the same bin, half of that symmetric block is assigned to each order. In either case the inverse step weight on the selected leg is comparable, up to a fixed factor, to the inverse weight of the larger true laboratory energy. This comparison does not require $P_N$ to commute with $H_\eta$.
+
+For the continuum integral, write $m=\min(r,s)$ and use
+\[
+ \max\{H_\eta(p),H_\eta(q)\}
+ \geq c\frac{m}{w}\max\{u+w^2,v+w^2\},
+ \qquad u=1+n_x,\quad v=1+m_x.
+\]
+Here the symbol $m_x$ denotes the longitudinal direction cosine of the second momentum, not the radial minimum $m$. The squared kernel and measure contribute the radial factor
+\[
+ r^3s^3(1+r+s)^{-2N}\,dr\,ds,
+\]
+by \eqref{eq:kerneldecay}. For $1\leq p\leq2$, the angular integral is bounded by
+\[
+ C\left(\frac{w}{m}\right)^p
+ \int_0^2\!du\int_0^2\!dv\,[\max(u+w^2,v+w^2)]^{-p}.
+\]
+The double angular integral is $O(1)$ for $p<2$ and $O(1+\eta)$ for $p=2$, because its level-set measure at $t=\max(u,v)$ is proportional to $t\,dt$. The remaining radial integral
+\[
+ \int_0^\infty\!\int_0^\infty
+ r^3s^3\min(r,s)^{-p}(1+r+s)^{-2N}\,dr\,ds
+\]
+is finite for $p\leq2$: on $r\leq s$ its small-$r$ power is $r^{3-p}$, and the large-$r+s$ tail is controlled by choosing $N$ large.
+
+For $p>2$, put $q=\min(p,3)>2$. The angular integral with the lower comparison energy $m(t+w^2)/w$ is bounded by
+\[
+ C\begin{cases}
+ w/m,&0<m\leq w,\\
+ (w/m)^2,&m>w.
+ \end{cases}
+\]
+Indeed, for $m\leq w$ use $W(H)^2\geq H$ on the whole angular region. For $m>w$, split at $t\asymp w/m$: below this value use $W(H)^2\geq H$, and above it use $W(H)^2\geq H^q$. Both pieces are $O((w/m)^2)$. The radial integral is then bounded by the sum of
+\[
+ w\int_{0<r\leq w,\ r\leq s<\infty}r^2s^3(1+r+s)^{-2N}\,dr\,ds
+ \quad\hbox{and}\quad
+ w^2\int_{w<r\leq s}rs^3(1+r+s)^{-2N}\,dr\,ds,
+\]
+plus the symmetric region $s<r$. The first is $O(w^4)$ and the second $O(w^2)$; both are finite for sufficiently large $N$. Thus the full radial-angular Hilbert--Schmidt estimate is
+\[
+ \|W(H_\eta)^{-1}B_>\|_2^2\leq C\begin{cases}
+ w^p,&1\leq p<2,\\
+ (1+\eta)w^2,&p=2,\\
+ w^2,&p>2.
+ \end{cases}
+\]
+This explicitly accounts for unequal radial momenta; no assumption that the angular ordering is independent of $r,s$ is made. Together with \eqref{eq:HSbound}, this proves the all-state upper bound once the compression lemma below is applied.
+
+\section{Matching lower bounds}\label{sec:lower}
+Use the standard normalization
+\[
+ d\mu(p)=\frac{d^3p}{(2\pi)^3 2r},\qquad
+ [a(p),a^\dagger(q)]=\delta_\mu(p,q),
+\]
+\[
+ \phi(x)=\int d\mu(p)\big(a(p)e^{-ip\cdot x}+a^\dagger(p)e^{ip\cdot x}\big).
+\]
+For the fixed-window observable $Q_g$, define the actual two-particle Fock vector $A_g=P_2Q_g\Omega$. Its symmetric wavefunction is
+\begin{equation}
+ A_g(p,q)=-\frac1{\sqrt2}\int ds\,g(s)^2\sum_{A=0}^3(e_A(s)\cdot p)(e_A(s)\cdot q)e^{i(p+q)\cdot X(s)}.
+ \label{eq:Ag}
+\end{equation}
+The factor $1/\sqrt2$ is the Fock-space factor. In the convention
+\[
+Q_{g,\mathrm{pair}}=\frac12\int B_g(p,q)a^\dagger(p)a^\dagger(q)\,d\mu(p)d\mu(q)+\mathrm{h.c.},
+\]
+the symmetric pair-creation kernel is $B_g=\sqrt2 A_g$. Boost covariance identifies the translated-window kernel $B_\eta$ with this fixed comoving kernel. All lower estimates and the sharp endpoint coefficient use $A_g$ as the actual vector, not a bare pair-kernel coefficient. The collinear limit $\mathbf n=\mathbf m=-\mathbf e_x$ gives a nonzero leading coefficient proportional to $\int g(s)^2e^{2as}\dd s>0$. Continuity therefore gives an open radial-shell/angular-cap region on which $A_g$ is nonzero and has a common phase after shrinking the region if necessary.
+
+The weighted norm in \eqref{eq:p1sharp} is finite. Indeed, repeated integration by parts in the sampling parameter, using
+\[
+\frac{d}{ds}\big((p+q)\cdot X(s)\big)=(p+q)\cdot e_0(s)\geq c_g(r+s)
+\]
+on the compact support of $g$, gives for every $N$
+\[
+|A_g(p,q)|\leq C_Nrs(1+r+s)^{-N}.
+\]
+Writing $u=1+n_x$ and $v=1+m_x$, one has $h_+(p)+h_+(q)=(ru+sv)/2$ and
+\[
+\int_0^2\!du\int_0^2\!dv\,(ru+sv)^{-1}
+\leq C\frac{1+|\log(r/s)|}{\max(r,s)}.
+\]
+Together with $d\mu(p)=r\,dr\,d\Omega/[2(2\pi)^3]$, these bounds make the radial integral finite at both zero and infinity. Strict positivity follows from the stated collinear limit and continuity. Thus
+\begin{equation}\label{eq:weightedfinite}
+0<\int d\mu(p)d\mu(q)\,
+\frac{|A_g(p,q)|^2}{h_+(p)+h_+(q)}<\infty.
+\end{equation}
+
+\subsection{\texorpdfstring{The regime $1\leq p<2$}{The regime 1 less than or equal to p less than 2}}
+Choose a fixed smooth symmetric compact-momentum two-particle vector $\zeta$ supported where $h_+(p)+h_+(q)$ is bounded away from zero and $\langle A_g,\zeta\rangle\neq0$. Set
+\[
+ \Psi_\eta=\frac{\Omega+\epsilon w^{p/2}\zeta}
+ {(1+\epsilon^2w^p\|\zeta\|^2)^{1/2}},\qquad w=e^{-\eta},
+\]
+with phase chosen for negative interference. On the fixed support $H_\eta^{(2)}\asymp e^\eta$, so the actual total-energy moment is at most $C\epsilon^2w^pe^{p\eta}=C\epsilon^2$. Fix $\epsilon>0$ sufficiently small in terms of $M$. The vacuum--two-particle term is $-c\epsilon w^{p/2}$; the positive number term is $O(\epsilon^2w^p)$. Hence $\mathcal N_{p,M}(\eta)\geq c_{p,M}w^{p/2}$.
+
+\subsection{\texorpdfstring{The critical regime $p=2$}{The critical regime p=2}}
+In a fixed compact radial shell and a fixed nonzero angular cap around $-\mathbf e_x$, put $x=h_+(p)$, $y=h_+(q)$, $t=x+y$. On a smaller product region, $A_g$ is bounded away from zero and
+\[
+ H_\eta^{(2)}\asymp(t+w^2)/w.
+\]
+Choose a smooth symmetric cutoff $0\leq\chi_\eta\leq1$, supported in the shell and cap with $t\ge w$, equal to one on a smaller fixed radial product and $2w\le t\le t_0$ for sufficiently small fixed $t_0$, with transition on the scale $t/w$, and define
+\[
+ I_\eta^2=\int d\mu(p)d\mu(q)\,
+ \frac{\chi_\eta(p,q)|A_g(p,q)|^2}{(H_\eta^{(2)})^2}.
+\]
+The positive-measure diagonal wedge has measure proportional to $t\,dt$, whence
+\[
+ I_\eta^2\asymp w^2\int_{2w}^{t_0}\frac{t\,dt}{(t+w^2)^2}
+ \asymp(1+\eta)w^2.
+\]
+Set
+\[
+ \zeta_\eta=-\frac{M}{I_\eta}\frac{\chi_\eta A_g}{(H_\eta^{(2)})^2},
+ \qquad \Psi_\eta=\frac{\Omega+\zeta_\eta}{(1+\|\zeta_\eta\|^2)^{1/2}}.
+\]
+Then $\langle\zeta_\eta,(H_\eta^{(2)})^2\zeta_\eta\rangle\leq M^2$. On the fixed shell/cap, the diagonal angular measure is comparable to $t\,dt$, and
+\[
+ \|\zeta_\eta\|^2\leq \frac{C_Mw^4}{I_\eta^2}
+ \int_{t\geq w}\frac{t\,dt}{(t+w^2)^4}
+ =O_M((1+\eta)^{-1}).
+\]
+The vacuum--two-particle interference is $-2MI_\eta$ up to the normalization factor $(1+\|\zeta_\eta\|^2)^{-1}$, which tends to one. To control the positive number term, let $N_g(p,p')$ be the smooth number kernel on the compact shell/cap. The construction gives
+\[
+ |\zeta_\eta(x,y)|\leq
+ \frac{C_Mw}{\sqrt{1+\eta}}
+ \frac{\one_{x+y\geq w}}{(x+y+w^2)^2},
+ \qquad
+ \int\dd x\,|\zeta_\eta(x,y)|
+ \leq\frac{C_Mw}{\sqrt{1+\eta}\,\max(y,w)}.
+\]
+Using boundedness of $N_g$ and integrating one leg first,
+\[
+ 0\leq\langle\zeta_\eta,d\Gamma(N_g)\zeta_\eta\rangle
+ \leq\frac{C_Mw^2}{1+\eta}
+ \int_0^{t_0}\frac{\dd y}{\max(y,w)^2}
+ =O_M\!\left(\frac{w}{1+\eta}\right).
+\]
+This is lower order than $w\sqrt{1+\eta}$. The normalized vacuum-plus-two-particle vector therefore obeys the actual total-energy second-moment constraint and gives $\mathcal N_{2,M}(\eta)\geq c_M\sqrt{1+\eta}\,w$.
+
+\subsection{\texorpdfstring{The regime $p>2$}{The regime p greater than 2}}
+Choose a fixed compact radial shell and a smooth normalized one-particle packet $f_\eta$ supported in the cap $h_+(p)\lesssim w$ around $-\mathbf e_x$. The cap has angular measure comparable to $w$, so $\|f_\eta\|_{L^1(d\mu)}\asymp\sqrt w$. On the cap $H_\eta$ and the two-particle energy are uniformly bounded above. By the nonvanishing and common-phase property of \eqref{eq:Ag},
+\[
+ |\langle A_g,f_\eta\otimes_s f_\eta\rangle|\geq c w.
+\]
+For fixed sufficiently small $\epsilon>0$, take
+\[
+ \Psi_\eta=\frac{\Omega+\epsilon(f_\eta\otimes_s f_\eta)}{(1+\epsilon^2)^{1/2}}.
+\]
+The actual total-energy $p$-th moment is at most $C_p\epsilon^2$, so choose $\epsilon$ to meet the budget $M^p$. The number contribution is $O(\epsilon^2w)$, whereas the negative vacuum--two-particle interference is $-c\epsilon w$. Reducing $\epsilon$ if needed makes the linear term dominate. Thus $\mathcal N_{p,M}(\eta)\geq c_{p,M}w$. All packets are smooth and compactly supported at each fixed $\eta$; no sharp angular projection is used as a state.
+
+\section{Sharp coefficient at the first-moment endpoint}\label{sec:p1sharp}
+We prove \eqref{eq:p1sharp} separately. This argument is not an interpolation of the three-phase estimates. It uses the actual total expected laboratory energy and the vacuum-to-two-particle vector $A_g$ defined in Section~\ref{sec:lower}. Let $B_g=\sqrt2 A_g$ be the pair-creation kernel in the quadratic-form convention fixed there. The number kernel $N_g$ is positive as a Gram operator and is retained as a whole throughout.
+
+Fix $d>0$ and let $P_d=\mathbf1_{[d,\infty)}(h_+)$ on the one-particle space. The Fock space factors into hard and soft modes. Let $P_{\rm exc}$ be the projection onto nonvacuum hard sectors and $P_0=1-P_{\rm exc}$. Since $H_\eta\geq e^\eta h_+$, every hard quantum costs at least $e^\eta d$, and every state satisfying the fixed budget obeys
+\begin{equation}\label{eq:p1hardprob}
+ t:=\operatorname{Tr}(P_{\rm exc}\rho)\leq
+ \operatorname{Tr}(d\Gamma(P_d)\rho)\leq Me^{-\eta}/d.
+\end{equation}
+This is only a hard-factor probability estimate; it is not a smallness statement for the full nonvacuum probability.
+
+Decompose the pair kernel as $B_\eta=B_{\eta,hh}+B_{\eta,\mathrm{rem}}$, where $hh$ has both legs in $h_+\geq d$ and the remainder has at least one leg in $h_+<d$. The positive number contribution is not decomposed: its full expectation is nonnegative and can be discarded in an upper bound without creating number-kernel cross terms.
+
+\subsection{Soft-pair remainder}
+Order each symmetric pair kernel by the larger laboratory energy and place $H_\eta^{-1/2}$ on that leg. On the ordered support,
+\[
+e^\eta\max(H_\eta(p),H_\eta(q))^{-1}
+\leq \max(h_+(p),h_+(q))^{-1}.
+\]
+The same-sign nonstationary-phase estimate \eqref{eq:kerneldecay} and the angular integrability estimate \eqref{eq:weightedfinite} imply
+\begin{align}
+e^\eta\|H_\eta^{-1/2}(B_{\eta,\mathrm{rem}})_>\|_2^2
+&\leq C\int_{\min(h_+(p),h_+(q))<d}
+\frac{|B_g(p,q)|^2}{\max(h_+(p),h_+(q))}
+\,d\mu(p)d\mu(q)\\
+&=:\varepsilon(d)^2,
+\qquad \varepsilon(d)\longrightarrow0\quad(d\downarrow0).
+\label{eq:p1softHS}
+\end{align}
+Indeed, $1/\max(x,y)\leq2/(x+y)$ for $x,y>0$, so the integrand is dominated by the integrable function already established in \eqref{eq:weightedfinite}; dominated convergence applies to the shrinking soft region. The occupied two-sided half-weight contribution is bounded by
+\[
+\|H_\eta^{-1/2}(B_{\eta,\mathrm{rem}})_>H_\eta^{-1/2}\|_2^2
+\leq C(1+\eta)^2e^{-2\eta},
+\]
+which follows from the same ordered angular estimate with two half weights. Applying the complementary covariance block to the original state, and splitting its anomalous covariance into vacuum and occupied pieces, gives
+\begin{equation}\label{eq:p1soft}
+|\operatorname{Tr}(B_{\eta,\mathrm{rem}}\alpha)|
+\leq C\sqrt M e^{-\eta/2}\varepsilon(d)
+   +CM(1+\eta)e^{-\eta}.
+\end{equation}
+For clarity, the vacuum piece uses $\operatorname{Tr}(H_\eta\gamma)\leq M$ and \eqref{eq:p1softHS}; the occupied piece uses
+$S=(1+\gamma)^{1/2}-1$, $S^2\leq\gamma$, and the two-sided half-weight estimate. The positive number term remains whole and nonnegative.
+
+\subsection{Hard pair and the excited hard block}
+Let $P_2$ denote the two-hard-particle projection. The hard-hard pair operator changes hard particle number by two. Its vacuum-to-excited block therefore couples $P_0$ only to $P_2$. Positivity of $\rho$ factors the off-diagonal density-matrix block, and weighted Hilbert--Schmidt Cauchy--Schwarz with the actual total energy gives
+\begin{equation}\label{eq:p1vacpair}
+2\left|\operatorname{Re}\operatorname{Tr}(Q_{hh}P_0\rho P_2)\right|
+\leq2\sqrt M\left\|(H_\eta^{(2)})^{-1/2}A_{g,d}\right\|,
+\end{equation}
+where
+\[
+A_{g,d}=\mathbf1_{h_+(p)\geq d}\mathbf1_{h_+(q)\geq d}A_g.
+\]
+Soft spectators are carried as an identity factor; their energy is nonnegative and only strengthens the estimate.
+
+The excited block $\sigma=P_{\rm exc}\rho P_{\rm exc}$ must also be controlled. It is a subnormalized positive functional of trace $t$ from \eqref{eq:p1hardprob}; write $E_\sigma=\operatorname{Tr}(d\Gamma(H_\eta)\sigma)\leq M$. Its covariance block has the correctly scaled CCR identity
+\[
+\begin{pmatrix}t+\gamma_\sigma&\alpha_\sigma\\
+\alpha_\sigma^*&\bar\gamma_\sigma\end{pmatrix}\geq0,
+\qquad
+\alpha_\sigma=(t+\gamma_\sigma)^{1/2}K\bar\gamma_\sigma^{1/2},
+\quad\|K\|\leq1.
+\]
+In particular, the vacuum part of this factorization carries $\sqrt t$, not $1$. To see the resulting estimate, set
+\[
+S_\sigma=(t+\gamma_\sigma)^{1/2}-\sqrt t,
+\qquad S_\sigma^2\leq\gamma_\sigma.
+\]
+Split $\alpha_\sigma=\sqrt t\,K\bar\gamma_\sigma^{1/2}+S_\sigma K\bar\gamma_\sigma^{1/2}$. The first term is bounded by
+\[
+C\sqrt{tE_\sigma}\,\|H_\eta^{-1/2}(B_{\eta,hh})_>\|_2
+\leq C\sqrt{tE_\sigma}\,e^{-\eta/2},
+\]
+using the ordered one-sided kernel estimate. The second is bounded by
+\[
+C E_\sigma\,
+\|H_\eta^{-1/2}(B_{\eta,hh})_>H_\eta^{-1/2}\|_2
+\leq C E_\sigma(1+\eta)e^{-\eta},
+\]
+using $S_\sigma^2\leq\gamma_\sigma$, the first-moment bound, and the two-sided half-weight estimate. Hence
+\begin{equation}\label{eq:p1excited}
+|\operatorname{Tr}(B_{\eta,hh}\alpha_\sigma)|
+\leq C\sqrt{tE_\sigma}e^{-\eta/2}
+   +CE_\sigma(1+\eta)e^{-\eta}
+=O_d((1+\eta)e^{-\eta}).
+\end{equation}
+The last equality uses $t\leq Me^{-\eta}/d$ and $E_\sigma\leq M$. This estimate uses only the physical subnormalized CCR block; it does not assume the excited block vanishes.
+
+Combining \eqref{eq:p1soft}, \eqref{eq:p1vacpair}, and \eqref{eq:p1excited}, while retaining the full positive number contribution, gives
+\begin{equation}\label{eq:p1upperfixedd}
+\mathcal N_{1,M}(\eta)
+\leq2\sqrt M\left\|(H_\eta^{(2)})^{-1/2}A_{g,d}\right\|
++C\sqrt M e^{-\eta/2}\varepsilon(d)
++O_d((1+\eta)e^{-\eta}).
+\end{equation}
+For fixed $d$,
+\[
+e^{-\eta} H_\eta^{(2)}
+=h_+(p)+h_+(q)+e^{-2\eta}(h_-(p)+h_-(q)).
+\]
+On the hard support, dominated convergence and \eqref{eq:weightedfinite} yield
+\[
+\lim_{\eta\to\infty}e^{\eta/2}
+\left\|(H_\eta^{(2)})^{-1/2}A_{g,d}\right\|
+=\left\|(h_+(p)+h_+(q))^{-1/2}A_{g,d}\right\|.
+\]
+Take $\eta\to\infty$ in \eqref{eq:p1upperfixedd}, then $d\downarrow0$. Monotone convergence in the two-particle weighted norm and $\varepsilon(d)\to0$ prove the upper bound in \eqref{eq:p1sharp}.
+
+\subsection{Matching endpoint lower bound}
+Smooth symmetric compact-momentum vectors supported where both $h_+$ legs exceed some $d>0$ form a dense core for the weighted dual norm in \eqref{eq:p1sharp}. Fix such a vector $\xi$ with $\langle\xi,A_g\rangle\ne0$, and choose its phase so that the vacuum-to-two-particle interference is negative. Set
+\[
+\Psi_\eta=\frac{\Omega+\lambda_\eta\xi}
+{(1+\lambda_\eta^2\|\xi\|^2)^{1/2}}.
+\]
+Its exact expected total laboratory energy is
+\[
+\frac{\lambda_\eta^2\langle\xi,H_\eta^{(2)}\xi\rangle}
+{1+\lambda_\eta^2\|\xi\|^2}.
+\]
+Choose $\lambda_\eta$ so this equals $M$ (or first use a strict margin and then approach the budget). Since $e^{-\eta}H_\eta^{(2)}\to h_+(p)+h_+(q)$ on the fixed compact support,
+\[
+\lambda_\eta=e^{-\eta/2}
+\sqrt{\frac{M}{\langle\xi,(h_+(p)+h_+(q))\xi\rangle}}
++o(e^{-\eta/2}).
+\]
+The expectation of $Q_\eta$ is the vacuum-to-two-particle cross term
+$2\lambda_\eta\operatorname{Re}\langle\xi,A_g\rangle$
+plus a two-particle number term of order $O(\lambda_\eta^2)=O(e^{-\eta})$. Thus
+\[
+\liminf_{\eta\to\infty}e^{\eta/2}\mathcal N_{1,M}(\eta)
+\geq2\sqrt M\,
+\frac{|\langle\xi,A_g\rangle|}
+{\langle\xi,(h_+(p)+h_+(q))\xi\rangle^{1/2}}.
+\]
+Taking the supremum over the dense form core gives the right side of \eqref{eq:p1sharp}. Each state is a finite-particle Fock vector with smooth compact momentum support, hence is globally Fock-normal and Hadamard. This proves \eqref{eq:p1sharp}.
+
+\section{Compression and local-field limit}
+This section closes the infinite-dimensional passage. Fix $\eta$ and first apply a radial spatial mollifier with on-shell multiplier $m_\epsilon(p)$ satisfying $|m_\epsilon(p)|\leq1$, $m_\epsilon(p)\to1$ pointwise, and rapid ultraviolet decay for each fixed $\epsilon>0$. The differentiated on-shell one-particle vectors $f_{A,s,\epsilon}$ then obey
+\begin{equation}
+ \sup_{s\in\operatorname{supp}g}
+ \left(\|f_{A,s,\epsilon}\|_2+
+ \|h^{-1/2}f_{A,s,\epsilon}\|_2\right)<\infty.
+ \label{eq:fsbound}
+\end{equation}
+The bound is for each fixed mollifier and fixed $\eta$; it is not claimed uniform as $\epsilon\downarrow0$. The corresponding pair kernel is multiplied on its two legs by the mollifier multipliers, so $|B_{\eta,\epsilon}(p,q)|\leq|B_\eta(p,q)|$; hence the ordered Hilbert--Schmidt majorant is uniform in the mollifier parameter. At low momentum, the derivative contributes one power of $r$ and the measure contributes $r\,dr$, so the $h^{-1/2}$ norm is infrared integrable. At high momentum, the fixed mollifier gives rapid decay.
+
+For the endpoint argument refine every energy bin by the two sets $h_+<d$ and $h_+\ge d$. Project separately on these subspaces so the hard split is preserved. The vacuum-to-pair estimate uses the actual hard marginal and exact energy, without a dyadic loss. Only the error bounds use comparable step weights.
+  
+ At fixed bounded laboratory spectral band $[2^{-m},2^m]$, partition into dyadic multiplicative bins and let $h$ be the positive step multiplication operator equal to the lower endpoint on each bin. Then $h\leq H_\eta\leq2h$. Choose increasing finite-rank orthogonal projections $P_N$ inside each bin, preserving real conjugation and exhausting the band. They commute with $h$, but need not commute with $H_\eta$. The projections are orthogonal in both the ordinary and $h^{-1/2}$ norms. For every relevant $q>0$, positivity, $P_Nh=hP_N$, and $h\leq H_\eta$ give
+\[
+ \Tr(h^qP_N\gamma P_N)
+ \leq\Tr(h^q\gamma)\leq\Tr(H_\eta^q\gamma).
+\]
+The same bound holds for the pure comparison covariance because $0\leq\gamma_0\leq P_N\gamma P_N$. In particular, the weighted covariance factors have vanishing projection tails: $h^{q/2}(1-P_N)\gamma^{1/2}\to0$ in Hilbert--Schmidt norm whenever the corresponding moment is finite. Since $P_N$ commutes with $D=W(h)$,
+\[
+ \|D^{-1}P_NB_>P_N\|_2
+ =\|P_ND^{-1}B_>P_N\|_2
+ \longrightarrow\|D^{-1}B_>\|_2
+\]
+in the sense of Hilbert--Schmidt ideal convergence on the fixed band. The same statement holds for the spectral-band exhaustion by the integrable radial-angular majorants in Section 4. Consequently, for every fixed $s$,
+\[
+ P_Nf_{A,s,\epsilon}\longrightarrow f_{A,s,\epsilon}
+ \quad\text{in }L^2\text{ and in the }h^{-1/2}\text{-weighted norm}.
+\]
+This follows by the orthogonal bin decomposition; after the finite-band limit, the omitted low- and high-energy tails vanish by dominated convergence using \eqref{eq:fsbound}. The convergence is uniform enough for integration over the compact $s$-window because the two norms in \eqref{eq:fsbound} are uniformly bounded there.
+
+The first moment consequence of the actual total-energy budget gives $\Tr(H_\eta\gamma)\leq M$, hence $\Tr(h\gamma)\leq M$. For any one-particle vector $f$ in the form domain,
+\begin{equation}
+ n_\rho(f):=\langle a^\dagger(f)a(f)\rangle_\rho
+ \leq \Tr(h\gamma)\,\|h^{-1/2}f\|^2
+ \leq M\|h^{-1/2}f\|^2.
+ \label{eq:numberform}
+\end{equation}
+Indeed, with $A=h^{1/2}\gamma h^{1/2}\geq0$, one has $n_\rho(f)=\langle h^{-1/2}f,A h^{-1/2}f\rangle\leq\Tr(A)\|h^{-1/2}f\|^2$. The CCR and Cauchy--Schwarz also give
+\begin{equation}
+ |\langle a(f)a(g)\rangle_\rho|^2
+ \leq n_\rho(f)\bigl(n_\rho(g)+\|g\|^2\bigr),
+ \label{eq:ccrcs}
+\end{equation}
+and the corresponding adjoint and polarized inequalities. Equations \eqref{eq:numberform}--\eqref{eq:ccrcs} control both the number and anomalous quadratic expectations when $f,g$ are replaced by $P_Nf,P_Ng$. Since the differences converge in both norms, the expectations converge. The bounds from \eqref{eq:fsbound} give a common integrable dominator on the compact sampling window. Thus the expectation of the finite-dimensional real-square observable converges to that of the actual mollified observable for the original state. No Gaussian assumption is used, and no projected state is asserted to be Hadamard.
+
+For the finite-dimensional upper bound, the ordered kernel is defined using $W(h)$ before compression, with half of every equal-bin block assigned to each order. On the compressed space $D=W(h)$ is positive, bounded, and invertible. The exact identity \eqref{eq:traceid} is therefore legitimate. The covariance comparison uses the uncentered covariance of the actual compressed state. The moment bounds pass to the compression because $P_N$ commutes with $h$, $h\leq H_\eta$, and $\gamma_0\leq P_N\gamma P_N$. The weighted covariance tails vanish by the finite positive moments in \eqref{eq:moments}; the ordered vacuum-kernel tails vanish by the Hilbert--Schmidt estimate established in Section 4. Thus the finite-dimensional inequalities pass first through $N\to\infty$ on a fixed band and then through the spectral-band exhaustion. No finite-rank projection is claimed to commute with the continuous multiplication operator.
+
+Finally remove the spatial mollifier at fixed $\eta$. The original state is Hadamard, so its two-point-function difference from the Minkowski vacuum is smooth; the differentiated difference therefore converges on the compact sampled worldline segment under the spatial approximate identity. The full number-plus-pair expectation converges to the actual point-split observable. Only after this fixed-$\eta$ limit is taken do we send $\eta\to\infty$. The order of limits is: finite-rank compression, spectral-band exhaustion, removal of the spatial mollifier at fixed $\eta$, and finally the late-time limit.
+
+\section{Literature and scope}
+ A companion analysis of vanishing mass treats sharp coefficients through the second moment, including our massless first-moment endpoint. The result here includes the supercritical regime and a common order estimate across the transition.
+Williamson's finite-dimensional symplectic normal form is used only to obtain the elementary order relation $V_0\leq V$; no infinite-dimensional Williamson theorem is invoked. Nam--Napiórkowski--Solovej, arXiv:1508.07321, is relevant background on bosonic Bogoliubov diagonalization but does not establish the present covariance comparison or phase law. Ford, Helfer, and Roman, \emph{Spatially Averaged Quantum Inequalities Do Not Exist in Four-Dimensional Spacetime}, Phys. Rev. D 66, 124012 (2002), arXiv:gr-qc/0208045, provide a precedent for vacuum-plus-multimode-two-particle coherence producing negative local energy, but not for the present timelike accelerated sampling with a total-energy moment budget. Fewster and Thompson, \emph{Quantum Energy Inequalities along Stationary Worldlines}, Class. Quantum Grav. 40, 175008 (2023), arXiv:2301.01698, derive worldline QEIs including uniform linear acceleration, but do not solve this constrained optimization problem. Ford and Roman, \emph{Negative Energy Seen By Accelerated Observers}, Phys. Rev. D 87, 085001 (2013), arXiv:1302.2859, discuss accelerated-observer negative energy using a single-mode squeezed electromagnetic field on a sinusoidally moving trajectory; this is not the present scalar-field, uniformly linearly accelerated, fixed total-energy-budget problem. Fewster and Ford, \emph{Quantum Energy Inequalities with a twist: rotating frames along stationary worldlines}, arXiv:2610.14927 (2026), extend stationary-worldline QEI calculations to rotating tetrads for scalar and electromagnetic fields. These works provide nearby accelerated/stationary-worldline context, not a theorem for the present constrained optimization. The comparison is targeted and not an exhaustive priority search.
+
+The theorem is restricted to the stated free field, Minkowski background, uniformly linearly accelerated observer, fixed smooth compact sampling window, vacuum normal ordering, and global Fock-normal Hadamard state class. No general QEI conclusion, no extension to other trajectories or fields, no leading constant beyond the first moment, and no Gaussian minimizer is claimed.
+
+\section*{Normalization and scope note}
+The pair vector used in every lower bound and in the sharp first-moment coefficient is the actual Fock vector $A_g=P_2Q_g\Omega$. With the measure and CCR convention stated in Section~\ref{sec:lower}, its wavefunction carries the factor $1/\sqrt2$, while the pair-creation kernel in the quadratic-form convention is $B_g=\sqrt2 A_g$. The two Hermitian-conjugate vacuum--two-particle matrix elements therefore contribute the factor $2$ in \eqref{eq:p1sharp}. No one-mode squeezed-state coefficient is substituted for this Fock-space normalization.
+
+The $p=2$ result is only the fixed-$M$ order $\sqrt{1+\eta}e^{-\eta}$; no stronger massive or variable-mass statement is included. All moment budgets in this paper are fixed before the late-time limit. The pure covariance in the upper-bound argument is an algebraic finite-dimensional comparison and is not asserted to be an admissible minimizing state.
+
+\section*{Declarations}
+\noindent Funding. No external funding was received.\\
+Conflicts of interest. The author declares no conflicts of interest.\\
+Data availability. All arguments are analytical. No datasets were generated.\\
+AI assistance. The author directed the research through conversations with an AI assistant. The AI assistant carried out the research and drafted most of the manuscript under the author's direction. The author checked and understood some, but not all, parts of the work.
+\begin{thebibliography}{9}
+\bibitem{FHR2002}
+L. H. Ford, A. D. Helfer and T. A. Roman,
+``Spatially Averaged Quantum Inequalities Do Not Exist in Four-Dimensional Spacetime,''
+\emph{Phys. Rev. D} \textbf{66}, 124012 (2002), arXiv:gr-qc/0208045.
+\bibitem{FT2023}
+C. J. Fewster and J. Thompson,
+``Quantum Energy Inequalities along Stationary Worldlines,''
+\emph{Class. Quantum Grav.} \textbf{40}, 175008 (2023), arXiv:2301.01698.
+\bibitem{FR2013}
+L. H. Ford and T. A. Roman,
+``Negative Energy Seen By Accelerated Observers,''
+\emph{Phys. Rev. D} \textbf{87}, 085001 (2013), arXiv:1302.2859.
+\bibitem{FF2026}
+C. J. Fewster and D. Lomax Ford,
+``Quantum Energy Inequalities with a twist: rotating frames along stationary worldlines,''
+arXiv:2610.14927 (2026).
+\bibitem{NNS2016}
+Ph. Nam, M. Napiórkowski and J. P. Solovej,
+``Diagonalization of bosonic quadratic Hamiltonians by Bogoliubov transformations,''
+\emph{J. Funct. Anal.} \textbf{270} (2016), 4340--4368, arXiv:1508.07321.
+\end{thebibliography}
+
+\end{document}

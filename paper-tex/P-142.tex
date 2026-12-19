@@ -1,0 +1,863 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\D}{\mathbb D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\coeff}{\operatorname{coeff}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\DD}{\mathfrak D}
+\newcommand{\TV}{\operatorname{TV}}
+\title{The Intermediate Raw-Moment Spectral Law and Its Exact Endpoint Deficit}
+\author{Lin Tao\\Independent Researcher, Shanghai, China\\\texttt{teller.lin@outlook.com}\\ORCID: 0009-0004-1291-515X}
+\date{16 December 2026}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study deterministic discrimination from finitely many raw moments when each hypothesis contains an arbitrary positive background on a fixed interval and a probability profile transported to its endpoint at scale $b+u/L^2$. Every raw-moment coordinate, including degree zero, has an independent deterministic absolute error allowance. Write $L=\log(1/\delta)$ and $N=\lfloor\kappa L\rfloor$. For every fixed intermediate budget $\kappa\in(\kappa_d,K_b)$, we prove that the exact finite-dimensional profile separation functional converges, uniformly over all pairs of probability profiles on a common compact interval, to the Bernstein-dual functional with type parameter $d_\kappa$, where $d_\kappa$ is the square-root coefficient of the global subharmonic envelope. We then determine the exact sequential endpoint loss as $\kappa=\kappa_d+\varepsilon\downarrow\kappa_d$:
+\[
+\frac{2\kappa}{\sqrt b}-d_\kappa
+=\left(\frac{4G_b}{\sqrt{b(1+b)}}+o(1)\right)
+\frac{\varepsilon}{\log(1/\varepsilon)}.
+\]
+The rescaled circle charge has a semicircle limit with convergent support endpoints and a refined mass asymptotic. The first limit is taken with $\kappa$ fixed before the second limit is taken. No joint shrinking-$\kappa$ and finite-$L$ theorem is asserted. The polynomial lower bound uses inward displacement of the entire positive Riesz measure, conjugate-symmetric quantile nodes, a slit-periodic single-squared-sinc family, and Hermite interpolation on a fixed interior contour. In particular, the interpolation contour lies inside the unit circle, so the direct Cauchy term vanishes identically when the interpolating polynomial is evaluated on the original unit circle; the remaining estimate controls the actual raw coefficient $\ell^1$ penalty, including the zeroth coordinate.
+\end{abstract}
+\noindent\textbf{Keywords.} inverse problems, raw moments, spectral resolution, optimal recovery.
+
+\section{Model and main result}
+Fix $0<b<1$, $0<w<1$, and put $B=1-w$. Let $U<\infty$ be fixed, let $\delta=e^{-L}$, and set
+\[
+T_L(u)=b+\frac{u}{L^2},\qquad u\in[0,U],\qquad N=\lfloor\kappa L\rfloor.
+\]
+Under hypothesis $i\in\{0,1\}$, the unknown positive measure is
+\[
+\mu_{i,L}=\nu_{i,L}+w(T_L)_\#\pi_i,
+\qquad \supp\nu_{i,L}\subset[0,b],\qquad \nu_{i,L}([0,b])\le B,
+\]
+where $\pi_0,\pi_1$ are arbitrary probability measures on $[0,U]$. The two backgrounds are independent and otherwise unrestricted. The observations are the raw moments
+\[
+y_j=\int x^j\,d\mu_{i,L}(x)+e_j,
+\qquad |e_j|\le\delta,\qquad j=0,\ldots,N,
+\]
+with independent deterministic coordinatewise error allowances. In particular, the zeroth moment is included.
+
+For a real polynomial $p(x)=\sum_{j=0}^N a_jx^j$, define
+\[
+R_0(p)=\max\{0,\max_{[0,b]}p\}-\min\{0,\min_{[0,b]}p\},
+\qquad
+D_L(p)=BR_0(p)+2e^{-L}\sum_{j=0}^N|a_j|,
+\]
+and
+\[
+S_L(\pi_1,\pi_0)=
+\sup_{\substack{p\ne0\\\deg p\le N}}
+\frac{w\left|\int p(T_L(u))\,d(\pi_1-\pi_0)(u)\right|}{D_L(p)}.
+\tag{1.1}
+\]
+For a coefficient vector of $p$, the support function of the background moment set is $B\max\{0,\max_Ip\}$ and its infimum is $B\min\{0,\min_Ip\}$. The two independent background sets therefore contribute the width $BR_0(p)$. Each deterministic error cube contributes $\delta\|\coeff(p)\|_1$ to a support function; since the two hypotheses have independent error vectors, the total error width is $2\delta\|\coeff(p)\|_1$. Finite-dimensional strict separation of the two compact convex observation sets now gives the exact criterion that they are disjoint if and only if $S_L>1$. This is a deterministic observation-set statement, not a stochastic testing statement.
+
+Let $I=[0,b]$, $C=\{|z|=1\}$, and
+\[
+\Omega=\widehat{\C}\setminus I,
+\qquad
+ g(z)=g_\Omega(z,\infty)
+ =\log\left|\Phi\left(\frac{2z}{b}-1\right)\right|,
+\]
+where $\Phi(y)=y+\sqrt{y^2-1}$ is the exterior branch. Set
+\[
+G_b=g(-1)=\operatorname{arcosh}(1+2/b),
+\qquad \kappa_d=G_b^{-1}.
+\]
+Let $H$ be harmonic measure of the outer unit circle in $\D\setminus I$, with value zero on both slit banks and value one on $C$, and define
+\[
+K_b=\max_{|z|=1}\partial_rH(z).
+\]
+Put $c_b=\lim_{s\downarrow0}H(b+s)/\sqrt{s}$. The interval $(\kappa_d,K_b)$ is nonempty. For the left inequality, on $C$ we have $\kappa_d g\le1=H$, with equality only at $-1$, while both functions vanish on the slit. Thus $H-\kappa_d g$ is a positive harmonic function in $\D\setminus I$. Hopf's lemma in the right-tip square-root chart gives $c_b-2\kappa_d/\sqrt b>0$. For the right inequality, extend $H$ outside the disk by $\widetilde H(z)=1+K_b\log|z|$. The distributional circle contribution to $\Delta\widetilde H$ has density $K_b-\partial_rH\ge0$, so $\widetilde H$ is subharmonic across $C$. Since $g(z)=\log|z|-\log(b/4)+o(1)$ at infinity, $\widetilde H-K_bg$ is subharmonic off the slit and bounded at infinity; it vanishes on both slit banks. The maximum principle gives $\widetilde H-K_bg\le0$. The inequality is strict, since equality would force $\partial_rH\equiv K_b$ on $C$ and harmonic Cauchy uniqueness would contradict $H=0$ on the slit. Hopf's lemma at $b$ now gives $2K_b/\sqrt b-c_b>0$. Hence $\kappa_d<c_b\sqrt b/2<K_b$.
+
+For $a\ge0$, let
+\[
+\E_a=\{Q:\ Q\text{ entire},\ Q(-z)=Q(z),\ Q(\R)\subset\R,
+ |Q(x+iy)|\le e^{a|x|}\ \forall x,y\in\R\},
+\]
+and define
+\[
+\DD_a(\pi_1,\pi_0)=
+\sup_{Q\in\E_1}
+\left|\int_{[0,U]}Q(a\sqrt u)\,d(\pi_1-\pi_0)(u)\right|.
+\tag{1.2}
+\]
+Let $V_\kappa$ be the global upper-semicontinuous subharmonic envelope
+\[
+V_\kappa=\left(\sup\left\{v\in SH(\C):
+ v|_I\le0,\ v|_C\le1,
+ v(z)\le\kappa\log|z|+O_v(1)\ (z\to\infty)\right\}\right)^*,
+\tag{1.3}
+\]
+and put
+\[
+d_\kappa=\lim_{s\downarrow0}\frac{V_\kappa(b+s)}{\sqrt{s}}.
+\tag{1.4}
+\]
+
+\begin{theorem}[Fixed intermediate-budget spectral law]\label{thm:main}
+For every fixed $\kappa\in(\kappa_d,K_b)$,
+\[
+\boxed{\displaystyle
+S_L(\pi_1,\pi_0)\longrightarrow
+\frac{w}{2B}\DD_{d_\kappa}(\pi_1,\pi_0).}
+\tag{1.5}
+\]
+The convergence is uniform over all pairs of probability measures $\pi_0,\pi_1$ on the common fixed interval $[0,U]$.
+\end{theorem}
+
+\begin{theorem}[Exact sequential endpoint deficit]\label{thm:endpoint}
+As $\varepsilon\downarrow0$ and $\kappa=\kappa_d+\varepsilon$,
+\[
+\boxed{\displaystyle
+\lim_{\varepsilon\downarrow0}
+\frac{\log(1/\varepsilon)}{\varepsilon}
+\left(\frac{2\kappa}{\sqrt b}-d_\kappa\right)
+=\frac{4G_b}{\sqrt{b(1+b)}}.}
+\tag{1.6}
+\]
+The limit in \cref{thm:main} is taken first for each fixed $\kappa$; \cref{thm:endpoint} is a subsequent limit of the envelope parameter. No joint limit with $\varepsilon=\varepsilon(L)$ is asserted.
+\end{theorem}
+
+\section{The global envelope and its endpoint coefficient}
+We record the potential-theoretic facts needed in both directions. The compact set $K=I\cup C$ is regular, and the obstacle $q=0$ on $I$, $q=1/\kappa$ on $C$ is continuous on $K$ because the components are disjoint. After division by $\kappa$, (1.3) is the weighted extremal function for $(K,q)$. The weighted-extremal regularity theorem therefore gives continuity of $V_\kappa$ on $\C$; see \cite{ST}. One can also see this directly. Every competitor is bounded above by $\kappa g$ and by $1+\kappa\log^+|z|$, by the maximum principle with the singularity at infinity removed after subtraction. For translation by $h$, subtract the larger of $\sup_{x\in I}\kappa g(x+h)$ and $\kappa\log(1+|h|)$ to restore both constraints. This cost tends to zero, proving uniform continuity of the supremum by translating in both directions. Harmonic replacement off $K$ gives harmonicity there. Since $V_\kappa=0$ on $I$, its Riesz measure
+\[
+\mu_\kappa=\frac1{2\pi}\Delta V_\kappa
+\]
+is positive, supported on $I\cup C$, has total mass $\kappa$, and has no atoms. Consequently
+\[
+V_\kappa(z)=c_\kappa+\int_{I\cup C}\log|z-t|\,d\mu_\kappa(t),
+\tag{2.1}
+\]
+with the additive constant fixed by the growth at infinity. The total mass is exactly $\kappa$, not merely at most $\kappa$: the admissible function $\kappa\log|z|-A$ supplies the matching lower logarithmic growth.
+
+On $\Omega$, $V_\kappa$ is harmonic away from the outer circle. Set
+\[
+F_\kappa=\kappa g-V_\kappa.
+\]
+Then $F_\kappa$ is nonnegative and superharmonic on $\Omega$, vanishes on the slit boundary, is bounded at infinity, and is harmonic off $C$. Its Riesz measure in $\Omega$ is a positive measure $\nu_\kappa$ supported on $C$, and the Green representation is
+\[
+F_\kappa(z)=\int_CG_\Omega(z,\zeta)\,d\nu_\kappa(\zeta),
+\qquad z\in\Omega,
+\tag{2.2}
+\]
+where the normalization is $-\Delta_zG_\Omega(z,\zeta)=2\pi\delta_\zeta$.
+
+The disk map
+\[
+X(z)=\frac1{\Phi(2z/b-1)}
+\]
+maps $\Omega$ conformally to the unit disk. Since
+\[
+X(b+s)=1-2\sqrt{s/b}+O_b(s),
+\]
+the endpoint coefficient of the Green function with pole $\zeta\in C$ is
+\[
+k_b(\zeta)=\lim_{s\downarrow0}\frac{G_\Omega(b+s,\zeta)}{\sqrt{s}}
+=\frac2{\sqrt b}\frac{1-|X(\zeta)|^2}{|1-X(\zeta)|^2}.
+\tag{2.3}
+\]
+This is continuous and strictly positive on $C$. At $\zeta=-1$, $X(-1)=-e^{-G_b}$, so
+\[
+k_b(-1)=\frac2{\sqrt b}\tanh(G_b/2)
+=\frac2{\sqrt{b(1+b)}}.
+\tag{2.4}
+\]
+Taking the endpoint limit in (2.2), uniformly for poles on the compact curve $C$, yields the exact identity
+\[
+\boxed{\displaystyle
+\frac{2\kappa}{\sqrt b}-d_\kappa
+=\int_Ck_b(\zeta)\,d\nu_\kappa(\zeta).}
+\tag{2.5}
+\]
+
+\section{Sharp charge at first circle contact}
+Write $\kappa=\kappa_d+\varepsilon$ and $L_\varepsilon=\log(1/\varepsilon)$. On the unit circle, with $z=e^{i(\pi+t)}$, the slit Green function has expansion
+\[
+g(e^{i(\pi+t)})=G_b-q_bt^2+O_b(t^4),
+\qquad q_b=\frac1{2(1+b)\sinh G_b}>0.
+\tag{3.1}
+\]
+For $f_\varepsilon=(\kappa g-1)_+$, this gives
+\[
+f_\varepsilon(-1)=G_b\varepsilon,
+\qquad
+f_\varepsilon(e^{i(\pi+t)})
+=(G_b\varepsilon-\kappa q_bt^2+O_b(t^4))_+,
+\tag{3.2}
+\]
+and $\supp f_\varepsilon$ lies in an arc of length $O_b(\sqrt\varepsilon)$ centered at $-1$.
+
+The actual circle Riesz measure is supported on this active arc:
+\[
+\supp\nu_\kappa\subset\{z\in C:\kappa g(z)\ge1\}.
+\tag{3.3}
+\]
+Indeed, if $\kappa g(z_0)<1$, then $V_\kappa(z_0)\le\kappa g(z_0)<1$. Upper semicontinuity gives strict slack in the upper obstacle on a neighborhood of $z_0$. Harmonic replacement in a disk disjoint from the slit then makes the envelope harmonic there, so its Riesz measure has no support in that neighborhood. Thus (3.3) follows. In particular, the support shrinks to $-1$, and (2.5) gives
+\[
+\frac{2\kappa}{\sqrt b}-d_\kappa
+=(k_b(-1)+o(1))\nu_\kappa(C).
+\tag{3.4}
+\]
+
+We need a uniform logarithmic estimate for the Green kernel. The image $X(C)$ is a real-analytic Jordan curve compactly contained in the disk, and its parametrization has derivative bounded above and away from zero. The disk Green formula therefore gives, near the diagonal,
+\[
+G_\Omega(e^{i\theta},e^{i\varphi})
+=\log\frac1{|\theta-\varphi|_{\mathbb T}}+O_b(1),
+\]
+with bounded remainder away from the diagonal. Hence, for every short arc $J\subset C$ of length $\ell$,
+\[
+\sup_{\zeta\in C}\frac1{|J|}\int_JG_\Omega(z,\zeta)\,|dz|
+\le\log(1/\ell)+C_b,
+\tag{3.5}
+\]
+while if $z,\zeta$ lie in a common arc of length $a\sqrt\varepsilon$, then
+\[
+G_\Omega(z,\zeta)\ge\frac12L_\varepsilon-C_{b,a}.
+\tag{3.6}
+\]
+
+For the necessary charge, take the centered plateau
+\[
+J_\varepsilon=\{|t|\le\sqrt\varepsilon/L_\varepsilon\}.
+\]
+Equation (3.2) gives $f_\varepsilon=G_b\varepsilon(1-o(1))$ uniformly on this plateau, and
+\[
+\log(1/|J_\varepsilon|)=\tfrac12L_\varepsilon+\log L_\varepsilon+O_b(1).
+\]
+Since $F_\kappa=\kappa g-V_\kappa\ge f_\varepsilon$ on $C$, averaging (2.2) over $J_\varepsilon$, applying Tonelli and (3.5), gives
+\[
+G_b\varepsilon(1-o(1))
+\le\left(\tfrac12L_\varepsilon+\log L_\varepsilon+O_b(1)\right)\nu_\kappa(C).
+\]
+Therefore
+\[
+\nu_\kappa(C)\ge(2G_b-o(1))\frac{\varepsilon}{L_\varepsilon}.
+\tag{3.7}
+\]
+
+For the matching sufficient charge, choose a fixed $a$ large enough that the full support of $f_\varepsilon$ lies in $A_\varepsilon=\{|t|\le a\sqrt\varepsilon\}$. Let $\sigma_\varepsilon$ be normalized arclength on this arc and set
+\[
+M_\varepsilon=\frac{G_b\varepsilon}{\tfrac12L_\varepsilon-C_{b,a}},
+\qquad \nu_\varepsilon=M_\varepsilon\sigma_\varepsilon,
+\qquad F_\varepsilon(z)=\int_CG_\Omega(z,\zeta)\,d\nu_\varepsilon(\zeta).
+\tag{3.8}
+\]
+By (3.6), $F_\varepsilon\ge f_\varepsilon$ on $C$ and
+\[
+M_\varepsilon=(2G_b+o(1))\frac{\varepsilon}{L_\varepsilon}.
+\tag{3.9}
+\]
+Define $u_\varepsilon=\kappa g-F_\varepsilon$ on $\Omega$ and extend it by zero on $I$. The boundary inequalities give $u_\varepsilon\le1$ on $C$ and zero trace on the slit. To verify subharmonicity of the zero extension, use the disk map $X$. For $v=X(\zeta)$, the ratio of the inward normal derivative of the disk Green function to that of $-\log|x|$ at $|x|=1$ is the disk Poisson kernel
+\[
+P_v(e^{it})=\frac{1-|v|^2}{|e^{it}-v|^2}.
+\]
+All source points $v\in X(C)$ lie in a fixed compact subdisk, so this kernel is uniformly bounded on both slit banks and over the source. Thus, with the inward normal convention,
+\[
+\partial_nF_\varepsilon\le C_bM_\varepsilon\partial_ng,
+\qquad
+\partial_nu_\varepsilon\ge(\kappa-C_bM_\varepsilon)\partial_ng>0
+\]
+on both banks for small $\varepsilon$. Near either tip, the disk boundary coordinate is proportional to $\sqrt{|z-z_*|}$, so the gradients are $O_b(|z-z_*|^{-1/2})$ and the flux through a radius-$r$ circle is $O_b(\sqrt r)\to0$. There is no negative tip term or endpoint atom. The positive inward normal derivative on both slit banks gives a nonnegative Riesz contribution on $I$ for the zero extension; on $C$ the Riesz contribution is the positive measure $\nu_\varepsilon$. Off $I\cup C$ the function is harmonic. Hence the zero extension is globally subharmonic and admissible for the envelope. It follows that $V_\kappa\ge u_\varepsilon$, or $F_\kappa\le F_\varepsilon$. Taking the right-tip coefficient in this pointwise potential comparison gives
+\[
+\int_Ck_b\,d\nu_\kappa
+\le\int_Ck_b\,d\nu_\varepsilon
+=(k_b(-1)+o(1))M_\varepsilon.
+\tag{3.10}
+\]
+This compares the potentials at the slit tip; it does not assert an ordering of the two measures. Combining (3.4), (3.7), (3.9), and (3.10) yields
+\[
+\nu_\kappa(C)=(2G_b+o(1))\frac{\varepsilon}{L_\varepsilon},
+\]
+and therefore
+\[
+\frac{2\kappa}{\sqrt b}-d_\kappa
+=(2G_bk_b(-1)+o(1))\frac{\varepsilon}{L_\varepsilon}
+=\left(\frac{4G_b}{\sqrt{b(1+b)}}+o(1)\right)
+\frac{\varepsilon}{L_\varepsilon}.
+\]
+This proves \cref{thm:endpoint}.
+
+\section{Polynomial lower bound at fixed intermediate budget}
+Fix $\kappa\in(\kappa_d,K_b)$ throughout this section. Write $V=V_\kappa$, $d=d_\kappa$, and let $\mu=(2\pi)^{-1}\Delta V$ be the global Riesz measure from the preceding construction of the weighted envelope. Its support is contained in $I\cup C$, its total mass is $\kappa$, it is positive, and it is invariant under conjugation. The continuity of $V$ implies that $\mu$ has no atoms.
+
+\subsection{Whole-measure radial displacement}
+For $\rho<1$ close to one define
+\[
+U_\rho(z)=V(z/\rho)+\kappa\log\rho.
+\tag{4.1}
+\]
+If $\mu_\rho$ is the pushforward of $\mu$ by $t\mapsto\rho t$, then the logarithmic representation gives
+\[
+U_\rho(z)=c_\kappa+\int\log|z-t|\,d\mu_\rho(t),
+\qquad \mu_\rho(\C)=\kappa,
+\qquad \supp\mu_\rho\subset\rho I\cup\rho C.
+\tag{4.2}
+\]
+The additive term $\kappa\log\rho$ is essential for this exact identity. Since $V$ is continuous, $U_\rho\to V$ uniformly on compact sets as $\rho\uparrow1$.
+
+The comparison $V\ge a g$ for any fixed $0<a\le\min(\kappa,\kappa_d)$ shows that $V>0$ on $\D\setminus I$: indeed, $ag$ is admissible because $a\le\kappa$ and $aG_b\le1$. Fix $\beta\in(0,1)$. Take $r=1-\tau$ and $\rho=1-2\tau$ with $\tau>0$ sufficiently small (the minimum of $V$ on a fixed closed collar of the circle is positive) so that
+\[
+\eta:=\min_{|z|=r}\{U_\rho(z)-\beta V(z)\}>0,
+\qquad
+\|U_\rho-V\|_{\overline\D\cup K_*}<\eta/8,
+\tag{4.3}
+\]
+where $K_*$ is a fixed compact neighborhood of $I$ and of the profile points $b+u/L^2$ for all sufficiently large $L$. Since $V=0$ on $I$ and $V(b+u/L^2)=O(L^{-1})$ uniformly in $u\in[0,U]$, after increasing the lower threshold on $L$ we have
+\[
+U_\rho(z)\le\eta/4,
+\qquad z\in I\cup\{b+u/L^2:0\le u\le U\}.
+\tag{4.4}
+\]
+The order of choices is fixed: first choose $\beta$, then fixed $r$, then fixed $\rho<r$, and only then let $L\to\infty$.
+
+\subsection{Conjugate-symmetric quantile nodes}
+Discretize $L\mu_\rho$ separately on the two components $\rho I$ and $\rho C$. Choose real nodes on $\rho I$ and conjugate-paired nodes on $\rho C$, with at most a bounded number of symmetry-restoring endpoint nodes. The component counts can be rounded so that the total number is exactly $N=\lfloor\kappa L\rfloor$; since the total mass is $\kappa$, the discrepancy in total count is $O(1)$. On the circle, quantile the upper semicircle and reflect the nodes into the lower semicircle, adding or deleting at most one fixed-point node at $\pm\rho$ to meet the parity requirement. The resulting nodes $\xi_{j,L}$ satisfy conjugation symmetry and lie in $|z|\le\rho$. Put
+\[
+P_L(z)=\prod_{j=1}^{N}(z-\xi_{j,L}).
+\tag{4.5}
+\]
+Then $P_L$ is a real polynomial. Componentwise quantile placement has cumulative counting discrepancy $O(1)$, following the elementary equal-mass discretization principle of \cite{LT}; the weighted-curve discrepancy framework of \cite{GS} is related but not used as a black box. Thus, for any bounded-variation function $f$ on either component,
+\[
+\sum_j f(\xi_{j,L})-L\int f\,d\mu_\rho
+=O(\|f\|_\infty+\operatorname{Var}f).
+\tag{4.6}
+\]
+On $|z|\le1$, truncate $\log|z-t|$ below at $-2\log L$. Its variation along either component is $O(\log L)$ uniformly in $z$. The truncated potentials decrease to the continuous logarithmic potential; Dini's theorem makes this convergence uniform on compact sets. Hence
+\[
+\log|P_L(z)|\le L(U_\rho(z)-c_\kappa)+o(L),
+\qquad |z|\le1,
+\tag{4.7}
+\]
+uniformly, with $\log0=-\infty$. On each fixed circle $|z|=r'>\rho$, and also on $|z|=1$, the logarithmic kernel has uniformly bounded variation and stays away from its singularity. The same discrepancy estimate gives the two-sided bound
+\[
+\log|P_L(z)|=L(U_\rho(z)-c_\kappa)+O(\log L),
+\qquad |z|=r'\text{ or }|z|=1.
+\tag{4.8}
+\]
+Only the one-sided estimate is used on the disk; the two-sided estimate is used on contours separated from every node.
+
+\subsection{The slit-periodic analytic family}
+On the doubly connected domain $\D\setminus I$, choose the harmonic conjugate of $V$ on the universal cover and write
+\[
+t(z)=V(z)+iV^*(z),\qquad t(b)=0.
+\]
+The complex coordinate has an additive imaginary period $iP$, with $P>0$. To fix its normalization and the left-tip value, orient a circuit around the slit and compute the period as the flux of $V$ across the two banks. Hopf's lemma gives a strictly positive inward normal derivative on each open bank. The square-root charts at the two endpoints show that this derivative is $O(|z-z_*|^{-1/2})$, hence integrable, with no missing endpoint flux. Conjugation symmetry makes the two bank fluxes equal. If their common value is $A>0$, the full period is $P=2A$. Starting with $t(b)=0$, the upper bank therefore reaches $+iA=+iP/2$ at the left tip and the lower bank reaches $-iA=-iP/2$. Thus the two values at the left tip are opposite modulo the period $iP$; this conclusion is a flux calculation, not an assumption that the harmonic coordinate is globally one-to-one.
+
+On either bank $\Re t=0$, so the bank values are purely imaginary. Real symmetry gives $t(\bar z)=\overline{t(z)}$ after choosing conjugate sheets, and hence the two bank values are opposite modulo $iP$. At the right tip, use $s_+=\sqrt{z-b}$ with $\Re s_+>0$ and put $h_+(s_+)=t(z)-0$. Reflection across the imaginary boundary gives $h_+(-\overline{s_+})=-\overline{h_+(s_+)}$, while physical conjugation gives $h_+(\overline{s_+})=\overline{h_+(s_+)}$. Combining the two identities yields $h_+(-s_+)=-h_+(s_+)$. Thus $t=a_+s_++O(s_+^3)$ with $a_+\ne0$. At the left tip, use $s_-=\sqrt z$ with $0<\arg s_-<\pi$ and on the upper sheet put $h_-(s_-)=t(z)-iP/2$. The boundary values of $h_-$ on the real axis are purely imaginary, so Schwarz reflection gives $h_-(\overline{s_-})=-\overline{h_-(s_-)}$. Physical conjugation sends $s_-(\bar z)$ to $-\overline{s_-(z)}$; matching the conjugate lower sheet by one period gives $h_-(-\overline{s_-})=\overline{h_-(s_-)}$. Combining these identities yields $h_-(-s_-)=-h_-(s_-)$. Hence $t-iP/2=a_-s_-+O(s_-^3)$ on the upper sheet, with $a_-\ne0$. The nonzero linear coefficients follow from Hopf's lemma in the straightened half-disks. These are two-bank, two-tip reflection statements; no global univalence or single-leaf property of $t$ is used.
+
+For $Q\in\E_1$ and fixed $\beta<1$, choose $\beta_L=\beta$ for all sufficiently large $L$, and put $T_L^{\rm per}=LP$. Define the single-squared-sinc periodization
+\[
+f_{L,Q}(z)=Q(i\beta z)
+\left(\frac{\sin(\pi z/(LP))}{\pi z/(LP)}\right)^2,
+\qquad
+G_{L,Q}(z)=\sum_{k\in\mathbb Z}f_{L,Q}(z+kLP).
+\tag{4.9}
+\]
+There is exactly one squared-sinc factor. The series converges normally on compact sets. It is even, real on the real axis, and has real period $LP$. For real $x$, $|Q(i\beta(x+kLP))|\le1$, and the cardinal identity for squared sinc gives
+\[
+|G_{L,Q}(x)|\le
+\sum_{k\in\mathbb Z}
+\left(\frac{\sin\pi(x/(LP)+k)}{\pi(x/(LP)+k)}\right)^2=1.
+\tag{4.10}
+\]
+Its exponential type is at most $\beta+2\pi/(LP)<1$ for large $L$. Hence it is a trigonometric polynomial on its period interval with $O(L)$ Fourier modes. Since its real-axis supremum is at most one, each Fourier coefficient has modulus at most one, and the coefficient $\ell^1$ sum is $O(L)$.
+
+Pull back to the slit disk by
+\[
+F_{L,Q}(z)=G_{L,Q}(-iLt(z)).
+\tag{4.11}
+\]
+The period $t\mapsto t+iP$ becomes the real period $LP$ of $G_{L,Q}$, so the pullback is single-valued. The two slit-bank values glue by evenness and periodicity. At the right tip, the $G$-variable is centered at $0$, so evenness gives local evenness in the square-root coordinate. At the left tip, $t_*=iP/2$ on one bank, and therefore the $G$-variable is centered at the real point
+\[
+-iLt_*=LP/2.
+\]
+The correct reflection identity is
+\[
+\boxed{
+G_{L,Q}(LP/2+s)
+=G_{L,Q}(-LP/2-s)
+=G_{L,Q}(LP/2-s),
+}
+\tag{4.12}
+\]
+where the first equality is evenness and the second is the real period $LP$. Thus the pullback is even in the left-tip square-root coordinate as well. Morera's theorem across the open slit and removability at both tips show that $F_{L,Q}$ is holomorphic on the whole unit disk.
+
+On the slit, $t$ is purely imaginary, so $-iLt$ is real and (4.10) gives
+\[
+|F_{L,Q}(z)|\le1,\qquad z\in I.
+\tag{4.13}
+\]
+The finite Fourier representation and its $O(L)$ coefficient sum give, on every fixed compact subset of the slit disk,
+\[
+|F_{L,Q}(z)|\le CL\exp\{\beta' L V(z)\},
+\tag{4.14}
+\]
+where $\beta'>\beta$ can be chosen arbitrarily close to $\beta$ for all large $L$. At the profile points the right-tip chart gives
+\[
+Lt(b+u/L^2)=d\sqrt u+O(L^{-1})
+\]
+uniformly on $[0,U]$. The central periodization term therefore gives
+\[
+F_{L,Q}(b+u/L^2)=Q(\beta d\sqrt u)+o(1),
+\tag{4.15}
+\]
+uniformly in $u$ and $Q\in\E_1$. The noncentral images are $O(L^{-2})$ on this fixed profile window, and the squared-sinc factor in the central image is $1+O(L^{-2})$. Uniformity in $Q$ follows from the Bernstein-class Cauchy derivative bound on compact real intervals.
+
+\subsection{Hermite interpolation and the original coefficient penalty}
+Fix the radii in (4.3), so $\rho<r<1$. Let $H_{L,Q}$ be the Hermite interpolation polynomial of $F_{L,Q}$ at the $N$ nodes $\xi_{j,L}$. Its degree is at most $N-1$. The contour remainder formula is
+\[
+F_{L,Q}(z)-H_{L,Q}(z)
+=\frac{P_L(z)}{2\pi i}
+\int_{|\zeta|=r}
+\frac{F_{L,Q}(\zeta)}{P_L(\zeta)(\zeta-z)}\,d\zeta,
+\qquad |z|<r.
+\tag{4.16}
+\]
+On the contour, (4.3), (4.8), and (4.14) give a fixed positive exponential gap between the denominator potential and the analytic growth exponent. Choose $\beta'>\beta$ close enough that $U_\rho-\beta' V\ge\eta/2$ on $|\zeta|=r$. On the slit and profile set, (4.4) and (4.7) put the numerator potential below the contour potential by at least $\eta/4+o(1)$. The points in this set stay a fixed distance inside the contour for all large $L$. Thus for some $c>0$,
+\[
+\sup_{z\in I\cup\{b+u/L^2:0\le u\le U\}}
+|F_{L,Q}(z)-H_{L,Q}(z)|\le e^{-cL},
+\tag{4.17}
+\]
+uniformly over $Q\in\E_1$.
+
+For $|z|=1$, the evaluation point lies outside the interpolation contour. The direct Cauchy term
+\[
+\frac1{2\pi i}\int_{|\zeta|=r}
+\frac{F_{L,Q}(\zeta)}{\zeta-z}\,d\zeta
+\]
+vanishes identically, since $F_{L,Q}$ is analytic inside $|\zeta|=r$ and $z$ is outside. Therefore
+\[
+H_{L,Q}(z)=-\frac{P_L(z)}{2\pi i}
+\int_{|\zeta|=r}
+\frac{F_{L,Q}(\zeta)}{P_L(\zeta)(\zeta-z)}\,d\zeta,
+\qquad |z|=1.
+\tag{4.18}
+\]
+On $|z|=1$, (4.3) gives $U_\rho(z)\le V(z)+\eta/8\le1+\eta/8$, whereas the contour denominator has exponent at least $\eta/2$ above the analytic growth exponent. Using the two-sided estimate (4.8) on $|z|=1$ therefore gives a constant $c_1>0$ such that
+\[
+\sup_{|z|=1}|H_{L,Q}(z)|\le e^{(1-c_1)L},
+\tag{4.19}
+\]
+uniformly in $Q$.
+
+The node set and analytic family are conjugation-symmetric, so $H_{L,Q}$ is a real polynomial. Equations (4.13) and (4.17) imply
+\[
+\sup_I|H_{L,Q}| \le1+e^{-cL},
+\qquad R_0(H_{L,Q})\le2+2e^{-cL}.
+\]
+Writing $H_{L,Q}(z)=\sum_{j=0}^{N-1}h_jz^j$, Parseval and Cauchy--Schwarz give
+\[
+\sum_{j=0}^{N-1}|h_j|
+\le\sqrt N\left(\sum_j|h_j|^2\right)^{1/2}
+\le\sqrt N\sup_{|z|=1}|H_{L,Q}(z)|
+\le\sqrt N e^{(1-c_1)L}.
+\]
+Consequently the actual raw-coordinate noise charge, including degree zero, satisfies
+\[
+2e^{-L}\sum_{j=0}^{N-1}|h_j|=o(1),
+\qquad D_L(H_{L,Q})\le2B+o(1).
+\tag{4.20}
+\]
+Combining (4.15), (4.17), and (4.20), and then taking the supremum over $Q\in\E_1$, gives
+\[
+\liminf_{L\to\infty}S_L(\pi_1,\pi_0)
+\ge\frac{w}{2B}\DD_{\beta d}(\pi_1,\pi_0).
+\]
+The estimate is uniform over profiles. Letting $\beta\uparrow1$ and using the uniform Bernstein derivative bound on the compact interval $[0,d\sqrt U]$ gives
+\[
+\liminf_{L\to\infty}S_L(\pi_1,\pi_0)
+\ge\frac{w}{2B}\DD_d(\pi_1,\pi_0).
+\tag{4.21}
+\]
+
+\section{Matching upper bound for all profiles}
+We prove the upper bound directly from the original normalized raw-moment model. This is important: the two-point obstruction alone does not imply an upper bound for arbitrary profile pairs.
+
+By homogeneity, take $D_L(p)=1$ and let
+\[
+c_p=\frac12\left(\max_Ip+\min_Ip\right),
+\qquad q(z)=2B(p(z)-c_p).
+\]
+Then $\sup_I|q|\le1$. Since $2e^{-L}\|\coeff(p)\|_1\le1$ and $BR_0(p)\le1$, we have
+\[
+\|\coeff(q)\|_1
+\le2B(\|\coeff(p)\|_1+|c_p|)
+\le Be^L+2,
+\tag{5.1}
+\]
+where the correct centering estimate is $|c_p|\le R_0(p)\le1/B$. In particular, the zero-order coefficient is retained. Thus $\sup_C|q|\le(B+2)e^L$ for $L\ge0$. Put $C_0=\log(B+2)$ and $\lambda_L=N/(L+C_0)$. If $q\equiv0$, the centered profile numerator is zero and the desired upper bound is immediate. Otherwise the function
+\[
+u_L(z)=\frac1{L+C_0}\log|q(z)|
+\]
+is subharmonic, satisfies $u_L\le0$ on $I$, $u_L\le1$ on $C$, and has logarithmic growth coefficient at most $\lambda_L$. By the definition of the global envelope, $u_L\le V_{\lambda_L}$ on $\C$. Hence
+\[
+\log|q(z)|\le(L+C_0)V_{\lambda_L}(z).
+\tag{5.2}
+\]
+Since $\lambda_L=N/(L+C_0)<\kappa$, monotonicity of the admissible classes gives $V_{\lambda_L}\le V_\kappa$. Thus the fixed global envelope itself supplies the required upper bound; no identification of its outer-circle trace with the pointwise minimum of two unrelated boundary bounds is needed.
+
+Define the rescaled entire functions
+\[
+F_L(\zeta)=q\!\left(\frac b2\left[1+\cosh(\zeta/L)\right]\right).
+\tag{5.4}
+\]
+They are even and real on the real axis. On the imaginary axis, for every fixed compact set of imaginary arguments and all large $L$, the image lies in $I$, so $|F_L(iy)|\le1$. Near the right tip, the analytic square-root coordinate and (5.2) give locally uniformly on compact subsets of the $\zeta$-plane
+\[
+|F_L(x+iy)|\le
+\exp\left\{\frac{\sqrt b}{2}d_\kappa|x|+o(1)\right\}.
+\tag{5.5}
+\]
+The same estimate holds for the full sequence because $V_{\lambda_L}\le V_\kappa$ and the fixed-$\kappa$ tip expansion controls the local growth. Montel's theorem therefore gives, from any sequence, a subsequence converging locally uniformly to an even entire function $F$ with $|F(x+iy)|\le e^{(\sqrt b/2)d_\kappa|x|}$ and $|F(iy)|\le1$. Set $Q(z)=F(2z/\sqrt b)$. Then $Q\in\E_{d_\kappa}$. By the rescaling bijection between $\E_{d_\kappa}$ and $\E_1$, the supremum of $|\int R(\sqrt u)\,d(\pi_1-\pi_0)|$ over $R\in\E_{d_\kappa}$ is exactly $\DD_{d_\kappa}(\pi_1,\pi_0)$.
+
+For $u\in[0,U]$, let
+\[
+\zeta_L(u)=L\operatorname{arcosh}\left(\frac{2T_L(u)}b-1\right).
+\]
+Uniformly on $[0,U]$, $\zeta_L(u)=2\sqrt{u/b}+O(L^{-2})$. Hence along the convergent subsequence,
+\[
+q(T_L(u))=F_L(\zeta_L(u))
+\longrightarrow Q(\sqrt u)
+\]
+uniformly in $u$. The centering constant cancels in the signed profile integral, and $\TV(\pi_1-\pi_0)\le2$. To obtain uniformity over all profile pairs, argue by contradiction: choose a violating sequence of profile pairs and normalized polynomials; compactness of probability measures on $[0,U]$ and Montel compactness of $F_L$ give a subsequence for which the preceding uniform convergence passes to the weak limits. The restrictions of $\E_{d_\kappa}$ to $[0,U]$ form a compact family in $C([0,U])$ by the same normal-family bound, so $\DD_{d_\kappa}$ is continuous under this weak convergence. The limiting inequality then contradicts the assumed uniform violation. Therefore
+\[
+\limsup_{L\to\infty}S_L(\pi_1,\pi_0)
+\le\frac{w}{2B}\DD_{d_\kappa}(\pi_1,\pi_0)
+\]
+uniformly over all profile pairs. Together with (4.21) and $\beta\uparrow1$, this proves \cref{thm:main}.
+
+\section{The semicircle limit for the circle charge}
+Fix $0<b<1$, put $I=[0,b]$, $C=\{|z|=1\}$, and
+\[
+ \Omega=\widehat{\mathbb C}\setminus I,\qquad
+ g(z)=g_\Omega(z,\infty),\qquad
+ G_b=g(-1)=\operatorname{arcosh}(1+2/b).
+\]
+Let $\kappa=G_b^{-1}+\eps$ and let $V_\kappa$ be the upper-semicontinuous subharmonic envelope subject to
+\[
+ u\leq0\text{ on }I,\qquad u\leq1\text{ on }C,\qquad
+ u(z)\leq\kappa\log|z|+O_u(1)\quad(z\to\infty).
+\]
+The preceding envelope representation is
+\[
+ F_\kappa=\kappa g-V_\kappa
+ =\int_C G_\Omega(z,\zeta)\,d\nu_\eps(\zeta),
+ \qquad -\Delta_zG_\Omega(z,\zeta)=2\pi\delta_\zeta,
+ \tag{6.1}
+\]
+where $\nu_\eps$ is the positive finite-energy circle Riesz measure. Write
+\[
+ q_\eps=\nu_\eps(C),\qquad
+ a_b=\frac{1}{2(1+b)G_b\sinh G_b},\qquad
+ \ell_\eps=\sqrt{q_\eps/a_b}.
+ \tag{6.2}
+\]
+Use the exact angular coordinate $z(t)=-e^{it}$, and let $p_\eps$ be the push-forward of $q_\eps^{-1}\nu_\eps$ under $x=t/\ell_\eps$.
+
+Write $L=\log(1/\eps)$ in the following analysis of the charge. The results used below are: positivity and finite Green energy of $\nu_\eps$; localization of its support in the positive-excess arc; the variational characterization and complementarity $G_\Omega\nu_\eps=h_\eps$ $\nu_\eps$-almost everywhere, where $h_\eps(t)=\kappa g(z(t))-1$; and the sharp mass law
+\[
+ q_\eps=(2G_b+o(1))\frac{\eps}{\log(1/\eps)}.
+ \tag{6.3}
+\]
+The mass estimate follows from Section 3 above. To justify the remaining variational assertions, harmonic replacement in a small disk where the continuous envelope is strictly below one and away from the slit shows that the circle charge is supported on $V_\kappa=1$. Its potential is continuous on $C$ by (2.2) of the main text, so the energy is finite. The potential majorizes $h_\eps$ on $C$ and equals it on the support. Expanding the functional below about this measure leaves a nonnegative linear term and half the Green energy of the signed difference, nonnegative by the Dirichlet integral identity (or smooth approximation in Green energy). This proves minimality, including against competitors of different masses.
+
+\begin{theorem}[Semicircle limit and support]
+For every fixed $0<b<1$,
+\[
+ p_\eps\rightharpoonup p_*(x)\,dx,
+ \qquad p_*(x)=\frac{2}{\pi}\sqrt{(1-x^2)_+}.
+ \tag{6.4}
+\]
+There is $M_b<\infty$ such that, for all sufficiently small $\eps$,
+\[
+ \supp p_\eps\subset[-M_b,M_b].
+ \tag{6.5}
+\]
+Moreover, the extreme points of the actual closed support satisfy
+\[
+ \max\supp p_\eps\longrightarrow1,
+ \qquad \min\supp p_\eps\longrightarrow-1.
+ \tag{6.6}
+\]
+No assertion is made that $\supp p_\eps$ is a single interval or that the densities converge pointwise.
+\end{theorem}
+
+\begin{corollary}[Full-energy constant and refined mass law]
+Let $H_\eps=G_b\eps$ and let $R_b(0,0)$ be the smooth diagonal remainder in the local Green-kernel expansion
+\[
+ G_\Omega(z(t),z(s))=-\log|t-s|+R_b(t,s).
+\]
+Then
+\[
+ \frac{H_\eps}{q_\eps}-\frac12\log\frac{a_b}{q_\eps}-R_b(0,0)
+ \longrightarrow \log2+\frac12,
+ \tag{6.7}
+\]
+and
+\[
+ q_\eps=\frac{2G_b\eps}{\log(1/\eps)+\log\log(1/\eps)
+ +\log\frac{a_b}{2G_b}+2R_b(0,0)+2\log2+1+o(1)}.
+ \tag{6.8}
+\]
+For the conformal disk coordinate associated with $I=[0,b]$,
+\[
+ R_b(0,0)=\log\bigl(b\sinh^2G_b\bigr).
+ \tag{6.9}
+\]
+\end{corollary}
+
+\section{The shrinking cap and the expanding mass-scale domain}
+The exact boundary Green function has the expansion
+\[
+ g(z(t))=G_b-q_bt^2+O_b(t^4),\qquad
+ q_b=\frac{1}{2(1+b)\sinh G_b}.
+ \tag{7.1}
+\]
+Consequently
+\[
+ h_\eps(t)=G_b\eps-\kappa q_bt^2+O_b(t^4).
+ \tag{7.2}
+\]
+The boundary Green function is strictly decreasing away from $t=0$ on $0<t<\pi$, so the positive-excess set is a single centered arc $|t|<T_\eps$. Since $a_b=q_b/G_b$, solving $h_\eps(T_\eps)=0$ gives
+\[
+ T_\eps=\sqrt{\frac{G_b\eps}{a_b}}\bigl(1+O_b(\eps)\bigr).
+ \tag{7.3}
+\]
+This is a two-sided estimate: $T_\eps\asymp_b\sqrt\eps$. Combining (7.3) with (6.3),
+\[
+ \frac{T_\eps}{\ell_\eps}
+ =\sqrt{\frac{G_b\eps}{q_\eps}}\bigl(1+O_b(\eps)\bigr)
+ =\sqrt{\frac12\log(1/\eps)}\,(1+o(1))\to\infty.
+ \tag{7.4}
+\]
+Thus the physical cap shrinks to a point, but the admissible interval in the actual-mass scale expands to the whole line.
+
+\section{Fixed-mass variational blow-up}
+The actual measure minimizes the Green functional
+\[
+ J_\eps(\nu)=\frac12\iint G_\Omega(z(t),z(s))\,d\nu(t)d\nu(s)
+ -\int h_\eps(t)\,d\nu(t).
+ \tag{8.1}
+\]
+Since it is a global minimizer over positive measures, it minimizes among positive measures of its own mass $q_\eps$. Dividing by $q_\eps^2$ after writing $d\nu=q_\eps dp$ and $t=\ell_\eps x$ gives, after deleting constants independent of $p$,
+\[
+ \mathcal E_\eps(p)=\frac12\iint-\log|x-y|\,dp(x)dp(y)
+ +\int x^2\,dp(x)+\mathcal R_\eps(p).
+ \tag{8.2}
+\]
+Indeed, on the entire actual cap,
+\[
+ h_\eps(t)=H_\eps-a_bt^2+O_b(\eps t^2+t^4),
+ \quad H_\eps=G_b\eps,
+ \tag{8.3}
+\]
+and
+\[
+ G_\Omega(z(t),z(s))=-\log|t-s|+R_b(0,0)+O_b(|t|+|s|).
+ \tag{8.4}
+\]
+The cap has $|t|,|s|=O_b(\sqrt\eps)$, so uniformly over all admissible probabilities,
+\[
+ |\mathcal R_\eps(p)|\leq C_b\sqrt\eps
+ +C_b\eps\int x^2\,dp(x).
+ \tag{8.5}
+\]
+The coefficient of the quadratic field in (8.2) is exactly one because $a_b\ell_\eps^2/q_\eps=1$.
+
+For all $x,y\in\R$,
+\[
+ -\log|x-y|\geq-\log(1+|x|)-\log(1+|y|).
+ \tag{8.6}
+\]
+Using $\log(1+|x|)\leq\delta x^2+C_\delta$ and absorbing the small error in (8.5) gives
+\[
+ \mathcal E_\eps(p)\geq c\int x^2\,dp(x)-C_b.
+ \tag{8.7}
+\]
+The semicircle $p_*$ is an admissible competitor for small $\eps$ by (7.4), and its energy is uniformly bounded. Minimality therefore gives
+\[
+ \sup_{\eps\downarrow0}\int x^2\,dp_\eps(x)<\infty.
+ \tag{8.8}
+\]
+
+\section{Variational convergence and the limiting minimizer}
+Define
+\[
+ \mathcal E_0(p)=\frac12\iint-\log|x-y|\,dp(x)dp(y)+\int x^2\,dp(x).
+ \tag{9.1}
+\]
+The moment bound (8.8) implies uniform integrability of $\log(1+|x|)$, since
+\[
+ \sup_\eps\int_{|x|>R}\log(1+|x|)\,dp_\eps(x)
+ \leq C_b\frac{\log(1+R)}{R^2}\to0.
+ \tag{9.2}
+\]
+The kernel
+\[
+ \widetilde k(x,y)=-\log|x-y|+\log(1+|x|)+\log(1+|y|)
+ \tag{9.3}
+\]
+is nonnegative and lower semicontinuous. Truncating it from above and using product weak convergence proves lower semicontinuity of its integral. Equation (9.2) then gives lower semicontinuity of the full logarithmic energy. Together with the second-moment lower semicontinuity and (8.5), this proves the Gamma liminf. Compact truncation and renormalization of a finite-energy competitor, followed by a diagonal sequence in the expanding interval (7.4), gives a recovery sequence. In particular, $p_*$ itself is an admissible recovery competitor.
+
+For $p_*(x)=2\pi^{-1}\sqrt{(1-x^2)_+}$, its Stieltjes transform is
+\[
+ W(z)=\int\frac{dp_*(y)}{z-y}=2\bigl(z-\sqrt{z^2-1}\bigr),
+ \tag{9.4}
+\]
+with the branch fixed by $\sqrt{z^2-1}\sim z$ at infinity. The first variation
+\[
+ \Psi_*(x)=-\int\log|x-y|\,dp_*(y)+x^2
+ \tag{9.5}
+\]
+is constant on $[-1,1]$. For $x>1$, $\Psi_*'(x)=2\sqrt{x^2-1}>0$, and by symmetry it is strictly decreasing for $x<-1$. Strict positivity of logarithmic energy on zero-mass signed measures then proves uniqueness of the minimizer. Gamma convergence, equicoercivity, and uniqueness imply (6.4).
+
+The same argument gives separate convergence of the second moments and logarithmic energies. The minimum energies converge by the liminf and recovery bounds. Since each of the two terms is lower semicontinuous and the sum converges, each term converges separately:
+\[
+ \int x^2dp_\eps\to\frac14,
+ \qquad
+ \iint-\log|x-y|dp_\eps(x)dp_\eps(y)
+ \to I(p_*).
+ \tag{9.6}
+\]
+
+\section{True KKT support bound and endpoint convergence}
+For each $\eps$, the fixed-mass Euler--Lagrange condition has the form
+\[
+ \Psi_\eps(x)=\int-\log|x-y|\,dp_\eps(y)
+ +(1+O_b(\eps))x^2+r_\eps(x)
+ =\lambda_\eps\quad\text{q.e. on }\supp p_\eps,
+ \tag{10.1}
+\]
+where $\|r_\eps\|_\infty\leq C_b\sqrt\eps$. Integrating against $p_\eps$ and using the energy and moment bounds gives $\lambda_\eps\leq C_b$. On the other hand, (8.6), Jensen's inequality, and (8.8) imply
+\[
+ \int-\log|x-y|\,dp_\eps(y)\geq-\log(1+|x|)-C_b.
+ \tag{10.2}
+\]
+Thus the KKT equality set lies in a fixed interval because
+\[
+ cx^2-\log(1+|x|)-C_b\leq\lambda_\eps\leq C_b.
+ \tag{10.3}
+\]
+The exceptional set in the KKT equality has logarithmic capacity zero. A finite-log-energy measure charges no polar set, and every neighborhood of a point in the closed support has positive mass. Hence the equality set is dense in the closed support, and (10.3) proves (6.5).
+
+The support bound, the separate energy and moment convergence, and (8.5) imply convergence of the KKT constants to the limiting Robin constant $\lambda_*$. If a sequence of support points converged to $x_0$ with $|x_0|>1$, choose nearby KKT equality points. Joint lower semicontinuity of (9.3), together with the uniform logarithmic-tail control (9.2), would give $\Psi_*(x_0)\leq\lambda_*$. This contradicts the strict limiting slack in (9.5). Hence the outer support endpoints have limsup at most $1$ in absolute value. Conversely, weak convergence to $p_*$ forces the support to meet every interval immediately inside either endpoint, because such intervals have positive limiting mass. This proves (6.6).
+
+\section{Full-energy complementarity and the mass refinement}
+The following calculation uses the original envelope identity, not evaluation at the center. On $C$,
+\[
+ G_\Omega\nu_\eps-h_\eps=1-V_\kappa.
+ \tag{11.1}
+\]
+The contact identity says $V_\kappa=1$ $\nu_\eps$-almost everywhere. Finite Green energy excludes charging polar exceptional sets. Therefore
+\[
+ \iint G_\Omega(z(t),z(s))\,d\nu_\eps(t)d\nu_\eps(s)
+ =\int h_\eps(t)\,d\nu_\eps(t).
+ \tag{11.2}
+\]
+Write $I(p)=\iint-\log|x-y|dp(x)dp(y)$ and $m_2(p)=\int x^2dp(x)$. Equations (8.3)--(8.5), uniformly on the actual cap, give
+\[
+ q_\eps^{-2}\iint G_\Omega\,d\nu_\eps d\nu_\eps
+ =-\log\ell_\eps+I(p_\eps)+R_b(0,0)+o(1),
+ \tag{11.3}
+\]
+while
+\[
+ q_\eps^{-2}\int h_\eps\,d\nu_\eps
+ =\frac{H_\eps}{q_\eps}-m_2(p_\eps)+o(1).
+ \tag{11.4}
+\]
+Since $-\log\ell_\eps=\frac12\log(a_b/q_\eps)$, (11.2)--(11.4) imply
+\[
+ \frac{H_\eps}{q_\eps}-\frac12\log\frac{a_b}{q_\eps}-R_b(0,0)
+ =I(p_\eps)+m_2(p_\eps)+o(1).
+ \tag{11.5}
+\]
+The right side tends to $\int\Psi_*dp_*$, which can be evaluated at $x=0$ because $\Psi_*$ is constant on the support. The quadratic term vanishes there and
+\[
+ \int-\log|y|\,dp_*(y)=\log2+\frac12.
+ \tag{11.6}
+\]
+This proves (6.7).
+
+For completeness, the conformal disk coordinate is $u(z)=1/\Phi(2z/b-1)$ and $u(-1)=-e^{-G_b}$. The diagonal smooth remainder is
+\[
+ R_b(0,0)=\log\frac{b(1-e^{-2G_b})^2}{4e^{-2G_b}}
+ =\log(b\sinh^2G_b),
+ \tag{11.7}
+\]
+which also gives $R_{1/2}(0,0)=\log12$, matching the direct evaluation at this slit length.
+
+Put $D_\eps=2H_\eps/q_\eps$. Equation (6.7) gives
+\[
+ D_\eps=\log(a_b/q_\eps)+2R_b(0,0)+2\log2+1+o(1).
+ \tag{11.8}
+\]
+Since $q_\eps=2G_b\eps/D_\eps$ and (6.3) implies $D_\eps/L\to1$,
+\[
+ \log(a_b/q_\eps)=L+\log L+\log(a_b/(2G_b))+o(1).
+ \tag{11.9}
+\]
+Substitution proves (6.8).
+
+\section{Relation to prior work and scope}
+Eynard's birth-of-a-cut analysis derives a newborn-cut width proportional to $(-t/\log t)^{1/(2\nu)}$ and a filling fraction proportional to $-t/\log t$; see equations (4.121) and (4.126) of \cite{Eynard2006}. This is a close precedent for logarithmic charge loss coupled to a shrinking support scale. It concerns a random-matrix eigenvalue ensemble and a mean-field reduction of the old cuts, not the actual Riesz measure of the present slit-domain envelope.
+
+Bertola, Lee, and Mo study mesoscopic colonization in a suitably perturbed unitary matrix model. Their Theorem 1.1 and Section 2 identify a local polynomial logarithmic-equilibrium problem; the quadratic case has the standard semicircle equilibrium law \cite{BertolaLeeMo2009}. This is a closer local variational analogue than a generic birth-of-a-cut reference. Their theorem does not concern the actual slit-plus-circle Green envelope, its true cap and total Riesz mass, or the support endpoint conclusion proved here.
+
+The semicircle equilibrium law and the general weighted logarithmic-potential framework are classical; see, for example, \cite{DeiftKriecherbauerMcLaughlin1998,ST}. The contribution claimed here is narrowly the rigorous passage from the actual slit-domain Green charge to that local equilibrium, together with the true-support theorem and the full-energy mass refinement. The literature check is targeted rather than exhaustive; no absolute priority claim is made.
+
+
+\section{Scope of the spectral law}
+The author's companion manuscripts on first loss and critical recovery treat the degree-only and saturated regimes. Here the global envelope determines the intermediate type. The fixed-budget interpolation uses an interior contour and does not require an unweighted approximation estimate on the entire unit disk.
+
+The theorem is sequential. It does not assert uniformity as $\kappa\downarrow\kappa_d$, a joint limit with $\varepsilon=\varepsilon(L)$, a finite-$L$ rate in that window, a joint contact-width law, or an explicit optimal polynomial. It also does not assert that every profile pair has the same operational separation outcome: the limiting threshold remains profile-dependent through $\DD_{d_\kappa}(\pi_1,\pi_0)$.
+
+The potential-theoretic framework and continuity of weighted extremal functions on regular compact sets with continuous obstacles are classical; see \cite{ST}. The quantile-node replacement of a continuous logarithmic potential by a discrete zero potential is directly anteceded by \cite{LT}. G\"otz and Saff develop potential and discrepancy estimates for weighted extremal points on arcs and curves \cite{GS}; these estimates are related background, not a black-box input here. Hedenmalm and Wennman study planar orthogonal polynomials and boundary universality for smooth droplets in random normal matrix models \cite{HW}; this is conceptually adjacent but not a direct precedent for the deterministic moment-observation problem. The literature comparison is targeted, not exhaustive; no absolute priority claim is made.
+
+\section*{Declarations}
+\noindent Funding. No external funding was received.\\
+Conflicts of interest. The author declares no conflicts of interest.\\
+Data availability. All arguments are analytical. No datasets were generated.\\
+AI assistance. The author directed the research through conversations with an AI assistant. The AI assistant carried out the research and drafted most of the manuscript under the author's direction. The author checked and understood some, but not all, parts of the work.
+\begin{thebibliography}{9}
+
+\bibitem{Eynard2006}
+B. Eynard, \emph{Universal distribution of random matrix eigenvalues near the ``birth of a cut'' transition}, J. Stat. Mech. (2006), P07005; arXiv:math-ph/0605064.
+\bibitem{BertolaLeeMo2009}
+M. Bertola, S. Y. Lee, and M. Y. Mo, \emph{Mesoscopic colonization of a spectral band}, J. Phys. A: Math. Theor. 42 (2009), 415204; arXiv:0904.1171.
+\bibitem{DeiftKriecherbauerMcLaughlin1998}
+P. Deift, T. Kriecherbauer, and K. T.-R. McLaughlin, \emph{New results on the equilibrium measure for logarithmic potentials in the presence of an external field}, J. Approx. Theory 95 (1998), 388--475.
+\bibitem{ST}
+E. B. Saff and V. Totik, \emph{Logarithmic Potentials with External Fields}, 2nd ed., Grundlehren der mathematischen Wissenschaften 316, Springer, 2024, doi:10.1007/978-3-031-65133-5.
+
+\bibitem{LT}
+D. S. Lubinsky and V. Totik, ``How to discretize a logarithmic potential?'', \emph{Acta Scientiarum Mathematicarum} 57 (1993), 419--428.
+
+\bibitem{GS}
+M. G\"otz and E. B. Saff, ``Potential and Discrepancy Estimates for Weighted Extremal Points'', \emph{Constructive Approximation} 16 (2000), 541--557, doi:10.1007/s003650010006.
+
+\bibitem{HW}
+H. Hedenmalm and A. Wennman, ``Planar orthogonal polynomials and boundary universality in the random normal matrix model'', \emph{Acta Mathematica} 227 (2021), 309--406, doi:10.4310/ACTA.2021.v227.n2.a3.
+\end{thebibliography}
+
+\end{document}

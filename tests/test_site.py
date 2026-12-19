@@ -1,0 +1,84 @@
+import os
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+import unittest
+from xml.etree import ElementTree
+
+ROOT = Path(__file__).resolve().parents[1]
+
+class ResearchSite(unittest.TestCase):
+    def build(self, extra):
+        env = os.environ.copy()
+        for key in ("CF_PAGES_BRANCH", "SITE_URL"):
+            env.pop(key, None)
+        env.update(PAPER_MEDIA_OFFLINE="1", **extra)
+        return subprocess.run(["python3", "build.py"], check=True, cwd=ROOT,
+                              env=env, text=True, capture_output=True)
+
+    def test_preview_and_public(self):
+        self.build({"SITE_URL":"https://example.org","CF_PAGES_BRANCH":"draft"})
+        dist=ROOT/"dist"
+        self.assertIn("Disallow: /", (dist/"robots.txt").read_text())
+        self.assertFalse((dist/"sitemap.xml").exists())
+        self.assertIn("noindex", (dist/"index.html").read_text())
+        self.build({"SITE_URL":"https://example.org"})
+        index=(dist/"index.html").read_text()
+        self.assertNotIn("noindex", index)
+        paths=set(re.findall(r'href="(/papers/[0-9a-z.-]+/)"',index))
+        self.assertGreater(len(paths),100)
+        sitemap=ElementTree.parse(dist/"sitemap.xml")
+        loc={x.text for x in sitemap.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+        for path in paths:
+            url="https://example.org"+path
+            self.assertIn(url,loc)
+            content=(dist/path.strip("/")/"index.html").read_text()
+            self.assertIn(f'rel="canonical" href="{url}"',content)
+            self.assertIn('name="citation_author" content="Lin Tao"',content)
+            matches=re.findall(r'name="citation_pdf_url" content="([^"]+)"',content)
+            for pdf in matches:
+                self.assertEqual(url+"manuscript.pdf",pdf)
+                self.assertTrue((dist/path.strip("/")/"manuscript.pdf").read_bytes().startswith(b"%PDF-"))
+        example=(dist/"papers/hexagon-2612.04167v1/index.html").read_text()
+        self.assertIn("Download TeX", example)
+        self.assertIn(">Abstract</h2>", example)
+        self.assertEqual((dist/"papers/hexagon-2612.04167v1/P-184.tex").read_bytes(),
+                         (ROOT/"paper-tex/P-184.tex").read_bytes())
+
+    def test_offline_seed_accepts_only_exact_bytes(self):
+        import hashlib
+        import json
+        from unittest.mock import patch
+        from media import mirror
+        raw=b"%PDF-1.4 fixture\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            previous=Path.cwd()
+            tmp=Path(tmp)
+            try:
+                os.chdir(tmp)
+                (tmp/"data").mkdir()
+                (tmp/"seed").mkdir()
+                (tmp/"seed/a.pdf").write_bytes(raw)
+                (tmp/"seed/b.pdf").write_bytes(raw[:-2]+b"!!")
+                pin={"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"urls":[]}
+                (tmp/"data/pdf-manifest.json").write_text(json.dumps({
+                    "bad":dict(pin,path="b.pdf"),"good":dict(pin,path="a.pdf")}))
+                with patch.dict(os.environ, {"PAPER_MEDIA_OFFLINE":"1","PAPER_MEDIA_SEED":str(tmp/"seed")}):
+                    result=mirror({"good","bad"})
+                self.assertEqual(result["good"].read_bytes(),raw)
+                self.assertIsNone(result["bad"])
+            finally:
+                os.chdir(previous)
+
+    def test_byte_verifier(self):
+        from media import verified
+        import hashlib
+        data=b"%PDF-fixture"
+        spec={"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()}
+        self.assertTrue(verified(data,spec))
+        self.assertFalse(verified(b"%PDF-invalid",spec))
+        self.assertFalse(verified(b"other",spec))
+
+if __name__=="__main__":
+    unittest.main()

@@ -1,0 +1,761 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\eD}{\varepsilon_D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\title{Contact order and finite-catalyst return error at trumping boundaries}
+\author{Lin Tao\\[3pt]
+\small Independent Researcher, Shanghai, China\\
+\small \href{mailto:teller.lin@outlook.com}{teller.lin@outlook.com}\\
+\small ORCID: \href{https://orcid.org/0009-0004-1291-515X}{0009-0004-1291-515X}}
+\date{}
+\hypersetup{pdftitle={Contact order and finite-catalyst return error at trumping boundaries},pdfauthor={Lin Tao}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study how much a finite catalyst must change when a majorization transformation produces the exact target independently of the returned catalyst. The input and target are fixed positive probability vectors of equal length. We assume strict trumping inequalities at all finite orders apart from a single contact at $q>1$. At a quadratic contact, the minimum total variation change for dimension at most $D$ has order $D^{-(q-1)/q}(\log D)^{1/q}$, without a common logarithmic lattice assumption. At a quartic contact we prove a general lower bound of order $D^{-(q-1)/q}(\log D)^{3/q}$. We attain this latter order for one explicit rational pair of length 1875 at $q=2$. The lower bounds use vanishing Mellin moments and one-sided derivative estimates. The quadratic construction combines a compact Gaussian multiplier with integer quantiles and exact mass transfer. The quartic example uses five shifted cubic profiles. Both constructions control every real threshold for every sufficiently large dimension budget. A matching upper bound for general quartic pairs remains open.
+\end{abstract}
+\noindent\textbf{Keywords:} catalytic majorization; trumping; catalyst return error; total variation; contact order; Mellin transform; finite counting quantization.
+
+\section{Introduction and statement of the results}
+Majorization characterizes transformations of probability vectors by doubly stochastic matrices. Catalytic majorization, or trumping, permits the addition of a tensor factor that is returned unchanged. The strict finite-order inequalities of Klimesh and Turgut characterize exact trumping of nonpermutation probability vectors with full support \cite{Klimesh,Turgut}. An equality in a strictly convex power sum rules out exact unchanged catalysis for a nonpermutation pair, even if all the other directions of the trumping criterion hold. We ask how much change in the catalyst is necessary when its dimension is finite and the system target must be produced exactly, and how this cost depends on the order of contact with the boundary.
+
+Approximate majorization of a whole distribution \cite{HOS}, approximation of a target system, and approximation to a reference product allowing residual correlations \cite{Gour,Rubboli} are different constraints from the one considered here. The catalyst-only trace-distance optimization of Ng et al.\ \cite{Ng} in the trivial-Hamiltonian setting provides a close operational precedent; their uniform-to-pure transition is instead entropy-obstructed. The present question concerns a favorable entropy direction with an isolated equality at a finite order above one. Logarithmic convolutions and closure characterizations of trumping have important precedents in Aubrun and Nechita \cite{AubrunClosure,AubrunConvolution}; continuous auxiliary profiles followed by discretization appear in Klimesh \cite[Secs.~VII--X]{Klimesh}. Neither generic device is claimed as new here. We retain the exact target and insist on an uncorrelated final product throughout.
+
+Write $\Delta_n$ for the probability simplex and $\Delta_n^\circ$ for its strictly positive part. For equal-length, equal-sum vectors $u,v$ with nonnegative entries, $u\succeq v$ means that the ordered partial sums of $u$ dominate those of $v$. Fix $x,y\in\Delta_n^\circ$, $n\ge2$, that are not permutations of one another. Define
+\begin{equation}\label{eq:model}
+ \eD=\inf\left\{\TV(c,c'):\ 1\le d\le D,\ c,c'\in\Delta_d,\
+ x\otimes c\succeq y\otimes c'\right\},
+ \qquad \TV(c,c')=\tfrac12\|c-c'\|_1.
+\end{equation}
+Here $D$ is an integer, the infimum of an empty set is $+\infty$, and zero catalyst coordinates are permitted. The coordinate alignment in the total variation is labelled; the optimization includes permutations of the candidate vectors. Different lengths, if represented by zero padding, must have a common ambient length at most $D$. The upper construction will use strictly positive catalysts of the same length.
+
+For $p\in\R$ let $S_p(v)=\sum_i v_i^p$ for strictly positive $v$ (also for nonnegative $v$ when $p>0$), and $F(p)=S_p(x)-S_p(y)$. Derivatives below are with respect to $p$. All logarithms without an indicated base are natural.
+\begin{definition}[Quadratic boundary]\label{def:boundary}
+The fixed pair $(x,y)$ satisfies the quadratic boundary assumptions at $q>1$ if
+\begin{align}
+ F(p)&>0 &&(p<0\text{ or }p>1,\ p\ne q),\label{eq:orders1}\\
+ F(p)&<0 &&(0<p<1),\label{eq:orders2}\\
+ F'(0)&<0,\qquad F'(1)>0,\label{eq:orders3}\\
+ F(q)&=F'(q)=0,\qquad F''(q)>0.\label{eq:contact}
+\end{align}
+\end{definition}
+\begin{definition}[Quartic boundary]\label{def:quartic}
+The fixed pair satisfies the quartic boundary assumptions at $q>1$ if it satisfies the same complete finite-order directions \eqref{eq:orders1}--\eqref{eq:orders3} as in Definition~\ref{def:boundary}, and instead of \eqref{eq:contact} it satisfies
+\begin{equation}\label{eq:quarticaxioms}
+ F(q)=F'(q)=F''(q)=F'''(q)=0,\qquad F^{(4)}(q)>0.
+\end{equation}
+\end{definition}
+The automatic roots $F(0)=F(1)=0$ are not additional degeneracies. The directions at $0$ and $1$ are, respectively, the logarithmic product and Shannon entropy directions. Here $F'(1)=H(y)-H(x)$, where $H(v)=-\sum_i v_i\log v_i$. The quadratic contact means $F(q+h)=\tfrac12 F''(q)h^2+O(h^3)$, while the quartic contact means $F(q+h)=F^{(4)}(q)h^4/24+O(h^5)$. In either case the logarithmic power-sum gap and the corresponding positive-order R\'enyi entropy gap have the same multiplicity of vanishing, since both power sums at $q$ are strictly positive and the R\'enyi normalization is nonzero. The limiting maximum and minimum directions follow from the finite-order signs; strict separation at either extreme is not assumed.
+
+For either definition, to see the boundary interpretation, if $c'=c$ then $S_q(x\otimes c)=S_q(y\otimes c)$. Strict convexity of the $q$-power function and majorization force equality of the sorted products. Cancelling the positive $S_p(c)$ for positive integer $p$ gives equality of all positive-integer power sums of $x,y$, and hence equality of their multisets by Newton's identities. This remains valid for catalysts with zero entries. Conversely, let $x_\delta=(1-\delta)x+\delta e_i$, where $e_i$ is a unit coordinate at a maximum of $x$ and $0<\delta<1$. Each proper ordered partial sum strictly increases, and $x_\delta$ is positive. Strict Schur convexity or concavity of the functions in \eqref{eq:orders1}--\eqref{eq:contact} gives all strict trumping inequalities for $x_\delta,y$, including at $q$. The strict criterion \cite{Klimesh,Turgut} supplies an unchanged catalyst for that perturbed pair, and $x_\delta\to x$. This identifies the boundary but is not used to construct a catalyst for the fixed pair. At any fixed $D$ a nonempty feasible set in \eqref{eq:model} is a finite union of compact sets; the preceding impossibility gives $\eD>0$. For $D\ge n$ the feasible set is nonempty: choose $c=y$, $c'=x$, for which the two products are permutations. The quantitative question is the dependence on $D$.
+
+\begin{theorem}[General lower bound]\label{thm:lower}
+For every fixed pair satisfying Definition~\ref{def:boundary}, there exist $a_*>0$ and $D_0$ such that, for all integers $D\ge D_0$,
+\begin{equation}\label{eq:lower}
+ \eD\ge a_* D^{-(q-1)/q}(\log D)^{1/q}.
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Matching upper bound without arithmetic restrictions]\label{thm:upper}
+For every fixed pair satisfying Definition~\ref{def:boundary}, there exist $A_*<\infty$ and $D_1$ such that for all integers $D\ge D_1$,
+\begin{equation}\label{eq:upper}
+ \eD\le A_*D^{-(q-1)/q}(\log D)^{1/q}.
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:mainrate}
+ \boxed{\eD=\Theta_{x,y,q}\!\left(D^{-(q-1)/q}(\log D)^{1/q}\right).}
+\end{equation}
+No common logarithmic lattice or rationality of system coordinates is required.
+\end{theorem}
+
+\begin{theorem}[Quartic lower bound]\label{thm:quarticlower}
+For every fixed pair satisfying Definition~\ref{def:quartic}, there exist $b_*>0$ and $D_2$ such that for every integer $D\ge D_2$,
+\begin{equation}\label{eq:quarticlower}
+ \boxed{\eD\ge b_* D^{-(q-1)/q}(\log D)^{3/q}.}
+\end{equation}
+No arithmetic restriction on the fixed pair is required.
+\end{theorem}
+
+\begin{theorem}[Matching quartic example]\label{thm:quarticexample}
+The normalized length-$1875$ rational pair specified in Section~\ref{sec:quarticexample} satisfies Definition~\ref{def:quartic} at $q=2$. For this particular pair,
+\begin{equation}\label{eq:quarticrate}
+ \boxed{\eD=\Theta\!\left(D^{-1/2}(\log D)^{3/2}\right)}
+\end{equation}
+for every sufficiently large integer budget $D$. No general quartic upper bound is asserted.
+\end{theorem}
+All constants may depend on the fixed data. The notation $a_K\asymp b_K$ means comparability by positive fixed constants for sufficiently large $K$; $a_K\sim b_K$ means that their ratio tends to one. Every theorem concerns actual dimension, not the number of distinct scales. Section~\ref{sec:lower} proves the quadratic lower estimate independently of the upper construction in Sections~\ref{sec:multiplier}--\ref{sec:dimension}. Section~\ref{sec:example} certifies a nonlattice quadratic input. Section~\ref{sec:quarticlower} proves the quartic lower estimate, and Section~\ref{sec:quarticexample} gives the explicit matching example with a separate finite construction. At the common critical order $q=2$, the quadratic class has rate $D^{-1/2}(\log D)^{1/2}$, while the certified quartic pair has rate $D^{-1/2}(\log D)^{3/2}$. This comparison is between fixed pairs, not a uniform estimate in a family approaching degeneracy.
+
+\section{Quadratic contact: proof of Theorem~\ref{thm:lower}}\label{sec:lower}
+\subsection{Two vanishing moments}
+For a finite nonnegative vector $v$ let $C_v(t)=\sum_i\pos{v_i-t}$ for $t\ge0$. For equal-length, equal-sum vectors, majorization is equivalent to $C_u(t)\ge C_v(t)$ at all thresholds. Indeed, writing $s_k(v)=\sum_{i=1}^k v_i^\downarrow$ and $s_0=0$, the identities
+\begin{equation}\label{eq:hingecriterion}
+ C_v(t)=\max_k\{s_k(v)-kt\},\qquad
+ s_k(v)=\inf_{t\ge0}\{C_v(t)+kt\}
+\end{equation}
+follow by selecting the entries above the threshold, or choosing a threshold between the $k$th and $(k+1)$st entries (including the endpoints).
+
+Take any feasible pair in \eqref{eq:model}. Set $e=\TV(c,c')$, $M=\max_j c_j$, $B=\log M$ and $s=q-1>0$, so $1/D\le M\le1$. Define
+\begin{equation*}
+ f(t)=C_x(t)-C_y(t),\qquad
+ f_c(t)=C_{x\otimes c}(t)-C_{y\otimes c}(t)
+      =\sum_{c_j>0}c_j f(t/c_j).
+\end{equation*}
+For equal-sum vectors $v,w$ of the same length, $C_v(t)-C_w(t)\le\sum_i(v_i-w_i)_+=\TV(v,w)$ by monotonicity and the unit Lipschitz bound of the hinge. Applying both directions and using $\TV(y\otimes c,y\otimes c')=e$, the true product constraint yields
+\begin{equation}\label{eq:deficit}
+ f_c(t)\ge -e\qquad(t\ge0).
+\end{equation}
+
+Set $\alpha=\log\min_i\{x_i,y_i\}$ and $\beta_0=\log\max_i\{x_i,y_i\}<0$. Equality of system lengths and sums implies that $f(e^u)$ vanishes outside $[\alpha,\beta_0]$. Define
+\begin{equation}\label{eq:g}
+ g(u)=e^{su} f(e^u),\qquad
+ g_c(u)=e^{su} f_c(e^u)=\sum_{c_j>0}c_j^q g(u-\log c_j).
+\end{equation}
+For real $p>1$, integration of each hinge gives the Mellin identity
+\begin{equation}\label{eq:Mellin}
+ \int_0^\infty t^{p-2} f(t)\,dt=\frac{F(p)}{p(p-1)}.
+\end{equation}
+The difference $f$ is supported in a compact interval bounded away from zero, allowing differentiation in $p$. At $p=q$ the two zero conditions in \eqref{eq:contact} yield
+\begin{equation}\label{eq:cancel}
+ \int_\R g(u)\,du=\int_\R u g(u)\,du=0,
+ \qquad \int_\R u^2 g(u)\,du=\frac{F''(q)}{q(q-1)}>0.
+\end{equation}
+The first two cancellations also hold for $g_c$ by the translation formula \eqref{eq:g}. They hold whenever $F(q)=F'(q)=0$, including the quartic case. Introduce the double primitive
+\begin{equation}\label{eq:k}
+ k(u)=\int_{-\infty}^u (u-v)g(v)\,dv,\qquad
+ k_c(u)=\sum_{c_j>0}c_j^q k(u-\log c_j).
+\end{equation}
+By \eqref{eq:cancel}, both $k$ and $k'$ vanish outside $[\alpha,\beta_0]$. Thus $k_c,k_c'$ are compactly supported (for each finite catalyst), vanish at and above $B$, and $k_c''=g_c$. No sign condition on either primitive is used.
+
+\subsection{Weighted invariant and convex correction}
+Let $\sigma=F'(1)>0$. Taking $p\downarrow1$ in \eqref{eq:Mellin}, then using \eqref{eq:g} and $q-s=1$, gives
+\begin{align*}
+ \int_\R e^{-su}g(u)\,du&=\sigma,\\
+ \int_\R e^{-su}g_c(u)\,du&=\sigma\sum_{c_j>0}c_j=\sigma.
+\end{align*}
+By compact support, integration by parts yields the exact weighted derivative invariant
+\begin{equation}\label{eq:invariant}
+ \int_{-\infty}^B e^{-su} k_c'(u)\,du=\frac{\sigma}{s}=:A>0.
+\end{equation}
+A nonzero summand of $k_c'(u)$ requires $u-\log c_j\ge\alpha$, hence $c_j^q\le e^{q(u-\alpha)}$. With $C_0=e^{-q\alpha}\|k'\|_\infty$, the true coordinate count gives
+\begin{equation}\label{eq:left}
+ \abs{k_c'(u)}\le C_0 D e^{qu}.
+\end{equation}
+Choose a fixed $L_0\ge1$ with $C_0e^{-L_0}\le A/2$ and set $U_0=-\log D-L_0$. Since $q-s=1$, the absolute weighted integral over $(-\infty,U_0)$ is at most $C_0 D e^{U_0}\le A/2$. Consequently
+\begin{equation}\label{eq:interval}
+ \int_{U_0}^B e^{-su}k_c'(u)\,du\ge A/2,
+ \qquad T_0=B-U_0=\log(DM)+L_0\ge1.
+\end{equation}
+No lower bound on the smallest positive catalyst entry is needed.
+
+On the real line set $J_0(u)=k_c(u)+(e/s^2)e^{su}$. By \eqref{eq:deficit}, $J_0''(u)=e^{su}(f_c(e^u)+e)\ge0$. Both $J_0$ and $J_0'$ tend to zero at $-\infty$, so convexity implies $J_0,J_0'\ge0$. At $B$ the primitive and its derivative vanish exactly, so $J_0(B)=eM^s/s^2$ and $J_0'(B)=sJ_0(B)$. Monotonicity of $J_0'$ and the convex secant inequality then give, for $u<B$,
+\begin{equation}\label{eq:secant}
+ k_c'(u)\le J_0'(u)\le J_0(B)\min\left(s,\frac{1}{B-u}\right).
+\end{equation}
+This is a one-sided inequality, in the required direction for \eqref{eq:interval}. For $T\ge1$, splitting the following integral at $T/2$ yields
+\begin{equation}\label{eq:expestimate}
+ \int_0^T e^{-sv}\min\left(s,\frac1{T-v}\right)dv
+ \le\frac{2}{sT}+e^{-sT/2}\le\frac{C_s}{1+T}
+\end{equation}
+for a finite constant $C_s$ depending only on $s$. Substituting \eqref{eq:secant} into \eqref{eq:interval} and applying \eqref{eq:expestimate} with $v=u-U_0$ proves
+\begin{equation*}
+ \frac{A}{2}\le \frac{eM^s}{s^2}\,e^{-sU_0}\frac{C_s}{1+T_0}.
+\end{equation*}
+In particular, for a fixed $c_1>0$,
+\begin{equation}\label{eq:resource}
+ e\ge c_1\frac{1+\log(DM)}{(DM)^s},\qquad
+ c_1=\frac{A s^2 e^{-sL_0}}{2C_s}.
+\end{equation}
+The factor $1+\log(DM)$ comes from the secant slope over the logarithmic interval, rather than from a bound on the negative weighted hinge mass alone.
+
+\subsection{A head estimate and optimization}
+Let $a_0$ be the largest system value at which the multiplicities of $x$ and $y$ differ. Their difference at this value is a positive integer $m_0$, because its sign is the sign of $F(p)$ for all sufficiently large $p$. For a fixed $\beta\in(0,a_0)$ above every smaller differing value, $f(t)=m_0(a_0-t)>0$ on $(\beta,a_0)$ and $f(t)=0$ for $t\ge a_0$. In particular, this argument does not require distinct system maxima.
+
+On $(\beta M,a_0 M)$ each summand in $f_c(t)$ is nonnegative, and one maximum entry contributes $M f(t/M)$. The identity $\int_0^\infty t^{q-2}f_c(t)\,dt=0$ follows from \eqref{eq:cancel} or \eqref{eq:Mellin}. Therefore, by \eqref{eq:deficit} and support below $M$,
+\begin{align*}
+ M^q\int_\beta^{a_0} t^{q-2}f(t)\,dt
+ &\le\int_0^\infty t^{q-2}\pos{f_c(t)}\,dt\\
+ &=\int_0^\infty t^{q-2}\pos{-f_c(t)}\,dt
+ \le e M^s/s.
+\end{align*}
+Hence
+\begin{equation}\label{eq:head}
+ e\ge c_2 M,\qquad c_2=s\int_\beta^{a_0}t^{q-2}f(t)\,dt>0.
+\end{equation}
+
+Put $m_D=D^{-s/q}(\log D)^{1/q}$. For sufficiently large $D$ it is between $1/D$ and $1$. If $M\ge m_D$, \eqref{eq:head} suffices. Otherwise $1\le DM\le Dm_D$. The function $(1+\log z)z^{-s}$ on $[1,\infty)$ has no interior minimum, since its derivative has the sign of $1-s(1+\log z)$, which strictly decreases. The minimum on $[1,Dm_D]$ is at an endpoint. At $1$ it equals $1$; at $Dm_D$ it is at least $m_D/q$ for $D\ge \exp(1)$, because $\log(Dm_D)=(\log D+\log\log D)/q$. Equation \eqref{eq:resource} gives $e\ge(c_1/q)m_D$. Taking the infimum over feasible pairs proves Theorem~\ref{thm:lower} with $a_*=\min(c_2,c_1/q)$. The assertion is automatic for an empty feasible set. \qed
+
+\begin{remark}
+The lower-bound proof needs the two zeros $F(q)=F'(q)=0$, strict Shannon direction, and eventual positive sign of $F(p)$ at high orders, in the fixed full-support nonpermutation model. The positive curvature and the remaining strict directions are retained in Definition~\ref{def:boundary}; they will be used to obtain the positive Laplace transform of the compact double primitive in the upper-bound proof. The convex correction uses the pointwise hinge inequalities, not solely comparisons of moments of the actual input and output.
+\end{remark}
+
+\section{A compact positive convolution multiplier}\label{sec:multiplier}
+\subsection{The log kernel and its double primitive}
+We now prove the upper bound under Definition~\ref{def:boundary}, without any arithmetic restriction. Set $s=q-1$, $a=\max_i\{x_i,y_i\}$, $\bar x=x/a$, $\bar y=y/a$, $S=a^{-1}$, and $I=-\log\min_i\{\bar x_i,\bar y_i\}$. Both raw vectors have sum $S$ and entries in $[e^{-I},1]$. Their power-sum difference $\bar F(p)=a^{-p}F(p)$ retains the signs and the derivative directions at the roots in Definition~\ref{def:boundary}. This is only a change of units; the original system entries will be restored by a common normalization. In contrast to Section~\ref{sec:lower}, use a reversed logarithmic coordinate $z=-\log t$. Define
+\begin{equation}\label{eq:logkernel}
+ f(t)=C_{\bar x}(t)-C_{\bar y}(t),\qquad
+ H(z)=f(e^{-z}),\qquad g(z)=e^{-sz}H(z).
+\end{equation}
+These symbols in this and the following upper-bound sections refer to the raw, rescaled system. Let $\alpha,\beta$ be the logarithmic positions of the largest and smallest entries at which the multiplicities of $\bar x$ and $\bar y$ differ. Thus $0\le\alpha<\beta\le I$. Equality of lengths and sums makes $f$ compactly supported in $[e^{-\beta},e^{-\alpha}]$; $H$ is Lipschitz and supported in $[\alpha,\beta]$. In fact $H$ and $g$ are strictly positive in some interior one-sided neighborhoods of both endpoints. For the largest differing entry, the multiplicity difference is positive by the sign of $\bar F(p)$ for large positive $p$; just below that entry $f$ is a positive multiple of the entry minus $t$. For the smallest differing entry, the multiplicity difference is positive by the sign at large negative $p$. Since the signed counts and sums vanish, the upper-hinge difference also equals $\sum_i(t-\bar x_i)_+-\sum_i(t-\bar y_i)_+$. Immediately above the smallest differing entry it is a positive multiple of $t$ minus that entry. Common extreme coordinates cause no problem.
+
+In distributions on $(0,\infty)$, $f''=\sum_i\delta_{\bar x_i}-\sum_i\delta_{\bar y_i}$. Testing against $t^p$ on a neighborhood of the compact support and integrating twice by parts gives, for all real $p\ne0,1$,
+\begin{equation}\label{eq:rawmellin}
+ \int_0^\infty t^{p-2}f(t)\,dt=\frac{\bar F(p)}{p(p-1)}.
+\end{equation}
+The removable values at $0$ and $1$ are $-\bar F'(0)>0$ and $\bar F'(1)>0$. This argument does not require integrability of the individual uncompensated hinges at zero. The change of variable $t=e^{-z}$ yields the bilateral Laplace transform
+\begin{equation}\label{eq:laplaceg}
+ \mathcal Lg(\lambda):=\int_{\R}e^{\lambda z}g(z)\,dz
+ =\frac{\bar F(q-\lambda)}{(q-\lambda)(q-\lambda-1)},
+\end{equation}
+with the removable values understood. It is strictly positive for real $\lambda\ne0$ and has an exact nondegenerate double zero at $\lambda=0$. In particular,
+\begin{equation}\label{eq:rawcancel}
+ \int g=\int zg=0,\qquad \int z^2g(z)\,dz=\frac{\bar F''(q)}{q(q-1)}>0.
+\end{equation}
+Here and below an integral with no limits over a log variable is over $\R$. The double primitive
+\begin{equation}\label{eq:rawprimitive}
+ k(z)=\int_{-\infty}^z(z-u)g(u)\,du=\int_z^\infty(u-z)g(u)\,du
+\end{equation}
+is $C^2$, satisfies $k''=g$, and both $k,k'$ vanish off $[\alpha,\beta]$ by the two cancellations. The two representations show that $k$ is strictly positive near each endpoint inside the support, although it need not be nonnegative in the interior. Integration by parts gives $\mathcal Lg(\lambda)=\lambda^2\mathcal Lk(\lambda)$; hence
+\begin{equation}\label{eq:laplacek}
+ \mathcal Lk(\lambda)>0\quad(\lambda\in\R),\qquad
+ \mathcal Lk(0)=\frac{\bar F''(q)}{2q(q-1)}.
+\end{equation}
+The full strict order directions, not only the critical double cancellation, are used in this transform positivity.
+
+\subsection{A compact Gaussian positivity lemma}
+\begin{lemma}\label{lem:gaussian}
+Let $k$ be a continuous real function supported in $[\alpha,\beta]$, strictly positive in interior one-sided neighborhoods of both endpoints, and suppose $\int e^{\lambda z}k(z)\,dz>0$ for every real $\lambda$. There exists a nonnegative bounded integrable $B$ of integral one, supported in $[0,W]$ and positive throughout $(0,W)$, such that
+\begin{equation}\label{eq:positiveP}
+ P=k*B>0\quad\text{on }(\alpha,\beta+W),\qquad
+ P=0\quad\text{off }[\alpha,\beta+W].
+\end{equation}
+The support width $W$ may be taken arbitrarily large after fixing the other parameters of the construction.
+\end{lemma}
+\begin{proof}
+Choose $0<\delta<(\beta-\alpha)/3$ with $k>0$ on $(\alpha,\alpha+\delta]$ and $[\beta-\delta,\beta)$. For $\sigma\ge1$ let $k_\sigma(z)=k(z)e^{-z^2/(2\sigma^2)}$. There exist fixed $A_-,A_+>0$, independent of $\sigma\ge1$, with
+\begin{equation*}
+ \int_{\alpha+\delta/4}^{\alpha+\delta/2}k_\sigma(z)\,dz\ge A_-,\qquad
+ \int_{\beta-\delta/2}^{\beta-\delta/4}k_\sigma(z)\,dz\ge A_+.
+\end{equation*}
+Indeed, the Gaussian factor has a uniform positive lower bound on the compact support. Write $N=\int|k|$. For $\lambda\le0$ and $v\in[\alpha+\delta,\beta]$, the prefix integral $\int_\alpha^v e^{\lambda z}k_\sigma(z)\,dz$ is at least
+\[
+ A_-e^{\lambda(\alpha+\delta/2)}-Ne^{\lambda(\alpha+\delta)},
+\]
+because all negative contributions are at $z\ge\alpha+\delta$ and the positive subinterval is included. For $v\in(\alpha,\alpha+\delta)$ the prefix is positive directly. Likewise for $\lambda\ge0$ and $v\in[\alpha,\beta-\delta]$, the suffix integral $\int_v^\beta e^{\lambda z}k_\sigma(z)\,dz$ is at least
+\[
+ A_+e^{\lambda(\beta-\delta/2)}-Ne^{\lambda(\beta-\delta)}.
+\]
+For $v\in(\beta-\delta,\beta)$ the suffix is positive directly. Choose a finite $\Lambda>0$ with $Ne^{-\Lambda\delta/2}<\min(A_-,A_+)$; for all $\sigma\ge1$ this gives
+\begin{align}\label{eq:prefix}
+ \int_\alpha^v e^{\lambda z}k_\sigma(z)\,dz&>0
+ &&(\alpha<v\le\beta,\ \lambda\le-\Lambda),\\
+ \int_v^\beta e^{\lambda z}k_\sigma(z)\,dz&>0
+ &&(\alpha\le v<\beta,\ \lambda\ge\Lambda).\label{eq:suffix}
+\end{align}
+These estimates include the full integral at extreme tilts. On $[-\Lambda,\Lambda]$ the continuous $\mathcal Lk$ has a strictly positive minimum; the transform of $k_\sigma$ converges uniformly there to $\mathcal Lk$ as $\sigma\to\infty$, by compact support and the uniform convergence of the Gaussian factor to one. Fix $\sigma$ sufficiently large. Then the full integral of $e^{\lambda z}k_\sigma(z)$ is positive for every real $\lambda$ by the compact-tilt estimate and \eqref{eq:prefix}--\eqref{eq:suffix}.
+
+Now choose $L$ so large that $2L>\beta-\alpha$, $\beta-L\le-\sigma^2\Lambda$, and $\alpha+L\ge\sigma^2\Lambda$. With $B_0(u)=e^{-u^2/(2\sigma^2)}\mathbf 1_{[-L,L]}(u)$, completing the square gives
+\begin{equation}\label{eq:gaussconv}
+ (k*B_0)(w)=e^{-w^2/(2\sigma^2)}
+ \int_{[\alpha,\beta]\cap[w-L,w+L]} k_\sigma(z)e^{wz/\sigma^2}\,dz.
+\end{equation}
+For $\beta-L\le w\le\alpha+L$ the overlap is the full support, so this is positive. For $\alpha-L<w<\beta-L$ it is a nonempty prefix and $w/\sigma^2\le-\Lambda$, so \eqref{eq:prefix} applies. For $\alpha+L<w<\beta+L$ it is a nonempty suffix with $w/\sigma^2\ge\Lambda$, so \eqref{eq:suffix} applies. At and outside the outer endpoints the overlap has zero measure. Translate and normalize: $B(v)=B_0(v-L)/\int B_0$ and $W=2L$. This proves \eqref{eq:positiveP}; increasing $L$ preserves the inequalities used.
+\end{proof}
+Apply Lemma~\ref{lem:gaussian} to \eqref{eq:rawprimitive} and fix $B$ once and for all, with $W>\alpha+2$. Since $k$ is compactly supported and $C^2$, $P=k*B$ is $C^2$, with $P,P'$ bounded and zero off $[\alpha,\beta+W]$. No smoothing width grows with the dimension budget.
+
+\section{Finite counting quantization and a protected tail}\label{sec:profile}
+\subsection{A continuous auxiliary profile}
+For integers $K\to\infty$ define
+\begin{equation*}
+ h=\frac{\log K}{s},\qquad \ell=K-h,\qquad R=K+W.
+\end{equation*}
+Take only sufficiently large $K$ that $0<h<K$ and $\ell\ge K/2$. Use the nonnegative ramp
+\begin{equation}\label{eq:ramp}
+ r_K(v)=\begin{cases}
+ 0,&v<0,\\
+ 1,&0\le v\le h,\\
+ (K-v)/\ell,&h<v<K,\\
+ 0,&v\ge K,
+ \end{cases}
+ \qquad \mu_K=B*r_K.
+\end{equation}
+The jump at zero and the two continuous slope changes give $r_K'=\delta_0-\ell^{-1}\mathbf 1_{(h,K)}$ and, in distributions,
+\begin{equation}\label{eq:rampderivative}
+ r_K''=\delta'_0-\ell^{-1}\delta_h+\ell^{-1}\delta_K.
+\end{equation}
+The profile $\mu_K$ is continuous, nonnegative, supported in $[0,R]$, and positive in $(0,R)$ by the overlap of the interiors of the supports. It equals one on $[W,h]$ whenever $h\ge W$. Define the auxiliary counting density
+\begin{equation}\label{eq:density}
+ n_K(v)=e^{qv}\mu_K(v)\mathbf 1_{[0,R]}(v).
+\end{equation}
+This measure is not yet a finite catalyst. For a raw threshold $t=e^{-j}>0$ its continuous hinge difference is
+\begin{align}
+ G_K^{\rm cont}(e^{-j})
+ &=\int n_K(v)e^{-v}H(j-v)\,dv=e^{sj}(g*\mu_K)(j)\label{eq:continuousgap}\\
+ &=e^{sj}\left(P'(j)-\frac{P(j-h)}{\ell}+\frac{P(j-K)}{\ell}\right).\label{eq:continuousramp}
+\end{align}
+The first equality in \eqref{eq:continuousgap} uses $q-1=s$ and \eqref{eq:logkernel}; the last line follows from $g=k''$ and \eqref{eq:rampderivative} by compactly supported distributional convolution. In particular $P*\delta'_0=P'$, with positive sign. The last term is nonnegative; the first is supported in $[\alpha,\beta+W]$ and the second in $[h+\alpha,h+\beta+W]$. Using $e^{sh}=K$ and $K/\ell\le2$ gives the uniform raw deficit bound
+\begin{equation}\label{eq:G0}
+ G_K^{\rm cont}(t)\ge-G_0\quad(t>0),\qquad
+ G_0=e^{s(\beta+W)}\bigl(\|P'\|_\infty+2\|P\|_\infty\bigr).
+\end{equation}
+
+\subsection{Integer quantiles and an all-threshold discrepancy bound}
+Let $N_K(v)=\int_{-\infty}^v n_K(u)\,du$, $M_K=N_K(R)$, and $D_K=\lfloor M_K\rfloor$. The cumulative function maps $[0,R]$ continuously and strictly increasingly onto $[0,M_K]$. For each integer $1\le i\le D_K$ let $v_i\in(0,R]$ be the unique exact inverse level $N_K(v_i)=i$. In particular, if $M_K$ is an integer, the last quantile is $R$ and is included. Put
+\[
+ w_i=e^{-v_i},\qquad \nu_K=\sum_{i=1}^{D_K}\delta_{v_i}.
+\]
+The vector $w$ has exactly $D_K$ positive coordinates, each counted once. For all real $v$, using the right-continuous count, the discrepancy is exactly
+\begin{equation}\label{eq:discrepancy}
+ E_K(v)=\nu_K(( -\infty,v])-N_K(v)=\lfloor N_K(v)\rfloor-N_K(v),
+ \qquad -1<E_K(v)\le0.
+\end{equation}
+This identity includes integer levels, $v=0$, and $v\ge R$. Hence for each absolutely continuous compactly supported real test function $\psi$, Stieltjes integration by parts gives
+\begin{equation}\label{eq:stieltjes}
+ \left|\int\psi(v)\bigl(\nu_K(dv)-n_K(v)\,dv\bigr)\right|
+ =\left|\int E_K(v)\psi'(v)\,dv\right|\le\int |\psi'(v)|\,dv.
+\end{equation}
+Compact support of $\psi$ removes boundary terms even though the discrepancy at infinity need not be zero. Define the actual finite same-catalyst gap
+\[
+ G_K(t)=C_{\bar x\otimes w}(t)-C_{\bar y\otimes w}(t).
+\]
+For each real $j$, the test function $\psi(v)=e^{-v}H(j-v)$ is absolutely continuous and compactly supported. Its derivative is $-e^{-v}(H(j-v)+H'(j-v))$ a.e. Substituting $z=j-v$ gives
+\begin{equation*}
+ \int|\psi'|=e^{-j}\int e^z|H(z)+H'(z)|\,dz\le C_H e^{-j},
+ \quad C_H=\int_\alpha^\beta e^z\bigl(|H(z)|+|H'(z)|\bigr)\,dz<\infty.
+\end{equation*}
+Thus \eqref{eq:stieltjes} proves the bound for \emph{every real} $j$,
+\begin{equation}\label{eq:rounding}
+ |G_K(e^{-j})-G_K^{\rm cont}(e^{-j})|\le C_H e^{-j}.
+\end{equation}
+For $j<0$ both gaps vanish because all raw system and catalyst weights are at most one. At $t=0$ equality of the system sums makes the gap zero. Combining \eqref{eq:G0} and \eqref{eq:rounding} for $j\ge0$ gives
+\begin{equation}\label{eq:globaldeficit}
+ G_K(t)\ge-G_*,\quad t\ge0,\qquad G_*=G_0+C_H.
+\end{equation}
+The exact finite weighted same-catalyst gap satisfies
+\[
+ e^{-sj}G_K(e^{-j})=\sum_i e^{-qv_i}g(j-v_i).
+\]
+Each translate has vanishing zeroth and first moments by \eqref{eq:rawcancel}; the quantization therefore preserves both cancellations exactly. This is also true after common normalization, which only translates and rescales the weighted log kernel. It is a statement about the original same-catalyst gap, not about the changed return vector used below.
+
+\subsection{Nonnegative gap all the way to zero threshold}
+The estimate \eqref{eq:rounding} alone cannot establish a sign at the last knots, where the continuous margin vanishes. Fix $0<\delta_b<\beta$ so that $H\ge0$ on $[\beta-\delta_b,\infty)$, using the original endpoint sign. Set $j_0=R-1$ and $t_0=e^{-j_0}$. For $R-1\le j\le R+\beta-\delta_b$ the variable $j-K$ belongs to $[W-1,W+\beta-\delta_b]$, a fixed compact subset of $(\alpha,\beta+W)$. Hence
+\begin{equation}\label{eq:tailmin}
+ m_*:=\min_{z\in[W-1,W+\beta-\delta_b]}P(z)>0.
+\end{equation}
+For sufficiently large $K$, $h+\beta+W<R-1$, so the head and transition terms in \eqref{eq:continuousramp} vanish on the entire interval. By \eqref{eq:rounding},
+\begin{equation*}
+ G_K(e^{-j})\ge \frac{e^{sj}m_*}{\ell}-C_H e^{-j}\ge0
+\end{equation*}
+there, since $m_*e^{q(R-1)}\ge C_H\ell$ for all sufficiently large $K$. For $j\ge R+\beta-\delta_b$, every actual $v_i\le R$ satisfies $j-v_i\ge\beta-\delta_b$, so each term $w_i H(j-v_i)$ is nonnegative by the original system kernel, even if the final quantile is exactly $R$. Together with $G_K(0)=0$ this proves the protected tail for the original vector $w$:
+\begin{equation}\label{eq:protected}
+ G_K(t)\ge0\qquad(0\le t\le t_0).
+\end{equation}
+In particular the proof does not divide by a positive margin tending to zero at the endpoint of the continuous support.
+
+\section{Conserved transfer and exact product majorization}\label{sec:transfer}
+\subsection{Fixed donors and a growing integer recipient count}
+Choose a fixed $v_0\ge W$ so large that
+\begin{equation}\label{eq:donorchoice}
+ \frac{S}{2}e^{-(v_0+1)}\left(\int_{v_0}^{v_0+1}e^{qv}\,dv-2\right)\ge G_*,
+ \qquad \int_{v_0}^{v_0+1}e^{qv}\,dv>2.
+\end{equation}
+The first left-hand side grows as a positive constant times $e^{sv_0}$, so this is possible. Fix $T>v_0+1+I+\log 2$ and put $d_0=e^{-T}$. Restrict to $K$ sufficiently large that $h>T$ and $R-1>T$. On $[0,T]$ the profile and the cumulative count are independent of $K$, since $B*r_K$ there only sees the fixed head of the ramp. Thus the list of quantiles strictly below $T$ is fixed. An exact integer level at $T$ is not a donor and remains unchanged. Set
+\begin{equation}\label{eq:E}
+ E=\sum_{v_i<T}(w_i-d_0)>0.
+\end{equation}
+This finite mass is independent of $K$. To see positivity and quantify the available head mass, $\mu_K=1$ on $[v_0,v_0+1]$, so \eqref{eq:discrepancy} bounds the number of quantiles in this interval below by $\int_{v_0}^{v_0+1}e^{qv}\,dv-2$ (the allowance of two accommodates either endpoint convention). All these quantiles are donors. Their total old raw weight is at least
+\begin{equation}\label{eq:headmass}
+ W_{\rm head}=e^{-(v_0+1)}\left(\int_{v_0}^{v_0+1}e^{qv}\,dv-2\right)>0.
+\end{equation}
+
+Take as recipients all indices with $R-1/2\le v_i\le R$; denote their number by $N_{\rm tail}$. For $W-1/2\le z\le W-1/4$ and large $K$ with $K-1/2>h$, the ramp formula gives exactly
+\begin{equation}\label{eq:tailprofile}
+ \mu_K(K+z)=\frac1\ell\int_z^W B(u)(u-z)\,du.
+\end{equation}
+For $u<z$ the ramp argument exceeds $K$, while for $u\ge z$ it lies in $(h,K]$. The integral in \eqref{eq:tailprofile} is continuous and has a positive minimum on the indicated compact interval, by positivity of $B$ on $(0,W)$. Integrating the counting density on this interval and using \eqref{eq:discrepancy} gives a fixed $a_1>0$ such that
+\begin{equation}\label{eq:tailcount}
+ N_{\rm tail}\ge a_1 e^{qK}/\ell-2,\qquad N_{\rm tail}t_0\longrightarrow\infty.
+\end{equation}
+The last assertion follows from $t_0=e^{-K-W+1}$ and $q-1=s>0$. Each old recipient weight is at most $e^{-1/2}t_0$. In particular $N_{\rm tail}$ is a true positive integer for all sufficiently large $K$.
+
+\subsection{The actual return vector and preservation of the tail}
+The two sets of indices are disjoint for large $K$. Define the raw vector of the same length
+\begin{equation}\label{eq:return}
+ w'_i=\begin{cases}
+ d_0,&v_i<T,\\
+ w_i+E/N_{\rm tail},&R-1/2\le v_i\le R,\\
+ w_i,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+By \eqref{eq:tailcount}, for sufficiently large $K$ the increment $E/N_{\rm tail}$ is at most $(1-e^{-1/2})t_0$. All returned recipients therefore remain at or below $t_0<d_0$; every returned coordinate is positive and at most $d_0$. The mass transfer is exact, with a single common normalizer:
+\begin{equation}\label{eq:conserve}
+ Z_K=\sum_i w_i=\sum_i w'_i,\qquad \tfrac12\sum_i|w_i-w'_i|=E.
+\end{equation}
+At $t\ge d_0$ the recipients do not contribute to either catalyst hinge, and donors only reduce it. At $t\le d_0$ every donor releases its entire hinge mass difference $w_i-d_0$, whereas the total hinge increase of the recipients is at most $E$ by the unit Lipschitz bound. Consequently
+\begin{equation}\label{eq:catalystflatten}
+ C_w(t)\ge C_{w'}(t)\qquad(t\ge0).
+\end{equation}
+For each positive $\bar y_i$, multiply this inequality at threshold $t/\bar y_i$ by $\bar y_i$ and sum, obtaining
+\begin{equation}\label{eq:productflatten}
+ C_{\bar y\otimes w}(t)-C_{\bar y\otimes w'}(t)\ge0\qquad(t\ge0).
+\end{equation}
+It is \eqref{eq:productflatten} that protects the original tail \eqref{eq:protected} against the modifications in \eqref{eq:return}; the original tail proof is not reapplied to the altered coordinates.
+
+\subsection{Verification of every real threshold}
+For large $K$ with the preceding choices, the following three regions exhaust $[0,\infty)$.
+
+\paragraph{Region A: $t\ge d_0$.} Every returned product coordinate $\bar y_i w'_j$ is at most $d_0$ because $\bar y_i\le1$. The output hinge is zero, and the input hinge is nonnegative.
+
+\paragraph{Region B: $t_0\le t\le d_0$.} All recipient products before and after the return operation are at most $t_0$, so their hinges cannot increase. For a selected head donor $v_j\in[v_0,v_0+1]$ and any system coordinate $\bar y_i$, write $p=\bar y_i e^{-v_j}$ and $p'=\bar y_i d_0$. By the choice of $T$, $p\ge e^{-I-v_0-1}>2d_0$ and $p'\le d_0<p/2$. Hence the hinge decrease equals $p-\max(t,p')\ge p/2$, including at the activation knot $t=p'$. Other donors cannot increase their hinges. Summing over the actual selected donors and all system coordinates gives, by \eqref{eq:donorchoice} and \eqref{eq:headmass},
+\[
+ C_{\bar y\otimes w}(t)-C_{\bar y\otimes w'}(t)
+ \ge (S/2)W_{\rm head}\ge G_*.
+\]
+This pays the entire raw deficit in \eqref{eq:globaldeficit}, yielding $C_{\bar x\otimes w}(t)\ge C_{\bar y\otimes w'}(t)$.
+
+\paragraph{Region C: $0\le t\le t_0$.} By \eqref{eq:protected} the original gap is nonnegative; by \eqref{eq:productflatten} the return cannot reduce it. This proves the desired inequality including at all newly created recipient activation knots and at $t=0$.
+
+The proof covers all original and new product knots and every threshold between them, with both interval boundaries included. The raw products have equal length $nD_K$ and equal sum $SZ_K$. With $c^{(K)}=w/Z_K$ and $c'^{(K)}=w'/Z_K$, division of both raw products by the same $SZ_K$ yields the original normalized system products. By the full hinge criterion \eqref{eq:hingecriterion},
+\begin{equation}\label{eq:feasible}
+ x\otimes c^{(K)}\succeq y\otimes c'^{(K)},\qquad
+ \TV(c^{(K)},c'^{(K)})=E/Z_K.
+\end{equation}
+In particular there is a finite doubly stochastic map with output exactly $y\otimes c'^{(K)}$. There is no residual system--catalyst correlation, and neither system vector was changed.
+
+\section{True dimension, normalization, and every budget}\label{sec:dimension}
+For fixed $p>0$, put $B_p=\int_0^W e^{pv}B(v)\,dv>0$. The auxiliary integrals factor exactly by convolution:
+\begin{align}\label{eq:Ip}
+ I_p(K)&:=\int e^{pv}\mu_K(v)\,dv\notag\\
+ &=B_p\left(\frac{e^{ph}-1}{p}
+ +\frac{e^{pK}}{\ell}\int_0^\ell u e^{-pu}\,du\right)
+ \sim\frac{B_p}{p^2}\frac{e^{pK}}{K}.
+\end{align}
+Here $e^{ph}=K^{p/s}$, $\ell/K\to1$, and the last integral tends to $1/p^2$. The true dimension is $D_K=\lfloor I_q(K)\rfloor$. For the true normalizer, integrate the signed discrepancy measure in \eqref{eq:discrepancy} against $e^{-v}$ on $[0,\infty)$. Integration by parts is legitimate because the discrepancy is bounded on the entire half-line, including beyond $R$, and the boundary terms vanish at infinity and at zero. Thus
+\begin{equation}\label{eq:Zerror}
+ Z_K-I_s(K)=\int_0^\infty e^{-v}E_K(v)\,dv,\qquad -1\le Z_K-I_s(K)\le0.
+\end{equation}
+These statements include the possible integer endpoint quantile. In particular \eqref{eq:Ip} and \eqref{eq:Zerror} imply
+\begin{equation}\label{eq:asymp}
+ D_K\sim\frac{B_q}{q^2}\frac{e^{qK}}{K},\qquad
+ Z_K\sim\frac{B_s}{s^2}\frac{e^{sK}}{K},\qquad \log D_K\sim qK.
+\end{equation}
+Since $E$ is fixed and positive, \eqref{eq:feasible} gives
+\begin{equation}\label{eq:seqrate}
+ E/Z_K\asymp K e^{-sK}\asymp D_K^{-s/q}(\log D_K)^{1/q},
+\end{equation}
+where the second comparison uses $s+1=q$. This is not merely a subsequence upper bound: $D_K\to\infty$ and $D_{K+1}/D_K\to e^q>1$, so the sequence is eventually strictly increasing with bounded consecutive ratios. For every sufficiently large integer $D$, choose the largest admissible $K$ with $D_K\le D$. Then $D_K\le D<D_{K+1}\le C D_K$ for fixed $C$, and the rate in \eqref{eq:seqrate} is comparable to $D^{-s/q}(\log D)^{1/q}$ on these multiplicative intervals. The actual feasible pair \eqref{eq:feasible} lies within the dimension budget. This proves Theorem~\ref{thm:upper}. A real-valued dimension budget is equivalently its integer floor. \qed
+
+\section{A certified nonlattice boundary input}\label{sec:example}
+The assumptions do not force a common logarithmic lattice. The following rational construction gives an exact example at $q=2$. For $b\in\{2,3\}$ define the integer polynomial
+\begin{equation}\label{eq:Qb}
+ Q_b(z)=(z-1)(bz-1)(b^2z-1)^2=\sum_{i=0}^4 d_{b,i}z^i.
+\end{equation}
+Let $X_b$ contain $d_{b,i}$ copies of $b^{-i}$ when $d_{b,i}>0$, and let $Y_b$ contain $-d_{b,i}$ copies when $d_{b,i}<0$. The common length and common raw sum $S_b$ follow from $Q_b(1)=Q_b(b^{-1})=0$. The entries in the table are exact.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}clrrr@{}}
+\hline
+$b$ & $(d_{b,0},\ldots,d_{b,4})$ & Length & $S_b$ & $\sum_i i^2d_{b,i} b^{-2i}$ \\
+\hline
+$2$ & $(1,-11,42,-64,32)$ & $75$ & $27/2$ & $3/4$ \\
+$3$ & $(1,-22,156,-378,243)$ & $400$ & $64/3$ & $32/27$ \\
+\hline
+\end{tabular}
+\end{center}
+Define two fixed length-$475$ probability vectors by concatenation,
+\begin{equation}\label{eq:nonlatticeexample}
+ x=\tfrac12(X_2/S_2)\oplus\tfrac12(X_3/S_3),\qquad
+ y=\tfrac12(Y_2/S_2)\oplus\tfrac12(Y_3/S_3).
+\end{equation}
+They are strictly positive. In the first block of $x$ there are entries with ratio $4$, and in the second block there are entries with ratio $9$. On a common logarithmic lattice these ratios would have logarithms that are integer multiples of a common step. But $\log 4/\log 9$ is irrational by unique prime factorization. Thus even $x$ alone does not lie on such a lattice.
+
+For every real $p$ the signed power-sum difference of \eqref{eq:nonlatticeexample} is exactly
+\begin{equation}\label{eq:exampleF}
+ F(p)=(2S_2)^{-p}Q_2(2^{-p})+(2S_3)^{-p}Q_3(3^{-p}).
+\end{equation}
+In either summand the first two factors of $Q_b$ are positive when $p<0$, of opposite sign when $0<p<1$, and negative when $p>1$. The remaining square vanishes only at $p=2$, there to order two. The simple roots at $0,1$ have the derivative signs of Definition~\ref{def:boundary}, and the quadratic root at $2$ has strictly positive second derivative: its contribution is $(2S_b)^{-2}(\log b)^2\sum_i i^2d_{b,i}b^{-2i}$. All contributions have the same strict signs and root directions, so the sum cannot create an additional real contact or cancel the derivatives required in the definition. This is an all-real-order analytic certificate, not an order-grid test. For the fixed nonlattice pair, Theorem~\ref{thm:upper} yields $\eD=\Theta(\sqrt{\log D/D})$. The $b=2$ block alone, normalized by $S_2$, also gives the common-base calibration with the same order. No lattice-specific proof is needed for either input.
+
+\section{Fourth-order contact: proof of Theorem~\ref{thm:quarticlower}}\label{sec:quarticlower}
+\subsection{Four cancellations and a compact fourth primitive}
+Fix a pair satisfying Definition~\ref{def:quartic}, and a feasible $c,c'$ in \eqref{eq:model}. Use the original normalized system and the notation of Section~\ref{sec:lower}: $e=\TV(c,c')$, $M=\max_j c_j$, $B=\log M$, $s=q-1$, and $\alpha,\beta_0$ the logarithms of the smallest and largest system coordinates across both vectors. In particular $1/D\le M\le1$ and $\beta_0<0$. The full hinge constraint yields \eqref{eq:deficit}, and the definitions of $f,f_c,g,g_c$ and the Mellin identity \eqref{eq:Mellin} remain valid. The change of variable $t=e^u$ and differentiation at $q$ now give
+\begin{equation}\label{eq:quarticcancel}
+ \int_\R u^j g(u)\,du=0\quad(0\le j\le3),\qquad
+ \int_\R u^4g(u)\,du=\frac{F^{(4)}(q)}{q(q-1)}>0.
+\end{equation}
+All logarithmic moments in this calculation are absolutely integrable: $g$ has support in $[\alpha,\beta_0]$. The zero moments of orders zero through three also hold for $g_c$ by the translation formula \eqref{eq:g} and the binomial theorem. Define
+\begin{equation}\label{eq:quarticprimitive}
+ k_4(u)=\frac16\int_{-\infty}^u(u-v)^3g(v)\,dv,
+ \qquad k_{4,c}(u)=\sum_{c_j>0}c_j^q k_4(u-\log c_j).
+\end{equation}
+The function $k_4$ is $C^4$ with $k_4^{(4)}=g$. Each derivative of order $j=0,1,2,3$ is obtained by replacing $(u-v)^3/6$ by $(u-v)^{3-j}/(3-j)!$. For $u>\beta_0$ the integral of this polynomial is zero by \eqref{eq:quarticcancel}; for $u<\alpha$ it vanishes directly. Thus all four lower derivatives are compactly supported in $[\alpha,\beta_0]$. The corresponding derivatives of $k_{4,c}$ have compact support for each finite catalyst, with right endpoint at most $B+\beta_0<B$; moreover $k_{4,c}^{(4)}=g_c$. Zero entries are omitted exactly, since they contribute identically zero hinges. Neither a uniform lower endpoint of the support as $D$ grows nor positivity of the fourth primitive is assumed.
+
+\subsection{Truncation and a fourth-derivative correction}
+With $\sigma=F'(1)>0$, the limit of \eqref{eq:Mellin} at $p=1$ and the translation formula give
+\[
+ \int_\R e^{-su}g(u)\,du=\sigma,\qquad
+ \int_\R e^{-su}g_c(u)\,du=\sigma\sum_{c_j>0}c_j^{q-s}=\sigma.
+\]
+Integrating the fourth derivative once by parts, with the vanishing boundary terms at $B$ and $-\infty$, yields
+\begin{equation}\label{eq:quarticinvariant}
+ \int_{-\infty}^{B} e^{-su}k_{4,c}'''(u)\,du=\frac{\sigma}{s}=:A>0.
+\end{equation}
+Indeed the derivative of the exponential weight is $-s e^{-su}$, giving the positive sign on the right. In a contributing summand of $k_{4,c}'''(u)$, $u-\log c_j\ge\alpha$, and hence $c_j^q\le e^{q(u-\alpha)}$. Since the number of positive entries is at most the actual budget $D$, we obtain
+\begin{equation}\label{eq:quarticcount}
+ |k_{4,c}'''(u)|\le C_0D e^{qu},\qquad C_0=e^{-q\alpha}\|k_4'''\|_\infty.
+\end{equation}
+Choose a fixed $L_0\ge1$ such that $C_0 e^{-L_0}\le A/2$ and set $U=-\log D-L_0$, $T=B-U=\log(DM)+L_0\ge1$. Since $q-s=1$, the absolute weighted integral on $(-\infty,U)$ is at most $C_0D e^U\le A/2$. Therefore
+\begin{equation}\label{eq:quartictrunc}
+ \int_U^B e^{-su}k_{4,c}'''(u)\,du\ge A/2.
+\end{equation}
+No integration by parts at the moving cutoff $U$ is involved.
+
+Introduce the correction $J_4(u)=k_{4,c}(u)+(e/s^4)e^{su}$. The actual hinge deficit \eqref{eq:deficit} implies
+\begin{equation}\label{eq:quarticcorrection}
+ J_4^{(4)}(u)=g_c(u)+e e^{su}\ge0\qquad(u\in\R).
+\end{equation}
+The derivatives $J_4,J_4',J_4'',J_4'''$ tend to zero at $-\infty$. Successive integration of \eqref{eq:quarticcorrection} from the left shows that these four functions are nonnegative and that $J_4'''$ is nondecreasing. The integrals converge on each finite left half-line because the original primitive is compactly supported and the correction decays exponentially. At $B$ the primitive and its first three derivatives vanish, so $J_4(B)=eM^s/s^4$ and $J_4'''(B)=s^3J_4(B)$. Taylor's formula at $u<B$ evaluated at $B$, with the nonnegative integral remainder and all other terms nonnegative, gives
+\[
+ J_4(B)\ge \frac{(B-u)^3}{6}J_4'''(u).
+\]
+Monotonicity and subtraction of the positive exponential correction give the signed upper estimate
+\begin{equation}\label{eq:quarticderivative}
+ k_{4,c}'''(u)\le J_4'''(u)\le\frac{eM^s}{s^4}
+     \min\left(s^3,\frac6{(B-u)^3}\right).
+\end{equation}
+At $u=B$ the finite first alternative applies. This is an upper bound on the derivative itself, not on its absolute value. The sign is sufficient for the positive lower integral in \eqref{eq:quartictrunc}.
+
+For $T\ge1$ split at $T/2$ to obtain
+\begin{align}\label{eq:quarticint}
+ \int_0^T e^{-sv}\min\left(s^3,\frac6{(T-v)^3}\right)dv
+ &\le\frac{48}{sT^3}+s^2 e^{-sT/2}\notag\\
+ &\le\frac{C_s}{T^3},\qquad C_s=\frac{48+216\exp(-3)}s.
+\end{align}
+The second bound follows by maximizing $T^3e^{-sT/2}$, whose supremum on the positive half-line is $(6/(s\exp(1)))^3$. Substitution of \eqref{eq:quarticderivative} into \eqref{eq:quartictrunc}, with $v=u-U$, yields
+\[
+ \frac A2\le \frac{eM^s}{s^4}e^{-sU}\frac{C_s}{T^3}.
+\]
+Using $M^se^{-sU}=(DM)^s e^{sL_0}$ and $T\ge1+\log(DM)$ proves
+\begin{equation}\label{eq:quarticresource}
+ e\ge c_1\frac{(1+\log(DM))^3}{(DM)^s},\qquad
+ c_1=\frac{A s^4e^{-sL_0}}{2C_s}>0.
+\end{equation}
+All constants here depend on the fixed data only. The cubic logarithmic factor comes from Taylor's inequality for the third derivative across the actual logarithmic interval.
+
+\subsection{Head bound and optimization}
+The proof of \eqref{eq:head} applies unchanged: it uses only $F(q)=0$, the positive high-order direction, and \eqref{eq:deficit}. In particular it selects the largest \emph{differing} system value, so common maximum coordinates are allowed. For a fixed $c_2>0$ it gives $e\ge c_2M$.
+
+Let $m_D=D^{-s/q}(\log D)^{3/q}$. For all sufficiently large integers $D$, $1/D\le m_D\le1$. If $M\ge m_D$, the head bound suffices. Otherwise $1\le DM\le Dm_D$. The function $(1+\log z)^3z^{-s}$ on this interval has no interior minimum: its derivative has the sign of $3-s(1+\log z)$. At the left endpoint its value is $1\ge m_D$, while at the right endpoint it is at least
+\[
+ \frac{(\log D/q)^3}{(Dm_D)^s}=q^{-3}m_D
+\]
+for $D\ge\exp(1)$, using $Dm_D=D^{1/q}(\log D)^{3/q}$. Thus \eqref{eq:quarticresource} gives $e\ge c_1 q^{-3}m_D$. Taking the infimum over feasible pairs proves Theorem~\ref{thm:quarticlower} with constant $\min(c_2,c_1q^{-3})$. The proof is valid for every sufficiently large dimension budget, independently of any upper construction. \qed
+
+\section{A quartic pair with a matching upper bound}\label{sec:quarticexample}
+\subsection{Exact input and weighted hinge polynomial}
+Take $a=2/243$ and coordinate values $a2^{-i}$ for $0\le i\le6$ with the following multiplicities (not fractional coordinate weights).
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}crrr@{}}
+\hline
+$i$ & Numerator over $7776$ & Count in $x$ & Count in $y$\\
+\hline
+0 & 64 & 1 & 0\\
+1 & 32 & 0 & 19\\
+2 & 16 & 146 & 0\\
+3 & 8 & 0 & 576\\
+4 & 4 & 1216 & 0\\
+5 & 2 & 0 & 1280\\
+6 & 1 & 512 & 0\\
+\hline
+\end{tabular}
+\end{center}
+Both vectors have length $1875$, positive entries, and numerator sum $7776$ on each side. They are not permutations. Their power-sum difference satisfies the exact identity
+\begin{align}\label{eq:quarticpoly}
+ P_4(z)&=(z-1)(2z-1)(4z-1)^4\notag\\
+ &=1-19z+146z^2-576z^3+1216z^4-1280z^5+512z^6,\notag\\
+ F(p)&=a^p P_4(2^{-p}).
+\end{align}
+The linear factors have the same positive sign for $p<0$, opposite signs for $0<p<1$, and the same negative sign for $p>1$. The fourth power vanishes only at $p=2$ and is otherwise positive. The two simple roots at $0,1$ have derivatives
+\[
+ F'(0)=-81\log 2<0,\qquad F'(1)=\tfrac12 a\log 2>0.
+\]
+At $p=2$, $4\cdot2^{-(2+h)}-1=-(\log 2)h+O(h^2)$, while the product of the first two factors is $3/8$ at $z=1/4$. Thus
+\begin{equation}\label{eq:quarticcontactexample}
+ F(2+h)=\tfrac38 a^2(\log 2)^4h^4+O(h^5),\qquad
+ F^{(4)}(2)=9a^2(\log 2)^4>0.
+\end{equation}
+The common power sum is $S_2(x)=S_2(y)=20/19683$. These are exact signs over the whole real order axis and an exact contact of multiplicity four. No claim of minimal system dimension is made.
+
+For the upper construction rescale the system to $\bar x=x/a$, $\bar y=y/a$, each of sum $S=1/a=243/2$ with entries in $[2^{-6},1]$. In fact the smallest entry of $\bar y$ is $2^{-5}$. With $d_i$ the signed multiplicities from the table, define the dyadic hinge values
+\begin{align}\label{eq:quartichinge}
+ H_j&=C_{\bar x}(2^{-j})-C_{\bar y}(2^{-j})
+     =\sum_{i<j}d_i(2^{-i}-2^{-j}),\notag\\
+ (H_1,H_2,H_3,H_4,H_5)&=(1/2,-4,12,-16,8),
+ \qquad H_j=0\ \text{otherwise}.
+\end{align}
+The zero values follow from equal counts and sums at and below the smallest coordinate, and vanishing hinges at and above the largest coordinate. Consequently the weighted hinge polynomial and two rounding constants are
+\begin{align}\label{eq:quarticoperator}
+ A_4(z)&=\sum_j2^{-j}H_j z^j=\tfrac14 z(1-z)^4,\notag\\
+ R_0&=\sum_j|H_j|=81/2,\qquad R_1=\sum_j2^j|H_j|=625.
+\end{align}
+The exact finite hinge identity, not the local power-sum expansion alone, gives the fourth-difference operator used below.
+
+\subsection{Five shifted cubic profiles and actual integer counts}
+Fix an integer $K\ge40$ and write $J=K-1$. For $v=0,1,2,3,4$ set $N_v=K-v$ and define sequences on all integers
+\begin{equation}\label{eq:quarticprofile}
+ r_k^{(v)}=\begin{cases}0,&k<0,\\ (N_v-k)_+^3/N_v^3,&k\ge0,\end{cases}
+ \qquad r_k=\frac15\sum_{v=0}^4 r_k^{(v)}.
+\end{equation}
+The averaged profile vanishes off $[0,J]$, satisfies $0<r_k\le1$ there, $r_0=1$, and
+\begin{equation}\label{eq:quarticrbound}
+ r_J=\frac1{5K^3},\qquad r_k\le\frac{(K-k)^3}{(K-4)^3}\quad(0\le k\le J).
+\end{equation}
+Choose actual multiplicities $n_k=\lceil4^k r_k\rceil$ on $[0,J]$, zero elsewhere. They are integers with $1\le n_k\le4^k$ on that interval, $n_0=1$ and $n_2\ge8$: indeed $r_2\ge(1-2/(K-4))^3>1/2$. Let the raw catalyst $w$ have $n_k$ entries of weight $2^{-k}$. Its dimension and mass are exactly
+\begin{equation}\label{eq:quarticDZ}
+ D_K=\sum_{k=0}^J n_k,\qquad Z_K=\sum_{k=0}^J n_k2^{-k}.
+\end{equation}
+Neither quantity is a number of bins or a continuum surrogate.
+
+The backward fourth difference is
+\[
+ \Delta^4 r_m=r_m-4r_{m-1}+6r_{m-2}-4r_{m-3}+r_{m-4}.
+\]
+For each component and all $m\ge4$,
+\begin{equation}\label{eq:quarticdifference}
+ \Delta^4r_m^{(v)}=
+ \frac{\mathbf1_{m=N_v+1}+4\mathbf1_{m=N_v+2}+\mathbf1_{m=N_v+3}}{N_v^3}.
+\end{equation}
+For $4\le m\le N_v$ the samples are in the cubic region, including its zero endpoint; the fourth difference of a cubic is zero. At $m=N_v+1,N_v+2,N_v+3$ the numerators are respectively $6-4\cdot8+27=1$, $-4+8=4$, and $1$. Beyond this range all samples vanish. For $m<0$ the samples are zero, and for $0\le m\le3$ the absolute value of the averaged difference is at most $16$ by $0\le r_k\le1$. The five shifts make the union of the positive tail indices exactly the integer interval $[K-3,K+3]$, with overlap and with a fixed lower bound
+\begin{equation}\label{eq:quarticpositive}
+ \Delta^4r_m\ge\frac1{5K^3}\qquad(K-3\le m\le K+3).
+\end{equation}
+Outside the head and this tail the difference is exactly zero. In particular this construction does not use the second-derivative positivity argument of Section~\ref{sec:profile} for a fourth derivative.
+
+\subsection{Global deficit and positive terminal region}
+Write $G_K(t)=C_{\bar x\otimes w}(t)-C_{\bar y\otimes w}(t)$ and $g_j=G_K(2^{-j})$. At each integer $j$, the actual counts and \eqref{eq:quarticoperator} give
+\begin{align}\label{eq:quarticgap}
+ g_j&=\sum_{k=0}^J n_k2^{-k}H_{j-k}
+     =\frac{2^j}{4}\Delta^4r_{j-1}+e_j,\notag\\
+ e_j&=\sum_{k=0}^J(n_k-4^kr_k)2^{-k}H_{j-k}.
+\end{align}
+Indeed the unrounded sum is $2^j(A_4*r)_j$ with $A_4$ interpreted as its coefficient sequence. The ceiling remainder at each index is in $[0,1)$. Since the $H$ sequence has only five nonzero entries and $k\ge0$, the two simultaneous exact bounds are
+\begin{equation}\label{eq:quarticround}
+ |e_j|\le R_0=81/2,\qquad |e_j|\le R_1 2^{-j}=625\,2^{-j}.
+\end{equation}
+For the second bound use $2^{-k}=2^{-j}2^{j-k}$. Only the head $j=1,2,3,4$ can have a negative unrounded term, whose magnitude there is at most $(2^4/4)16=64$. Therefore
+\begin{equation}\label{eq:quarticdeficit}
+ g_j\ge-64-81/2\ge-105\qquad(j\in\Z).
+\end{equation}
+All knots of the two original raw products are dyadic, so their difference is affine in the threshold between consecutive dyadic knots. For $t>1$ both hinges vanish; for $t$ below the smallest product coordinate they are equal by the common length and sum. This gives $G_K(t)\ge-105$ for every $t\ge0$.
+
+On $K-2\le j\le K+4$ equations \eqref{eq:quarticpositive} and \eqref{eq:quarticround} strengthen the bound to
+\begin{equation}\label{eq:quartictailknots}
+ g_j\ge\frac{2^j}{20K^3}-625\,2^{-j}\ge0.
+\end{equation}
+The final inequality holds because $4^{K-2}\ge12500 K^3$ for all integers $K\ge40$; it holds at $40$, and the ratio of consecutive left-to-right quotients is $4(K/(K+1))^3>1$. For $j>K+4=J+5$ the original finite convolution is exactly zero (all $H_{j-k}$ vanish), even though the last system-product knot can occur at $J+6$. Interpolation of the original dyadic products gives
+\begin{equation}\label{eq:quartictail}
+ G_K(t)\ge0\qquad(0\le t\le T_K),\qquad T_K=2^{-(J-1)}.
+\end{equation}
+This includes the exact zero region near the last product knots; no relative rounding estimate at a zero margin is assumed.
+
+\subsection{Exact return operation and all thresholds}
+Take the fixed raw donor cap $d_*=2^{-9}$. Replace every coordinate from scales $0\le k\le8$ by $d_*$ and transfer the removed mass uniformly to the last block of $n_J$ coordinates. Denote the raw return vector by $w'$ and set
+\begin{equation}\label{eq:quartictransfer}
+ E_K=\sum_{k=0}^8 n_k(2^{-k}-d_*),\qquad
+ v_K=2^{-J}+E_K/n_J.
+\end{equation}
+All other weights stay unchanged. We have $0<E_K\le\sum_{k=0}^8 2^k=511$ and, from \eqref{eq:quarticrbound},
+\begin{equation}\label{eq:quarticrecipient}
+ n_J2^{-J}\ge\frac{2^{K-1}}{5K^3}>511\qquad(K\ge40).
+\end{equation}
+The inequality at $40$ persists since $2(K/(K+1))^3>1$. Hence $v_K<T_K<d_*$, and every returned coordinate is positive and at most $d_*$. Exactly $n_J(v_K-2^{-J})=E_K$; the disjoint donor and recipient sets preserve the actual length and mass. Normalize by the single common raw mass $Z_K$:
+\begin{equation}\label{eq:quarticTV}
+ c=w/Z_K,\qquad c'=w'/Z_K,\qquad
+ \TV(c,c')=E_K/Z_K\le511/Z_K.
+\end{equation}
+The new recipient value is rational but need not be dyadic.
+
+For $t\ge d_*$ no recipient can increase the catalyst hinge and donors only decrease it. For $0\le t\le d_*$ the donors release exactly $E_K$ of hinge mass while the total possible recipient hinge increase is at most $E_K$ by the unit Lipschitz bound. Consequently $C_w(t)\ge C_{w'}(t)$ for all $t\ge0$. Multiplying by each $\bar y_i$ at threshold $t/\bar y_i$ and summing proves
+\begin{equation}\label{eq:quarticimprove}
+ I_K(t):=C_{\bar y\otimes w}(t)-C_{\bar y\otimes w'}(t)\ge0.
+\end{equation}
+The true raw input--output gap is $G_K(t)+I_K(t)$. We verify it in three exhaustive regions.
+
+\paragraph{High region, $t\ge d_*$.} All returned raw catalyst coordinates are at most $d_*$ and all $\bar y_i\le1$. Thus the output hinge is zero and the input hinge is nonnegative.
+
+\paragraph{Middle region, $T_K\le t\le d_*$.} Both old and new recipient weights are at most $T_K$, so no recipient product contributes to the hinge. Consider any donor at scale $k=2$ and any system entry $\bar y_i\ge2^{-6}$. Its old product weight $p=\bar y_i2^{-2}$ is at least $2^{-8}=2d_*\ge2t$, and the new weight $p'=\bar y_i d_*$ is at most $p/2$. Thus $(p-t)_+-(p'-t)_+\ge p/2$, whether or not $p'$ is active. All other donors weakly decrease their hinges. Summing over at least eight scale-$2$ donors and the actual system coordinates gives
+\begin{equation}\label{eq:quarticmiddlegain}
+ I_K(t)\ge\tfrac12 S n_2 2^{-2}\ge S=243/2>105.
+\end{equation}
+It follows from \eqref{eq:quarticdeficit} and interpolation of the original gap that $G_K(t)+I_K(t)\ge0$ throughout this middle region.
+
+\paragraph{Low region, $0\le t\le T_K$.} Equations \eqref{eq:quartictail} and \eqref{eq:quarticimprove} give the result. Every new recipient product knot $\bar y_i v_K$ lies below $T_K$. Both dividing thresholds are included in the inequalities, and $t=0$ gives equality by mass conservation. For negative thresholds the equal lengths and masses give equality as well. The verification did not interpolate across non-dyadic returned-product knots.
+
+The actual raw products have equal length $1875D_K$ and equal mass $SZ_K$. Dividing both by $SZ_K$ gives exactly $x\otimes c$ and $y\otimes c'$ because $S=1/a$. Hinge inequalities are invariant under common positive normalization: $C_{v/L}(t)=C_v(Lt)/L$. Thus the full hinge criterion \eqref{eq:hingecriterion} gives $x\otimes c\succeq y\otimes c'$ and a finite doubly stochastic map to that exact independent product. No system smoothing or correlations have been introduced.
+
+\subsection{True dimension, normalization and every budget}
+From the last block, the upper estimate in \eqref{eq:quarticrbound}, and the ceiling errors, we obtain
+\begin{align}\label{eq:quarticDZbounds}
+ \frac{4^{K-1}}{5K^3}\le D_K
+ &\le\frac{4^K}{(K-4)^3}\sum_{\ell\ge1}\ell^3 4^{-\ell}+K,\notag\\
+ \frac{2^{K-1}}{5K^3}\le Z_K
+ &\le\frac{2^K}{(K-4)^3}\sum_{\ell\ge1}\ell^3 2^{-\ell}+2.
+\end{align}
+For the upper sums use $\ell=K-k$; the ceiling adds at most $K$ to the dimension, and less than $\sum_{k\ge0}2^{-k}=2$ to the raw mass. Both geometric polynomial sums converge. Hence
+\begin{equation}\label{eq:quarticDZrate}
+ D_K\asymp 4^K/K^3,\qquad Z_K\asymp 2^K/K^3,
+ \qquad \log D_K\asymp K.
+\end{equation}
+In particular $D_K\to\infty$ and the adjacent ratio $D_{K+1}/D_K$ is bounded above by a fixed constant $L$ for $K\ge40$, directly from \eqref{eq:quarticDZbounds}. The feasible error in \eqref{eq:quarticTV} satisfies
+\[
+ \varepsilon_{D_K}\le511/Z_K=O(K^3 2^{-K})
+     =O\bigl(D_K^{-1/2}(\log D_K)^{3/2}\bigr).
+\]
+For any integer $D\ge D_{40}$, take the largest integer $K\ge40$ for which $D_K\le D$. Existence follows from $D_K\to\infty$ and the eligibility of $40$. By maximality $D_K\le D<D_{K+1}\le LD_K$, without any monotonicity assumption on the sequence. This same finite catalyst is allowed at budget $D$, and $D_K^{-1/2}\le\sqrt L D^{-1/2}$, $\log D_K\le\log D$. The upper estimate therefore holds for every sufficiently large integer budget. The lower estimate for this exact pair follows from Theorem~\ref{thm:quarticlower} and \eqref{eq:quarticcontactexample}. This proves Theorem~\ref{thm:quarticexample}. \qed
+
+\section{Relation to existing results and scope}\label{sec:discussion}
+The strict-trumping criterion is due to Klimesh and Turgut \cite{Klimesh,Turgut}. Klimesh uses continuous decreasing auxiliary profiles and finite discretization in the proof for strict inequalities, and Turgut uses common-base polynomial coefficients and turning-point inequalities, then stability of strict inequalities. Related logarithmic convolution and closure results \cite{AubrunClosure,AubrunConvolution} provide further antecedents. The Dirichlet-polynomial and Mellin-transform characterization of majorization and trumping in Pereira and Plosker \cite{PereiraPlosker} is also directly relevant to the transform method; neither the Mellin identity nor the polynomial representation of fixed geometric data is claimed as new. Neither replacing the system by a nearby strictly trumpable pair nor proving only the critical moment inequalities would establish feasibility in \eqref{eq:model}. Here the positive multiplier acts on a compact double primitive of the \emph{fixed} system gap. The exact zero moments are retained after counting quantization; the remaining uniform raw deficit is repaired by changing only the catalyst. Recent finite sufficient conditions for catalytic majorization \cite{Elkouss} concern sufficient criteria for catalytic majorization and system approximation; no theorem from that work is needed for our return-error proofs.
+
+Approximate majorization as in Horodecki, Oppenheim and Sparaciari \cite[Prop.~5]{HOS} optimizes over a neighborhood of a distribution. An admissible perturbed joint distribution need not be a product with the exact $y$. Approximate noisy-trumping formulations in Gour et al.~\cite[Sec.~VI.6, Thm.~69]{Gour} control distance to the whole desired product, while their strong noisy-trumping formulation (Def.~70 and Lem.~71) permits an approximate system target with the catalyst unchanged. Neither is the exact-product, catalyst-only optimization in \eqref{eq:model}. In correlated catalysis as studied by Rubboli and Tomamichel \cite{Rubboli}, the catalyst marginal can be preserved with a correlated joint output, and their purified-distance and resource constraints concern different feasible sets. Their Theorem~2 assumes a strictly unfavorable divergence at some order in $[1/2,1)$, a hypothesis absent in the present boundary problem. Even for the same 75-component input from Section~\ref{sec:example}, requiring the original catalyst marginal exactly and minimizing correlation would change both the feasible set and the objective. Our proof has zero residual correlation and measures only the change in the actual finite catalyst in total variation. We do not identify their resource measure with dimension or convert their error bounds to this model.
+
+Ng et al.~\cite{Ng} explicitly optimize catalyst return trace distance for finite catalysts in the trivial-Hamiltonian thermal embezzling problem. For a uniform-to-pure transition of size $m$ and catalyst dimension $m^r$, their optimal error is $(m-1)/(1+(m-1)r)$ (arXiv version, supplementary Sec.~II, Thm.~II.3). That transition has a different entropy direction and a zero-containing target; the resulting logarithmic dimension cost does not determine the present fixed-pair boundary law. The rates \eqref{eq:mainrate} and \eqref{eq:quarticrate} are not universal improvements on embezzling costs across arbitrary transitions. The quantitative question here is the dimension-dependent return cost at an equality boundary, and specifically the change of logarithmic exponent in the two proved cases. This comparison is limited to those sources and does not establish exhaustive priority for the compact positivity lemma or for all related boundary-error questions.
+
+The scope of the results is asymmetric. The quadratic two-sided theorem requires the complete directions and one nondegenerate quadratic contact above one, with no lattice or rationality assumption. The quartic lower theorem requires the analogous complete directions and one contact of exactly order four. The extra two cancellations permit the fourth-derivative correction in Section~\ref{sec:quarticlower}, but do not imply a matching upper construction: a positive double primitive or a positive Gaussian multiplier cannot simply be differentiated four times with a preserved sign. The matching quartic theorem relies on the special exact finite hinge operator \eqref{eq:quarticoperator}, not just on a fourth-order zero in a power sum. It covers only the normalized rational pair specified in Section~\ref{sec:quarticexample}. In particular no matching upper theorem for general quartic pairs, even on a common logarithmic lattice, is asserted. We do not establish exact leading constants, uniformity as the fixed data approach additional degeneracy, results at higher or multiple contacts, an optimal system dimension, a return constrained to a prescribed lattice, or efficient finite-precision synthesis for arbitrary real data. The quantile construction is an exact-real existence prescription; an arbitrary real equality or integer floor need not be algorithmically decidable.
+
+\paragraph{Data and reproducibility.} All mathematical data and the exact finite catalyst prescription are specified in the text. The input example can be reproduced by multiplying the four integer linear factors in \eqref{eq:Qb}, summing the positive and negative multiplicities with rational weights $b^{-i}$, and evaluating the three integer-weighted rational moments at $p=2$. For a fixed admissible pair, the proof gives an ordered construction: fix the endpoint intervals and tilt cutoff, choose the Gaussian width and truncation in Lemma~\ref{lem:gaussian}, fix $v_0,T$ after the raw deficit bound, and take integer $K$ satisfying the stated large-$K$ inequalities. Invert $N_K$ at its positive integer levels, include the endpoint when its level is an integer, and apply \eqref{eq:return} and \eqref{eq:conserve}. If an additional finite arithmetic audit is desired, the hinge difference is affine between consecutive elements of the union of the actual input and output product knots, and vanishes beyond the maximum; exact comparisons at these knots and at zero suffice. No such full transcendental knot computation is required or reported here. For the quartic input the integer polynomial \eqref{eq:quarticpoly} and the table determine the exact finite-order signs and contact. To reproduce its return construction, fix any integer $K\ge40$, compute the five rational profiles \eqref{eq:quarticprofile}, take the exact ceilings, and use \eqref{eq:quartictransfer} and \eqref{eq:quarticTV}. The raw coordinates and their integer multiplicities suffice; one need not allocate an array of length $D_K$. For an additional finite check, a signed descending sweep over the union of raw product knots, using each knot's exact multiplicity, computes the hinge difference between knots by affine interpolation. The proof of feasibility, including the newly created recipient knots, is instead the all-threshold argument in Section~\ref{sec:quarticexample}. A finite regression, however large, does not prove an asymptotic rate.
+
+\paragraph{Funding.} None.
+\paragraph{Conflicts of interest.} None.
+\paragraph{Data availability.} All inputs are specified in the article. The supplementary Python script checks the rational examples and selected finite instances.
+\paragraph{AI assistance.} The author directed the research through conversations with an AI assistant. The AI assistant carried out the research and drafted most of the manuscript under the author's direction. The author checked and understood some, but not all, parts of the work.
+\begin{thebibliography}{99}
+\bibitem{Klimesh} M. Klimesh, Inequalities that collectively completely characterize the catalytic majorization relation, \href{https://arxiv.org/abs/0709.3680}{arXiv:0709.3680} (2007).
+\bibitem{Turgut} S. Turgut, Catalytic transformations for bipartite pure states, \emph{J. Phys. A: Math. Theor.} \textbf{40}, 12185--12212 (2007); preprint: Necessary and sufficient conditions for the trumping relation, \href{https://arxiv.org/abs/0707.0444}{arXiv:0707.0444}.
+\bibitem{HOS} M. Horodecki, J. Oppenheim, and C. Sparaciari, Approximate majorization, \emph{J. Phys. A: Math. Theor.} \textbf{51}, 305301 (2018), \href{https://arxiv.org/abs/1706.05264}{arXiv:1706.05264}.
+\bibitem{Gour} G. Gour, M. P. M\"uller, V. Narasimhachar, R. W. Spekkens, and N. Yunger Halpern, The resource theory of informational nonequilibrium in thermodynamics, \emph{Phys. Rep.} \textbf{583}, 1--58 (2015), \href{https://arxiv.org/abs/1309.6586}{arXiv:1309.6586}.
+\bibitem{Rubboli} R. Rubboli and M. Tomamichel, Fundamental limits on correlated catalytic state transformations, \emph{Phys. Rev. Lett.} \textbf{129}, 120506 (2022), \href{https://arxiv.org/abs/2111.13356}{arXiv:2111.13356}.
+\bibitem{Ng} N. H. Y. Ng, L. Man\v{c}inska, C. Cirstoiu, J. Eisert, and S. Wehner, Limits to catalysis in quantum thermodynamics, \emph{New J. Phys.} \textbf{17}, 085004 (2015), \href{https://arxiv.org/abs/1405.3039}{arXiv:1405.3039}.
+\bibitem{AubrunClosure} G. Aubrun and I. Nechita, Catalytic majorization and $\ell_p$ norms, \emph{Commun. Math. Phys.} \textbf{278}, 133--144 (2008), \href{https://arxiv.org/abs/quant-ph/0702153}{arXiv:quant-ph/0702153}.
+\bibitem{AubrunConvolution} G. Aubrun and I. Nechita, Stochastic domination for iterated convolutions and catalytic majorization, \emph{Ann. Inst. H. Poincar\'e Probab. Statist.} \textbf{45}, 611--625 (2009), \href{https://doi.org/10.1214/08-AIHP175}{doi:10.1214/08-AIHP175}.
+\bibitem{PereiraPlosker} R. Pereira and S. Plosker, Dirichlet polynomials, majorization, and trumping, \emph{J. Phys. A: Math. Theor.} \textbf{46}, 225302 (2013).
+\bibitem{Elkouss} D. Elkouss, A. G. Maity, A. Nema, and S. Strelchuk, A finite sufficient set of conditions for catalytic majorization, \emph{Commun. Phys.} \textbf{9}, 164 (2026), \href{https://doi.org/10.1038/s42005-026-02583-x}{doi:10.1038/s42005-026-02583-x}.
+\end{thebibliography}
+\end{document}

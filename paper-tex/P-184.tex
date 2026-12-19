@@ -1,0 +1,990 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Recovery and single-pulse ambiguity in time-dependent radial Maxwell scattering},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Recovery and single-pulse ambiguity in time-dependent radial Maxwell scattering}
+\ifdefined\AnonymousReview
+  \author{Anonymous}
+  \hypersetup{pdfauthor={}}
+\else
+  \author{Lin Tao\\[2pt]\small Independent Researcher, Shanghai, China\\
+    \small\href{mailto:teller.lin@outlook.com}{teller.lin@outlook.com}\enspace
+    \href{https://orcid.org/0009-0004-1291-515X}{ORCID: 0009-0004-1291-515X}}
+  \hypersetup{pdfauthor={Lin Tao}}
+\fi
+\date{}
+
+\allowdisplaybreaks[2]
+\begin{document}
+\maketitle
+\begin{abstract}
+We study complete free scattering for time-dependent, spherically
+symmetric isotropic Maxwell media in which permittivity and permeability
+vary independently and equal one outside a compact spacetime cylinder. Freely varied source-free inputs in one real angular
+component of each of the electric and magnetic dipoles suffice to
+separate wave speed and impedance. In two null coordinates fixed by
+exterior laboratory clocks, the two dipoles have reciprocal Liouville
+factors. We determine both transformed coefficients directly from
+incoming and outgoing states, then use their difference and sum to
+recover the impedance and optical geometry separately. The geometry is
+converted back to the fixed laboratory radius and time. Equality on all pre-return triangles forces the unknown center-return functions to coincide, giving global exact uniqueness without continuing the scalar inversion through the center. With known speed, varying the profile in either channel alone determines impedance. Yet even at known unit speed, a fixed, smooth finite-energy magnetic-dipole input can be exactly transparent to two distinct, arbitrarily small spacetime-compact impedance modulations. These media give identical complete exterior fields but different values of a fixed local impedance average. This counterexample uses overlap with the pulse's own regular return, and does not preclude specially designed single-input uniqueness.
+\end{abstract}
+\noindent\textbf{Keywords.} inverse scattering, Maxwell equations, radial media, impedance, single measurement
+
+The scalar-impedance formulation separates travel geometry from
+electromagnetic impedance for static inverse problems. Time-dependent
+modulation requires distinguishing the data and coordinate problems
+afresh: the input here is a freely propagated Maxwell state, not a
+prescribed timelike boundary value; the output is the complete outgoing
+free state, not a frequency-domain reflection coefficient. We keep the
+magnetic and electric dipole labels separate and prove that the measured
+responses determine their effective scalar coefficients before
+identifying either laboratory chart.
+
+The geometry in Sections 3 and 6 also occurs in the author's
+\emph{Inverse scattering for time-dependent radial Maxwell pulses}
+(unpublished manuscript), which treats matched media and proves local
+stability. Here we allow independent impedance, derive an operator
+inversion for each channel, and compare a family of inputs with one pulse.
+All arguments needed here are given below. The static boundary problem
+[2], spatial coefficient optimization [4], and single-source scalar result
+[5] involve different data. In particular, the choice of source matters.
+
+\section{Data and precise region}\label{data-and-precise-region}
+
+Use vacuum units and fix the laboratory clock, origin and Euclidean
+radius. For each candidate let
+
+\[
+D=\varepsilon E,\qquad B=\mu H,\qquad
+c=(\varepsilon\mu)^{-1/2},\qquad Z=(\mu/\varepsilon)^{1/2}.
+\]
+
+The two scalar coefficients are positive smooth radial functions of
+spacetime, equal to one off a common finite cylinder
+\([t_-,t_+]\times\{|x|\le R_0\}\). They can vary independently and equal one outside a compact spacetime cylinder. This is
+an instantaneous constitutive model. Its physical fabrication is outside
+the claim.
+
+Use real source-free vacuum solutions as the common input and output
+space, with norm squared \(\int_{\mathbb R^3}(|E|^2+|B|^2)\,dx\) at any
+free time. Scattering sends the free solution agreeing with the physical
+field in the past to the free solution agreeing with it in the future.
+Thus equality of complete outputs includes the full signed free Cauchy
+state. The proof uses smooth, compactly supported Cauchy data in a
+single fixed real angular component of each dipole. No energy
+conservation during the modulation is presumed.
+
+Take any common exterior sphere \(R>R_0\). At an interior event let
+\(u\) be the time the inward radial characteristic left \(R\), and \(v\)
+the time the outward one reaches \(R\). For medium \(j\), let
+\(\tau_j(a)\) be the time of arrival back at \(R\) of the radial path
+that leaves at \(a\), reaches zero and immediately travels outward. This
+defines a geometric endpoint without imposing any scalar condition at
+the center.
+
+\textbf{Claim.} Suppose \(S_{1,m}=S_{2,m}\) and \(S_{1,e}=S_{2,e}\). For
+every \(a<b\) with
+
+\[
+b<\min\{\tau_1(a),\tau_2(a)\},\qquad
+\Delta_{a,b}=\{(u,v):a\le u\le v\le b\},
+\tag{1}
+\]
+
+the inverse coordinate maps \(\Phi_j=(T_j,\rho_j)\) from
+\(\Delta_{a,b}\) to laboratory time and radius agree. On their common
+image,
+
+\[
+c_1(t,r)=c_2(t,r),\qquad Z_1(t,r)=Z_2(t,r).
+\tag{2}
+\]
+
+Equivalently the comparison covers \(u\le v<\min_j\tau_j(u)\) by taking
+the union of these triangles. Each closed triangle in (1) stays a
+positive distance from both centers. No value of either return function
+is an input. Section 5 gives an exact criterion for the cutoff using the
+data alone.
+
+\section{The two physical scalars}\label{the-two-physical-scalars}
+
+The source-free equations are
+
+\[
+B_t=-\nabla\times E,\qquad D_t=\nabla\times H,\qquad
+\nabla\cdot B=\nabla\cdot D=0.
+\tag{3}
+\]
+
+The curl equations propagate both constraints. In \((E,H)\) the time
+matrix is \(\operatorname{diag}(\varepsilon I,\mu I)\), the curl blocks
+have opposite signs, and the terms with \(\varepsilon_t,\mu_t\) are of
+order zero. This is a smooth symmetric hyperbolic Cauchy system. For
+example, its principal symbol on \((s,\xi)\) has quadratic form
+
+\[
+s(\varepsilon |E|^2+\mu |H|^2)+2\,\xi\cdot(E\times H),
+\]
+
+positive for \(s>c|\xi|\). One can use a constant cone speed larger than
+\(\sup c\) in the Cauchy results of {[}1{]}. Smooth compact data give
+smooth solutions with uniformly bounded spatial support on bounded time
+intervals. The sharper local energy identity used below follows by
+dotting (3) with \(H,E\),
+
+\[
+\mathcal E=\tfrac12(\varepsilon |E|^2+\mu |H|^2),\qquad
+\partial_t\mathcal E+\nabla\cdot(E\times H)
+=-\tfrac12(\varepsilon_t |E|^2+\mu_t |H|^2),\qquad
+|E\times H|\le c\mathcal E .
+\tag{4}
+\]
+
+Fix a real spherical harmonic \(Y\) of degree one normalized in
+\(L^2(S^2)\). Write \(L=2\), \(n=\hat r\), \(P=\nabla_{S^2}Y\) and
+\(X=n\times P\). The curl identities, with radial coefficients, are
+
+\[
+\begin{aligned}
+\mathcal C U:=\nabla\times((U/r)X)
+   &=-\frac{LU}{r^2}Yn-\frac{U_r}{r}P,\\
+\nabla\times(A Yn+C P)&=\frac{(rC)_r-A}{r}X .
+\end{aligned}
+\tag{5}
+\]
+
+They follow from \(\Delta_{S^2}Y=-LY\) and the spherical curl formula.
+In the channel conventions below, a subscript \(r\) on a vector denotes
+its radial component and on a scalar denotes differentiation.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Dipole
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fields represented by \(U\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\((p,k)\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Magnetic \(m\) (TE, \(E_r=0\)) & \(B=\mathcal C U\), \(E=-(U_t/r)X\) &
+\((\varepsilon,\mu^{-1})\) \\
+Electric \(e\) (TM, \(H_r=0\)) & \(D=\mathcal C U\), \(H=(U_t/r)X\) &
+\((\mu,\varepsilon^{-1})\) \\
+\end{longtable}
+
+For \(m\), Faraday's law holds identically. The \(X\) coefficient of
+\(\nabla\times H\) is \([-(\mu^{-1}U_r)_r+L\mu^{-1}U/r^2]/r\), while
+that of \(D_t\) is \(-(\varepsilon U_t)_t/r\). For \(e\), Ampère's law
+holds identically and the \(X\) coefficient of \(\nabla\times E\) equals
+that of \(-B_t\). This gives, in either row,
+
+\[
+\partial_t(p U_t)-\partial_r(k U_r)+\frac{L k}{r^2}U=0.
+\tag{6}
+\]
+
+In particular the time derivative acts on the constitutive factor too.
+Explicitly, apply the magnetic row in the swapped medium
+\((\mu,\varepsilon)\) and write its fields with primes. The substitution
+\((E,H,D,B)=(H',-E',B',-D')\) gives the electric row in the original
+medium. This identity between equations requires no relation between the
+two measured responses.
+
+These formulas also follow by projection of a full smooth Maxwell
+solution on \(r>0\). For \(m\) the \(Y\) coefficient of \(B_r\) gives
+\(U=-r^2\langle B_r,Y\rangle_{S^2}/L\). The divergence constraint then
+gives the \(P\) coefficient of \(B\) in (5), and radial Faraday gives
+the \(X\) coefficient of \(E\) in the table. For \(e\) use \(D_r\) and
+radial Ampère. Radial multiplication and (5) close these components. In
+particular \(U\) is observable from the fields without a potential gauge
+or a time integration constant. The center is governed throughout by the
+full smooth Maxwell evolution. In vacuum either row has norm squared
+
+\[
+L\int_0^\infty\left(|U_t|^2+|U_r|^2+L|U|^2/r^2\right)\,dr
+\tag{7}
+\]
+
+for a pure mode, by orthogonality and \(\|P\|_2^2=\|X\|_2^2=L\).
+
+\section{Common labels and reciprocal Liouville
+factors}\label{common-labels-and-reciprocal-liouville-factors}
+
+Work in one medium and suppress its index. Define the times
+\(A(u,r),B_*(v,r)\) of the two rays at radius \(r\) by
+
+\[
+A_r=-1/c(A,r),\qquad (B_*)_r=1/c(B_*,r),\qquad
+A(u,R)=u,\quad B_*(v,R)=v .
+\tag{8}
+\]
+
+The label derivatives \(A_u,(B_*)_v\) are strictly positive. Each solves
+a scalar homogeneous linear variational ODE with initial value one.
+Positivity and boundedness of \(c\) and \(1/c\) ensure the times at
+\(r=0\) are defined for all labels, and each of the two time maps there
+is onto. Thus \(B_*(\tau(u),0)=A(u,0)\) defines a smooth strictly
+increasing \(\tau\) with \(\tau(u)>u\).
+
+For \(u\le v<\tau(u)\), \(A(u,r)-B_*(v,r)\) is strictly decreasing in
+\(r\), positive at zero and nonpositive at \(R\). Its unique zero is
+\(\rho(u,v)\) and the common time is \(T(u,v)\). The derivative in \(r\)
+at the zero is \(-2/c\). Implicit differentiation gives, at the
+intersection,
+
+\[
+T_u=A_u/2>0,\quad T_v=(B_*)_v/2>0,\qquad
+\rho_u=cT_u>0,\quad \rho_v=-cT_v<0 .
+\tag{9}
+\]
+
+In particular the Jacobian determinant is \(-2cT_uT_v\). Each event has
+unique ray labels by the ODEs. These formulas extend from positive
+radius to the first meeting at zero, where \(T_u,T_v\) remain finite and
+strictly positive. On the diagonal \((T,\rho)=(u,R)\). In the exterior
+half \(u\ge v\) set
+
+\[
+u=t+r-R,\qquad v=t-r+R,\qquad
+T=(u+v)/2,\qquad \rho=R+(u-v)/2 .
+\tag{10}
+\]
+
+The vacuum collar makes the charts join smoothly. For (1) the whole
+square \(Q=[a,b]^2\) is now available. Its half \(u\ge v\) is in the
+known exterior. Each candidate uses its own chart inside, and the same
+chart for both of its dipoles.
+
+Write \(\widetilde U=U\circ\Phi\) and evaluate material factors at
+\(\Phi=(T,\rho)\) in the rest of this section. Since \(k=pc^2\), put
+\(w=pc\). With \(J=\partial(T,\rho)/\partial(u,v)\), the divergence
+transformation in (6) uses
+
+\[
+|\det J|J^{-1}
+\begin{pmatrix}p&0\\0&-k\end{pmatrix}J^{-{\mathsf T}}
+=\begin{pmatrix}0&w\\w&0\end{pmatrix},\qquad
+|\det J|\frac{Lk}{\rho^2}=2wG,\qquad
+G=\frac{Lc^2T_uT_v}{\rho^2}=-L\frac{\rho_u\rho_v}{\rho^2}.
+\tag{11}
+\]
+
+This follows by (9), or by changing variables in the weak form. Thus
+
+\[
+\partial_u(w\widetilde U_v)+\partial_v(w\widetilde U_u)
+       +2wG\widetilde U=0.
+\]
+
+Set \(h=\sqrt w\) and \(\psi=h\widetilde U\). The derivative sum equals
+\(2h\psi_{uv}-2h_{uv}\psi\), so
+
+\[
+\psi_{uv}+q\psi=0,\qquad q=G-h_{uv}/h .
+\tag{12}
+\]
+
+With \(\lambda=\tfrac12\log(Z\circ\Phi)\) the two rows of (6) give
+
+\[
+\begin{aligned}
+w_m&=\varepsilon c=Z^{-1}, & h_m&=e^{-\lambda},&
+q_m&=G+\lambda_{uv}-\lambda_u\lambda_v,\\
+w_e&=\mu c=Z,              & h_e&=e^{\lambda},&
+q_e&=G-\lambda_{uv}-\lambda_u\lambda_v .
+\end{aligned}
+\tag{13}
+\]
+
+Both factors are one in the exterior, where \(q_m=q_e=L/(4\rho^2)\).
+This vacuum value checks the factor of four for the unscaled labels in
+(10).
+
+\section{How scattering supplies the three sides of the
+square}\label{how-scattering-supplies-the-three-sides-of-the-square}
+
+Fix a channel. All the arguments in this section apply to either row of
+(6).
+
+\subsection{Exterior histories from complete free
+states}\label{exterior-histories-from-complete-free-states}
+
+Use the same smooth compact Cauchy input for the two candidates. The
+scalar difference \(W=U_1-U_2\) in \(r\ge R\) vanishes in the free past
+and, by the hypothesis on the complete output, in the free future. It
+has bounded radial support throughout the intervening compact time
+interval by finite propagation. Here equality in energy of smooth free
+states implies equality of their fields, and (5) reads off the scalar.
+
+In the exterior, Fourier transformation in laboratory time gives
+
+\[
+\left(-\frac{d^2}{dr^2}+\frac{L}{r^2}-\omega^2\right)\widehat W(\omega,r)=0 .
+\tag{14}
+\]
+
+For each real \(\omega\), both radial Cauchy values vanish at
+sufficiently large \(r\). ODE uniqueness down to \(R\) and Fourier
+injectivity give \(W=0\) throughout the exterior, including during
+modulation. This uses the vacuum equation only there. In particular it
+determines the trace on \(u=b\), \(a\le v\le b\), from scattering in the
+uniqueness sense.
+
+\textbf{Output convention check.} The same argument works if the free
+output is represented by its complete signed outgoing radiation profile.
+For the probes here, take a late free slice \(t_0\) and put
+\(\sigma=t-t_0-r\). Each Cartesian field component solves the free wave
+equation with smooth compact data. Kirchhoff's formula confines the late
+field to a fixed compact interval of \(\sigma\) and gives smooth limits
+of \(rE,rB\) at fixed \((\sigma,n)\). Indeed, on the support of the data
+the integration sphere is the graph
+\(n\cdot y=r-\sqrt{(r+\sigma)^2-|y_\perp|^2}\) over \(y_\perp\perp n\).
+This graph tends smoothly to \(n\cdot y=-\sigma\) and the rescaled
+prefactor \(r/[4\pi(r+\sigma)]\) tends to \(1/(4\pi)\), also allowing
+the time derivative in the formula. The leading terms in divergence and
+Faraday give \(n\cdot E_\infty=0\), \(B_\infty=n\times E_\infty\) after
+integration in \(\sigma\) using compact support. Zero signed tangential
+radiation for the difference thus makes its entire free energy tend to
+zero by integration over the shell. Free energy conservation yields
+equal late states.
+
+There is also a direct readout for exact smooth data. Join the known
+free past and future scalars by a smooth time cutoff, taking
+\(U_{\mathrm{ref}}=(1-\chi)U_{\mathrm{in}}+\chi U_{\mathrm{out}}\) with
+the appropriate constant ends. The exterior residual
+\(U-U_{\mathrm{ref}}\) has compact spacetime support there. Its Fourier
+equation is (14) with right hand side
+\(-\widehat{(\partial_t^2-\partial_r^2+L/r^2)U_{\mathrm{ref}}}\). This
+is known and compactly supported in radius. The unique solution
+vanishing at large radius gives the residual. No physical reversal of
+the medium or independent receiver on the sphere is used.
+
+\subsection{Regular incoming dipoles and the two initial
+sides}\label{regular-incoming-dipoles-and-the-two-initial-sides}
+
+Take any real \(F\in C_c^\infty((a,\infty))\). Use the \textbf{whole}
+vacuum scalar
+
+\[
+U_F(t,r)=\left(\partial_r-\frac1r\right)
+       \left[F(t+r-R)-F(t-r-R)\right].
+\tag{15}
+\]
+
+The operator in front intertwines \(-\partial_r^2\) with
+\(-\partial_r^2+2/r^2\) by direct differentiation. Its argument is odd
+in \(r\), so \(U_F\) is \(r^2\) times a smooth even function near zero.
+For degree one \(rX\) is linear in \(x\), hence \((U_F/r)X\) and the
+fields in the table are smooth across the origin. They obey both
+constraints and have compact spatial support at each time and finite
+energy by (7). At sufficiently early times only the inward shell is
+present. Both branches in (15) are fixed by one free input.
+
+For \(t\le a\) the free field vanishes in \(r\le R\), and consequently
+it already solves the material equations everywhere up to \(a\). At
+\(t=a\) the actual field is zero on the closed ball. For later times let
+\(s(t)\) be the inward ray starting at \(R\) at \(a\), with
+\(s'=-c(t,s)\). Integrate (4) on \(r\le s(t)\). The moving boundary
+contributes
+
+\[
+\int_{r=s(t)}\left[-(E\times H)\cdot n-c\mathcal E\right]\,dS\le0.
+\]
+
+The volume term is bounded above by a constant times the energy in the
+ball. Gronwall and smoothness give zero field up to and on this ray
+while \(s>0\). This proves \(\psi(a,v)=0\) along the entire left side of
+\(Q\).
+
+On \(v=a\) the actual solution equals the free one. Indeed their
+difference at \(t=a\) is zero everywhere and the region \(r\ge R+(t-a)\)
+stays in vacuum. The exterior energy estimate there has boundary term
+\((E_{\mathrm{diff}}\times H_{\mathrm{diff}})\cdot n-\mathcal E_{\mathrm{diff}}\le0\).
+In (15) the second argument on this side is \(a-2R\), so by (10)
+
+\[
+\psi(u,a)=F'(u)-\frac{F(u)}{d(u)}=:f(u),\qquad
+d(u)=R+\frac{u-a}{2}.
+\tag{16}
+\]
+
+Every \(f\in C_c^\infty((a,b))\) occurs on \([a,b]\). Solve (16) with
+\(F(a)=0\) by taking
+
+\[
+F(u)=d(u)^2\int_a^u \frac{f(s)}{d(s)^2}\,ds .
+\tag{17}
+\]
+
+It vanishes near \(a\). Extend using zero-extended \(f\) to the right
+and smoothly cut \(F\) off \textbf{after} \(b\). The continuation allows
+\(F(b)\ne0\) and avoids a false moment restriction. Later values cannot
+change the two initial sides of \(Q\).
+
+We have obtained \(\psi(a,v)=0\), arbitrary test traces
+\(\psi(u,a)=f(u)\), and equality of \(\psi(b,v)\) for each such test.
+The last side is exterior by (10) and \(h=1\) there. The diagonal
+\(r=R\) has never been driven.
+
+\section{One scalar coefficient from the exterior
+side}\label{one-scalar-coefficient-from-the-exterior-side}
+
+The following argument works for any continuous real \(q\) on \(Q\),
+including one that depends on both labels. It uses the moving field
+along a whole row of the square to interpret the measured derivative at
+its endpoint.
+
+Let \(\mathcal H=L^2([a,b],\mathbb R)\) and denote
+\(g(v)=q(\cdot,v)\in\mathcal H\). For \(z,y\in\mathcal H\) define
+
+\[
+(K_z y)(u)=\int_a^u z(s)y(s)\,ds,\qquad
+\|K_z\|_{\mathcal H\to\mathcal H}\le\sqrt{b-a}\,\|z\|_2 .
+\tag{18}
+\]
+
+Integrate (12) in \(u\) using \(\psi_v(a,v)=0\). The solution with
+bottom trace \(f\) satisfies
+
+\[
+\psi(\cdot,v)=M(v)f,\qquad
+M'(v)=-K_{g(v)}M(v),\qquad M(a)=I .
+\tag{19}
+\]
+
+This bounded-operator ODE follows also by iterating the integral
+equation \(\psi(u,v)=f(u)-\int_a^u\int_a^v q(s,y)\psi(s,y)\,dy\,ds\).
+For smooth tests the continuous solution agrees with (19) by uniqueness.
+The endpoint derivative is the integrated expression
+
+\[
+-\partial_v\psi_f(b,v)=\int_a^b q(s,v)\psi_f(s,v)\,ds
+=\langle d_b(v),f\rangle_{\mathcal H},\qquad d_b(v)=M(v)^*g(v).
+\tag{20}
+\]
+
+Thus the data determine \(d_b(v)\) for each \(v\) by density, since (20)
+proves boundedness in the auxiliary \(L^2\) norm. In particular there is
+no point evaluation of a general \(L^2\) state. The derivative is along
+the known exterior side, taken first for the smooth physical probes.
+This use of density concerns exact identities only.
+
+To see why (20) determines \(g\) even though \(M\) is unknown, let \(N\)
+solve \(N'=NK_g\), \(N(a)=I\), with \(g=g(v)\). These linear ODEs exist
+on the entire interval by boundedness and continuity. Then \((NM)'=0\)
+and \((MN)'=-K_g(MN)+(MN)K_g\) with initial value \(I\), so both
+products are \(I\). Consequently
+
+\[
+g(v)=N(v)^*d_b(v),\qquad
+N'(v)=N(v)K_{N(v)^*d_b(v)},\qquad N(a)=I .
+\tag{21}
+\]
+
+This is a closed forward equation driven by the data. For two operators
+\(N_1,N_2\) the difference of the right hand sides at the same \(v\) has
+norm at most
+
+\[
+\sqrt{b-a}\,\|d_b(v)\|_2
+      \big(\|N_1\|+\|N_2\|\big)\|N_1-N_2\|
+\]
+
+by (18). The data vector is continuous by (19)--(20). Uniqueness follows
+by Gronwall on the interval of the two actual solutions. Thus the same
+side traces imply the same \(g(v)\) in \(\mathcal H\) for every \(v\),
+and continuity gives the same \(q\) pointwise on \(Q\). Equation (21)
+computes an inverse on the auxiliary profile space by forward
+integration from \(a\). It requires no inverse Maxwell scattering
+experiment.
+
+Applying this argument to the two labeled channels gives
+\(q_{1,m}=q_{2,m}\) and \(q_{1,e}=q_{2,e}\) in the common labels, even
+though the two interior charts have yet to be compared.
+
+\subsection{Finding the extent of the comparison without a supplied
+return
+time}\label{finding-the-extent-of-the-comparison-without-a-supplied-return-time}
+
+To specify the region from exact data, fix \(a\) and use either channel.
+For a trial \(b>a\) ask whether a continuous \(q\) on \([a,b]^2\) can
+reproduce \textbf{all} the exterior traces on \(a\le v\le u\le b\) by
+the integral equation following (19), with (16) for every
+\(F\in C_c^\infty((a,\infty))\). These traces are already determined by
+Section 4.1. The criterion uses only existence of a continuous
+coefficient and equality of measured functions.
+
+Every \(b<\tau(a)\) passes. If \(b\ge\tau(a)\) passed, restrict this
+same integral equation to each \([a,d]^2\) with \(a<d<\tau(a)\). The
+exterior measurements there include \(u=d\). By (17)--(21) the putative
+coefficient must agree on each smaller square with the physical one. Yet
+along \(u=a\) as \(v\uparrow\tau(a)\), \(\rho\downarrow0\) and
+\(Lc^2T_uT_v\) has a strictly positive finite limit by (8)--(9). The
+term \(h_{uv}/h\) stays bounded by smoothness, positivity and the
+nonzero intersection derivative \(-2/c\) up to zero. Hence
+\(q(a,v)\to+\infty\), contradicting continuity on the trial square. The
+supremum of passing endpoints is precisely \(\tau(a)\). In particular
+identical data force identical cutoffs. No reflection law at zero enters
+the test.
+
+\section{Nonlinear separation and the laboratory
+coordinates}\label{nonlinear-separation-and-the-laboratory-coordinates}
+
+Return to a strict triangle (1). Use the now common pair of functions in
+(13).
+
+\subsection{Impedance}\label{impedance}
+
+Define \(D_q=(q_m-q_e)/2\) and \(S_q=(q_m+q_e)/2\). Then
+
+\[
+\lambda_{uv}=D_q,\qquad S_q=G-\lambda_u\lambda_v.
+\tag{22}
+\]
+
+The exterior collar fixes \(\lambda=\lambda_u=\lambda_v=0\) on \(u=v\).
+For \(u\le v\) this gives the explicit formulas
+
+\[
+\begin{aligned}
+\lambda_u(u,v)&=\int_u^v D_q(u,y)\,dy,\\
+\lambda_v(u,v)&=-\int_u^v D_q(x,v)\,dx,\\
+\lambda(u,v)&=-\int_u^v\int_x^v D_q(x,y)\,dy\,dx .
+\end{aligned}
+\tag{23}
+\]
+
+All integrals stay in the triangle. The normal derivative information
+supplied by the collar removes the possible summands of one variable in
+a mixed primitive. Thus \(Z\circ\Phi=e^{2\lambda}\) and
+
+\[
+G=S_q+\lambda_u\lambda_v
+\tag{24}
+\]
+
+are separately identified. Averaging alone would leave the quadratic
+term in (22).
+
+\subsection{Radius}\label{radius}
+
+For each candidate set \(y_j=\log(\rho_j/R)\). Equation (11) gives
+
+\[
+(y_j)_u(y_j)_v=-G/L,\qquad
+(y_j)_u>0,\quad (y_j)_v<0,\qquad y_j(s,s)=0 .
+\tag{25}
+\]
+
+The signs come from the ray orientations in each candidate separately.
+Subtract the two product equations with \(\delta=y_1-y_2\) to obtain
+
+\[
+(y_1)_v\,\delta_u+(y_2)_u\,\delta_v=0 .
+\tag{26}
+\]
+
+From any point of the triangle follow the vector
+\((-(y_1)_v,-(y_2)_u)\). It increases \(u\) and decreases \(v\), so
+before meeting the diagonal it stays in the subtriangle between the
+starting labels. On that compact set both component magnitudes have
+positive lower bounds by (9) and \(\rho_j>0\). The gap \(v-u\) therefore
+reaches zero in finite parameter time. Equation (26) keeps \(\delta\)
+constant on the curve, and its diagonal value is zero. This proves
+\(\rho_1=\rho_2=:\rho\). Each candidate already supplies a smooth
+solution, so uniqueness in this sign class suffices.
+
+\subsection{Laboratory time and speed}\label{laboratory-time-and-speed}
+
+Eliminating \(c\) from (9) now yields the same linear transport equation
+for both time functions,
+
+\[
+\rho_v (T_j)_u+\rho_u (T_j)_v=0,\qquad T_j(s,s)=s .
+\tag{27}
+\]
+
+The vector \((-\rho_v,-\rho_u)\) again reaches the diagonal inside the
+triangle. If it reaches \((s,s)\), then \(T_j(u,v)=s\). Hence
+\(T_1=T_2=:T\). The clock and radius are both fixed, and at the event
+\(\Phi(u,v)=(T,\rho)\) one has
+
+\[
+\boxed{\displaystyle
+c\circ\Phi=\frac{\rho_u}{T_u}=-\frac{\rho_v}{T_v},\qquad
+Z\circ\Phi=e^{2\lambda}.}
+\tag{28}
+\]
+
+The nonvanishing Jacobian and unique ray labels proved in Section 3
+convert (28) to (2) on a single laboratory region. The original
+parameters there are \(\varepsilon=1/(cZ)\) and \(\mu=Z/c\). Separate
+relabelings of the two null families are fixed by their launch and
+arrival times at \(R\). Equations (25)--(27) rule out a residual change
+of interior radius or clock within the prescribed isotropic laboratory
+model.
+
+\section{Equality in the full laboratory cylinder}
+The equality on strict triangles entails global exact equality in this
+radial class. Fix an incoming label \(u\) and suppose for contradiction
+that \(\tau_1(u)<\tau_2(u)\). For all \(u\leq v<\tau_1(u)\), both inverse
+maps are defined and their radii agree by the strict-triangle result:
+choose a square with \(a=u\) and \(v\leq b<\tau_1(u)\). As
+\(v\uparrow\tau_1(u)\), the first radius tends to zero, while the second
+has a strictly positive limit because the label pair is still in the
+second punctured domain. Hence the return times coincide, independently
+of the data-only return test above. This argument does not solve the
+scalar inverse equation across the center.
+
+Every laboratory event with \(0<r\leq R\) has some labels
+\(u\leq v<\tau(u)\). The strict triangles thus identify both coefficients
+at every such event, with the same physical time and radius. The
+exterior is vacuum and equality at \(r=0\) follows by Cartesian
+smoothness. Writing \(\varepsilon=1/(cZ)\) and \(\mu=Z/c\) recovers the
+original pair of constitutive coefficients everywhere.
+
+\textbf{Checks and scope.} In vacuum \(\rho=R+(u-v)/2\) and
+\(T=(u+v)/2\) satisfy (25)--(28), giving \(c=Z=1\). Exchanging
+\(\varepsilon\) and \(\mu\) reverses \(\lambda\) and exchanges the two
+labeled \(q\)'s, as it should. The inversion uses only strict pre-return triangles. It uses neither an
+impedance constraint nor a relation between the two candidates' speeds.
+It makes no claim about noise, material synthesis or propagation of the
+scalar inverse argument through the center.
+
+\subsection{One channel when the speed is known}
+\textbf{Corollary.} Fix the speed throughout the cylinder. Equality of
+the scattering maps for either one of the two labeled channels, with
+arbitrary incoming profiles, implies equality of the impedances.
+
+Indeed the speed fixes the chart and \(G\). Section 5 determines \(q\)
+for the selected channel. By (12), the difference \(H=h_1-h_2\)
+satisfies \(H_{uv}=(G-q)H\), with zero value and first derivatives
+on the diagonal. On any strict triangle, integration as in (23) gives
+\[
+ H(u,v)=-\int_u^v\int_x^v (G-q)(x,y)H(x,y)\,dy\,dx .
+\]
+Writing \(K=\sup|G-q|\), iteration bounds the absolute value by
+\(\|H\|_\infty K^n(v-u)^{2n}/(2n)!\), since integrating
+\((y-x)^k\) over this triangle divides the next power by
+\((k+1)(k+2)\). The bound tends to zero. Either positive factor
+in (13) determines the impedance, including at the center by continuity.
+The next example keeps the speed and the magnetic channel fixed and
+removes only the freedom to vary the input.
+
+\section{Exact ambiguity for one fixed magnetic-dipole pulse}
+The complete scattering maps above are very different data from the complete
+output of one probe. Even in the subclass with known unit wave speed,
+the latter need not fix a prescribed local impedance average. The following
+construction changes a medium entirely inside the illuminated, readable shell.
+Both alternatives return exactly to the vacuum coefficients before and after
+the modulation. They reproduce the full free exterior field, not merely a
+single projection of its radiation. The example treats one designed input
+and weight and the overlap of the incident packet with its own regular
+return through the origin; no claim is made for every input or for a separated
+first pass. No claim of passive or dispersive material realizability is needed.
+
+\subsection{Fixed input and target}\label{fixed-input-and-target}
+
+Use units with vacuum speed and impedance one. In this section we reset the null labels to unshifted radiation times, reversing the earlier letter convention. Write \(r=|x|\),
+\(v=t+r\), \(u=t-r\). Define \(p(y)=e^{-1/y}\) for \(y>0\) and zero
+otherwise. For \(0<a<b\) set
+
+\[
+C_{a,b}(s)=\frac{p(b^2-s^2)}{p(b^2-s^2)+p(s^2-a^2)}.
+\]
+
+This even smooth cutoff is one for \(|s|\le a\) and zero for
+\(|s|\ge b\). Fix once and for all
+
+\[
+F(s)=s^4 C_{5,6}(s)/16,\qquad
+X(\omega)=e_z\times\omega,\qquad
+Q=\{|t|<1/4,\ 2<r<4\}.
+\]
+
+The incoming tangential electric radiation field
+\(\lim_{r\to\infty}rE(v-r,r\omega)\) is \(-F''(v)X(\omega)\). We read
+the full outgoing field as a function of \(u\). Equivalently for this
+construction one can retain every exterior field at any radius above
+four.
+
+Choose a fixed nonnegative weight \[
+W(t,r)=c\,p(1-[128(t+1/32)]^2)\,p(1-[16(r-3)]^2),
+\qquad \int W\,dt\,dr=1,
+\] with \(c\) the normalizing constant. The target is \[
+M(Z)=\int W(t,r) Z(t,r)\,dt\,dr.
+\] It is a radial spacetime average, equivalently a spatial volume
+average with density \(W/(4\pi r^2)\). Its support avoids the symmetry
+time itself. Neither the weight nor the pulse depends on the two media.
+
+\subsection{Physical reduction and the incident
+solution}\label{physical-reduction-and-the-incident-solution}
+
+Set \(z=\log Z\), \(\mu=e^z\), \(\epsilon=e^{-z}\) and \(k=e^{-z}\).
+Choose a real vector potential \(A=(q(t,r)/r)X\) with zero scalar
+potential. Then \(E=-A_t\), \(B=\nabla\times A\), \(D=kE\), \(H=kB\). In
+spherical components,
+
+\[
+E_\phi=-q_t\sin\theta/r,\quad B_r=2q\cos\theta/r^2,\quad
+B_\theta=-q_r\sin\theta/r.
+\]
+
+This is the magnetic dipole (TE, \(\ell=1\)). Both divergence
+constraints and Faraday's law hold identically. The azimuthal component
+of Ampère's law gives the only remaining equation
+
+\[
+\partial_t(kq_t)-\partial_r(kq_r)+2kq/r^2=0,
+\qquad Lq:=q_{tt}-q_{rr}+2q/r^2=z_t q_t-z_r q_r. \tag{A1}
+\]
+
+In particular the time derivative acts on the constitutive coefficient
+too. No charge, current or independent effective potential is
+prescribed.
+
+Take the vacuum solution \[
+q_0=F'(v)+F'(u)-[F(v)-F(u)]/r.
+\] Indeed
+\(L(\partial_r-1/r)=(\partial_r-1/r)(\partial_t^2-\partial_r^2)\) and
+the operand is \(F(v)-F(u)\). Near zero \(q_0=(2/3)r^2F'''(t)+O(r^4)\)
+with \(q_0/r^2\) smooth and even in \(r\), so \(A=(q_0/r^2)e_z\times x\)
+is regular. At every finite time the fields are spatially compact. At
+\(t<-6\) only the incoming term survives, and at \(t>6\) only the
+outgoing term survives. Thus the initial pulse can equally be specified
+by its smooth finite-energy free Cauchy data at \(t=-7\). The two terms
+carry a single profile with the relative sign fixed by central
+regularity. The outgoing electric radiation field is \(-F''(u)X\).
+
+On \(Q\) both arguments are in the polynomial interval. Substitution
+gives \[
+q_0=tr^2,\qquad q_{0t}=r^2,\qquad F''(v)=3v^2/4>0.
+\] The dipole electric mode is everywhere active there. The angular axis
+nodes play no role in any radial shell. Each point lies on an incoming
+ray from the nonzero pulse and an outgoing ray to the receiver. For
+example at radius ten the two crossing times are \(v-10\) and \(u+10\).
+The window lies away from the origin even though the earlier part of the
+pulse has crossed it. This overlap is essential to the chosen design.
+
+\subsection{A compact coefficient by exact
+transport}\label{a-compact-coefficient-by-exact-transport}
+
+Let \(T=1/8\), \(\chi=C_{1/16,T}\), \(\rho(r)=C_{1/4,1/2}(r-3)\). For a
+real parameter \(b\) prescribe the internal field
+
+\[
+q_b=q_0+b\,t r^2\chi(t)\rho(r).
+\]
+
+On the closed rectangle \(|t|\le T\), \(2\le r\le4\), the time
+derivative is \(r^2[1+b(\chi+t\chi')\rho]\). For all sufficiently small
+\(|b|\) it exceeds \(r^2/2\) and the velocity \(V_b=-q_{br}/q_{bt}\) has
+absolute value below one, since at zero parameter its supremum is at
+most \(1/8\). Here subscripts \(br,bt\) mean derivatives of \(q_b\) in
+\(r,t\). Define
+
+\[
+S_b=Lq_b/q_{bt},\qquad
+\partial_t z_b+V_b\partial_r z_b=S_b,\qquad z_b(-T,r)=0. \tag{A2}
+\]
+
+These are exact equations for the desired log impedance. For clarity
+extend \(V_b\) by multiplying by \(C_{3/4,7/8}(r-3)\) and setting it to
+zero outside the rectangle in radius. Extend \(S_b\) by zero in radius,
+since it already vanishes outside \([5/2,7/2]\). Solve on the full
+radial line for this time slab. For \(R'(s)=V_b(s,R(s))\), \(R(t)=r\),
+the solution is
+
+\[
+z_b(t,r)=\int_{-T}^{t} S_b(s,R(s))\,ds. \tag{A3}
+\]
+
+Three checks make this construction global.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Radial support.} A characteristic moves by at most \(2T=1/4\)
+  on the slab. A nonzero integral requires a visit to the source shell.
+  Consequently \(|r-3|\le3/4\) throughout the support. The auxiliary
+  velocity cutoff is one there, and (A1) holds everywhere else by the
+  free equation.
+\item
+  \textbf{Final time.} On the slab within the radial rectangle \(q_b\) is odd in time, \(q_{bt}\) is
+  even, and both extended \(V_b,S_b\) are odd. The reflected function
+  \(z_b(-t,r)\) solves the very same transport equation and has the same
+  data at zero. Uniqueness forward and backward from zero gives
+  \(z_b(-t,r)=z_b(t,r)\). Hence \(z_b(T,r)=0\) identically. All time
+  jets vanish at \(-T\) by (A2), flatness of the source there and the
+  zero initial function. Reflection gives the same at \(T\). Extension
+  by zero is smooth.
+\item
+  \textbf{Smallness.} The coefficients and finite-time flow depend
+  smoothly on \(b\) with a common compact support for the solution.
+  Since \(S_0=0\), each fixed \(C^m\) norm of \(z_b\) is \(O_m(|b|)\) by
+  differentiating (A3). Thus \(z_b\to0\) in the smooth compact-support
+  topology and \(Z_b=e^{z_b}>0\). The support is strictly inside \(Q\).
+\end{enumerate}
+
+Equation (A1) now holds globally, including the unchanged neighborhood
+of the center. The prescribed fields coincide with the incoming Cauchy
+data. For fixed coefficients uniqueness follows also by integrating the
+Maxwell energy identity for a difference field. The derivative of its
+total energy is \(-\tfrac12\int(\epsilon_t|E|^2+\mu_t|H|^2)\,dx\) and is
+bounded in absolute value by a bounded multiple of the energy. Zero
+initial difference stays zero. Thus (A3) specifies an ordinary
+precomputed medium for the forward problem, with no feedback or hidden
+source.
+
+\subsection{Exact moment and complete
+echo}\label{exact-moment-and-complete-echo}
+
+For every point of the weight support, tracing back to \(-T\) moves the
+radius by at most \(T\), so \(|R-3|\le1/16+1/8<1/4\). The whole relevant
+path lies on the plateau of \(\rho\). There \(q_b=r^2 f_b(t)\) with
+\(f_b=t(1+b\chi)\). The dipole radial operator annihilates \(r^2\), so
+(A3) reduces to
+
+\[
+z_b(t,r)=\int_{-T}^t\frac{f_b''(s)}{f_b'(s)}\,ds
+=\log f_b'(t)=\log(1+b)
+\]
+
+on the weight support, since \(f_b'(-T)=1\) and \(|t|<1/16\) there.
+Therefore for every sufficiently small \(a>0\),
+
+\[
+M(Z_{+a})-M(Z_{-a})=2a,\qquad
+\mathcal R_{+a}(u,\omega)=\mathcal R_{-a}(u,\omega)=-F''(u)X(\omega)
+\quad\text{for every }u,\omega .
+\]
+
+Here \(\mathcal R\) denotes the outgoing electric radiation field. Both
+media are nontrivial. In fact \(q_b=q_0\) and \(z_b=0\) outside the
+compact construction region, giving equality of all four exterior fields
+at every time. The common total output is nonzero. The scattered
+difference from vacuum vanishes identically. Inside the target region
+\(E_\phi=-(1+b)r\sin\theta\) and \(D_\phi=-r\sin\theta\), which exhibits
+directly how the impedance change coexists with illumination. No
+asymptotic truncation or linearized inversion enters the equality.
+
+\section*{Declarations}
+Funding: None. Conflicts of interest: None.
+
+Data availability: No observational data were used. The supplementary
+Python script checks polynomial and differential identities in (12),
+(13) and Section 8. The proofs do not depend on this script.
+
+AI assistance. The author directed the research through conversations with an AI assistant. The AI assistant carried out the research and drafted most of the manuscript under the author's direction. The author checked and understood some, but not all, parts of the work. OpenAI Codex also assisted with proof checking, drafting the known-speed corollary, manuscript revision and symbolic verification.
+
+\section{References}\label{references}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Christian Bär, \href{https://arxiv.org/pdf/1310.0738}{Green-hyperbolic
+  operators on globally hyperbolic spacetimes}, §5, Corollaries 5.4--5.5
+  and Theorem 5.6. Used for the smooth symmetric hyperbolic Cauchy
+  problem and finite propagation. Equation (4) supplies the specific
+  moving-boundary argument.
+\item
+  Yaroslav Kurylev, Matti Lassas and Erkki Somersalo,
+  \href{https://arxiv.org/pdf/math/0504320}{Maxwell's Equations with
+  Scalar Impedance: Inverse Problems with Data Given on a Part of the
+  Boundary}, introduction, equations (1)--(4), Theorem 2.1 and
+  §§2.4--2.5. Their material tensors are time independent and their
+  inverse data are boundary admittance measurements. Their distinction
+  between travel geometry and scalar impedance motivates the comparison.
+  The scattering implication here is derived in Sections 3--6.
+\item
+  Anders Karlsson, Kevin Kreider and Gerhard Kristensson,
+  \href{https://lup.lub.lu.se/record/530204/file/624845.pdf}{Wave
+  splitting and imbedding equations for a spherically symmetric
+  dispersive medium}, Lund report TEAT-7012 (1991), §§1--2. A direct
+  spherical scattering reference for vector harmonic reduction in a
+  dispersive model. Equations (5)--(6) above are derived for the
+  instantaneous spacetime-dependent coefficients of this paper.
+
+\item Beilina, Cristofol and Niinimäki,
+  \href{https://arxiv.org/abs/1512.00675}{Optimization approach for the simultaneous reconstruction of the dielectric permittivity and magnetic permeability functions from limited observations}.
+  Their time-domain inverse problem concerns spatial coefficients and different boundary/initial data.
+\item Feizmohammadi and Kian,
+  \href{https://arxiv.org/abs/2002.11598}{Global recovery of a time-dependent coefficient for the wave equation from a single measurement}.
+  Their uniqueness theorem uses a specially constructed single exterior source for a scalar potential, not an arbitrary fixed radial pulse.
+\item Li and Horsley, \href{https://doi.org/10.1103/PhysRevResearch.6.043035}{Moving impedance profiles make one-way, spectrum-reshaping mirrors}.
+  Their exact fixed-index solutions concern plane geometry and impedance depending on a moving coordinate; the present radial construction is compact in space and time and controls the complete exterior time trace and an interior moment.
+
+\end{enumerate}
+
+\end{document}
