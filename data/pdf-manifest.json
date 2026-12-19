@@ -962,6 +962,30 @@
       "https://zenodo.org/records/25417541/files/P-194_Manuscript.pdf?download=1"
     ]
   },
+  "25418106": {
+    "path": "fulltext/zenodo-25418106.pdf",
+    "sha256": "011cebe9407551e187ebed1d29e746e6e03d94d48b2f76a83beedc7d3a6c2b44",
+    "bytes": 327486,
+    "urls": [
+      "https://zenodo.org/records/25418106/files/P-205_Manuscript.pdf?download=1"
+    ]
+  },
+  "25418107": {
+    "path": "fulltext/zenodo-25418107.pdf",
+    "sha256": "990986a3d7d757b0c668a96830f32f0434690562d900288839f576f3432c7df4",
+    "bytes": 293215,
+    "urls": [
+      "https://zenodo.org/records/25418107/files/P-206_Manuscript.pdf?download=1"
+    ]
+  },
+  "25418109": {
+    "path": "fulltext/zenodo-25418109.pdf",
+    "sha256": "df58b207112978c314c91ca6cb6ce6b25307e3aa82932b56d6cb5c14394d573a",
+    "bytes": 288285,
+    "urls": [
+      "https://zenodo.org/records/25418109/files/P-208_Manuscript.pdf?download=1"
+    ]
+  },
   "2612.02693v1": {
     "path": "fulltext/hexagon-2612.02693v1.pdf",
     "sha256": "9fca1a86c9c9fe79cdb8aa69f5f459e7683d316af33db67e11cb851e03e7b4f5",
