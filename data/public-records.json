@@ -1821,5 +1821,19 @@
     "recordUrl": "https://hexagonmath.org/2612.04298v1",
     "externalPdf": "https://hexagonmath.org/pdf/2612.04298v1",
     "supplement_url": "https://hexagonmath.org/src/2612.04298v1"
+  },
+  {
+    "source": "Zenodo",
+    "key": "25417541",
+    "doi": "10.5281/zenodo.25417541",
+    "title": "Sharp single-shot phase discrimination with a finite independent reference",
+    "date": "2026-12-19",
+    "type": "preprint",
+    "description": "Determines the sharp small-angle discrimination coefficient for two bosonic modes with independent preparations, separate photon budgets and no external phase standard.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25417541",
+    "externalPdf": "https://zenodo.org/records/25417541/files/P-194_Manuscript.pdf?download=1",
+    "supplement_url": "https://zenodo.org/records/25417541#files"
   }
 ]
