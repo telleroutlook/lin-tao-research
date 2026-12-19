@@ -1835,5 +1835,47 @@
     "recordUrl": "https://zenodo.org/records/25417541",
     "externalPdf": "https://zenodo.org/records/25417541/files/P-194_Manuscript.pdf?download=1",
     "supplement_url": "https://zenodo.org/records/25417541#files"
+  },
+  {
+    "source": "Zenodo",
+    "key": "25418106",
+    "doi": "10.5281/zenodo.25418106",
+    "title": "Detecting a small scalar mass in a local vacuum",
+    "date": "2026-12-19",
+    "type": "preprint",
+    "description": "Determines the small-mass order of optimal local discrimination between massive and massless scalar vacua on a ball, and isolates its rank-one infrared contribution.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25418106",
+    "externalPdf": "https://zenodo.org/records/25418106/files/P-205_Manuscript.pdf?download=1",
+    "supplement_url": "https://zenodo.org/records/25418106#files"
+  },
+  {
+    "source": "Zenodo",
+    "key": "25418107",
+    "doi": "10.5281/zenodo.25418107",
+    "title": "Local discrimination of massive Dirac vacua with different twists",
+    "date": "2026-12-19",
+    "type": "preprint",
+    "description": "Determines the local single-copy discrimination scale for massive Dirac vacua with distinct boundary twists, uniformly as the twists coalesce.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25418107",
+    "externalPdf": "https://zenodo.org/records/25418107/files/P-206_Manuscript.pdf?download=1",
+    "supplement_url": "https://zenodo.org/records/25418107#files"
+  },
+  {
+    "source": "Zenodo",
+    "key": "25418109",
+    "doi": "10.5281/zenodo.25418109",
+    "title": "Optimal Local Flux Discrimination in an Interacting Dimer Ring",
+    "date": "2026-12-19",
+    "type": "preprint",
+    "description": "Computes the leading optimal local discrimination of two fluxes in an interacting dimer ring in a specified weak-hopping regime.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25418109",
+    "externalPdf": "https://zenodo.org/records/25418109/files/P-208_Manuscript.pdf?download=1",
+    "supplement_url": "https://zenodo.org/records/25418109#files"
   }
 ]
