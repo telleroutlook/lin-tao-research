@@ -23,6 +23,8 @@ class ResearchSite(unittest.TestCase):
         self.assertIn("Disallow: /", (dist/"robots.txt").read_text())
         self.assertFalse((dist/"sitemap.xml").exists())
         self.assertIn("noindex", (dist/"index.html").read_text())
+        self.assertIn("X-Robots-Tag: noindex", (dist/"_headers").read_text())
+        self.assertTrue((dist/"index.md").is_file())
         self.build({"SITE_URL":"https://example.org"})
         index=(dist/"index.html").read_text()
         self.assertNotIn("noindex", index)
@@ -30,11 +32,20 @@ class ResearchSite(unittest.TestCase):
         self.assertGreater(len(paths),100)
         sitemap=ElementTree.parse(dist/"sitemap.xml")
         loc={x.text for x in sitemap.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+        self.assertNotIn("index.md", "\n".join(loc))
+        self.assertIn("# Lin Tao", (dist/"index.md").read_text())
         for path in paths:
             url="https://example.org"+path
             self.assertIn(url,loc)
             content=(dist/path.strip("/")/"index.html").read_text()
             self.assertIn(f'rel="canonical" href="{url}"',content)
+            self.assertIn(f'rel="alternate" type="text/markdown" href="{path}index.md"',content)
+            md=(dist/path.strip("/")/"index.md").read_text()
+            self.assertTrue(md.startswith("# "))
+            self.assertIn(f"[research page](<{url}>)",md)
+            self.assertIn("Lin Tao",md)
+            self.assertIn("Official record",md)
+            self.assertIn("## Abstract",md)
             self.assertIn('name="citation_author" content="Lin Tao"',content)
             self.assertRegex(content, r'name="citation_publication_date" content="\d{4}/\d{2}/\d{2}"')
             matches=re.findall(r'name="citation_pdf_url" content="([^"]+)"',content)
@@ -44,6 +55,9 @@ class ResearchSite(unittest.TestCase):
         example=(dist/"papers/hexagon-2612.04167v1/index.html").read_text()
         self.assertIn("Download TeX", example)
         self.assertIn(">Abstract</h2>", example)
+        md=(dist/"papers/hexagon-2612.04167v1/index.md").read_text()
+        self.assertIn("[TeX source](<https://example.org/papers/hexagon-2612.04167v1/P-184.tex>)",md)
+        self.assertIn("[PDF](<https://hexagonmath.org/pdf/2612.04167v1>)",md)
         self.assertEqual((dist/"papers/hexagon-2612.04167v1/P-184.tex").read_bytes(),
                          (ROOT/"paper-tex/P-184.tex").read_bytes())
 
@@ -68,6 +82,8 @@ class ResearchSite(unittest.TestCase):
         self.assertIn('rel="canonical" href="https://research.byteslim.com/"', (dist/"index.html").read_text())
         self.build({"WORKERS_CI":"1","WORKERS_CI_BRANCH":"draft","SITE_URL":"https://research.byteslim.com"})
         self.assertIn("noindex", (dist/"index.html").read_text())
+        self.assertIn("X-Robots-Tag: noindex", (dist/"_headers").read_text())
+        self.assertTrue((dist/"index.md").is_file())
         self.assertFalse((dist/"sitemap.xml").exists())
 
     def test_offline_seed_accepts_only_exact_bytes(self):

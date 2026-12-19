@@ -1,6 +1,7 @@
 from pathlib import Path
 import hashlib,json,html,unicodedata,re,os,shutil
 from media import mirror
+from markdown_pages import render_home, render_paper
 from html.parser import HTMLParser
 from urllib.parse import urlparse
 os.chdir(Path(__file__).resolve().parent)
@@ -107,6 +108,7 @@ def foot():
  return '<footer class="foot"><div class="wrap"><span>Lin Tao · Independent Researcher</span><span>Manuscript versions and original DOIs are listed on each paper page.</span></div></footer>'
 def page(title,description,path,main,extra=''):
  meta=(prop('robots','noindex, nofollow') if preview else f'<link rel="canonical" href="{P(origin+path)}">')
+ meta+=f'<link rel="alternate" type="text/markdown" href="{P(path)}index.md">'
  return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{P(title)}</title><meta name="description" content="{P(description)}">{meta}<link rel="stylesheet" href="/assets/site.css"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">{extra}</head><body>{name_header()}{main}{foot()}</body></html>'''
 def prop(k,v):return f'<meta name="{P(k)}" content="{P(v)}">'
 def type_label(w):return 'Preprint' if w['type']=='preprint' or w['source']=='Preprints.org' or any(x['source']=='Preprints.org' for x in w['group']) else 'Research manuscript'
@@ -146,6 +148,7 @@ for w in works:
  source_note=('<p class="caution">Author abstract and related files are available on the original record.</p>' if w['abstractLabel']=='Research summary' else '')
  body=f'''<main id="content" class="wrap paperpage"><a class="back" href="/#papers">Back to all papers</a><p class="kicker">{P(names[w['topic']])}</p><h1>{P(w['title'])}</h1><p class="byline">Lin Tao</p><p class="meta">Independent Researcher, Shanghai, China · {P(line_date(w['displaydate']))} · {type_label(w)}</p><div class="paper-actions">{dl}{av}{texlink}{supp}</div><section class="abstract" aria-labelledby="abstract-title"><h2 id="abstract-title">{P(w['abstractLabel'])}</h2>{absblocks}{source_note}</section><section class="records"><h2>Source records</h2><ul>{''.join(source_anchors)}</ul>{attr}</section></main>'''
  (root/'index.html').write_text(page(w['title']+' | Lin Tao',w['abstract'][:170].replace('\n',' ') or w['title'],w['url'],body,extra))
+ (root/'index.md').write_text(render_paper(w,origin,source_page(of)),encoding='utf-8')
 featured=[]
 for term in ['Gravitational','Frobenius Coordinates','Identical Meter-Position','Reflection Positivity']:
  m=next((w for w in works if term.casefold() in w['title'].casefold()),None)
@@ -156,6 +159,7 @@ archive=''.join(f'<li class="paper" data-topic="{P(w["topic"])}" data-doi="{P(w[
 tabs='<button type="button" data-topic="all" aria-pressed="true">All topics</button>'+''.join(f'<button type="button" data-topic="{k}" aria-pressed="false">{P(v)}</button>' for k,v in names.items())
 main=f'''<main id="content"><section class="hero"><div class="wrap"><div><p class="kicker">Research homepage</p><h1>Lin Tao</h1><p class="subtitle">Independent Researcher · Shanghai, China</p><p class="intro">Mathematical physics and number theory. I study how analytic structure limits what can be inferred from spectra, correlations, and measurements.</p><div class="hero-actions"><a class="button primary" href="#papers">Browse papers</a><a class="button secondary" href="{ORCID}">ORCID profile</a></div></div><img class="hero-art" src="/assets/research-art.svg" width="410" height="350" alt=""></div></section><section class="overview wrap" aria-labelledby="selected"><p class="kicker">Selected works</p><h2 id="selected">Research across fields</h2><p class="overview-text">From quantum measurement and field theory to arithmetic structure. Explore the public manuscript, abstract or summary, and original archive record.</p><div class="feature-grid">{features}</div></section><section class="archive wrap" id="papers" aria-labelledby="catalogue"><div class="archive-head"><div><p class="kicker">Research catalogue</p><h2 id="catalogue">Papers</h2><p>Public works from Zenodo, Preprints.org, and Hexagon. Latest public versions are shown without duplicating the same work.</p></div></div><div id="search-panel" class="search-panel" hidden><label for="paper-query">Search by title, topic, or DOI</label><input id="paper-query" type="search" placeholder="Try spectral, quantum, or a DOI" autocomplete="off"><div id="filters" class="tabs" role="group" aria-label="Filter by research area">{tabs}</div></div><p id="paper-count" class="result-count" role="status">{len(works)} works</p><ul class="paper-list">{archive}</ul><p id="no-results" class="empty" hidden>No papers match. Try a different term or select All topics.</p></section></main><script src="/assets/filter.js" defer></script>'''
 (dist/'index.html').write_text(page('Lin Tao | Independent Research','Public papers by Lin Tao in mathematical physics, quantum theory, and number theory, with abstracts and links to original DOIs.','/',main))
+(dist/'index.md').write_text(render_home(works,origin,ORCID,SCHOLAR),encoding='utf-8')
 if preview:
  (dist/'robots.txt').write_text('User-agent: *\nDisallow: /\n',encoding='utf-8')
  (dist/'_headers').write_text('/*\n  X-Robots-Tag: noindex, nofollow\n',encoding='utf-8')
