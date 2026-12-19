@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class ResearchSite(unittest.TestCase):
     def build(self, extra):
         env = os.environ.copy()
-        for key in ("CF_PAGES_BRANCH", "SITE_URL"):
+        for key in ("CF_PAGES_BRANCH", "SITE_URL", "WORKERS_CI", "WORKERS_CI_BRANCH"):
             env.pop(key, None)
         env.update(PAPER_MEDIA_OFFLINE="1", **extra)
         return subprocess.run(["python3", "build.py"], check=True, cwd=ROOT,
@@ -45,6 +45,15 @@ class ResearchSite(unittest.TestCase):
         self.assertIn(">Abstract</h2>", example)
         self.assertEqual((dist/"papers/hexagon-2612.04167v1/P-184.tex").read_bytes(),
                          (ROOT/"paper-tex/P-184.tex").read_bytes())
+
+    def test_workers_production_domain_and_preview(self):
+        dist=ROOT/"dist"
+        self.build({"WORKERS_CI":"1","WORKERS_CI_BRANCH":"main"})
+        self.assertIn("https://research.byteslim.com/sitemap.xml", (dist/"robots.txt").read_text())
+        self.assertIn('rel="canonical" href="https://research.byteslim.com/"', (dist/"index.html").read_text())
+        self.build({"WORKERS_CI":"1","WORKERS_CI_BRANCH":"draft","SITE_URL":"https://research.byteslim.com"})
+        self.assertIn("noindex", (dist/"index.html").read_text())
+        self.assertFalse((dist/"sitemap.xml").exists())
 
     def test_offline_seed_accepts_only_exact_bytes(self):
         import hashlib

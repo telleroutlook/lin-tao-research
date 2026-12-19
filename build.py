@@ -4,12 +4,16 @@ from media import mirror
 from html.parser import HTMLParser
 from urllib.parse import urlparse
 os.chdir(Path(__file__).resolve().parent)
+workers_branch = os.getenv('WORKERS_CI_BRANCH')
+build_branch = workers_branch or os.getenv('CF_PAGES_BRANCH')
 origin = (os.getenv('SITE_URL') or '').strip().rstrip('/')
+if not origin and os.getenv('WORKERS_CI') == '1' and workers_branch == 'main':
+ origin = 'https://research.byteslim.com'
 if origin:
  u = urlparse(origin)
  if u.scheme != 'https' or not u.netloc or u.path or u.params or u.query or u.fragment or u.username or u.password:
   raise SystemExit('SITE_URL must be a bare HTTPS origin, with no path, query or fragment')
-preview = not origin or bool(os.getenv('CF_PAGES_BRANCH') and os.getenv('CF_PAGES_BRANCH') != 'main')
+preview = not origin or bool(build_branch and build_branch != 'main')
 # Local builds and branch previews render completely but are not indexed.
 records=json.loads(Path('data/public-records.json').read_text(encoding='utf-8'))
 dist=Path('dist')

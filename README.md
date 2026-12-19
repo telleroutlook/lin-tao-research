@@ -6,7 +6,7 @@
 
 Mathematical physics and number theory. My work asks what the mathematics of spectra, correlations and measurements lets us infer, and where those inferences stop.
 
-[Research homepage](https://lin-tao-research.workspace-627779.chatgpt.site/) · [ORCID](https://orcid.org/0009-0004-1291-515X) · [Google Scholar](https://scholar.google.com/citations?user=rNy0OFUAAAAJ)
+[Research homepage](https://research.byteslim.com/) · [ORCID](https://orcid.org/0009-0004-1291-515X) · [Google Scholar](https://scholar.google.com/citations?user=rNy0OFUAAAAJ)
 
 ## Selected papers
 
@@ -32,7 +32,17 @@ python3 -m http.server 8000 --directory dist
 
 Visit <http://localhost:8000>. To skip remote PDF downloads, set `PAPER_MEDIA_OFFLINE=1` before building. A preview remains navigable even when an upstream PDF is temporarily unavailable.
 
-## Cloudflare Pages
+## Cloudflare deployment
+
+The production site is **[research.byteslim.com](https://research.byteslim.com/)**.
+
+### Workers Builds (current production)
+
+- Production branch: **main**. Build: `python3 build.py`. Deploy: `npx wrangler deploy` (or keep `npx wrangler deploy --assets ./dist`).
+- `wrangler.jsonc` names the Worker and points to the static build output. No Worker script is required.
+- The production build defaults to `https://research.byteslim.com` on Workers CI's `main` branch only. Set the build variable `SITE_URL` to override it if the production domain changes. Branch previews remain non-indexable.
+
+### Cloudflare Pages (alternative)
 
 1. In Cloudflare, create a Pages project and connect this repository. Pick **main** as the production branch and **None** for the framework preset.
 2. Set the build command to `python3 build.py` and the output directory to `dist`.
