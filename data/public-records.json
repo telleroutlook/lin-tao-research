@@ -1904,5 +1904,20 @@
     "recordUrl": "https://zenodo.org/records/25418630",
     "externalPdf": "https://zenodo.org/records/25418630/files/P-207_Manuscript.pdf?download=1",
     "supplement_url": "https://zenodo.org/records/25418630#files"
+  },
+  {
+    "source": "Zenodo",
+    "key": "25419339",
+    "doi": "10.5281/zenodo.25419339",
+    "title": "Local Discrimination of Ideal Electric and Magnetic Walls in the Photon Vacuum and Thermal Bath",
+    "date": "2026-12-19",
+    "type": "preprint",
+    "description": "The ideal perfect-electric and perfect-magnetic plane boundaries give the same equilibrium bulk stress but different electromagnetic fluctuations. We ask how well a single copy of either equilibrium state can be distinguished by a measurement in a laboratory causal diamond of radius R at distance d from the plane. At common known inverse temperature β, put D = d/R and τ = R/β. The optimal equal-prior advantage is bounded by temperature-independent multiples of D⁻⁴(1 + Dτ)/(1 + τ) for all sufficiently large D, including vacuum. One bounded electric effect achieves the order. The upper estimate treats all local effects, using the trace-class difference of reflected variances in the physical transverse norm and a convergent series of normal functionals. The result concerns stationary ideal field states, not detecting a recent boundary change.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25419339",
+    "externalPdf": "https://zenodo.org/records/25419339/files/P-210_Manuscript.pdf?download=1",
+    "supplement_url": "https://zenodo.org/records/25419339#files"
   }
 ]
