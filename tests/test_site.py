@@ -36,6 +36,7 @@ class ResearchSite(unittest.TestCase):
             content=(dist/path.strip("/")/"index.html").read_text()
             self.assertIn(f'rel="canonical" href="{url}"',content)
             self.assertIn('name="citation_author" content="Lin Tao"',content)
+            self.assertRegex(content, r'name="citation_publication_date" content="\d{4}/\d{2}/\d{2}"')
             matches=re.findall(r'name="citation_pdf_url" content="([^"]+)"',content)
             for pdf in matches:
                 self.assertEqual(url+"manuscript.pdf",pdf)

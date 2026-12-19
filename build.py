@@ -128,7 +128,7 @@ for w in works:
  webmeta={'@context':'https://schema.org','@type':'ScholarlyArticle','headline':w['title'],'author':{'@type':'Person','name':'Lin Tao','sameAs':[ORCID,SCHOLAR]},'datePublished':w['displaydate'],'identifier':doi or of.get('identifier'),'url':origin+w['url']}
  if w['abstract'] and w['abstractLabel']=='Abstract':webmeta['abstract']=w['abstract']
  if w['pdf']:webmeta['encoding']={'@type':'MediaObject','contentUrl':origin+w['pdf'],'encodingFormat':'application/pdf'}
- extra=prop('citation_title',w['title'])+prop('citation_author','Lin Tao')+prop('citation_date',w['displaydate'].replace('-','/'))+(prop('citation_doi',of['doi']) if of['doi'] else '')+prop('citation_abstract_html_url',origin+w['url'])
+ extra=prop('citation_title',w['title'])+prop('citation_author','Lin Tao')+prop('citation_date',w['displaydate'].replace('-','/'))+prop('citation_publication_date',w['displaydate'].replace('-','/'))+(prop('citation_doi',of['doi']) if of['doi'] else '')+prop('citation_abstract_html_url',origin+w['url'])
  if not preview and w['pdf'] and w['pdfBytes']<=5_000_000:
   extra+=prop('citation_pdf_url',origin+w['pdf'])
  extra+='<script type="application/ld+json">'+json.dumps(webmeta,ensure_ascii=False).replace('<','\\u003c')+'</script>'
