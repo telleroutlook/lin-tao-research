@@ -1,6 +1,20 @@
 [
   {
     "source": "Zenodo",
+    "key": "25463487",
+    "doi": "10.5281/zenodo.25463487",
+    "title": "A loss-balanced clock echo with a signed terminal erasure signal",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "description": "A clock with absorbing losses can detect signed static detuning from the final survival flag, even when nominal survival is exactly independent of the initial state. Three positive rotated dwells attain a slope of order |gamma|T^2 at fixed mean exposure, where gamma is the calibrated loss-rate difference and T the dwell time. A uniform bound matches the order. A commuting echo gives no such signal. The result concerns ideal rotations and a fixed absorbing instrument, not a demonstrated sensing gain.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25463487",
+    "externalPdf": "https://zenodo.org/records/25463487/files/P-245_Manuscript.pdf?download=1",
+    "description_kind": "author_abstract"
+  },
+  {
+    "source": "Zenodo",
     "key": "25462512",
     "doi": "10.5281/zenodo.25462512",
     "title": "A finite-duration matched Ramsey test of a classical quartic impulse model",
