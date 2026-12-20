@@ -1019,6 +1019,15 @@
     ],
     "bundled": "zenodo-25436252.pdf"
   },
+  "25437442": {
+    "path": "fulltext/zenodo-25437442.pdf",
+    "sha256": "b43290eb36d4210dbd99933e085b6f1aa35db03e003242c536e889b3a63a2393",
+    "bytes": 292380,
+    "urls": [
+      "https://zenodo.org/records/25437442/files/P-199_Manuscript.pdf?download=1"
+    ],
+    "bundled": "zenodo-25437442.pdf"
+  },
   "2612.02693v1": {
     "path": "fulltext/hexagon-2612.02693v1.pdf",
     "sha256": "9fca1a86c9c9fe79cdb8aa69f5f459e7683d316af33db67e11cb851e03e7b4f5",
