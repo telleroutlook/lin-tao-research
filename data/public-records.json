@@ -2330,5 +2330,19 @@
     "recordUrl": "https://zenodo.org/records/25449324",
     "externalPdf": "https://zenodo.org/records/25449324/files/P-219_Manuscript.pdf?download=1",
     "description_kind": "author_abstract"
+  },
+  {
+    "source": "Zenodo",
+    "key": "25450175",
+    "doi": "10.5281/zenodo.25450175",
+    "title": "Different Tidal Work at Identical Static Love Number in a Weakly Stratified Newtonian Star",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "description": "We construct two nonrotating Newtonian stars with the same equilibrium and exactly the same static quadrupolar Love number, but different composition stratification. Both are driven from rest by the same smooth quadrupolar pulse, of fixed squared-amplitude budget and duration proportional to ε⁻¹ᐟ². For stratification strengths ε and 2ε, the difference in mechanical energy remaining after the pulse is C_F ε³ᐟ² + O(ε⁵ᐟ²), with C_F > 0. The coefficient accounts for the entire low-frequency spectral measure: an acoustic gap isolates the neutral sector, and an operator-norm expansion shows how the tide couples to it as stratification is introduced. The work is recoverable from the exterior quadrupole record. The comparison concerns retained mechanical energy in linear theory.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25450175",
+    "externalPdf": "https://zenodo.org/records/25450175/files/P-215_Manuscript.pdf?download=1",
+    "description_kind": "author_abstract"
   }
 ]
