@@ -1,6 +1,20 @@
 [
   {
     "source": "Zenodo",
+    "key": "25462512",
+    "doi": "10.5281/zenodo.25462512",
+    "title": "A finite-duration matched Ramsey test of a classical quartic impulse model",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "description": "Two local Ramsey settings use the same product of pulse area and receiver strength. In a massive scalar field on a finite spatial circle, a short but finite Wick-quartic pulse produces a nonzero linear difference between their pulse-off-normalized means. That difference is sublinear for a specified family of classical quartic Hamiltonian models with a common Gaussian preparation. The estimates use cutoff-free quantum evolution and are uniform over the classical Galerkin cutoffs. The witness is conditional on the declared preparation and control, not a hardware claim or an exclusion of arbitrary classical models.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25462512",
+    "externalPdf": "https://zenodo.org/records/25462512/files/P-244_Manuscript.pdf?download=1",
+    "description_kind": "author_abstract"
+  },
+  {
+    "source": "Zenodo",
     "key": "25461955",
     "doi": "10.5281/zenodo.25461955",
     "title": "Sharp Recovery of an Exterior Tidal Reading from Finite-Band Gravitational Radiation",
