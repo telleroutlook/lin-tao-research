@@ -2260,5 +2260,19 @@
     "recordUrl": "https://zenodo.org/records/25445187",
     "externalPdf": "https://zenodo.org/records/25445187/files/P-240_Manuscript.pdf?download=1",
     "description_kind": "author_abstract"
+  },
+  {
+    "source": "Zenodo",
+    "key": "25445973",
+    "doi": "10.5281/zenodo.25445973",
+    "title": "A Compact Stress Probe for the Maximal Tensor Growth of a Yang–Mills Condensate",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "description": "A flavor-space locked Yang–Mills condensate and a commuting electric field can have identical undriven stress in a common causal interior. Both fields admit finite-energy, compact initial data satisfying Gauss's law. We show that a single real, compact transverse-traceless metric pulse and a stress measurement using the same spatial profile separate the two backgrounds. The commuting response vanishes after a finite delay, while the condensate response reaches the maximal Floquet rate of the embedded tensor channel. A positive antiperiodic gap and a finite differential filter on the test profile control the full momentum integral. The result takes linear response before the long-time limit and applies to a sequence of finite preparation regions.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25445973",
+    "externalPdf": "https://zenodo.org/records/25445973/files/P-236_Manuscript.pdf?download=1",
+    "description_kind": "author_abstract"
   }
 ]
