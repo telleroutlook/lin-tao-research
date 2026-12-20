@@ -2316,5 +2316,19 @@
     "recordUrl": "https://zenodo.org/records/25448532",
     "externalPdf": "https://zenodo.org/records/25448532/files/P-233_Manuscript.pdf?download=1",
     "description_kind": "author_abstract"
+  },
+  {
+    "source": "Zenodo",
+    "key": "25449324",
+    "doi": "10.5281/zenodo.25449324",
+    "title": "Sharp Single-Use Phase Discrimination Through Weak Optical Loss",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "description": "We distinguish two single-mode optical channels with the same calibrated vacuum loss and either zero or a small phase shift. The signal has a fixed mean photon-number budget, with no peak constraint. We determine the leading optimal half trace distance uniformly as the phase and the loss vanish, allowing a lossless idler and arbitrary joint measurements. The leading term comes from the no-loss Kraus branch. The sum of the trace-distance contributions from branches with photon loss is at most linear in the phase angle and requires only a first moment. A superposition of vacuum and one rarely occupied number state attains the leading term on the signal alone. A continuous profile describes the crossover between phase- and loss-dominated paths.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25449324",
+    "externalPdf": "https://zenodo.org/records/25449324/files/P-219_Manuscript.pdf?download=1",
+    "description_kind": "author_abstract"
   }
 ]
