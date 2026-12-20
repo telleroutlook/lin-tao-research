@@ -2159,5 +2159,19 @@
     "externalPdf": "https://zenodo.org/records/25440059/files/P-201_Manuscript.pdf?download=1",
     "supplement_url": "https://zenodo.org/records/25440059/files/P-201_Supplementary.zip?download=1",
     "description_kind": "author_abstract"
+  },
+  {
+    "source": "Zenodo",
+    "key": "25440715",
+    "doi": "10.5281/zenodo.25440715",
+    "title": "Calibration limits for distinguishing diffusion from discrete kicks with four trapped-ion counts",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "description": "We consider a fixed-time, four-cell trapped-ion protocol that compares Gaussian displacement diffusion with symmetric finite-rate jumps of the same known variance. Two settings interrogate a characteristic function at nominally doubled arguments, with one injection-off control per setting. For known population offsets we give the exact threshold in the differential gain tolerance: below it the four-population families are disjoint, and at and above it a full-rate two-point jump law yields exactly the same four probabilities as diffusion. The fixed-error shot cost is inverse squared in the distance to this threshold. For bounded unknown offsets we find a sharp first-order joint tolerance boundary, away from its critical line. Its two constraints correspond to the endpoints of the allowed gain interval; strong attenuation can make the upper endpoint decisive. On the overlap side we construct coincident probabilities while keeping every calibration parameter fixed throughout the experiment. These results specify a measurement design, not a calibration or an observation on an existing ion.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25440715",
+    "externalPdf": "https://zenodo.org/records/25440715/files/P-209_Manuscript.pdf?download=1",
+    "description_kind": "author_abstract"
   }
 ]
