@@ -1,6 +1,20 @@
 [
   {
     "source": "Zenodo",
+    "key": "25460565",
+    "doi": "10.5281/zenodo.25460565",
+    "title": "An on-site three-body counterterm for an O(a³) diffractive wavepacket bound",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "description": "At fixed repulsive coupling $g>0$, we study three bosons on a line lattice of spacing $a$ with hopping $1/(2ma^2)$ and two-body on-site energy $g/a$. The single on-site three-body energy $w=mg^2/2$ makes the diffractive projected outgoing amplitude $O(a^3)$ for calibrated fixed smooth incoming wavepackets and two separated, energy-matched nonpermutation output windows in the zero-total-momentum fiber. An exact coordinate Bethe wave solves the lattice equations away from the triple coincidence. Its required triple-site energy differs from the fixed counterterm by $O(a^2)$, and physical normalization and an integrable time bound convert the remaining defect to the stated scattering estimate. The result is not a pointwise plane-wave bound, a proved improvement over $w=0$, or an integrability claim.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25460565",
+    "externalPdf": "https://zenodo.org/records/25460565/files/P-241_Manuscript.pdf?download=1",
+    "description_kind": "author_abstract"
+  },
+  {
+    "source": "Zenodo",
     "key": "25459859",
     "doi": "10.5281/zenodo.25459859",
     "title": "Recovering the Central Cyclotron Rate from Two Finite-Radius Circular Orbits",
