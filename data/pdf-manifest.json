@@ -1162,5 +1162,13 @@
     "urls": [
       "https://hexagonmath.org/pdf/2612.04298v1"
     ]
+  },
+  "2612.04572v1": {
+    "path": "fulltext/hexagon-2612.04572v1.pdf",
+    "sha256": "16ddfd9187e316a3b483e02993b399c3b0f222212f78276c8263c33c088a3a9b",
+    "bytes": 359437,
+    "urls": [
+      "https://hexagonmath.org/pdf/2612.04572v1"
+    ]
   }
 }

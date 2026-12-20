@@ -1934,5 +1934,20 @@
     "recordUrl": "https://zenodo.org/records/25419967",
     "externalPdf": "https://zenodo.org/records/25419967/files/P-202_Manuscript.pdf?download=1",
     "supplement_url": "https://zenodo.org/records/25419967#files"
+  },
+  {
+    "source": "Hexagon",
+    "doi": "",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "key": "2612.04572v1",
+    "title": "The Exact Minimax Resolution Curve for a Known Spectral Line Merging into a Continuum",
+    "description": "We study deterministic recovery of the mass of a known atom as its location approaches a known continuum. The unknown object is a positive measure of total mass at most one supported on $[0,b]\\cup\\{b+g_\\delta\\}$, and the data are its raw moments through degree $N$, each corrupted by an adversarial absolute error at most $\\delta$. If $L=\\log(1/\\delta)$, $N\\geq\\kappa L$ with fixed $\\kappa>1/\\log(1/b)$, and $g_\\delta L^2\\to u\\in[0,\\infty)$, then the deterministic minimax absolute risk converges to \\[ \\frac{1}{1+\\cosh(c_b\\sqrt u)}. \\] Here $c_b$ is the square-root coefficient of the complementary harmonic measure at the right endpoint of the slit $[0,b]$ in the unit disk. The proof combines an exact real Hahn--Banach/Riesz duality, a positive Jordan-pair indistinguishability argument using the zeroth moment, a global subharmonic Green-function lower bound, and an annulus-reflection construction whose Taylor truncation fits the finite moment budget. We also prove the same limit at the stated budget coefficient and derive the fixed-gap logarithmic exponent.",
+    "recordUrl": "https://hexagonmath.org/2612.04572v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2612.04572v1",
+    "supplement_url": "https://hexagonmath.org/src/2612.04572v1",
+    "description_kind": "author_abstract"
   }
 ]
