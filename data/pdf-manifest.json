@@ -1073,6 +1073,15 @@
     ],
     "bundled": "zenodo-25441391.pdf"
   },
+  "25441989": {
+    "path": "fulltext/zenodo-25441989.pdf",
+    "sha256": "034bb54901256d0daea634445c280af302d58a85be6e31976cbcf69020c865fa",
+    "bytes": 286702,
+    "urls": [
+      "https://zenodo.org/records/25441989/files/P-213_Manuscript.pdf?download=1"
+    ],
+    "bundled": "zenodo-25441989.pdf"
+  },
   "2612.02693v1": {
     "path": "fulltext/hexagon-2612.02693v1.pdf",
     "sha256": "9fca1a86c9c9fe79cdb8aa69f5f459e7683d316af33db67e11cb851e03e7b4f5",
