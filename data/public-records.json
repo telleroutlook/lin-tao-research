@@ -2386,5 +2386,19 @@
     "recordUrl": "https://zenodo.org/records/25453685",
     "externalPdf": "https://zenodo.org/records/25453685/files/P-228_Manuscript.pdf?download=1",
     "description_kind": "author_abstract"
+  },
+  {
+    "source": "Zenodo",
+    "key": "25454347",
+    "doi": "10.5281/zenodo.25454347",
+    "title": "The Dark-Port Sample Cost of Spin-Holonomy Handedness",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "description": "A two-path spin interferometer can infer the orientation of three labelled weak rotations without measuring the spin or estimating the individual rotation angles. Two labels per comparison are exactly insufficient. For total word-length budget L, weak angle scale θ, and common calibrated detector flip probability q, the minimax shot count is Θ((q + (Lθ)²)/(Lθ)⁶) as Lθ → 0. The converse includes adaptive signed words, including sequences that cancel the leading dark-port probability.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25454347",
+    "externalPdf": "https://zenodo.org/records/25454347/files/P-229_Manuscript.pdf?download=1",
+    "description_kind": "author_abstract"
   }
 ]
