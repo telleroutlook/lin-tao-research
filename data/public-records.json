@@ -1,6 +1,20 @@
 [
   {
     "source": "Zenodo",
+    "key": "25461267",
+    "doi": "10.5281/zenodo.25461267",
+    "title": "Recovering a transparent channel with a finite-width scanning gate",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "description": "At a fixed energy, different one-dimensional interiors can have identical complex reflection and transmission. We show that one finite-width Lorentzian scan and two calibrated upstream reference settings nevertheless give matching $L^2$ recovery of the potential at order $(\\log(1/\\delta))^{-s}$ from two real mixed transmission-power derivatives. The scan is a fixed continuum interval containing the sample, with independent deterministic errors of size at most $\\delta$ in the two real records. The lower bound uses exact transparent models with matching nonlinear moments, without replacing the scattering field by its Born approximation.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25461267",
+    "externalPdf": "https://zenodo.org/records/25461267/files/P-242_Manuscript.pdf?download=1",
+    "description_kind": "author_abstract"
+  },
+  {
+    "source": "Zenodo",
     "key": "25460565",
     "doi": "10.5281/zenodo.25460565",
     "title": "An on-site three-body counterterm for an O(a³) diffractive wavepacket bound",
