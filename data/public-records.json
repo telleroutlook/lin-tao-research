@@ -1,6 +1,20 @@
 [
   {
     "source": "Zenodo",
+    "key": "25465717",
+    "doi": "10.5281/zenodo.25465717",
+    "title": "A local readout of the interaction sign in a Fermi–Hubbard quench",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "description": "On a real bipartite Fermi–Hubbard lattice, the interaction and scalar potential can be jointly reversed without changing any occupation snapshot for a real, site-charge-block-diagonal preparation. We show that one additional spin-independent measurement of the real hopping on a selected bond is sufficient to infer the interaction whenever the ordinary charge images certify a positive local response. At short times the real hopping and the increase of the joint doublon–hole probability have the same unknown singlet coefficient, with ratio -U. Scalar site offsets cancel in that coefficient. We give a volume-independent error interval accounting for initial charge defects, duration, and calibrated readout errors. A globally spin-balanced stationary state shows why balance alone cannot substitute for the local response condition.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25465717",
+    "externalPdf": "https://zenodo.org/records/25465717/files/P-249_Manuscript.pdf?download=1",
+    "description_kind": "author_abstract"
+  },
+  {
+    "source": "Zenodo",
     "key": "25465209",
     "doi": "10.5281/zenodo.25465209",
     "title": "Two Calibrated Thermal Harmonics Separate Chiral Edge and Local Bulk Hall Transport",
