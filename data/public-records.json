@@ -1,6 +1,20 @@
 [
   {
     "source": "Zenodo",
+    "key": "25466534",
+    "doi": "10.5281/zenodo.25466534",
+    "title": "The energy of exact local vacuum products in the massive λφ⁴₂ model on a circle",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "description": "We ask how much mean energy is required to leave the vacuum law unchanged on each of two arcs while removing all correlations between them. For a closing gap of length d, the infimum is asymptotic to log(1/(md))/(2πd). A difference of two localized field averages gives a lower bound for all normal states. For the upper bound we transform two independent interacting vacua by a linear canonical map. A finite-rank correction in the gap gives the optimal limiting configuration cost. We prove that both signs of the original Wick potential contribute lower order energy on these same vectors. The result concerns states and mean energy only.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25466534",
+    "externalPdf": "https://zenodo.org/records/25466534/files/P-250_Manuscript.pdf?download=1",
+    "description_kind": "author_abstract"
+  },
+  {
+    "source": "Zenodo",
     "key": "25465717",
     "doi": "10.5281/zenodo.25465717",
     "title": "A local readout of the interaction sign in a Fermi–Hubbard quench",
