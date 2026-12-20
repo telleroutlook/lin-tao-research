@@ -2344,5 +2344,19 @@
     "recordUrl": "https://zenodo.org/records/25450175",
     "externalPdf": "https://zenodo.org/records/25450175/files/P-215_Manuscript.pdf?download=1",
     "description_kind": "author_abstract"
+  },
+  {
+    "source": "Zenodo",
+    "key": "25451070",
+    "doi": "10.5281/zenodo.25451070",
+    "title": "The Cost of One Off-Grid Measurement in Stroboscopically Aliased Diffusion",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "description": "An equilibrium process and a dissipative rotating process can have exactly the same stroboscopic position record, including multiple sampling times. We quantify the value of one noisy scalar observation near an endpoint. For a planar anharmonic Kramers pair with mass m, friction γ, bath energy b, rotation Ω, and stationary mean square radius ℓ², the optimal number of independent trajectories at fixed error is of order ((b/γ)[η − (m/γ)(1 − exp(−γη/m))] + σ²)/(Ω²ℓ²η²). The result is uniform in a joint small-mass, small-window and weak-drive limit. Both sampled endpoints are retained, and the converse allows adaptive choice using the first frame and previous records. The ballistic and diffusive time scales thus occur in the same experiment, with an explicit sensor-noise crossover. We also give a separate overdamped comparison. The result concerns two specified laws and does not imply a device sensitivity or a general entropy-production estimator.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25451070",
+    "externalPdf": "https://zenodo.org/records/25451070/files/P-216_Manuscript.pdf?download=1",
+    "description_kind": "author_abstract"
   }
 ]
