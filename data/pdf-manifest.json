@@ -1380,5 +1380,13 @@
       "https://hexagonmath.org/pdf/2612.04640v1"
     ],
     "bundled": "hexagon-2612.04640v1.pdf"
+  },
+  "25448532": {
+    "path": "fulltext/zenodo-25448532.pdf",
+    "sha256": "360970749d173a6e7f441c4d0791e19c13f02625cf4d1999c3923bee9f794ee0",
+    "bytes": 192200,
+    "urls": [
+      "https://zenodo.org/records/25448532/files/P-233_Manuscript.pdf?download=1"
+    ]
   }
 }

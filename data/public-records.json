@@ -2302,5 +2302,19 @@
     "recordUrl": "https://zenodo.org/records/25447577",
     "externalPdf": "https://zenodo.org/records/25447577/files/P-234_Manuscript.pdf?download=1",
     "description_kind": "author_abstract"
+  },
+  {
+    "source": "Zenodo",
+    "key": "25448532",
+    "doi": "10.5281/zenodo.25448532",
+    "title": "Equal spin memory and unequal finite-loop return times in a retarded vacuum exterior",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "description": "We construct two retarded second-post-Minkowskian vacuum exteriors with the same full-sky spin memory and limiting static data through the order considered. A supported square light relay of fixed Fermi side length nevertheless gives different integrated clockwise-minus-counterclockwise return times. Two nonoverlapping electric quadrupole pulses give no mixed quadratic Einstein source, but can be sampled on the first and fourth legs of one circuit. The displacement of the fourth departure and the lapse of the return clock produce an explicit bilinear kernel with a strictly positive witness. We take the second Taylor coefficient at each radius before taking its far-zone limit, with the apparatus and emission window fixed. The result concerns a specified finite detector and radiating vacuum exterior, not an all-orders identification of detector data with asymptotic memory.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25448532",
+    "externalPdf": "https://zenodo.org/records/25448532/files/P-233_Manuscript.pdf?download=1",
+    "description_kind": "author_abstract"
   }
 ]
