@@ -1,6 +1,20 @@
 [
   {
     "source": "Zenodo",
+    "key": "25461955",
+    "doi": "10.5281/zenodo.25461955",
+    "title": "Sharp Recovery of an Exterior Tidal Reading from Finite-Band Gravitational Radiation",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "description": "In retarded linearized Einstein gravity, we recover one exterior electric-Weyl reading at radius b from both coherent gravitational-wave polarizations on the full sphere and a fixed positive frequency band. With the source contrast confined to radius a < b and a fixed spacetime C^2 cap, the worst-case small-noise error has logarithm asymptotic to -log(b/a) log(1/delta)/log log(1/delta). The matching lower bound uses exact conservation and a common background on which both source signs satisfy the dominant energy condition. The result concerns instability of a specified exterior reading, not nonuniqueness or detector performance.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25461955",
+    "externalPdf": "https://zenodo.org/records/25461955/files/P-243_Manuscript.pdf?download=1",
+    "description_kind": "author_abstract"
+  },
+  {
+    "source": "Zenodo",
     "key": "25461267",
     "doi": "10.5281/zenodo.25461267",
     "title": "Recovering a transparent channel with a finite-width scanning gate",
