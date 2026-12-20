@@ -2400,5 +2400,19 @@
     "recordUrl": "https://zenodo.org/records/25454347",
     "externalPdf": "https://zenodo.org/records/25454347/files/P-229_Manuscript.pdf?download=1",
     "description_kind": "author_abstract"
+  },
+  {
+    "source": "Zenodo",
+    "key": "25455044",
+    "doi": "10.5281/zenodo.25455044",
+    "title": "The One-Particle Sample Cost of Distinguishing a Dynamically Fermionizing Gas",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "description": "Following harmonic release, an impenetrable one-dimensional Bose gas approaches the momentum distribution of an ideal Fermi gas. We determine the statistical cost of distinguishing them at late times from one axial momentum per independent preparation, with fixed particle number and fixed Gaussian readout resolution. The squared Hellinger distance is asymptotic to a specified multiple of b⁻³(log b)⁻³⁄², where b is the release scale factor. The tail above a moving threshold gives the matching b³(log b)³⁄² fixed-error sample cost. Control of the full density, not just its contact tail at each fixed time, is essential.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25455044",
+    "externalPdf": "https://zenodo.org/records/25455044/files/P-230_Manuscript.pdf?download=1",
+    "description_kind": "author_abstract"
   }
 ]
