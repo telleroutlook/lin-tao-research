@@ -2173,5 +2173,20 @@
     "recordUrl": "https://zenodo.org/records/25440715",
     "externalPdf": "https://zenodo.org/records/25440715/files/P-209_Manuscript.pdf?download=1",
     "description_kind": "author_abstract"
+  },
+  {
+    "source": "Zenodo",
+    "key": "25441391",
+    "doi": "10.5281/zenodo.25441391",
+    "title": "Separating Reflecting Diffusion from Its Covariance-Matched Gaussian: A Sharp Weak-Gradient Law for a Circular Pore",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "description": "We compare stationary reflecting diffusion in a circular pore with a Gaussian process having the same coordinate covariance at every pair of times. Here ℓ=√(D₀T), ρ=ℓ/R, and ε=γ GTℓ; D₀,T,R,G,γ denote microscopic diffusivity, encoding time, radius, peak gradient, and angular-frequency gyromagnetic ratio. Over all bounded rephasing waveforms in one transverse direction, the largest normalized spin-echo difference has order ρ|ε|⁴ as ρ,|ε|→0 without a scale ordering. Opposite rectangular pulses of duration T/10 each have a certified positive leading coefficient greater than 8.2793×10⁻⁶. Under fixed known positive Gaussian receiver variance with independent observations, the optimal fixed-error observation count is of order ρ⁻²|ε|⁻⁸, including adaptive waveform choice. The result compares two specified ideal laws, not arbitrary processes inferred from experimental data.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25441391",
+    "externalPdf": "https://zenodo.org/records/25441391/files/P-212_Manuscript.pdf?download=1",
+    "supplement_url": "https://zenodo.org/records/25441391/files/P-212_Supplementary.zip?download=1",
+    "description_kind": "author_abstract"
   }
 ]
