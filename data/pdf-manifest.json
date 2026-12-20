@@ -1091,6 +1091,15 @@
     ],
     "bundled": "zenodo-25442752.pdf"
   },
+  "25443317": {
+    "path": "fulltext/zenodo-25443317.pdf",
+    "sha256": "159dd97475838be507c7b23d1f99a4a162b36303ea699c63d197d867e6d1662b",
+    "bytes": 302011,
+    "urls": [
+      "https://zenodo.org/records/25443317/files/P-218_Manuscript.pdf?download=1"
+    ],
+    "bundled": "zenodo-25443317.pdf"
+  },
   "2612.02693v1": {
     "path": "fulltext/hexagon-2612.02693v1.pdf",
     "sha256": "9fca1a86c9c9fe79cdb8aa69f5f459e7683d316af33db67e11cb851e03e7b4f5",
