@@ -2129,5 +2129,20 @@
     "externalPdf": "https://zenodo.org/records/25438529/files/P-204_Manuscript.pdf?download=1",
     "supplement_url": "https://zenodo.org/records/25438529/files/P-204_Source.zip?download=1",
     "description_kind": "author_abstract"
+  },
+  {
+    "source": "Zenodo",
+    "key": "25439246",
+    "doi": "10.5281/zenodo.25439246",
+    "title": "A calibrated Ramsey readout of the short Schwarzschild tail",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "description": "We compare a static laboratory in Schwarzschild spacetime with a Minkowski laboratory of the same proper acceleration. A massless scalar receives a signed early Weyl displacement and a later controlled Weyl probe in compact, strictly timelike separated blocks. The phase difference of the two calibrated Ramsey fringes cancels the state-dependent visibility and measures a propagation phase. This phase is exactly zero in the flat control and has a sharp sixth-power law in the block scale in Schwarzschild. We obtain the signed coefficient by smearing the known quartic local Hadamard tail, with a uniform remainder on a fixed bounded profile class. The result concerns a phase at nonzero contrast, not a uniform shot or noise bound.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25439246",
+    "externalPdf": "https://zenodo.org/records/25439246/files/P-200_Manuscript.pdf?download=1",
+    "supplement_url": "https://zenodo.org/records/25439246/files/P-200_Supplementary.zip?download=1",
+    "description_kind": "author_abstract"
   }
 ]
