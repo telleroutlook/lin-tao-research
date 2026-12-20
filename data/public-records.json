@@ -2274,5 +2274,19 @@
     "recordUrl": "https://zenodo.org/records/25445973",
     "externalPdf": "https://zenodo.org/records/25445973/files/P-236_Manuscript.pdf?download=1",
     "description_kind": "author_abstract"
+  },
+  {
+    "source": "Zenodo",
+    "key": "25446717",
+    "doi": "10.5281/zenodo.25446717",
+    "title": "Second-moment and hard-bandwidth limits for two-photon loading of a mirror-induced bound state",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "description": "A saturable emitter coupled to a mirror-terminated waveguide can load one excitation into a bound state in the continuum while another photon escapes. In the exactly node-tuned, whole-real linear continuum, write a = γt_d, with delay t_d fixed. We prove that the optimal unconditional loading probability is Θ(a⁵) for fixed individual frequency support and a second-moment bound of order γ² on the incident detunings. With a hard individual bandwidth of order γ, the optimum is Θ(a⁶). The first order is achieved by one normalized input placing order-a² probability in a fixed-detuning component. A linear oscillator with the same entire single-excitation scattering matrix has strictly zero loading.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25446717",
+    "externalPdf": "https://zenodo.org/records/25446717/files/P-237_Manuscript.pdf?download=1",
+    "description_kind": "author_abstract"
   }
 ]
