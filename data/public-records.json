@@ -1,6 +1,20 @@
 [
   {
     "source": "Zenodo",
+    "key": "25465209",
+    "doi": "10.5281/zenodo.25465209",
+    "title": "Two Calibrated Thermal Harmonics Separate Chiral Edge and Local Bulk Hall Transport",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "description": "At one temporal frequency, can thermometry separate chiral heat advection along an exchanging edge from a spatially local bulk Hall law with arbitrary passive temporal dispersion? We prove a sharp positive result on a fixed rotation-symmetric disk. Measurements are four complex boundary temperatures, at two pairs of opposite spatial wavenumbers, each normalized by its independently calibrated delivered heat influx. The difference of odd inverse gains at the two spatial magnitudes vanishes for the local bulk law and is of order epsilon^2 for a chiral edge, where epsilon is the reciprocal exchange conductance. This order is sharp for the entire four-gain record under deterministic error and unknown reciprocal boundary loading. The matching bulk model uses a causal passive Hall relaxation and a positive reciprocal tangential diffusivity. The result is a calibrated model comparison, not an experimental signal or an exclusion of a spatially dispersive bulk.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25465209",
+    "externalPdf": "https://zenodo.org/records/25465209/files/P-248_Manuscript.pdf?download=1",
+    "description_kind": "author_abstract"
+  },
+  {
+    "source": "Zenodo",
     "key": "25464745",
     "doi": "10.5281/zenodo.25464745",
     "title": "Optimal terminal correction of a driven qubit from two linear homodyne records",
