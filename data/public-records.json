@@ -1,6 +1,20 @@
 [
   {
     "source": "Zenodo",
+    "key": "25459252",
+    "doi": "10.5281/zenodo.25459252",
+    "title": "Local and Joint Detection of an Incipient Loss of Force Correlation",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "description": "We test whether two vacuum oscillator modes experience perfectly common Gaussian momentum kicks or a small decrease δ in kick correlation at fixed marginal variance. Local operations and classical communication require order δ⁻² pairs, even with collective quantum memory within each station. One joint balanced mode mixing and a difference-port vacuum test use order δ⁻¹ pairs, optimal even against collective unrestricted measurements. The local converse uses positivity on finite tangent compressions. It controls the Hellinger distance of arbitrary block records directly at the singular common-force endpoint, including measurements with rare outcomes.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25459252",
+    "externalPdf": "https://zenodo.org/records/25459252/files/P-225_Manuscript.pdf?download=1",
+    "description_kind": "author_abstract"
+  },
+  {
+    "source": "Zenodo",
     "key": "25458517",
     "doi": "10.5281/zenodo.25458517",
     "title": "Revealing Hidden Heat Flow with a Balanced Reservoir Pulse",
