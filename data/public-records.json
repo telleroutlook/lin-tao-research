@@ -2246,5 +2246,19 @@
     "recordUrl": "https://zenodo.org/records/25444069",
     "externalPdf": "https://zenodo.org/records/25444069/files/P-239_Manuscript.pdf?download=1",
     "description_kind": "author_abstract"
+  },
+  {
+    "source": "Zenodo",
+    "key": "25445187",
+    "doi": "10.5281/zenodo.25445187",
+    "title": "A local resolution gap between distance and redshift follow-up in Lemaître–Tolman–Bondi dust",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "description": "For a growing-mode curvature shell at the Einstein–de Sitter angular-diameter-distance maximum, we prove that the distance signal over a fixed initial observed-redshift interval is Θ(εw), while a finite two-epoch redshift measurement of the same emitters has signal Θ(ε). The shell width is w, and its amplitude is ε=wˢ, s>2. The exact dust light cones and the observed-redshift relabeling are controlled to an error below the smaller signal. The leading distance profile retains an integral along the cone. This is a forward result for a local dust family, not an inverse reconstruction theorem or an instrument forecast.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25445187",
+    "externalPdf": "https://zenodo.org/records/25445187/files/P-240_Manuscript.pdf?download=1",
+    "description_kind": "author_abstract"
   }
 ]
