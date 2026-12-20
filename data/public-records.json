@@ -2232,5 +2232,19 @@
     "recordUrl": "https://zenodo.org/records/25443317",
     "externalPdf": "https://zenodo.org/records/25443317/files/P-218_Manuscript.pdf?download=1",
     "description_kind": "author_abstract"
+  },
+  {
+    "source": "Zenodo",
+    "key": "25444069",
+    "doi": "10.5281/zenodo.25444069",
+    "title": "A quartic sender-energy cost for a hypothetical bilocal field update",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "description": "We determine the minimum order of mean sender energy for a fixed positive contrast through a hypothetical weak Gaussian bilocal field update. With a fixed bounded Weyl receiver on the finite spatial circle, the cost is Θ(σ⁻⁴) in cutoff-free massive λφ⁴₂, compared with Θ(σ⁻²) in the free field. The lower bound allows arbitrary normal local nonselective sender operations. The upper bound is a Weyl displacement in the actual interacting Hamiltonian form domain. No local implementation of the bilocal update is asserted.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25444069",
+    "externalPdf": "https://zenodo.org/records/25444069/files/P-239_Manuscript.pdf?download=1",
+    "description_kind": "author_abstract"
   }
 ]
