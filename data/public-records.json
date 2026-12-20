@@ -1,6 +1,20 @@
 [
   {
     "source": "Zenodo",
+    "key": "25458517",
+    "doi": "10.5281/zenodo.25458517",
+    "title": "Revealing Hidden Heat Flow with a Balanced Reservoir Pulse",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "description": "Two finite-memory reservoirs can conduct heat while the entire visible trajectory of a symmetrically coupled oscillator agrees with equilibrium. A balanced short pulse of the reciprocal couplings reveals the signed current in a two-time velocity covariance. For two independently noisy velocity readings per fresh preparation we give matching trial bounds, including zero sensor noise and adaptive pulse selection based on the first reading. The model describes an ideal controlled interconnection and its storage, not a laboratory actuator.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25458517",
+    "externalPdf": "https://zenodo.org/records/25458517/files/P-224_Manuscript.pdf?download=1",
+    "description_kind": "author_abstract"
+  },
+  {
+    "source": "Zenodo",
     "key": "25457941",
     "doi": "10.5281/zenodo.25457941",
     "title": "Sharp Finite-Duration Visibility Cost of a Conditional Maxwell Phase",
