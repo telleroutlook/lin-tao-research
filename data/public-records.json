@@ -2288,5 +2288,19 @@
     "recordUrl": "https://zenodo.org/records/25446717",
     "externalPdf": "https://zenodo.org/records/25446717/files/P-237_Manuscript.pdf?download=1",
     "description_kind": "author_abstract"
+  },
+  {
+    "source": "Zenodo",
+    "key": "25447577",
+    "doi": "10.5281/zenodo.25447577",
+    "title": "Fourth-order transverse re-formation of a resonant doublon on a tilted square lattice",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "description": "We study two bosons on an infinite square lattice with diagonal tilt Δ > 0, nearest-neighbor hopping J, and on-site interaction exactly U = 2Δ. Starting from a doublon, we measure the probability of a doublon at a different site of the same equipotential line. The second-order Hamiltonian produces nontrivial dynamics but no such transfer. The true transfer probability vanishes uniformly on times o(ℏΔ³/J⁴), whereas its average over [ℏΔ³/J⁴, 2ℏΔ³/J⁴] tends to a strictly positive spectral integral. Two norm-controlled band reductions and an exact rational path calculation identify the physical readout. The claim is specific to this resonance and observable, not to the novelty of a quartic scale or transverse transport.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25447577",
+    "externalPdf": "https://zenodo.org/records/25447577/files/P-234_Manuscript.pdf?download=1",
+    "description_kind": "author_abstract"
   }
 ]
