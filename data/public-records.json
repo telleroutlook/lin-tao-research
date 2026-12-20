@@ -2372,5 +2372,19 @@
     "recordUrl": "https://zenodo.org/records/25452843",
     "externalPdf": "https://zenodo.org/records/25452843/files/P-217_Manuscript.pdf?download=1",
     "description_kind": "author_abstract"
+  },
+  {
+    "source": "Zenodo",
+    "key": "25453685",
+    "doi": "10.5281/zenodo.25453685",
+    "title": "Early Upper-Wall Shear from a Buried Newtonian Film",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "description": "A Navier wall and a buried Newtonian film can give identical steady Couette flow throughout the bulk. We find the optimal finite-time upper-wall shear difference for a common unit-energy velocity input. The leading response is exponentially small in the inverse time window. Its prefactor crosses from the thinning-film regime to a fixed-film regime with a different time power and a nonvanishing impedance correction. The proof uses the exact finite-layer transfer, the causal finite-window operator, and an attaining family of real smooth inputs. It does not infer detector sensitivity.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25453685",
+    "externalPdf": "https://zenodo.org/records/25453685/files/P-228_Manuscript.pdf?download=1",
+    "description_kind": "author_abstract"
   }
 ]
