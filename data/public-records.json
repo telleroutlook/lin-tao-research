@@ -1964,5 +1964,20 @@
     "recordUrl": "https://zenodo.org/records/25436252",
     "externalPdf": "https://zenodo.org/records/25436252/files/P-221_Manuscript.pdf?download=1",
     "supplement_url": "https://zenodo.org/records/25436252#files"
+  },
+  {
+    "source": "Hexagon",
+    "doi": "",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "key": "2612.04629v1",
+    "title": "Transition Score Leakage in Finite-State Binary Testing",
+    "description": "We study finite-state experiment selection in binary testing of fixed finite full-support channels. The detector observes the actual action-output record. For homogeneous controllers restricted to actions of maximum positive relative entropy, we give two gain ceilings on any fixed compact interior interval of type-I levels. One is of order $1+\\sqrt{B_n}$ in the transition score leakage $B_n$. The other is of order $K$ in the number of states, with no leakage or absorption restriction. Both allow arbitrary cycles. For diverging $K=o(\\sqrt n)$ and distinct maximizing variance extremes, a homogeneous construction attains linear gain on a fixed small window of radius of order $K/\\sqrt n$ about the median. Under the same variance contrast, the acyclic class has sharp order $K^{1/3}$ on its narrower near-median window. We also give matching linear gains within a prescribed absorption moment budget. A free deterministic clock extends the linear lower bound to any fixed multiple of the $K/\\sqrt n$ window. The comparisons use the exact best fixed action and the exact public randomized open-loop benchmark at the same horizon and type-I level.",
+    "recordUrl": "https://hexagonmath.org/2612.04629v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2612.04629v1",
+    "supplement_url": "https://hexagonmath.org/src/2612.04629v1",
+    "description_kind": "author_abstract"
   }
 ]
