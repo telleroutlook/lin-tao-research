@@ -1,6 +1,20 @@
 [
   {
     "source": "Zenodo",
+    "key": "25459859",
+    "doi": "10.5281/zenodo.25459859",
+    "title": "Recovering the Central Cyclotron Rate from Two Finite-Radius Circular Orbits",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "description": "For two independently prepared, orbitally stable circular trajectories of a relativistic charge at the same known radius, a divided difference of their angular frequencies eliminates the entire radial electric force. A single fast-branch curve has an exact magnetic–electric ambiguity. From both curves on an annulus with deterministic uniform error ε, the central rate has minimax error ε to the power α+o(1), where α is the harmonic measure at zero of the observed slit in a squared-radius disk. The matching lower construction uses bounded full-vector vacuum Maxwell fields, not unconstrained frequency or trace functions.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25459859",
+    "externalPdf": "https://zenodo.org/records/25459859/files/P-226_Manuscript.pdf?download=1",
+    "description_kind": "author_abstract"
+  },
+  {
+    "source": "Zenodo",
     "key": "25459252",
     "doi": "10.5281/zenodo.25459252",
     "title": "Local and Joint Detection of an Incipient Loss of Force Correlation",
