@@ -1,6 +1,20 @@
 [
   {
     "source": "Zenodo",
+    "key": "25457312",
+    "doi": "10.5281/zenodo.25457312",
+    "title": "One Boundary Phase Pulse Resolves a Neighboring Detuning in a Quantum Chain",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "description": "A boundary survival probability is blind to spectral reflection of a positive-bond quantum chain. We add one calibrated boundary phase pulse between equal forward evolutions, still observing only populations. For finite chains of variable length with common bandwidth and first bond, the sharp deterministic minimax error in the neighboring detuning is of order ε[log(1/ε)/log log(1/ε)]³. The upper bound uses only logarithmically many delays. The lower bound uses genuine finite positive-bond chains with exactly equal free records and uniformly close controlled records, including at survival-amplitude zeros.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25457312",
+    "externalPdf": "https://zenodo.org/records/25457312/files/P-222_Manuscript.pdf?download=1",
+    "description_kind": "author_abstract"
+  },
+  {
+    "source": "Zenodo",
     "key": "25456643",
     "doi": "10.5281/zenodo.25456643",
     "title": "A sixth-order dipole separation at an exactly matched gravitational-bouncer frequency",
