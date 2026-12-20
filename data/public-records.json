@@ -2414,5 +2414,19 @@
     "recordUrl": "https://zenodo.org/records/25455044",
     "externalPdf": "https://zenodo.org/records/25455044/files/P-230_Manuscript.pdf?download=1",
     "description_kind": "author_abstract"
+  },
+  {
+    "source": "Zenodo",
+    "key": "25455735",
+    "doi": "10.5281/zenodo.25455735",
+    "title": "A Parity-Odd Electric-Weyl Moment after Horizon Re-entry",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "description": "A constant parity-odd cubic Weyl coupling in exact de Sitter space produces a graviton wavefunction phase but no equal-time future-boundary metric bispectrum. We compute a different observable: the symmetrized third moment of three finite electric-Weyl packets after re-entry in a specified smooth de Sitter-to-radiation background. At connected tree order, first order in the coupling, and with analytic Bunch–Davies matching, the normalized mirror difference has a nonzero cubic term in the ratio of packet wavenumber to the end-of-acceleration Hubble scale. The result keeps both radiation solutions and the late retarded contact term, and is not a prediction for arbitrary UV states.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25455735",
+    "externalPdf": "https://zenodo.org/records/25455735/files/P-231_Manuscript.pdf?download=1",
+    "description_kind": "author_abstract"
   }
 ]
