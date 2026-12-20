@@ -1,6 +1,20 @@
 [
   {
     "source": "Zenodo",
+    "key": "25464318",
+    "doi": "10.5281/zenodo.25464318",
+    "title": "Sharp Sample Complexity for Recovering a Latent Routing Count from Terminal Spin Counts",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "description": "Two banks of N independent spins have opposite polarization m, and are subject to a random label-independent conservative route. Each shot reveals only the terminal number of up spins in the right bank. Recovering the entire law of the number of left-origin carriers routed into that bank has sample complexity Theta(sqrt(N) m^(-2N)) at fixed m in (0,1) and sufficiently small fixed total variation error. A matching lower bound uses alternating binomial perturbations on genuine realizable routing laws. We also give an exact ambiguity showing why calibration of the common polarization to relative width O(1/N) is necessary for fixed accuracy.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25464318",
+    "externalPdf": "https://zenodo.org/records/25464318/files/P-246_Manuscript.pdf?download=1",
+    "description_kind": "author_abstract"
+  },
+  {
+    "source": "Zenodo",
     "key": "25463487",
     "doi": "10.5281/zenodo.25463487",
     "title": "A loss-balanced clock echo with a signed terminal erasure signal",
