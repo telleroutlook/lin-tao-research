@@ -1,6 +1,20 @@
 [
   {
     "source": "Zenodo",
+    "key": "25464745",
+    "doi": "10.5281/zenodo.25464745",
+    "title": "Optimal terminal correction of a driven qubit from two linear homodyne records",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "description": "A transversely driven qubit is subject to ideal no-knowledge homodyne monitoring of a dephasing bath. The controller retains two deterministic linear integrals and applies one terminal unitary. At a fixed one-radian drive angle and weak dephasing g, the optimum entanglement infidelity is c* g^2 + O(g^3), with a positive explicit c*. Time ordering produces the leading loss even after both first-order rotations are corrected. A converse permits arbitrary g-dependent filters. Independent replay preserves the record marginals but gives an optimized loss g + O(g^2), or 2g + O(g^2) using the same attaining rule.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25464745",
+    "externalPdf": "https://zenodo.org/records/25464745/files/P-247_Manuscript.pdf?download=1",
+    "description_kind": "author_abstract"
+  },
+  {
+    "source": "Zenodo",
     "key": "25464318",
     "doi": "10.5281/zenodo.25464318",
     "title": "Sharp Sample Complexity for Recovering a Latent Routing Count from Terminal Spin Counts",

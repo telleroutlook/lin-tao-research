@@ -1548,5 +1548,13 @@
     "urls": [
       "https://zenodo.org/records/25464318/files/P-246_Manuscript.pdf?download=1"
     ]
+  },
+  "25464745": {
+    "path": "fulltext/zenodo-25464745.pdf",
+    "sha256": "5ad06e915a675bd545bf48b54b457b4af1a29499fc933b745e657ab7f28340c4",
+    "bytes": 219222,
+    "urls": [
+      "https://zenodo.org/records/25464745/files/P-247_Manuscript.pdf?download=1"
+    ]
   }
 }
