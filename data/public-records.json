@@ -1,6 +1,20 @@
 [
   {
     "source": "Zenodo",
+    "key": "25456643",
+    "doi": "10.5281/zenodo.25456643",
+    "title": "A sixth-order dipole separation at an exactly matched gravitational-bouncer frequency",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "description": "We consider a Dirichlet quantum bouncer perturbed by an attractive exponential layer of fixed bounded amplitude. Two layers whose ranges differ by a factor of two can be tuned to have exactly the same 1→6 transition frequency. Nevertheless, their position transition matrix elements separate at sixth order in the shorter range. If the shorter-range amplitude is u and its dimensionless range is δ, the matched longer-range amplitude is u/32 + O(uδ²) and its dimensionless dipole is larger by 20uδ⁶ + O(uδ⁸). The errors are uniform over a bounded amplitude interval without requiring the amplitude to tend to zero. The proof uses an exact boundary-force identity and a uniform Volterra estimate. It establishes identifiability within the specified model, not an experimental resolution bound.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25456643",
+    "externalPdf": "https://zenodo.org/records/25456643/files/P-232_Manuscript.pdf?download=1",
+    "description_kind": "author_abstract"
+  },
+  {
+    "source": "Zenodo",
     "key": "23882305",
     "doi": "10.20944/preprints202609.2468.v2",
     "concept": "22979165",
