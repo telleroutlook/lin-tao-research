@@ -1,6 +1,20 @@
 [
   {
     "source": "Zenodo",
+    "key": "25457941",
+    "doi": "10.5281/zenodo.25457941",
+    "title": "Sharp Finite-Duration Visibility Cost of a Conditional Maxwell Phase",
+    "date": "2026-12-20",
+    "type": "preprint",
+    "description": "We minimize the larger negative log Ramsey visibility of two prescribed conserved electric dipoles exchanging a fixed conditional phase through the Maxwell vacuum. For disjoint identical radial profiles and longitudinal dipoles, the leading cost is λ* |Φ₀| (L/cT)³/6, where λ* is a universal whole-line fractional form value with zero exterior data on a unit interval. The converse covers arbitrary unequal smooth time-compact waveforms. Matching inputs attain both directed phase differences exactly. The exact radial form factors enter the retarded and noise channels together; they are never inverted.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25457941",
+    "externalPdf": "https://zenodo.org/records/25457941/files/P-223_Manuscript.pdf?download=1",
+    "description_kind": "author_abstract"
+  },
+  {
+    "source": "Zenodo",
     "key": "25457312",
     "doi": "10.5281/zenodo.25457312",
     "title": "One Boundary Phase Pulse Resolves a Neighboring Detuning in a Quantum Chain",
