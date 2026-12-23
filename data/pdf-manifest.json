@@ -1967,5 +1967,23 @@
       "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=7812278&mirid=1"
     ],
     "bundled": "ssrn-7812278.pdf"
+  },
+  "25561939": {
+    "path": "fulltext/zenodo-25561939.pdf",
+    "sha256": "25ddfad20f4dcf983a713855ad357137a3150d3b6e93ad9588566a86aedc1b96",
+    "bytes": 327716,
+    "urls": [
+      "https://zenodo.org/records/25561939/files/P-102_Manuscript.pdf?download=1"
+    ],
+    "bundled": "zenodo-25561939.pdf"
+  },
+  "2612.06530v1": {
+    "path": "fulltext/hexagon-2612.06530v1.pdf",
+    "sha256": "bc39e06c5709c89fb63c5f42f199605027c4a6a2698393d9ac3bb943515ccd44",
+    "bytes": 334851,
+    "urls": [
+      "https://hexagonmath.org/pdf/2612.06530v1"
+    ],
+    "bundled": "hexagon-2612.06530v1.pdf"
   }
 }

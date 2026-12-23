@@ -3312,5 +3312,41 @@
     "externalPdf": "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=7812278&mirid=1",
     "description_kind": "author_abstract",
     "stable_slug": "ssrn-7812278"
+  },
+  {
+    "source": "Zenodo",
+    "key": "25561939",
+    "doi": "10.5281/zenodo.25561939",
+    "title": "Energy–Localization Constraints on Redundant Classical Records in Relativistic Quantum Field Theory",
+    "date": "2026-12-23",
+    "type": "preprint",
+    "description": "We investigate operational redundancy of a prepared classical bit in distinct relativistic probe fields. A positive energy–localization bound is proved for normal, possibly mixed conditional output states of finite mean energy when a separate spatial translation of each probe carries the entire readout to a label-independent distribution. The joint spectrum condition and probability affinity give an explicit Shannon-information bound without assuming a mass gap or independent recording errors. We quantify how the bound degrades when the translated joint laws differ in total variation. In a causally factorizing Fewster–Verch measurement model, the translation condition follows from bounding the common coupling–readout footprint of each probe. The bound is additive over disjoint sets of field species, not over spatial regions of a single field. Conversely, an explicit massless scalar-field scattering model with smooth compact couplings and vacuum probes produces any prescribed finite number of local records at any prescribed positive input and output energy budgets if the spacetime scale is allowed to grow. We establish global Fock implementability and finite complete output energy in three spatial dimensions, including vacuum excitations, before applying exact dilation. Together the results fix the exact inverse-length scaling of the single-record energy infimum in the specified scalable model class. The constants are not asserted to be optimal, and output field energy is not a bound on the cost of an entire measuring apparatus.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://zenodo.org/records/25561939",
+    "externalPdf": "https://zenodo.org/records/25561939/files/P-102_Manuscript.pdf?download=1",
+    "description_kind": "author_abstract",
+    "pdf_kind": "author_manuscript",
+    "supplement_url": "https://zenodo.org/records/25561939/files/P-102_Supplementary.zip?download=1",
+    "public_tex": "P-102.tex",
+    "public_tex_sha256": "95b4df5c6097a5d6c538c6430f6145b61e6a550fcea78aafd3932a9e868a700a"
+  },
+  {
+    "source": "Hexagon",
+    "key": "2612.06530v1",
+    "doi": "",
+    "title": "Inverse scattering for time-dependent radial Maxwell pulses",
+    "date": "2026-12-23",
+    "type": "preprint",
+    "description": "We prove uniqueness for smooth positive radial Maxwell media with matched permittivity and permeability that differ from vacuum on a compact set in spacetime. We vary the incident profile in one magnetic dipole mode and measure the complete outgoing free state. A projection on a late spherical shell recovers a characteristic derivative in the exterior without differentiating the measured field. Comparing two media in separate null coordinates determines their laboratory profiles even when the center returns are initially unknown. Under a common positive lower bound and uniform bounds through two derivatives, we obtain local stability on triangles separated from both center returns. In the energy operator norm, the exponents are one third for the transformed coefficient and radius, one sixth for the clock and one ninth for the refractive index at common laboratory events in the indicated region.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://hexagonmath.org/2612.06530v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2612.06530v1",
+    "description_kind": "author_abstract",
+    "identifier": "hexagon:2612.06530v1",
+    "supplement_url": "https://hexagonmath.org/src/2612.06530v1/files",
+    "public_tex": "P-183.tex",
+    "public_tex_sha256": "5bdf99fbe89f8446d5ee644c3a74a8f557e73c5120d80c46bde3b587fbd2e269"
   }
 ]

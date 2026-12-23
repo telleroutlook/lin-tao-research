@@ -1,0 +1,328 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.25em}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\hbin}{h_2}
+\newcommand{\kap}{\kappa}
+\hypersetup{pdftitle={Energy--Localization Constraints on Redundant Classical Records in Relativistic Quantum Field Theory},pdfauthor={Lin Tao},pdfsubject={Theoretical physics and algebraic quantum field theory}}
+\title{\textbf{Energy--Localization Constraints on Redundant Classical Records in Relativistic Quantum Field Theory}}
+\author{Lin Tao\\[2pt]\small Independent Researcher, Shanghai, China\\\small \href{mailto:teller.lin@outlook.com}{teller.lin@outlook.com}\\\small ORCID: \href{https://orcid.org/0009-0004-1291-515X}{0009-0004-1291-515X}}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We investigate operational redundancy of a prepared classical bit in distinct relativistic probe fields. A positive energy--localization bound is proved for normal, possibly mixed conditional output states of finite mean energy when a separate spatial translation of each probe carries the entire readout to a label-independent distribution. The joint spectrum condition and probability affinity give an explicit Shannon-information bound without assuming a mass gap or independent recording errors. We quantify how the bound degrades when the translated joint laws differ in total variation. In a causally factorizing Fewster--Verch measurement model, the translation condition follows from bounding the common coupling--readout footprint of each probe. The bound is additive over disjoint sets of field species, not over spatial regions of a single field. Conversely, an explicit massless scalar-field scattering model with smooth compact couplings and vacuum probes produces any prescribed finite number of local records at any prescribed positive input and output energy budgets if the spacetime scale is allowed to grow. We establish global Fock implementability and finite complete output energy in three spatial dimensions, including vacuum excitations, before applying exact dilation. Together the results fix the exact inverse-length scaling of the single-record energy infimum in the specified scalable model class. The constants are not asserted to be optimal, and output field energy is not a bound on the cost of an entire measuring apparatus.
+\end{abstract}
+\noindent\textbf{Keywords:} local quantum measurement; algebraic quantum field theory; classical records; positive energy; massless scalar field; quantum information; causal factorization.
+
+\section{Introduction and scope}
+Causal locality is a constraint on interventions, not a limit on how many carriers can share a classical label. In particular, several causally separated probes can respond to data prepared with a common label in their common past. It is therefore necessary to specify a resource before asking for a quantitative limit on redundancy. The resource here is the expectation of the outgoing free probe Hamiltonian, with the vacuum at zero energy. We distinguish it from incoming system energy, net system backreaction, switching work, the cost of preparing a measuring device, and the cost of resetting it.
+
+How much label dependence can remain after displacement before the energy estimate loses force? Section~3 answers this question using the angle between square roots of outcome densities. For a binary decision one can use the measured difference in acceptance probabilities directly. For a general readout one needs uniform control over events.
+
+The local scattering approach of Fewster and Verch (FV) \cite{FV} provides a natural setting in which the coupling support, subsequent probe readout, and nonselective causal properties can be specified. We use the factorization property of the scattering maps when it holds; microcausality alone is not asserted to imply that property. The label is an externally prepared fair bit. We do not derive the Born rule, analyze the stability of a quantum memory, or infer the emergence of objective outcomes from an arbitrary quantum state.
+
+Energy--information and energy--localization inequalities are established subjects. Bekenstein-type bounds for finite-duration communication and relative entropy, including Bousso's communication bound \cite{Bousso}, the localized-state inequalities of Longo \cite{Longo}, their extensions \cite{HL,HLM}, and the operational analysis of Hayden and Wang \cite{HW}, address closely related issues. Energy-constrained quantum speed limits and distinguishability estimates \cite{ML,BDLR} also provide established ingredients of our argument. Our claim is narrower: a common, label-independent translated readout gives an elementary mixed-state bound with separate, additive probe-species weights, and an explicit massless FV scattering construction shows why the footprint cannot simply be dropped. The technical proof of finite Fock energy is included so that the construction does not rely solely on the scaling of classical mean fields. We do not claim priority for a general information--energy principle or for an optimal communication bound.
+
+\section{Operational definitions}
+Use an inertial frame in four-dimensional Minkowski spacetime. Let $X$ be a fair random variable with values $+,-$. Let $j=1,\ldots,N$ label distinct probe field species, with global Hilbert spaces $\mathcal H_j$; they are tensor factors, not local tensor factors of one field. Write $H_j\geq0$ for the free probe energy operator, with vacuum energy subtracted, and $\mathbf P_j$ for spatial momentum. They strongly commute within each factor and their joint spectrum satisfies
+\begin{equation}
+ H_j\geq c|\mathbf P_j| . \label{spec}
+\end{equation}
+This is an inequality of joint spectral functions. Conditional outgoing states $\rho_x$ are normal density operators (after tracing out any system) and have finite form-energy expectations $E_{j,x}=\Tr(\rho_xH_j)$. Put $E_j=(E_{j,+}+E_{j,-})/2$. Neither an operator-domain assumption for $H_j$ nor purity is imposed.
+
+A nonempty set $F$ of species is a fragment. A POVM $M$ on that fragment produces an outcome $Y_F$ with probabilities $P_x(A)=\Tr(\rho_x M(A))$, including identity factors outside $F$. All information is classical Shannon information in bits; $\hbin(p)=-p\log_2 p-(1-p)\log_2(1-p)$, continuously extended at the endpoints. For $0\leq\delta<1$ define
+\begin{equation}
+ R_\delta=\max\{s:\ \exists\ \text{pairwise disjoint nonempty }F_1,\ldots,F_s,
+ \ I(X:Y_{F_i})\geq1-\delta\ \text{for each }i\}. \label{red}
+\end{equation}
+The maximization uses the allowed readout class, with $R_\delta=0$ if no fragment meets the threshold. This is repeated accessible classical information, not the number of independent source bits, quantum mutual information, or a strong spectrum-broadcast structure. All outcomes of the specified POVM are included; arbitrary postselection, label-dependent controls at readout, and extra label-bearing side information are excluded. The upper bound below allows a joint POVM in the stated algebra even if its finite-resource implementation would be harder than that of separate readouts.
+
+\section{A mixed-state translation bound}
+For $j\in F$ choose a spatial displacement $\mathbf a_j$ of length $d_j$, and let $U=\bigotimes_{j\in F}\exp(i\mathbf a_j\cdot\mathbf P_j/\hbar)$ (the translation sign can be chosen consistently with the action on observables). The essential hypothesis is that the same full distribution $Q$ is obtained after translation for both labels:
+\begin{equation}
+ \Tr(\rho_+ U^*M(A)U)=\Tr(\rho_- U^*M(A)U)=Q(A)\qquad\text{for all }A. \label{common}
+\end{equation}
+Label independence of the individual translated marginals is not enough for this condition.
+Let
+\begin{equation}
+ \kap=\sup_{u>0}\frac{1-\cos u}{u},\qquad
+ q_\delta=\hbin^{-1}(\delta)\in[0,1/2),\qquad
+ C_\delta=\frac{1-\sqrt{1/2+\sqrt{q_\delta(1-q_\delta)}}}{2\kap}. \label{const}
+\end{equation}
+The inverse is taken on $[0,1/2]$. The maximum defining $\kap$ occurs at the unique solution of $\tan(u/2)=u$ in $(0,\pi)$, giving $\kap=2u_*/(1+u_*^2)$ by the half-angle identity, where $u_*$ denotes that root. Indeed, on $(0,\pi)$ the derivative of $(1-\cos u)/u$ changes sign where $\tan(u/2)/u$ crosses $1$. This ratio increases from $1/2$ to infinity by strict convexity of $\tan$ on $(0,\pi/2)$. For $u\geq\pi$ the quotient is at most $2/\pi$, its value at $\pi$. In particular $C_\delta>0$ for $\delta<1$. For all thresholds, put $b_\delta=1/2-\sqrt{q_\delta(1-q_\delta)}$, the dimensionless gap coefficient used below. Rationalizing gives
+\[
+ C_\delta=\frac{b_\delta}{2\kap(1+\sqrt{1-b_\delta})},\qquad
+ \frac{b_\delta}{4\kap}< C_\delta\le
+ \frac{b_\delta}{2\kap(1+1/\sqrt2)} .
+\]
+Indeed $b_\delta$ decreases strictly from $1/2$ to zero in the limit, since binary entropy and $q(1-q)$ increase strictly on the lower branch. Thus $C_\delta$ also decreases strictly. Writing $z=1-2q_\delta$, Taylor expansion gives $1-\delta=z^2/(2\ln 2)+O(z^4)$ and $b_\delta=z^2/4+O(z^4)$. Hence $C_\delta/(1-\delta)\to(\ln 2)/(8\kap)$ as $\delta\uparrow1$.
+
+\begin{theorem}[Common-reference bound]\label{th:translation}
+Under \eqref{spec} and \eqref{common}, for any fragment and any such POVM,
+\begin{equation}
+ I(X:Y_F)\geq1-\delta\quad\Longrightarrow\quad
+ \sum_{j\in F}d_j E_j\geq 2\hbar c C_\delta. \label{transbound}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Set $G=\sum_{j\in F}\mathbf a_j\cdot\mathbf P_j/\hbar$. Commutativity of the joint spectral measures and \eqref{spec} give
+\[
+ 1-\cos G\leq\kap|G|\leq\frac{\kap}{\hbar c}\sum_{j\in F}d_j H_j.
+\]
+In particular, $\operatorname{Re}\Tr(\rho_x U)\geq1-\kap\sum_jd_j E_{j,x}/(\hbar c)$. Define the classical affinity $B(P,Q)=\int\sqrt{dP\,dQ}$ using any dominating measure. For each $x$, purify $\rho_x$ by a mathematical spectator, act with $U$ on the probes only, and insert the POVM effects on the purified vectors. For a finite partition $\{A_i\}$, Cauchy--Schwarz implies
+\[
+ |\Tr(\rho_x U)|\leq\sum_i\sqrt{P_x(A_i)Q(A_i)}.
+\]
+Taking the infimum over finite partitions gives the affinity (approximate the two Radon--Nikodym densities by common simple functions). No energy is assigned to the spectator. Hence $B(P_x,Q)\geq1-\kap\sum_jd_j E_{j,x}/(\hbar c)$.
+
+Let $s_+,s_-,s_0$ be square roots of the three densities, unit vectors in a common real $L^2$ space, and write $B=B(P_+,P_-)$, $T=\sum_jd_j E_j/(\hbar c)$. Averaging over labels and using Cauchy--Schwarz,
+\begin{equation}
+ 2(1-\kap T)\leq\langle s_0,s_++s_-\rangle\leq\sqrt{2+2B}.
+ \label{roots}
+\end{equation}
+This yields $\kap T\geq1-\sqrt{(1+B)/2}$ by rearrangement, including the case where the left side of the first inequality is negative.
+
+For the remaining step let $p(Y)=\Pr(X=+\mid Y)$ under the marginal $(P_++P_-)/2$. Then $B=\mathbb E[2\sqrt{p(1-p)}]$ and $H(X\mid Y)=\mathbb E\hbin(p)$. The function
+\[
+ g(u)=\hbin\!\left(\frac{1-\sqrt{1-u^2}}2\right),\qquad 0\leq u\leq1,
+\]
+is increasing and convex: with $v=\sqrt{1-u^2}$, in the interior,
+\[
+ g'(u)=\frac{u\operatorname{artanh}v}{v\ln2},\qquad
+ g''(u)=\frac{\operatorname{artanh}v-v}{v^3\ln2}>0.
+\]
+Jensen's inequality gives $H(X\mid Y)\geq g(B)$. Thus $H(X\mid Y)\leq\delta$ implies $B\leq2\sqrt{q_\delta(1-q_\delta)}$. Substitution into \eqref{roots} proves \eqref{transbound}. This argument does not identify accessible information with an optimal discrimination error or assume a binary symmetric channel.
+\end{proof}
+
+The proof uses well-known energy-constrained overlap and measurement-contractivity ideas. The common-reference condition is particularly convenient for local scattering: it relates both conditional states to the same classical distribution without finding a physical purification of bounded energy. If no such translated distribution is available, this theorem is not a general bound on the information of arbitrary output states.
+
+\subsection{Residual information after translation}
+Let $Q_x$ denote the translated laws on the left of \eqref{common}, now allowed to differ. Put $\theta_\delta=\arccos(2\sqrt{q_\delta(1-q_\delta)})$.
+\begin{corollary}[Imperfect translation]\label{cor:approx}
+Under \eqref{spec}, suppose $B(Q_+,Q_-)\geq\cos\eta$ for $0\leq\eta\leq\pi/2$. Then
+\[
+ I(X:Y_F)\geq1-\delta\quad\Longrightarrow\quad
+ \sum_{j\in F}d_j E_j\geq\frac{\hbar c}{\kap}
+ \left[1-\cos\!\left(\frac{\max\{0,\theta_\delta-\eta\}}{2}\right)\right].
+\]
+If $\sup_A|Q_+(A)-Q_-(A)|\leq\varepsilon\leq1$, one may take $\eta=\arccos(1-\varepsilon)$.
+\end{corollary}
+\begin{proof}
+On the unit sphere of square roots of densities relative to the sum of the four laws, angular distance is $\arccos B$. Its triangle inequality follows by projecting the two end vectors onto the middle vector and bounding the remaining inner product below by minus the product of the residual norms. Write $\alpha_x=\arccos B(P_x,Q_x)$. The entropy argument above and the path through both translated laws give
+$\theta_\delta\leq\alpha_++\eta+\alpha_-$.
+The single-label overlap estimate above uses only $Q_x$. Hence with $T$ as in \eqref{roots}, concavity of cosine on $[0,\pi/2]$ gives
+\[
+ 1-\kap T\leq(\cos\alpha_++\cos\alpha_-)/2
+ \leq\cos((\alpha_++\alpha_-)/2).
+\]
+This proves the claim. The geometric mean of the translated densities dominates their minimum, whose integral is one minus total variation.
+\end{proof}
+
+At $\eta=0$ the half-angle identity recovers Theorem~\ref{th:translation}. For $\delta=0$ the total variation version has coefficient $(1-\sqrt{(1+\varepsilon)/2})/\kap$, positive for every $\varepsilon<1$. More generally this estimate is positive for $\varepsilon<1-\cos\theta_\delta$. We make no optimality claim for that cutoff. With no restriction on the translated laws, zero displacement and a perfect readout of two orthogonal finite-energy states give zero weighted cost. Even identical one-site marginals allow disjoint joint laws, for example uniform even versus odd parity on two bits.
+
+For an approximate spatial model, it suffices to approximate every translated effect by a common label-independent reference effect (its expectation is the same for both labels). If the operator norm errors are at most $a$ uniformly in the event, then $\varepsilon=\min(1,2a)$ suffices by the triangle inequality. A decay estimate for one smeared two-point function supplies no such uniform estimate on a joint POVM. In particular the massless model below has no positive gap. With a common error bound and $d_j=2r_j$, the disjoint-fragment argument of Section~4 still applies with $C_\delta$ replaced by half the dimensionless coefficient above whenever positive.
+
+\section{Causal footprints and additive field-species budgets}
+\label{sec:local}
+Consider a system field and initially label-independent probe fields in FV scattering. Denote by $K_j$ the complete coupling support for probe $j$, and by $O_j$ the allowed free outgoing readout region, in the common out region. Assume that the full scattering map is a product of individual scattering maps, each acting on the system and probe $j$ only and fixing its probe algebra in $K_j^\perp$, the causal complement. In particular, this factorization holds for the spacelike separated smooth quadratic couplings used in Section~\ref{sec:model}, by the Green-hyperbolic factorization in FV \cite[Corollary D.2]{FV}. We do not infer it from the spectrum condition or microcausality alone. Assume that the momentum unitaries implement spatial translations of the free local nets with the sign in \eqref{common}, and that incoming and outgoing probe restrictions are normal in the same representation. Assume normal outgoing states and normality of the relevant expectations of effects in the joint probe von Neumann algebra. The incoming state is a product across system and probes, with a probe state independent of $x$; the probe preparations are independent in the model class considered here.
+
+Let $r_j>0$ be such that $K_j$ and $O_j$ are both contained in
+\[
+ D_j=\{(t,\mathbf x):c|t-t_j|+|\mathbf x-\mathbf x_j|<r_j\}.
+\]
+For any spatial vector of length $2r_j$, the translated $D_j$ is strictly spacelike to the original $D_j$. Indeed, for $z,w$ in the two open cones the spatial separation exceeds $c(|t_z-t_j|+|t_w-t_j|)\geq c|t_z-t_w|$ by the triangle inequality. If only containment in a closed cone is given, use $r_j+\varepsilon$ in the bound and then take $\varepsilon\downarrow0$. The translated distributions can vary with $\varepsilon$. This bound concerns the coupling and readout together, not just the diameter of a detector.
+
+Each translated generating observable in $\mathcal A_j(O_j+\mathbf a_j)$ is fixed by the scattering factor for $j$, by causal locality. The factors for other species fix it because they act trivially on that probe. Consequently the total scattering fixes each finite product and linear combination of these generators and their adjoints, hence their norm-closed joint algebra. The incoming and outgoing expectations then agree on the generated von Neumann algebra by normality and ultraweak density. A unitary Fock implementation supplies this normal extension for the model below. The translated joint distribution is the initial probe distribution and has no dependence on $x$. This argument permits entangled outgoing probes and even translated regions that overlap each other. It establishes \eqref{common} for the full joint readout, not merely its single-probe marginals. The translated observables are auxiliary free-field effects for the proof, not a requirement that an experiment actually conduct an additional readout there.
+
+\begin{corollary}[Fixed-footprint redundancy]\label{cor:budget}
+Under these assumptions, with the fragment readout effects in the algebra generated by $\mathcal A_j(O_j)$ for $j\in F$,
+\begin{equation}
+ \sum_{j\in F}r_j E_j\geq\hbar c C_\delta
+ \quad\text{if } I(X:Y_F)\geq1-\delta,
+ \qquad
+ R_\delta\leq\min\!\left\{N,\left\lfloor\frac{\sum_{j=1}^N r_j E_j}{\hbar c C_\delta}\right\rfloor\right\}. \label{budget}
+\end{equation}
+If $r_j\leq r$ uniformly, the numerator may be replaced by $r\sum_jE_j$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{th:translation} with $d_j=2r_j$. Sum over disjoint fragments and use nonnegativity of the separate free Hamiltonians. The same species is never counted twice. No independence of the recording errors is needed.
+\end{proof}
+
+For comparison, a unique vacuum and a positive spectral gap $m c^2$ supply a different bound even without a footprint: for a fair binary encoding, $\overline E\geq mc^2(1/2-\sqrt{q_\delta(1-q_\delta)})$ at the same information threshold. To see this, let $p_\pm$ be the nonvacuum weights and $p=(p_++p_-)/2$. Choose purifications with their vacuum ancilla components parallel. The overlap of their excited components has magnitude at most $\sqrt{p_+p_-}$. Measurement affinity is therefore at least $\max(0,A-B_0)$, where $A=\sqrt{(1-p_+)(1-p_-)}$ and $B_0=\sqrt{p_+p_-}$. When $2p<1$, $A^2-B_0^2=1-2p$ and $A+B_0\leq1$, so this is at least $1-2p$. The affinity is always nonnegative, yielding the lower bound $\max(0,1-2p)$ for all $p$. The Shannon step and $\overline E\geq mc^2p$ give the claimed comparison. The underlying gap--overlap mechanism is established in energy-constrained prepare-and-measure theory \cite{VH}. This comparator is not a novelty claim or a claim of local attainability. Unlike that bound, \eqref{budget} also applies to massless probes.
+
+\section{An explicit massless local scattering construction}\label{sec:model}
+For the rest of the construction use $\hbar=c=1$. Consider $N+1$ real massless scalar fields $w=(\Phi,\Psi_1,\ldots,\Psi_N)$, obeying
+\begin{equation}
+ (\partial_t^2-\Delta+R(t,\mathbf x))w=0,
+ \qquad R_{0j}=R_{j0}=\rho_j,\quad R_{ij}=0\text{ otherwise}. \label{wave}
+\end{equation}
+Choose a nonzero $k\in C_c^\infty((0,1))$ with $0\leq k\leq1$, and a real $q\in C_c^\infty(B_4)$ with $0\leq q\leq1$, $q=1$ on $\overline B_3$. Set $\mathbf x_j=12j\mathbf e_1$, $\rho_j=\lambda k(t)q(\mathbf x-\mathbf x_j)$ and $K_j=[0,1]\times\overline B_4(\mathbf x_j)$. Different supports are spacelike separated (spatial distance at least $4$, time difference at most $1$). The normally hyperbolic operator is real and formally self-adjoint; its finite-time propagation preserves the Cauchy symplectic form and its local scattering induces a Weyl CCR automorphism. Every partial sum has the same normally hyperbolic principal part. Unions of the supports of any partial sum are causally disjoint from the remaining individual supports, so induction using \cite[Corollary D.2]{FV} gives the stated factorization. The single-probe factor fixes its probe observables in the causal complement of $K_j$ by \cite[discussion preceding Eq.~(3.15)]{FV}. No claim is made that arbitrary nonlinear local couplings must have the same properties.
+
+For each finite $N$, choose $0<\lambda\leq1/4$ sufficiently small. Specifically, if $C_S$ is the homogeneous Sobolev constant for $\dot H^1(\R^3)\hookrightarrow L^6(\R^3)$, then $C_S^2\lambda N^{2/3}\|q\|_{3/2}\leq1/2$ suffices. Indeed, the spatial operator norm of $R$ at each point is $|\rho_j|$ or zero, and H\"older and Sobolev imply $|\int w^T Rw|\leq\tfrac12\int|\nabla w|^2$. Thus the instantaneous classical quadratic energy form is nonnegative. The control is still time dependent and may do work. This is not an assertion of a pointwise positive mass matrix, or of a closed autonomous detector.
+
+Choose a real $f\in C_c^\infty(\R^3)$ with $f=1$ on all $\overline B_3(\mathbf x_j)$. The incoming conditional system is a coherent displacement of its vacuum with Cauchy data $(x a f,0)$ at $t=0$, $x=\pm1$, $a>0$, and the probes are independent vacua. The smooth compact data are in the massless vacuum one-particle space in three spatial dimensions, with finite free energy $a^2\|\nabla f\|_2^2/2$. The shared symbol is prepared information. We do not require one bounded-size source to prepare these data within a fixed time or cost.
+
+For each $j$ choose a small open double cone $O_j$ with closure in $(5/4,3/2)\times B_{1/4}(\mathbf x_j)$. All these readout regions are in the common out region and spacelike to other couplings. The backward causal cone down to $t=0$ stays within distance $7/4$ of $\mathbf x_j$. The plateau data and finite propagation therefore identify the local unit-amplitude means with the exact ordinary differential equations
+\[
+ u''=-\lambda k v,\qquad v''=-\lambda k u,\qquad
+ (u,u',v,v')(0)=(1,0,0,0).
+\]
+On $[0,1]$ their Volterra integral equations give $M\leq1+\lambda M$ for $M=\sup\max(|u|,|v|)$, and hence $u(t)\geq1-\lambda/(1-\lambda)\geq2/3$. For $5/4<t<3/2$,
+\[
+ v(t)=-\lambda\int_0^1(t-s)k(s)u(s)\,ds<0.
+\]
+For a nonzero nonnegative real $h_j\in C_c^\infty(O_j)$, set $Q_j=\Psi_j(h_j)$ and $c_j=\int h_j(t,\mathbf x)v(t)\,d^4z\neq0$. Linear evolution of vacuum covariances and coherent displacements yields
+\begin{equation}
+ \langle e^{ib Q_j}\rangle_x=\exp(ib x a c_j-b^2 V_j/2), \label{char}
+\end{equation}
+where $V_j\geq0$ is the finite variance in the centered scattered vacuum, independent of the label and $a$. Equivalently the pullback test data are smooth compact Cauchy data and the massless vacuum distribution is finite on them. Section~\ref{sec:fock} proves the stronger global Fock and energy properties that will be needed for scaling.
+
+Take $b_j=\pi/(2a c_j)$, fixed for both labels, and the two local bounded effects $(\Id\pm\sin(b_jQ_j))/2$. They belong to the regular Weyl algebra generated by $e^{\pm ib_jQ_j}$ and are positive with sum $\Id$. Equation \eqref{char} yields a binary symmetric classical readout with error
+\begin{equation}
+ e_j(a)=\frac{1-\exp[-\pi^2 V_j/(8a^2c_j^2)]}{2},\qquad I(X:Y_j)=1-\hbin(e_j(a)). \label{error}
+\end{equation}
+In fact $V_j>0$: a zero variance would force the pulled-back linear observable to vanish by positive definiteness of the vacuum covariance on Cauchy data, contradicting $c_j\ne0$. Write $A_j=\pi^2 V_j/(8c_j^2)$. For every $a>0$,
+\[
+ e'_j(a)=-A_j a^{-3}\exp(-A_j/a^2)<0,\qquad
+ \max_j e_j(a)\le q_\delta
+ \iff a^2\ge\frac{\max_j A_j}{-\ln(1-2q_\delta)}
+ \quad(0<\delta<1).
+\]
+The equivalence follows by taking logarithms, and the threshold is finite for every finite $N$. At or above it, $R_\delta=N$. This uses exact wave propagation and specified effects, not a perturbative truncation. It establishes recording on the probe readout cut; it does not account for an arbitrary subsequent physical instrument chain. In particular no claim is made of exact implementation of every joint POVM with the same footprint and energy.
+
+\section{Global Fock energy of compact massless scattering}\label{sec:fock}
+A local Hadamard property alone does not show that an outgoing state is globally normal in the vacuum Fock representation or that its complete free energy is finite. These properties are needed before scaling total output energy. The following lemma provides the relevant finite-dimensional field-species, three-spatial-dimensional result.
+
+\begin{lemma}[Finite full free energy]\label{lem:fock}
+Let $R$ be any smooth, compactly supported, real symmetric matrix potential for finitely many massless scalar fields in $\R^{1,3}$. The free-to-free scattering of \eqref{wave} is unitarily implementable on the free vacuum Fock space. The scattered vacuum and the scattered states of vacuum coherent displacements with smooth compact Cauchy data have finite $\langle d\Gamma_j(|D|)\rangle$ for each species $j$; the energy is the nonnegative quadratic-form expectation of the free Hamiltonian.
+\end{lemma}
+\begin{proof}
+\emph{Bounded symplectic map and propagation.} Put $\omega=|D|=\sqrt{-\Delta}$, with the Fourier convention in which it multiplies by $|\mathbf k|$. The real vacuum data topology is $\dot H^{1/2}\oplus\dot H^{-1/2}$, completed using the homogeneous norms. These spaces in three dimensions are interpreted by Fourier completion of test data, with the usual Sobolev realization (no separate zero mode). Free propagation is an isometry there. Sobolev embedding and duality give
+\[
+ \|R(t)q\|_{\dot H^{-1/2}}\leq C\|R(t)\|_{L^3}\|q\|_{\dot H^{1/2}}.
+\]
+Thus Duhamel and Gronwall give bounded forward and inverse finite-time evolution. Choose $t_-,t_+$ enclosing the support. Mark both input and output on the $t_+$ free Cauchy surface, and set $S=U_R(t_+,t_-)U_0(t_-,t_+)$. It is symplectic by symmetry of $R$. With $L_0=\operatorname{diag}(\omega^{1/2},\omega^{-1/2})$, $T=L_0 S L_0^{-1}$ is a bounded invertible real symplectic map of $L^2(\R^3;\R)\oplus L^2(\R^3;\R)$ (with the finite species components).
+
+Write $B=S-I$. Finite propagation implies that the output of $B$ is supported in a fixed compact spatial set $C$, and depends only on input in a fixed compact neighborhood $C'$; this follows by writing the difference from the free solution as the retarded solution of a source in $\supp R$. For smooth data the output $C^m$ seminorms are bounded by finitely many input $C^k$ seminorms on a slightly enlarged $C'$, by finite-time high Sobolev energy estimates, local cutoffs and Sobolev embedding. These properties do not require $B$ itself to be a smoothing operator. In particular applying $B$ to a plane wave, cut off identically one on its dependence region, produces compact smooth data, with all derivatives uniformly bounded when the input frequency is in a compact set.
+
+\emph{Hadamard difference and the infrared split.} The free symmetrized vacuum Cauchy covariance is $C_v=\tfrac12\operatorname{diag}(\omega^{-1},\omega)$. With real kernel transpose $t$, the scattered covariance minus vacuum is
+\begin{equation}
+ D=S C_v S^t-C_v=B C_v+C_v B^t+B C_v B^t. \label{covdiff}
+\end{equation}
+Both covariances are Cauchy restrictions of Hadamard two-point functions in the free out region. Indeed, the incoming vacuum is Hadamard and propagation of the Hadamard property under a smooth normally hyperbolic perturbation applies to this finite multiplet; the common principal symbol and common free out CCR ensure that their two-point difference is smooth (see \cite[Theorems 5.3, 5.4(b) and 5.22]{FewHad}). Thus each block of $D$ is smooth. This does not give uniform decay at infinity or control of zero frequency.
+
+Choose an even cutoff $\chi\in C_c^\infty$ equal to one for $|\mathbf k|\leq1$, zero for $|\mathbf k|\geq2$, and split $C_v=C_\mathrm{lo}+C_\mathrm{hi}$ by $\chi$ and $1-\chi$. Let $D_\mathrm{lo}$ and $D_\mathrm{hi}$ be the corresponding three terms of \eqref{covdiff}. Both symbols $\chi(\mathbf k)|\mathbf k|^{\pm1}$, multiplied by any polynomial, are integrable in three dimensions. Thus their inverse transforms and all derivatives are smooth and bounded. The local seminorm estimates on $B$ show $D_\mathrm{lo}$ is smooth, so $D_\mathrm{hi}=D-D_\mathrm{lo}$ is also smooth.
+
+Each term vanishes when both coordinates lie outside $C$. The symbols $(1-\chi)|\mathbf k|^{\pm1}$ are smooth away from zero and vanish near zero. Their inverse transforms, including spatial derivatives, decay faster than any power away from the diagonal: sufficiently many momentum derivatives of each polynomially weighted symbol are integrable, and integration by parts proves this off-diagonal statement as a distributional identity. If one spatial coordinate is far outside $C\cup C'$ and the other in $C$, only the term with $B$ on the compact side can survive, and the kernel is evaluated by $B$ on its fixed dependence region. The preceding local seminorm bounds retain rapid decay in the distant variable, with all derivatives. The bounded remaining region is controlled by smoothness. Hence $D_\mathrm{hi}$ is a Schwartz kernel in the two spatial variables. No such assertion is made for $D$ as a whole.
+
+\emph{Normalized momentum kernels.} In momentum representation let $F_{ab}(\mathbf k,\boldsymbol\ell)$ be the operator kernel of $B_{ab}$, obtained by applying $B_{ab}$ to an input plane wave (Fourier normalization constants absorbed in estimates). The compact-support and seminorm estimates above and integration by parts give, for every $M$,
+\[
+ |F_{ab}(\mathbf k,\boldsymbol\ell)|\leq C_M(1+|\mathbf k|)^{-M},\qquad |\boldsymbol\ell|\leq2.
+\]
+Use block indices $a,b$ for field or momentum data and species. Write $r_q=-1$, $r_p=+1$. The low-frequency single-sided product $B C_\mathrm{lo}$ has kernel $\tfrac12 F_{ab}(\mathbf k,\boldsymbol\ell)\chi(\boldsymbol\ell)|\boldsymbol\ell|^{r_b}$; the other single-sided product is its adjoint. The double-sided product has a smooth compact kernel in the two spatial variables by the local seminorm bounds and absolute integrability of the intermediate low-frequency symbol. The normalizing multipliers of $L_0$ are $|\mathbf k|^{s_a}$ with $s_q=1/2$, $s_p=-1/2$. For a single-sided product the low-frequency input exponent becomes $r_b+s_b=r_b/2$. Together with the Schwartz high-frequency part and double-sided term, this gives, for arbitrary $M$ and nonzero $\mathbf k,\boldsymbol\ell$,
+\begin{equation}
+ |\widetilde D_{ab}(\mathbf k,\boldsymbol\ell)|
+ \leq C_M w_M(\mathbf k)w_M(\boldsymbol\ell),\quad
+ \widetilde D=L_0 D L_0^t,\quad w_M(\mathbf k)=\frac{(1+|\mathbf k|)^{-M}}{\sqrt{|\mathbf k|}} . \label{kernel}
+\end{equation}
+The kernels are continuous away from the two zero-momentum sets. The bound is on a double kernel, not only on its diagonal. In three dimensions $w_M\in L^2$ for sufficiently large $M$, since its squared infrared radial weight is proportional to $r\,dr$. Thus $\widetilde D$ is Hilbert--Schmidt. On test data away from zero frequency, $2\widetilde D=TT^*-I$; boundedness and density extend the equality. Since $T^*T-I=T^{-1}(TT^*-I)T$, the Shale criterion \cite{Shale} for a bounded symplectic transformation gives a unitary Fock implementation. In particular the scattered vacuum is a normal state, and coherent displacements remain normal. The latter have smooth compact outgoing data by finite propagation, and their normalized mean vectors have the same low-frequency weights and rapid ultraviolet decay as used in \eqref{kernel}.
+
+\emph{Positive trace and complete energy.} In normalized real coordinates $(Q,P)$ the annihilation distributions are $a=(Q+iP)/\sqrt2$. The one-particle number kernel $n_{ij}(\mathbf k,\boldsymbol\ell)=\langle a_j^\dagger(\boldsymbol\ell)a_i(\mathbf k)\rangle$ is a linear combination of the four normalized covariance-difference blocks (with the Fourier reflections or conjugations associated with real fields); the vacuum CCR contribution cancels. Add the normalized mean outer product for coherent states. The bound \eqref{kernel} and continuity away from zero still hold. Positivity of $\langle a^\dagger(g)a(g)\rangle$ on dense test functions implies positivity of this bounded kernel operator. For a compact momentum annulus $A$ away from zero, compress to $L^2(A)$. The trace of a positive continuous kernel on $A$ equals its diagonal integral: project onto normalized indicator functions of a sequence of nested mesh partitions with diameter tending to zero. For a continuous kernel $K$ and a partition with cells $C_\nu$ of nonzero volume, the finite-rank trace is
+\[
+ \sum_\nu \frac{1}{|C_\nu|}\int_{C_\nu}\int_{C_\nu}
+ K(\mathbf k,\boldsymbol\ell)\,d^3\boldsymbol\ell\,d^3\mathbf k.
+\]
+Its difference from the diagonal integral is bounded by $|A|$ times the maximum oscillation between $K(\mathbf k,\boldsymbol\ell)$ and $K(\mathbf k,\mathbf k)$ within one cell. This tends to zero by uniform continuity. Positivity and strong increase of the projections give convergence to the operator trace, initially allowed to be infinite. This argument applies equally to the compressed kernel weighted by $|\mathbf k|^{1/2}|\boldsymbol\ell|^{1/2}$. On exhausting momentum space by annuli, the nonnegative energy form of second quantization gives
+\begin{equation}
+ \langle d\Gamma_j(|D|)\rangle
+ =\lim_{A\uparrow\R^3\setminus\{0\}}\Tr\bigl(|D|^{1/2}1_A n_{jj}1_A |D|^{1/2}\bigr)
+ =\int_{\R^3}|\mathbf k| n_{jj}(\mathbf k,\mathbf k)\,d^3\mathbf k<\infty. \label{energy}
+\end{equation}
+Here the first equality follows from the definition of second quantization for positive one-particle energy cutoffs and monotone convergence on Fock particle sectors. Near zero the radial bound for the integral is $O(r^2)dr$; at infinity take $M>2$. The same argument without the weight also gives finite expected particle number. This use of positivity and approximation is important: a generic Hilbert--Schmidt kernel does not have a trace given by its diagonal. The proof gives the energy form domain, not necessarily the full Hamiltonian operator domain.
+\end{proof}
+
+The lemma includes vacuum particle production by the external switching. It is stated only for the free endpoints and does not require a renormalized local work identity during the interaction. It does not extend by this proof to a spatially homogeneous switch on infinite space, nonsmooth switching, infinitely many species, or lower-dimensional infrared zero-mode problems.
+
+\section{Dilation and the absence of an energy-only limit}\label{sec:scale}
+For a length/time scale multiplier $L>0$, the exact massless dilation is
+\begin{equation}
+ w_L(z)=L^{-1}w(z/L),\qquad R_L(z)=L^{-2}R(z/L),\qquad h_{j,L}(z)=L^{-3}h_j(z/L). \label{scale}
+\end{equation}
+Direct substitution proves the field equations. The Cauchy symplectic form is unchanged: the field and momentum scale as $L^{-1}$ and $L^{-2}$, while the spatial volume scales as $L^3$. The one-particle realization is the unitary $U_L f(\mathbf k)=L^{3/2}f(L\mathbf k)$ in the $L^2(d^3\mathbf k)$ convention; $\mathcal D_L=\Gamma(U_L)$ preserves the vacuum and
+\[
+ \mathcal D_L^* H_j\mathcal D_L=H_j/L.
+\]
+With corresponding scaled free endpoint times, the exact scattering and conditional output states are conjugated by these dilations. Consequently \emph{all} outgoing Fock energy, including vacuum particle production, scales as $1/L$, by Lemma~\ref{lem:fock}, and the incoming coherent energy scales in the same way. The instantaneous classical nonnegativity condition is preserved since the spatial $L^{3/2}$ norm of the potential is dilation invariant. The smearing in \eqref{scale} cancels the field dimension and four-volume factor. All joint probabilities of the corresponding local effects are invariant, including correlations between errors; this follows either from the Weyl covariance or the unitary conjugation of both states and readouts. The causal regions are enlarged, not merely expressed in different units.
+
+\begin{theorem}[No energy-only bound in the scalable massless class]\label{th:scale}
+For each finite $N\geq2$, $0<\delta<1$ and strictly positive budgets $E_0,E_1$, there exists a model of Section~\ref{sec:model} with smooth compact supports, pairwise spacelike coupling regions, independent initial vacuum probes, and local two-outcome probe effects, such that
+\[
+ R_\delta=N,\qquad \sum_j E_j\leq E_0,\qquad E_{\mathrm{system,in}}\leq E_1.
+\]
+\end{theorem}
+\begin{proof}
+First choose the baseline construction and finite $a$ in \eqref{error} for the specified $N,\delta$. Lemma~\ref{lem:fock} guarantees finite $E_P=\sum_jE_j$ including the scattered vacuum contribution. The input energy $E_S$ is finite. Select $L\geq\max(1,E_P/E_0,E_S/E_1)$ and apply \eqref{scale}. Each individual readout law is unchanged and both energies scale by $1/L$. Each species is a qualifying fragment, and $N$ is the combinatorial maximum.
+\end{proof}
+
+The quantifiers allow a different preparation, number of species, control profile, and footprint for each finite $N$. The conclusion is an unbounded supremum over models with a strictly positive energy budget, not an infinite-record state with finitely many species. In the massless Fock model, zero total probe energy forces the probe state into the joint vacuum. On every nonvacuum particle sector the sum of momentum magnitudes vanishes only on a set of measure zero. Thus the probe distribution at zero output energy is label independent. The construction does not give perfect local records ($\delta=0$).
+
+\begin{corollary}[Scaling in the allowed footprint]\label{cor:order}
+For fixed $0<\delta<1$, let $E_{\min}(r,\delta)$ be the infimum of mean energy of a qualifying single-species record over all positive dilations of the baseline constructions of Section~\ref{sec:model}, without additional energy caps, with common coupling--readout radius at most $r$ (in physical units). Then
+\[
+ E_{\min}(r,\delta)=K_\delta\,\hbar c/r,\qquad C_\delta\le K_\delta<\infty.
+\]
+\end{corollary}
+\begin{proof}
+The lower bound is Corollary~\ref{cor:budget}. For an upper bound take a fixed baseline with two probes and one qualifying record, for which $r_*=5$ is an allowed radius in the natural units of the construction (center time $1/2$). Its finite energy $E_*$ scales to $E_* r_*/r$ by choosing $L=r/r_*$ for every $r>0$. For any $s,r>0$, dilation by $s/r$ maps the entire feasible family at radius $r$ onto that at $s$, with inverse dilation $r/s$. It multiplies every candidate energy by $r/s$ and preserves the information threshold. Taking infima gives $sE_{\min}(s,\delta)=rE_{\min}(r,\delta)$ without assuming a minimizer. Dividing this common product by $\hbar c$ in physical units defines $K_\delta$.
+\end{proof}
+No matching sharp coefficient is claimed, and the infimum does not optimize a fixed detector family at a fixed coupling strength or budget for controls.
+
+\section{Relation to prior work and physical limitations}
+Longo's Bekenstein-type inequality \cite[Theorem 3.2]{Longo} relates local relative entropy and mean energy for localized unit vectors in a wedge-dual, translation-covariant net. Subsequent work considers approximately localized or charged vector states \cite{HL} and wave-packet entropy bounds \cite{HLM}. We do not extend a pure-vector theorem to an arbitrary physical mixed probe by assuming that a purification has the same physical energy. Instead, the spectator in Theorem~\ref{th:translation} only establishes a probability-affinity inequality, and all energies belong to the original probe factors. Bousso's finite-duration communication analysis \cite[Equations (19)--(20)]{Bousso} uses null entropy bounds; the simpler energy--duration expression uses additional conditions on the vacuum-subtracted entropy of signal states. Hayden and Wang \cite[Sections 2 and 5 and Appendix B]{HW} explicitly discuss accessible information through relative entropy. Using the Blanco--Casini mixed-state entropy inequality \cite{BC}, their Section 5 bounds channel capacities with restrictions on both encoder and decoder, in terms of the overlap-strip width and encoded energy. These are close antecedents of operational localization bounds, including for mixed states. Our argument instead uses equality or controlled discrepancy of the translated measurement laws and counts free energy of the separated output species. We do not establish a strict logical separation from all modular-entropy consequences under additional hypotheses. We do not assert that mixed-state information cannot be bounded in their frameworks. Our separate-species condition \eqref{common}, derivation and constructive FV counterexample identify a particular comparison of assumptions, rather than a stronger universal Bekenstein law. In particular we do not establish superiority of our coefficient over their bounds.
+
+Mean-energy overlap and distinguishability bounds are also familiar from quantum speed limits \cite{ML,BDLR}; spatial displacement is generated by momentum and the light-cone spectrum gives the energy control used here. In the theory of objectivity, budgets for creating records can arise from preparation and thermodynamic work, including in thermal-register broadcasting \cite{Chung}. Such a work budget is a different resource from the sum of free probe field energies. Local POVMs in FV theory and their implementation by further measurements have their own limitations and constructive results \cite{MN,MSN}. Our upper bound applies to the enlarged mathematical class of supported effects, while the existence theorem specifies elementary local Weyl effects after exact field coupling. Neither statement equates this readout cut with a complete, autonomous, finite-cost instrument.
+
+The main constraints and limitations are thus as follows. The separate tensor factors refer to distinct free probe species and may not be identified with disjoint spatial regions of one field. The proof uses an inertial-frame global translation group and the joint spectrum condition; it is not an arbitrary curved-spacetime result. The necessary bound holds for normal conditional outputs and excludes unrestricted label-dependent side information or postselected preparation. Causal factorization and the accuracy of the translated reference have to be checked in the model of interest. The example is a free real scalar-field multiplet with a prescribed time-dependent quadratic coupling; it does not establish the same achievability for electromagnetic fields coupled to material detectors. The cost of the control, source, spatial volume, waiting time, readout amplification and reset is not bounded by the construction. The fixed-footprint lower bound and the family of dilated models are compatible because dilation enlarges the footprints that enter the bound. They therefore provide a resource-dependent restriction on classical records rather than a universal theory of measurement, objectivity, or apparatus cost.
+
+\section*{Declarations}
+\textbf{Funding.} This research received no external funding.\par
+\textbf{Data availability.} The proofs are contained in the manuscript. The supplementary material contains reproducible scalar diagnostics. No empirical data were used.\par
+\textbf{Use of generative AI.} The author formulated the research questions and directed the research. The AI assistant carried out the research and drafted most of the manuscript under the author's direction. The author personally checked and understood some, but not all, parts of the work.\par
+\textbf{Ethics.} This study involved no human participants or animals.\par
+
+\section*{Conflicts of Interest}
+The author declares no conflicts of interest.
+
+\begin{thebibliography}{99}
+\bibitem{FV} C. J. Fewster and R. Verch, Quantum fields and local measurements, \emph{Commun. Math. Phys.} \textbf{378}, 851--889 (2020). \href{https://doi.org/10.1007/s00220-020-03800-6}{doi:10.1007/s00220-020-03800-6}; \href{https://arxiv.org/abs/1810.06512}{arXiv:1810.06512}.
+\bibitem{Bousso} R. Bousso, Universal limit on communication, \emph{Phys. Rev. Lett.} \textbf{119}, 140501 (2017). \href{https://doi.org/10.1103/PhysRevLett.119.140501}{doi:10.1103/PhysRevLett.119.140501}; \href{https://arxiv.org/abs/1611.05821v2}{arXiv:1611.05821v2}.
+\bibitem{Longo} R. Longo, A Bekenstein-type bound in QFT, \emph{Commun. Math. Phys.} \textbf{406}, 95 (2025). \href{https://doi.org/10.1007/s00220-025-05261-1}{doi:10.1007/s00220-025-05261-1}.
+\bibitem{HL} S. Hollands and R. Longo, Bekenstein bound for approximately local charged states (2025). \href{https://arxiv.org/abs/2501.03849v1}{arXiv:2501.03849v1}.
+\bibitem{HLM} S. Hollands, R. Longo and G. Morsella, Bekenstein's bound for wave packets (2026). \href{https://arxiv.org/abs/2602.03606v1}{arXiv:2602.03606v1}.
+\bibitem{HW} P. Hayden and J. Wang, What exactly does Bekenstein bound?, \emph{Quantum} \textbf{9}, 1664 (2025). \href{https://doi.org/10.22331/q-2025-03-20-1664}{doi:10.22331/q-2025-03-20-1664}. \href{https://arxiv.org/abs/2309.07436v3}{arXiv:2309.07436v3}.
+\bibitem{ML} N. Margolus and L. B. Levitin, The maximum speed of dynamical evolution, \emph{Physica D} \textbf{120}, 188--195 (1998). \href{https://doi.org/10.1016/S0167-2789(98)00054-2}{doi:10.1016/S0167-2789(98)00054-2}.
+\bibitem{BDLR} S. Becker, N. Datta, L. Lami and C. Rouz\'e, Energy-constrained discrimination of unitaries, quantum speed limits, and a Gaussian Solovay--Kitaev theorem, \emph{Phys. Rev. Lett.} \textbf{126}, 190504 (2021). \href{https://doi.org/10.1103/PhysRevLett.126.190504}{doi:10.1103/PhysRevLett.126.190504}.
+\bibitem{VH} T. Van Himbeeck, E. Woodhead, N. J. Cerf, R. Garc\'ia-Patr\'on and S. Pironio, Semi-device-independent framework based on natural physical assumptions, \emph{Quantum} \textbf{1}, 33 (2017). \href{https://doi.org/10.22331/q-2017-11-18-33}{doi:10.22331/q-2017-11-18-33}; \href{https://arxiv.org/abs/1612.06828v3}{arXiv:1612.06828v3}.
+\bibitem{FewHad} C. J. Fewster, Hadamard states for decomposable Green-hyperbolic operators, \emph{Commun. Math. Phys.} \textbf{407}, 14 (2026). \href{https://doi.org/10.1007/s00220-025-05512-1}{doi:10.1007/s00220-025-05512-1}. \href{https://arxiv.org/abs/2503.12537v2}{arXiv:2503.12537v2}.
+\bibitem{Shale} D. Shale, Linear symmetries of free boson fields, \emph{Trans. Amer. Math. Soc.} \textbf{103}, 149--167 (1962). \href{https://doi.org/10.1090/S0002-9947-1962-0137504-6}{doi:10.1090/S0002-9947-1962-0137504-6}.
+\bibitem{Chung} W. Chung, The thermodynamic budget of objectivity (2026). \href{https://arxiv.org/abs/2611.34909v1}{arXiv:2611.34909v1}.
+\bibitem{MN} J. Mandrysch and M. Navascu\'es, Quantum field measurements in the Fewster--Verch framework, \emph{Lett. Math. Phys.} \textbf{115}, 115 (2025). \href{https://doi.org/10.1007/s11005-025-02001-3}{doi:10.1007/s11005-025-02001-3}.
+\bibitem{BC} D. D. Blanco and H. Casini, Localization of negative energy and the Bekenstein bound, \emph{Phys. Rev. Lett.} \textbf{111}, 221601 (2013). \href{https://doi.org/10.1103/PhysRevLett.111.221601}{doi:10.1103/PhysRevLett.111.221601}.
+\bibitem{MSN} J. Mandrysch, R. Simmons and M. Navascu\'es, Causality and realizability of local operations in quantum field theory (2026). \href{https://arxiv.org/abs/2607.12976v1}{arXiv:2607.12976v1}.
+\end{thebibliography}
+\end{document}

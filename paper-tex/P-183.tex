@@ -1,0 +1,1084 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Inverse scattering for time-dependent radial Maxwell pulses},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Inverse scattering for time-dependent radial Maxwell pulses}
+  \author{Lin Tao\\[2pt]\small Independent Researcher, Shanghai, China\\
+    \small\href{mailto:teller.lin@outlook.com}{teller.lin@outlook.com}\enspace
+    \href{https://orcid.org/0009-0004-1291-515X}{ORCID: 0009-0004-1291-515X}}
+  \hypersetup{pdfauthor={Lin Tao}}
+\date{}
+
+\allowdisplaybreaks[2]
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove uniqueness for smooth positive radial Maxwell media with matched permittivity and permeability that differ from vacuum on a compact set in spacetime. We vary the incident profile in one magnetic dipole mode and measure the complete outgoing free state. A projection on a late spherical shell recovers a characteristic derivative in the exterior without differentiating the measured field. Comparing two media in separate null coordinates determines their laboratory profiles even when the center returns are initially unknown. Under a common positive lower bound and uniform bounds through two derivatives, we obtain local stability on triangles separated from both center returns. In the energy operator norm, the exponents are one third for the transformed coefficient and radius, one sixth for the clock and one ninth for the refractive index at common laboratory events in the indicated region.
+\end{abstract}
+\noindent\textbf{Keywords.} inverse scattering, Maxwell equations, radial media, time-dependent coefficients, conditional stability
+
+The metric constitutive correspondence and the conformal invariance of
+the four-dimensional Maxwell equations do not by themselves decide what
+exact outgoing data identify. In the matched radial class the spatial
+laboratory metric is fixed, while the local propagation speed may vary
+in both space and time. We ask whether two distinct radial pulses can
+have identical scattering for an entire, physically realizable magnetic
+dipole channel. The proof below does not replace the scattering operator
+by a prescribed lateral drive or by a travel-time map. Exact
+transparency is the special case in which one of the two profiles is
+vacuum.
+
+\section{Exact recovery from complete outgoing
+states}\label{exact-recovery-from-complete-outgoing-states}
+
+Let \(\varepsilon_j=\mu_j=n_j(t,|x|)>0\) for \(j=1,2\) in three space
+dimensions, with both \(n_j-1\) smooth in Cartesian spacetime and
+supported in the same fixed compact cylinder. Use the same exterior
+clocks and field components. For every real source-free input in one
+magnetic dipole channel, compare the complete outgoing free Maxwell
+states. Then
+
+\[
+ \boxed{S_1=S_2\ \text{on these inputs}\quad\Longrightarrow\quad
+ n_1(t,r)=n_2(t,r)\ \text{for every }t,r.}
+\]
+
+Both contrasts may change sign. No smallness or separability is needed.
+The conclusion is confined to the stipulated nondispersive model.
+
+\textbf{Common physical inputs.} Both media can scatter before the first
+center return. A freely chosen profile on the observation sphere would
+therefore need justification. Instead we prepare the profile on an
+outgoing characteristic in the known exterior, where an incoming dipole
+crosses it before any scattered wave can reach it. Extending the two
+coordinate charts into this exterior turns the comparison into a problem
+on a square. One edge carries the common prepared input and an adjacent
+edge carries a response determined by scattering. We prove the full
+common trace property as well.
+
+\subsection{From the measured states to a common exterior
+field}\label{from-the-measured-states-to-a-common-exterior-field}
+
+Take \(R_*<R\) with all material variation confined to \(r\le R_*\). Put
+\(c_j=1/n_j\). With the medium index suppressed the evolution and
+constraints are
+
+\[
+ D_t=\nabla\times(cB),\qquad B_t=-\nabla\times(cD),\qquad
+ \nabla\cdot D=\nabla\cdot B=0,\qquad (E,H)=(cD,cB).
+ \tag{U.1}
+\]
+
+Take \(t_-,t_+\) strictly before and after the common time support. With
+\(\mathcal U_j\) the real Cauchy evolution and
+\(\mathcal U_{\mathrm f}\) free propagation, the scattering convention
+is \(S_j=\mathcal U_{\mathrm f}(t_-,t_+)\mathcal U_j(t_+,t_-)\).
+Smoothness, finite propagation and uniqueness follow from symmetric
+hyperbolicity. The curl blocks in the spatial symbol are
+\(-c(\xi\times)\) and \(c(\xi\times)\), transposes of one another, with
+bounded speeds. We will also use the exact local identity
+
+\[
+ e=\tfrac{c}{2}(|D|^2+|B|^2),\qquad
+ \partial_t e+\nabla\cdot(E\times H)=(c_t/c)e,\qquad
+ |E\times H|\le ce .
+ \tag{U.2}
+\]
+
+For clarity we derive the scalar observable used in the comparison. With
+\(F_{i0}=E_i\) and \(F_{ij}=\epsilon_{ijk}B_k\), (U.1) is \(dF=0\),
+\(\partial_\mu(\sqrt{|\det g|}F^{\mu\nu})=0\) for \(g=-c^2dt^2+dx^2\).
+Indeed the Cartesian raised components satisfy \(cF^{0i}=D_i\) and
+\(cF^{ij}=\epsilon_{ijk}H_k\). Write \(g=h+r^2\gamma\) with
+\(h=-c^2dt^2+dr^2\) and \(\gamma\) the unit sphere metric. Take
+\(X=\sin^2\theta\,d\phi\), so \(\delta_S X=0\) and \(\delta_S d_S X=2X\)
+on the unit sphere. Define
+
+\[
+ \psi=\frac{\langle F_S,d_S X\rangle}{2\|X\|^2},\qquad
+ \partial_t(c^{-1}\psi_t)-\partial_r(c\psi_r)+2c\,\psi/r^2=0.
+ \tag{U.3}
+\]
+
+Here \(F_S\) is the pullback to a sphere and the pairings use
+\(\gamma\). To check the equation, \(dF=0\) gives
+\(\partial_\alpha F_S=d_S(F_{\alpha A}d\omega^A)\) for \(\alpha=t,r\).
+Pairing gives
+\(\langle F_{\alpha A}d\omega^A,X\rangle=\|X\|^2\partial_\alpha\psi\).
+In the angular divergence equation the mixed term has the factor
+\(c h^{\alpha\beta}\) after cancellation of \(r^2\) with the angular
+inverse metric. The sphere term paired with \(X\) is
+\(-c\langle F_S,d_S X\rangle/r^2\) by integration by parts. This gives
+(U.3). Conversely \(F=d(\psi X)\) solves (U.1) for \(r>0\) when (U.3)
+holds, by the two sphere identities. Thus the observable is a component
+of physical magnetic flux and the permitted illuminations below are
+transverse.
+
+\textbf{Reading an exterior history from the actual data.} For one of
+the smooth spatially compact inputs below, let \(\psi_{\mathrm{in}}\) be
+its freely propagated observable. Let \(z_j^+\) be the free observable
+obtained from the outgoing state minus that free input, propagated as a
+free solution. This function is known from the data and equals
+\(\psi_j-\psi_{\mathrm{in}}\) for \(t\ge t_+\). Choose a smooth
+\(\chi(t)\) zero through \(t_+\) and one from \(t_++1\) onward. Then
+
+\[
+ Z_j=\psi_j-\psi_{\mathrm{in}}-\chi z_j^+
+\]
+
+vanishes before \(t_-\) and after \(t_++1\), and has bounded spatial
+support by finite propagation. In the known exterior \(r>R_*\) its time
+Fourier transform satisfies the forced radial equation
+
+\[
+ \partial_r^2\widehat Z_j+(\omega^2-2/r^2)\widehat Z_j
+ =\widehat{\chi''z_j^++2\chi'\partial_t z_j^+}.
+\]
+
+The right side is known. For each real \(\omega\), including zero, there
+is at most one solution vanishing at all sufficiently large radii, by
+ordinary differential equation uniqueness. In fact the right side has a
+known finite outer support radius, beyond which the desired solution
+must be zero by the homogeneous equation and compact support. This
+supplies zero Cauchy values for integration inward. Fourier inversion
+and adding back the known terms determine the exterior history exactly
+for data in the range. In particular \(S_1=S_2\) implies
+
+\[
+ \psi_1(t,r)=\psi_2(t,r)\quad(r>R_*,\ \text{all }t).
+ \tag{U.4}
+\]
+
+This also gives the derivatives there. No observation during the pulse,
+timelike boundary drive or independent near-field record has been added.
+
+\subsection{Two different coordinate charts on one square of
+labels}\label{two-different-coordinate-charts-on-one-square-of-labels}
+
+Inside \(R\), label an event by the incoming crossing time \(s\) at
+\(R\) and the outgoing crossing time \(v\) at \(R\). For each medium
+solve the radial equations
+
+\[
+ \partial_\rho I_j=-n_j(I_j,\rho),\quad I_j(s,R)=s,\qquad
+ \partial_\rho O_j=n_j(O_j,\rho),\quad O_j(v,R)=v.
+\]
+
+The derivatives \(I_{j,s}\) and \(O_{j,v}\) are positive by scalar
+variational equations. The maps at \(\rho=0\) are onto because the
+travel times are bounded. Each increasing center return map \(\beta_j\)
+is defined separately by \(O_j(\beta_j(s),0)=I_j(s,0)\). The graphs have
+a unique intersection of positive radius at or inside \(R\) exactly for
+\(s\le v<\beta_j(s)\), since \(I_j-O_j\) decreases strictly in \(\rho\).
+Write the intersection as \((t_j(s,v),r_j(s,v))\). At fixed \(s\),
+\(r_j\downarrow0\) as \(v\uparrow\beta_j(s)\). Implicit differentiation
+gives
+
+\[
+ r_{j,s}=\frac{I_{j,s}}{2N_j}>0,\quad
+ r_{j,v}=-\frac{O_{j,v}}{2N_j}<0,\qquad
+ dt_j=N_j(r_{j,s}\,ds-r_{j,v}\,dv),\qquad
+ N_j=n_j(t_j,r_j).
+ \tag{U.5}
+\]
+
+Extend to \(s\ge v\) by the common exterior formulas \(t_j=(s+v)/2\) and
+\(r_j=R+(s-v)/2\). These formulas already hold in the free collar, so
+the extension is smooth. For \(U_j(s,v)=\psi_j(t_j,r_j)\), (U.3) gives
+
+\[
+ (U_j)_{sv}+q_j U_j=0,\qquad
+ q_j=-2\,\frac{r_{j,s}r_{j,v}}{r_j^2}.
+ \tag{U.6}
+\]
+
+Indeed \(h_j=-A_j ds\,dv\) with \(A_j=-4r_{j,s}r_{j,v}\), so
+\(\Box_{h_j}=-4A_j^{-1}\partial_s\partial_v\) and \(q_j=A_j/(2r_j^2)\).
+Only the \textbf{labels} have been identified in the interior.
+
+Fix any \(a<b\) such that
+
+\[
+ b<\min\{\beta_1(a),\beta_2(a)\},\qquad
+ P=[a,b]^2,\qquad T=\{(s,v)\in P\mid s\le v\}.
+ \tag{U.7}
+\]
+
+Both charts are regular on \(P\) by monotonicity. On \(P\setminus T\)
+their coefficients agree and (U.4) gives \(U_1=U_2\). In particular all
+of \(s=b\), \(a\le v\le b\), lies in the known exterior or at \(R\). We
+do not impose \(b-a<2R\). The argument applies to every square
+satisfying (U.7). Neither return time needs to be known to an observer.
+
+\subsection{The same physical input for both
+media}\label{the-same-physical-input-for-both-media}
+
+\subsubsection{The two initial edges}\label{the-two-initial-edges}
+
+Given real \(f\in C_c^\infty(\mathbb R)\) vanishing on a neighborhood of
+\((-\infty,a]\), take the free incoming state represented by
+
+\[
+ W=f(t+r-R)-f(t-r-R),\qquad
+ \psi_{\mathrm{in}}=(\partial_r-1/r)W,\qquad F_{\mathrm{in}}=d(\psi_{\mathrm{in}}X).
+ \tag{U.8}
+\]
+
+The one-dimensional wave operator intertwines under \(\partial_r-1/r\)
+with the free operator in (U.3), by differentiation. Oddness of \(W\)
+gives \(\psi_{\mathrm{in}}/r^2\) smooth and even in \(r\), and
+\(r^2X=x_1dx_2-x_2dx_1\). Hence the field is smooth at the center and
+compactly supported on each slice. At an early time \(t_i<\min(a,t_-)\)
+it is a purely incoming shell. Both experiments use precisely this
+state.
+
+\textbf{The edge \(s=a\) is zero.} At \(t_i\) the ball of radius
+\(R+a-t_i\) has zero field. Evolve its radius by
+\(\dot\rho=-c_j(t,\rho)\). Until \(t=a\) the boundary stays outside
+\(R\) and arrives at \(R\) at \(a\). Then it follows the incoming
+characteristic labeled \(a\). In (U.2) the moving boundary term is the
+surface integral of \(-(E\times H)\cdot\hat r-c_j e\le0\). The volume
+term is bounded by \(\|\partial_t\log c_j\|_\infty\) times the enclosed
+energy. Grönwall and smoothness give zero field up to this front, so
+\(U_j(a,v)=0\) throughout the edge.
+
+\textbf{The edge \(v=a\) sees only the input.} For each medium
+separately subtract the free solution in \((D,B)\). The difference
+solves the free Maxwell equations with zero initial data and effective
+forcing
+
+\[
+ \big(\nabla\times[(c_j-1)B_j],\ -\nabla\times[(c_j-1)D_j]\big).
+\]
+
+The preceding ball argument makes this forcing zero up to \(t=a\), and
+it is supported in \(r\le R_*\). By free finite propagation it cannot
+affect an exterior point until \(t\ge a+r-R_*\). On \(v=a\) we have
+\(t=a+r-R\), strictly earlier. The free second argument in (U.8) is
+identically \(a-2R\) there, however large \(b-a\) may be. Consequently,
+with \(d_a(s)=R+(s-a)/2\),
+
+\[
+ U_j(s,a)=f'(s)-f(s)/d_a(s)=:p(s),\qquad U_j(a,v)=0 .
+ \tag{U.9}
+\]
+
+Every real \(p\in C_c^\infty(a,b)\) is realized by solving this
+first-order equation. In fact
+\(f(s)=d_a(s)^2\int_a^s p(z)d_a(z)^{-2}\,dz\) on \([a,b]\) because
+\(2d_a'=1\). Extend by zero to the left, continue the formula a little
+to the right and cut off beyond \(b\). This preparation uses only
+exterior quantities. In particular (U.9) makes no assertion that either
+medium has a free trace on \(s=v\).
+
+\subsubsection{What the common diagonal actually
+contains}\label{what-the-common-diagonal-actually-contains}
+
+On \(P\) the true solution satisfies the characteristic integral
+equation
+
+\[
+ U_j(s,v)=p(s)-\int_a^s\int_a^v
+ q_j(\sigma,\eta)U_j(\sigma,\eta)\,d\eta\,d\sigma .
+ \tag{U.10}
+\]
+
+Set \(L=b-a\), \(M=\max_j\|q_j\|_{C(P)}\), \(C=ML e^{ML^2}\). Iteration
+converges for continuous \(p\) since the \(m\)-fold integral operator is
+bounded by \((ML^2)^m/(m!)^2\). Writing
+\(m_j(s)=\sup_{a\le v\le b}|U_j(s,v)|\) gives
+\(m_j(s)\le |p(s)|+ML\int_a^s m_j(z)\,dz\). Grönwall applied to the
+integral and substitution in (U.10) give
+
+\[
+ |U_j(s,v)-p(s)|\le C\int_a^s |p(z)|\,dz .
+ \tag{U.11}
+\]
+
+In particular \(H_j p=U_j(s,s)\) is \(p+K_jp\) with a causal integral
+remainder satisfying (U.11). These are the actual traces, including
+every early reflection. Equality (U.4) makes them common for each
+prepared input.
+
+\textbf{Common trace lemma.} Every real \(h\in C_c^\infty(a,b)\) can be
+attained exactly on the diagonal for both media by one and the same free
+input. Slightly enlarge \(b\) to \(b'\) still satisfying (U.7), and
+extend \(h\) by zero. On the enlarged interval solve
+\(p=(I+K_1)^{-1}h\). The inverse series converges because repeated
+application of (U.11) bounds the \(m\)-th power by \((C'L')^m/m!\), with
+enlarged constants. Causality preserves vanishing near \(a\). The
+integral in (U.10) sends \(C^k\) integrands to \(C^{k+1}\) functions by
+differentiation of the two upper limits. Starting with continuous
+\(p,U_1\), the identity \(p=h-K_1p\) and (U.10) therefore give
+smoothness inductively. Use (U.9) and cut off \(f\) strictly between
+\(b\) and \(b'\), keeping it unchanged through \(b\). The resulting
+physical solution agrees with (U.10) on the original square by
+uniqueness there. Its first trace is \(h\), and its second trace is
+\(h\) by (U.4). This is an existence argument. The comparison below uses
+only freely chosen \(p\) and does not require knowledge of \(K_1\).
+
+\subsection{The exterior response forces equality of the two
+coefficients}\label{the-exterior-response-forces-equality-of-the-two-coefficients}
+
+For any real \(k\in C_c^\infty(a,b)\) define an auxiliary test function
+in the second chart by
+
+\[
+ V(s,v)=k(v)-\int_s^b\int_v^b q_2(\sigma,\eta)V(\sigma,\eta)\,d\eta\,d\sigma .
+ \tag{U.12}
+\]
+
+The same iteration from the opposite corner gives \(V_{sv}+q_2V=0\),
+\(V(b,v)=k(v)\), \(V(s,b)=0\), and
+\(|V(s,v)-k(v)|\le C\int_v^b|k(z)|\,dz\). This is a mathematical test
+function. It needs no reversed experiment, reciprocity or Onsager
+assumption.
+
+Put \(Q=q_1-q_2\), \(w=U_1-U_2\) in the two charts. Then
+\(w_{sv}+q_2w=-Q U_1\). Integrate
+\(\partial_s(w_v V)-\partial_v(w V_s)=-Q U_1V\) over \(P\). The edge
+\(s=a\) has \(w_v=0\), the edge \(v=a\) has \(w=0\), and \(v=b\) has
+\(V_s=0\). The edge \(s=b\) is the incoming characteristic
+\(t=(b+v)/2\), \(r=R+(b-v)/2\). The identity becomes
+
+\[
+ \int_T Q U_1 V\,ds\,dv
+ =-\int_a^b k(v)\,\partial_v w(b,v)\,dv=0 .
+ \tag{U.13}
+\]
+
+The reduction to \(T\) uses \(Q=0\) in the exterior half. The last
+equality uses (U.4) along \(s=b\), where
+\(\partial_v=(\partial_t-\partial_r)/2\). Equivalently, the right-hand
+side before setting it to zero is \(\int_a^b k'(v)w(b,v)\,dv\), using
+only values of the exterior field difference. Both factors on the left
+solve equations with unknown coefficients.
+
+Here is a direct bound that retains both scattering tails. Put
+\(D_\lambda=\sup_T e^{-\lambda(v-s)}|Q(s,v)|\) for \(\lambda>0\). Expand
+\(U_1V\) in (U.13) about \(p(s)k(v)\). By (U.11) and its backward
+counterpart,
+
+\[
+ \left|\int_T Q(s,v)p(s)k(v)\,ds\,dv\right|
+ \le D_\lambda\left(\frac{2C}{\lambda}+\frac{C^2}{\lambda^2}\right)
+ \int_{a\le x\le y\le b}e^{\lambda(y-x)}|p(x)k(y)|\,dx\,dy .
+ \tag{U.14}
+\]
+
+Indeed the double remainder has \(x\le s\le v\le y\) and
+\(e^{\lambda(v-s)}=e^{\lambda(y-x)}e^{-\lambda(s-x)}e^{-\lambda(y-v)}\).
+Each decaying factor costs at most \(1/\lambda\) on integration. The two
+single remainders each have one such factor.
+
+Take nonnegative smooth unit-mass \(p,k\) concentrating respectively at
+any \(a<x<y<b\). Every member is admissible, and the limit in (U.14)
+involves only continuous coefficients near \((x,y)\). Divide by
+\(e^{\lambda(y-x)}\), take the supremum by continuity, and choose
+\(\lambda=4C\) to get \(D_\lambda\le(9/16)D_\lambda\). Thus \(q_1=q_2\)
+on \(T\). No bound uniform at the center and no smallness of either
+scattering tail is needed.
+
+\subsection{From optical equality to equality in the
+laboratory}\label{from-optical-equality-to-equality-in-the-laboratory}
+
+For every \(s\le v<\min(\beta_1(s),\beta_2(s))\), continuity of the
+returns allows a square (U.7) containing that point. Hence the two
+\(q_j\) agree throughout the common interior. Three separate steps
+remove the remaining ambiguity.
+
+\textbf{Radius.} Write \(P_j=\log(r_j/R)\), \(Z=P_1-P_2\) and
+\(Y=P_1+P_2\). Equation (U.6) yields
+
+\[
+ Y_v Z_s+Y_s Z_v=0,\qquad Y_v<0,\quad Y_s>0,\qquad Z(s,s)=0 .
+ \tag{U.15}
+\]
+
+On each closed \(T\) follow \((-Y_v,-Y_s)\), which increases \(s\) and
+decreases \(v\). It stays in \(T\) until reaching the diagonal. The rate
+of decrease of \(v-s\) is \(Y_s-Y_v\), bounded below by a positive
+constant on this compact triangle. Thus \(Z\) is transported from zero
+data in finite parameter and \(r_1=r_2\) throughout the overlap.
+
+\textbf{Center returns.} For a fixed \(s\), approach the smaller of
+\(\beta_1(s),\beta_2(s)\) from below. Unequal returns would make one
+radius tend to zero with the other still strictly positive. Their
+equality on the overlap excludes this, proving \(\beta_1=\beta_2\). The
+common radius \(r(s,v)\) now covers both punctured interiors in full.
+
+\textbf{Clock.} Equation (U.5) now gives the equality of one-forms
+
+\[
+ \frac{dt_1}{N_1}=r_s\,ds-r_v\,dv=\frac{dt_2}{N_2}.
+ \tag{U.16}
+\]
+
+For every fixed laboratory time \(\tau\), the curve \(t_1=\tau\) is
+connected to the diagonal point \((\tau,\tau)\). Indeed it is the image
+in chart 1 of the radial interval \(0<r\le R\) at that time. The whole
+curve is now in chart 2 as well. Equation (U.16) makes \(t_2\) constant
+on it and the common exterior clock fixes that constant to \(\tau\).
+Thus \(t_1=t_2\). Since \(dt_1\) is nowhere zero, (U.16) gives
+\(N_1=N_2\) at the \textbf{same} laboratory time and radius. Continuity
+covers \(r=0\), completing the proof.
+
+Under a spherical conformal rescaling, \(A_j\) and the angular metric
+coefficient \(r_j^2\) scale by the same factor. Their ratio in (U.6) is
+invariant. The boundary clocks fix the two null labels independently.
+The physical spatial block \(dr^2+r^2\gamma\) is what makes (U.5) and
+the radius equation available. Equations (U.15)--(U.16) remove the
+possible radial and temporal identification errors without assuming any
+diffeomorphism between the unknowns. A change of electromagnetic
+potential is immaterial because the observable uses \(F\) itself. There
+is no residual pair of distinct profiles within the specified class.
+
+\section{Local stability from the energy scattering
+norm}\label{local-stability-from-the-energy-scattering-norm}
+
+With a uniform positive lower bound and a uniform \(C^2\) cap, the full
+real energy scattering error in the magnetic dipole experiment controls
+the coefficient in the two separately constructed null charts. On the
+closed triangle specified below,
+
+\[
+ \boxed{\displaystyle
+ \|q_1-q_2\|_{L^\infty(T)}\le C\varepsilon^{1/3},
+ \qquad
+ \varepsilon=\|S_1-S_2\|_{\mathcal E_{\mathrm{dip}}\to\mathcal E}.}
+ \tag{S.1}
+\]
+
+The decisive estimate is a bounded map from the late Maxwell state to an
+\(L^2\) derivative on an exterior characteristic. It costs no derivative
+of the measured field. Localization at scale \(\delta\) costs
+\(O(\delta^{-3/2})\) in incident energy norm and \(O(\delta^{-1/2})\) in
+the output test norm. The resulting error is
+\(O(\delta+\varepsilon\delta^{-2})\) after absorbing both nonlinear
+tails.
+
+The modulus need not be optimal. The data have no frequency cutoff. All
+conclusions concern the frozen nondispersive model on a region separated
+from the center. The proof of this estimate does not assume exact
+uniqueness.
+
+\subsection{Frozen bounds, experiment and
+triangle}\label{frozen-bounds-experiment-and-triangle}
+
+Take smooth real \(\varepsilon_j^{\mathrm{mat}}=\mu_j=n_j(t,|x|)\) in
+vacuum units, \(j=1,2\). Fix \(0<\nu\le1\), \(K<\infty\), \(t_-<t_+\)
+and \(0<R_*<R\). Assume
+
+\[
+ n_j\ge\nu,\qquad \|n_j-1\|_{C^2(\mathbb R^{1+3})}\le K,\qquad
+ \operatorname{supp}(n_j-1)\subset (t_-,t_+)\times\{|x|\le R_*\}.
+\]
+
+The cap includes all Cartesian space and time derivatives through order
+two. There is no sign condition on either contrast. Put \(c_j=1/n_j\).
+The equations in \((D,B)\) are \(D_t=\nabla\times(c_j B)\),
+\(B_t=-\nabla\times(c_jD)\) with both divergences zero. The free
+laboratory norm is
+
+\[
+ \|(D,B)\|_{\mathcal E}^2=\int_{\mathbb R^3}(|D|^2+|B|^2)\,dx .
+\]
+
+This is twice the free energy under the convention with a factor
+\(1/2\). A common scalar normalization of both spaces leaves the
+operator norm unchanged. The space \(\mathcal E_{\mathrm{dip}}\) is the
+closure in \(\mathcal E\) of real source-free magnetic dipole inputs in
+the angular mode below. An operator error bound on the full transverse
+space also bounds this restriction. The output is the complete free
+state. With \(\mathcal U_{\mathrm{f}}\) denoting free propagation,
+\(S_j=\mathcal U_{\mathrm{f}}(t_-,t_+)\mathcal U_j(t_+,t_-)\). Fix the
+label interval \([a,b]\) as specified in (S.5). For any
+\(T_f>\max(b,t_+)\) the late state difference for input \(x\) is exactly
+
+\[
+ Y=\mathcal U_{\mathrm{f}}(T_f,t_-)(S_1-S_2)x,\qquad
+ \|Y\|_{\mathcal E}\le\varepsilon\|x\|_{\mathcal E}.
+ \tag{S.2}
+\]
+
+Free propagation is isometric. During the pulse the identity for
+\(e=c_j(|D|^2+|B|^2)/2\) is
+\(\partial_t e+\nabla\cdot(E\times H)=(\partial_t\log c_j)e\), with
+\(E=c_jD\), \(H=c_jB\) and \(|E\times H|\le c_j e\). It gives bounded
+evolution, without assuming conservation during the pulse.
+
+\subsubsection{Observable and labels}\label{observable-and-labels}
+
+On the unit sphere use \(X=\sin^2\theta\,d\phi\),
+\(A_X=\|X\|_{L^2(S^2)}^2=8\pi/3\). With \(F_{i0}=E_i\),
+\(F_{ij}=\epsilon_{ijk}B_k\), set
+\(\psi=\langle F_S,d_S X\rangle/(2A_X)\) for the angular pullback
+\(F_S\). The dipole identities needed here are
+
+\[
+ \psi_\alpha=A_X^{-1}\langle F_{\alpha A}d\omega^A,X\rangle
+ \quad(\alpha=t,r),\qquad
+ \partial_t(n\psi_t)-\partial_r(n^{-1}\psi_r)+2n^{-1}\psi/r^2=0 .
+ \tag{S.3}
+\]
+
+The first follows from \(dF=0\) and \(\delta_S d_S X=2X\). The second
+follows by pairing the angular divergence equation for the metric
+\(-n^{-2}dt^2+dr^2+r^2d\omega^2\) with \(X\). The angular inverse metric
+cancels the sphere volume factor in the mixed term, and integration by
+parts supplies \(2/r^2\). Conversely \(F=d(\psi X)\) solves Maxwell for
+this equation, since \(\delta_S X=0\). These formulas keep the energy
+normalization tied to the field itself.
+
+Let \(s\) and \(v\) label the incoming and outgoing crossing times at
+\(R\). Inside, solve for the time graphs \(I_j(s,\rho)\) and
+\(O_j(v,\rho)\) by
+
+\[
+ I_{j,\rho}=-n_j(I_j,\rho),\quad I_j(s,R)=s,\qquad
+ O_{j,\rho}= n_j(O_j,\rho),\quad O_j(v,R)=v .
+\]
+
+Define \(\beta_j\) separately by \(I_j(s,0)=O_j(\beta_j(s),0)\). The
+graphs cross at a unique \((t_j,r_j)\) for \(s\le v<\beta_j(s)\) because
+\(I_j-O_j\) is strictly decreasing in \(\rho\) and changes sign or
+vanishes at \(R\). In the exterior \(s\ge v\) both charts give
+\(t=(s+v)/2\), \(r=R+(s-v)/2\). With \(N_j=n_j(t_j,r_j)\) the
+coefficient and equation are
+
+\[
+\begin{aligned}
+ r_{j,s}&=I_{j,s}/(2N_j), & r_{j,v}&=-O_{j,v}/(2N_j),\\
+ t_{j,s}&=N_j r_{j,s}, &t_{j,v}&=-N_j r_{j,v},\\
+ U_j&=\psi_j(t_j,r_j), & (U_j)_{sv}&=-q_j U_j,\qquad
+ q_j=-2r_{j,s}r_{j,v}/r_j^2 .
+\end{aligned}
+ \tag{S.4}
+\]
+
+Indeed \(-c_j^2dt_j^2+dr_j^2=4r_{j,s}r_{j,v}\,ds\,dv\), and (S.3) is the
+corresponding two-dimensional wave equation with angular potential
+\(2/r_j^2\).
+
+Choose fixed \(a<b\), \(L=b-a\), \(P=[a,b]^2\), \(T=P\cap\{s\le v\}\).
+For each medium require
+
+\[
+ b<\beta_j(a),\qquad r_j(a,b)\ge r_*>0 .
+ \tag{S.5}
+\]
+
+The maps \(\beta_j\) are increasing because \(I_{j,s},O_{j,v}>0\). The
+corner in (S.5) is the minimum radius by (S.4). For \(0<r_*<R_*\), a
+sufficient window determined by the prior bounds alone is
+\(2(R-R_*)<L<2(R-R_*)+2\nu(R_*-r_*)\). Each leg to \(r_*\) traverses the
+free collar in time \(R-R_*\) and needs at least \(\nu(R_*-r_*)\) more.
+The lower inequality simply allows the triangle to reach the material
+region. More generally any common triangle satisfying (S.5) works. No
+equality of returns is used.
+
+\subsubsection{Uniformity}\label{uniformity}
+
+The first time-label derivatives of the graphs lie between \(e^{-KR}\)
+and \(e^{KR}\) by their scalar variational equations. Differentiating
+once more adds an inhomogeneous term bounded by \(K e^{2KR}\), and the
+graph equations bound the mixed and radial derivatives. The radial
+derivative of \(I_j-O_j\) at intersection is \(-2N_j\), uniformly
+separated from zero. Implicit differentiation thus bounds the first and
+second derivatives of \(t_j,r_j\). In particular
+\(r_{j,s},-r_{j,v}\ge m=e^{-KR}/(2(1+K))\) on \(T\). The free collar
+makes the extension across the diagonal smooth. On the whole square one
+may take \(M=e^{2KR}/(2\nu^2r_*^2)\) and a finite \(M_1\) determined by
+the same bounds, giving
+
+\[
+ \max_j\|q_j\|_\infty\le M,\qquad
+ \max_j\|\nabla q_j\|_\infty\le M_1,\qquad
+ Q:=q_1-q_2=0\ \text{for }s\ge v .
+ \tag{S.6}
+\]
+
+All constants below depend only on the fixed bounds, support, triangle,
+angular normalization and fixed test cutoffs. No higher derivative of
+\(n_j\) enters.
+
+\subsection{Bounded exterior readout from the measured
+state}\label{bounded-exterior-readout-from-the-measured-state}
+
+First consider an incoming shell that has not reached \(R\) by time
+\(a\). The source-free preparation subsection constructs all the needed
+shells and proves the initial condition below. Denote the exterior
+difference of the two physical observables by \(w=U_1-U_2\). Its known
+zero front and its free exterior equation are
+
+\[
+ w(s,a)=0\quad(s\ge a),\qquad
+ w_{sv}=-q_{\mathrm{e}}w,\qquad
+ q_{\mathrm{e}}(s,v)=\frac{1}{2[R+(s-v)/2]^2}\quad(s\ge v).
+ \tag{S.7}
+\]
+
+The target is \(w_v(b,\cdot)\) on \([a,b]\). At \(s=b\) the whole edge
+lies at or beyond \(R\). No trace on that edge is supplied.
+
+\textbf{Late shell projection.} Put \(S_f(v)=2T_f-v\) and
+\(G(v)=w_v(S_f(v),v)\). This is a partial derivative evaluated at late
+time, distinct from a derivative along the late slice. Since
+\(\partial_v=(\partial_t-\partial_r)/2\) in the exterior, (S.3) gives
+
+\[
+ G(v)=\frac{\langle (F^\Delta_{tA}-F^\Delta_{rA})d\omega^A,X\rangle}{2A_X}
+ \quad\text{at }t=T_f,\quad r=R+T_f-v ,
+ \tag{S.8}
+\]
+
+where \(F^\Delta\) is obtained algebraically from \(Y\) in (S.2). The
+sphere norms squared of the two one-forms are bounded by \(r^2\) times
+the sphere integrals of \(|\Delta E|^2\) and \(|\Delta B|^2\),
+respectively. Since \(|dr|=|dv|\) on this slice, Cauchy--Schwarz gives
+
+\[
+ \|G\|_{L^2(a,b)}\le (2A_X)^{-1/2}\|Y\|_{\mathcal E}.
+ \tag{S.9}
+\]
+
+This is integration over a three-dimensional shell. It is bounded on
+\(L^2\) without a restriction theorem for the field at a single radius.
+
+\textbf{Propagation back along the exterior.} In the region
+\(a\le v\le b\), \(b\le s\le S_f(v)\) put \(J=w_v\). Integrate (S.7) in
+\(s\) from the late slice and use \(w(s,a)=0\) to get
+
+\[
+ J(s,v)=G(v)+\int_s^{S_f(v)} q_{\mathrm{e}}(\sigma,v)
+                 \int_a^v J(\sigma,\eta)\,d\eta\,d\sigma .
+ \tag{S.10}
+\]
+
+All arguments on the right belong to the region because
+\(S_f(\eta)\ge S_f(v)\) for \(\eta\le v\). The potential has an
+integrable radial tail,
+
+\[
+ \int_s^{S_f(v)}q_{\mathrm{e}}(\sigma,v)\,d\sigma
+ \le\frac{1}{R+(s-v)/2}\le\frac1R .
+\]
+
+Thus \(j(v)=\sup_{b\le s\le S_f(v)}|J(s,v)|\) satisfies
+\(j(v)\le |G(v)|+R^{-1}\int_a^v j(\eta)\,d\eta\). Iteration gives
+\(j(v)\le |G(v)|+R^{-1}\int_a^v e^{(v-\eta)/R}|G(\eta)|\,d\eta\). The
+integral kernel has \(L^1\) norm \(e^{L/R}-1\) on the interval of lags.
+Young's inequality gives
+
+\[
+ \boxed{\displaystyle
+ \|w_v(b,\cdot)\|_{L^2(a,b)}
+ \le \frac{e^{L/R}}{\sqrt{2A_X}}\,
+          \varepsilon\|x\|_{\mathcal E}.}
+ \tag{S.11}
+\]
+
+For general energy noise, (S.10) itself defines a bounded readout.
+Iterating the integral term \(m\) times gives a bound \((L/R)^m/m!\) in
+the norm \(\|j\|_2\) by time ordering in \(\eta\). Starting with
+\(G(v)\), each iterate is continuous in \(s\) for almost every \(v\).
+The sum converges in the \(L^2_v\) norm of that supremum, including
+evaluation at \(s=b\). For smooth physical differences it agrees with
+the field by (S.10). Thus (S.11) also controls additive errors in the
+measured state without requiring those errors to obey a hidden support
+constraint. Equivalently, the same readout applies separately to each
+outgoing state after subtracting the known free input.
+
+\subsection{Cost of preparing a real source-free
+input}\label{cost-of-preparing-a-real-source-free-input}
+
+For any real \(p\in C_c^\infty(a,b)\) extend it by zero. Set
+\(d_a(s)=R+(s-a)/2\) and, for \(s\ge a\), let
+
+\[
+ f(s)=\chi(s)d_a(s)^2\int_a^s p(z)d_a(z)^{-2}\,dz ,
+ \qquad f(s)=0\quad(s<a).
+ \tag{S.12}
+\]
+
+The fixed smooth cutoff equals one up to \(b\) and zero from \(b+1\)
+onward. Since \(2d_a'=1\), \(f'-f/d_a=p\) on \([a,b]\). There is no
+shrinking cutoff at the right endpoint even when the pulse approaches
+\(b\).
+
+Use the free state \(x_p\) at \(t_-\) obtained from
+
+\[
+ \psi_{\mathrm{in}}=(\partial_r-1/r)
+       [f(t+r-R)-f(t-r-R)],\qquad F_{\mathrm{in}}=d(\psi_{\mathrm{in}}X).
+ \tag{S.13}
+\]
+
+Differentiation gives (S.3) in vacuum. The bracket is odd in \(r\), so
+\(\psi_{\mathrm{in}}/r^2\) extends smoothly and evenly, while
+\(r^2 X=x_1dx_2-x_2dx_1\). This is a smooth transverse Maxwell field,
+spatially compact on each slice.
+
+\textbf{Zero front and common preparation.} At \(t_i<\min(t_-,a)\) the
+ball of radius \(R+a-t_i\) has zero field. Move its boundary by
+\(\dot\rho=-c_j(t,\rho)\), arriving at \(R\) at \(a\) and continuing
+along \(s=a\). The boundary flux in the moving-ball energy inequality is
+\(-(E\times H)\cdot\hat r-c_j e\le0\). The bounded volume term and
+Grönwall keep the field zero through that front. In particular
+\(U_j(a,v)=0\) on \(P\). For each medium the difference from (S.13)
+solves the free Maxwell system with forcing
+
+\[
+ \left(\nabla\times[(c_j-1)B_j],\ -\nabla\times[(c_j-1)D_j]\right).
+\]
+
+The forcing vanishes until \(a\) and is confined to \(r\le R_*\). At
+\(v=a\) and \(s\ge a\) the time is \(a+r-R<a+r-R_*\), ahead of every
+such free signal. This proves the full zero condition in (S.7),
+including the portion beyond the square. There the second argument of
+\(f\) in (S.13) is \(a-2R\). Consequently
+
+\[
+ U_j(s,a)=p(s)\quad(a\le s\le b),\qquad U_j(a,v)=0\quad(a\le v\le b).
+ \tag{S.14}
+\]
+
+No common diagonal trace is assumed.
+
+\textbf{Energy accounting.} For the free dipole (S.13) the squared
+laboratory norm is
+
+\[
+ \|x_p\|_{\mathcal E}^2
+ =A_X\int_0^\infty
+   (|\psi_t|^2+|\psi_r|^2+2|\psi|^2/r^2)\,dr
+ =2A_X\|f''\|_{L^2(\mathbb R)}^2 .
+ \tag{S.15}
+\]
+
+The angular two-form contributes \(\|d_S X\|^2=2A_X\). For the second
+equality take the free time to \(-\infty\) using conservation. On the
+translating shell \(\psi=f'(t+r-R)-f(t+r-R)/r\), so the two derivative
+terms both approach the translate of \(f''\) in \(L^2\), and the
+remaining term vanishes. The compact profile has fixed support for this
+limit. On \([a,b]\), (S.12) bounds \(f\) by \(C\|p\|_1\) and gives
+\(f''=p'+p/d_a+f/(2d_a^2)\). On \([b,b+1]\) the integral in (S.12) is
+constant and the cutoff has fixed derivatives. Hence
+\(\|f''\|_2\le C\|p\|_{H^1(a,b)}\). Conversely \(p=f'-f/d_a\) and
+\(f(a)=f'(a)=0\) give \(\|p\|_{H^1}\le C\|f''\|_2\). Thus the
+preparation has precisely one derivative of cost in the energy
+\textbf{norm}.
+
+\subsection{Both unknown media and the weighted error
+estimate}\label{both-unknown-media-and-the-weighted-error-estimate}
+
+Use the square \(P\). The true solution in the first chart and an
+auxiliary backward test in the second chart satisfy
+
+\[
+\begin{aligned}
+ U_1(s,v)&=p(s)-\int_a^s\int_a^v(q_1 U_1)(\sigma,\eta)\,d\eta\,d\sigma,\\
+ V(s,v)&=k(v)-\int_s^b\int_v^b(q_2 V)(\sigma,\eta)\,d\eta\,d\sigma ,
+\end{aligned}
+ \tag{S.16}
+\]
+
+for any real \(k\in C_c^\infty(a,b)\). The first is (S.4) with (S.14).
+The second has \(V_{sv}=-q_2 V\), \(V(s,b)=0\) and \(V(b,v)=k(v)\). Its
+iteration converges since the \(m\)-fold term is bounded by
+\((ML^2)^m/(m!)^2\) times the input supremum. No physical implementation
+of \(V\) or prior knowledge of \(q_2\) is needed. The function paired
+with the edge recovered in the exterior readout subsection is simply
+\(k\).
+
+Set \(w=U_1-U_2\) on the square, continuing the exterior difference in
+the two separate charts. Its equation is \(w_{sv}+q_2 w=-Q U_1\).
+Integrate \(\partial_s(w_v V)-\partial_v(w V_s)=-Q U_1 V\). The edges
+\(s=a\), \(v=a\) and \(v=b\) vanish by \(w_v(a,v)=0\), \(w(s,a)=0\) and
+\(V_s(s,b)=0\). Since \(Q\) vanishes for \(s\ge v\), (S.11) and (S.15)
+yield
+
+\[
+ \left|\int_T Q U_1 V\,ds\,dv\right|
+ =\left|\int_a^b k(v) w_v(b,v)\,dv\right|
+ \le C_0\varepsilon\|p\|_{H^1}\|k\|_2 .
+ \tag{S.17}
+\]
+
+In particular the measurement cost involves no derivative of \(k\).
+
+Write \(U_1=p+u\) and \(V=k+z\). With \(B_0=ML e^{ML^2}\), the two
+Volterra bounds are
+
+\[
+ |u(s,v)|\le B_0\int_a^s |p(x)|\,dx,\qquad
+ |z(s,v)|\le B_0\int_v^b |k(y)|\,dy .
+ \tag{S.18}
+\]
+
+Indeed
+\(\sup_v |U_1(s,v)|\le |p(s)|+ML\int_a^s\sup_\eta |U_1(x,\eta)|\,dx\).
+Apply Grönwall to the integral and use (S.16). For \(V\) the same
+argument takes the supremum over \(s\) and integrates backward in \(v\).
+
+For \(\lambda>0\) let \(Q_\lambda=e^{-\lambda(v-s)}Q\) on \(P\) and
+\(D_\lambda=\|Q_\lambda\|_{\infty,P}=\|Q_\lambda\|_{\infty,T}\). Define
+
+\[
+ B_\lambda(p,k)=\int_{a\le x\le y\le b} e^{\lambda(y-x)}|p(x)k(y)|\,dx\,dy.
+\]
+
+The terms \(uk\) and \(pz\) each contribute at most
+\(D_\lambda B_\lambda B_0/\lambda\) to the absolute remainder in (S.17).
+For instance \(uk\) requires integrating \(e^{\lambda(v-s)}\) over
+\(x\le s\le v\) and gives at most \(e^{\lambda(v-x)}/\lambda\). For
+\(pz\) integrate over \(s\le v\le y\). The mixed term \(uz\) has
+\(x\le s\le v\le y\) and weight
+
+\[
+ e^{\lambda(v-s)}
+ =e^{\lambda(y-x)}e^{-\lambda(s-x)}e^{-\lambda(y-v)} .
+\]
+
+Integrating the last two factors costs at most \(1/\lambda^2\). Thus the
+full noisy inequality is
+
+\[
+ \left|\int_P Q(s,v)p(s)k(v)\,ds\,dv\right|
+ \le C_0\varepsilon\|p\|_{H^1}\|k\|_2
+   +\left(\frac{2B_0}{\lambda}+\frac{B_0^2}{\lambda^2}\right)
+     D_\lambda B_\lambda(p,k).
+ \tag{S.19}
+\]
+
+Choose \(\lambda=4B_0\) once, using a fixed positive upper bound \(M\).
+The parenthesis is \(9/16\). This absorption works for all pulses
+satisfying the fixed bounds.
+
+\subsection{Normalized localization up to all
+edges}\label{normalized-localization-up-to-all-edges}
+
+Choose \(\varphi\ge0\) smooth, supported compactly in \((-1,1)\) with
+integral one. Let \(\varphi_\delta(z)=\delta^{-1}\varphi(z/\delta)\) and
+\(0<\delta\le\delta_0=\min(1,L/4)\). For any target \((s_0,v_0)\in T\)
+clip each coordinate to \([a+\delta,b-\delta]\), obtaining \(x_0,y_0\)
+respectively. Each center moves at most \(\delta\). Use
+
+\[
+ p(s)=e^{\lambda(s-a)}\varphi_\delta(s-x_0),\qquad
+ k(v)=e^{-\lambda(v-a)}\varphi_\delta(v-y_0).
+ \tag{S.20}
+\]
+
+The opposite weights cancel the exponential in \(B_\lambda\), so
+\(B_\lambda(p,k)\le1\) exactly. Their effect on norm constants is fixed
+independently of \(\delta,\varepsilon\). Equations (S.12)--(S.15) give
+
+\[
+ \|x_p\|_{\mathcal E}\asymp\|p\|_{H^1}\asymp\delta^{-3/2},
+ \qquad
+ \|k\|_2\asymp\delta^{-1/2}.
+ \tag{S.21}
+\]
+
+Indeed the bump and its derivative have norms
+\(\delta^{-1/2}\|\varphi\|_2\) and \(\delta^{-3/2}\|\varphi'\|_2\).
+Multiplication by the fixed exponential is bounded with bounded inverse
+in \(H^1\) on this interval. One can send \(x_p/\|x_p\|_{\mathcal E}\),
+pair the readout with \(k/\|k\|_2\), and rescale by the product of the
+two norms. Thus the cost in (S.19) is at most
+\(C_1\varepsilon\delta^{-2}\) with genuine unit-norm input.
+
+The left side of (S.19) is the absolute value of a \textbf{full square
+average} of \(Q_\lambda\) against the two unit-mass bumps. It remains so
+even if the supports cross \(s=v\), because the actual coefficient
+difference vanishes on the exterior half. There is no loss of mass at
+the diagonal and no extension of the unknown coefficients past a center
+return. By (S.6), \(Q_\lambda\) has uniformly bounded first derivatives
+on \(P\). Each sampled point lies within \(2\delta\) of the target in
+each coordinate. The average differs from the target value by at most
+\(C_2\delta\), including the corners. Taking the supremum now gives
+
+\[
+ (1-9/16)D_\lambda
+ \le C_1\varepsilon\delta^{-2}+C_2\delta,\qquad
+ \|Q\|_{\infty,T}\le e^{\lambda L} D_\lambda .
+ \tag{S.22}
+\]
+
+For \(0<\varepsilon\le1\) choose \(\delta=\delta_0\varepsilon^{1/3}\).
+This proves (S.1), with a constant for this range bounded by
+\((16/7)e^{\lambda L}(C_1\delta_0^{-2}+C_2\delta_0)\). For
+\(\varepsilon>1\) use (S.6), and the zero-error endpoint follows by
+letting \(\delta\) decrease in (S.22). In particular, if two admissible
+models fit a single measured operator to accuracy \(\eta\) each, their
+local \(q\) discrepancy is bounded by \(C(2\eta)^{1/3}\).
+
+\subsection{Local coordinate errors on the same
+triangle}\label{local-coordinate-errors-on-the-same-triangle}
+
+The following consequences require no larger observation region. Put
+\(d=\|Q\|_{\infty,T}\), \(P_j=\log(r_j/R)\), \(Z=P_1-P_2\) and
+\(H=P_1+P_2\). By (S.4),
+
+\[
+ (-H_v,-H_s)\cdot\nabla Z=Q,\qquad Z(s,s)=0.
+\]
+
+The vector increases \(s\), decreases \(v\), and reduces \(v-s\) at rate
+\(H_s-H_v\ge4m/R\) on \(T\). Its trajectories reach the diagonal within
+parameter length \(LR/(4m)\). Integration and \(r_j\le R\) give
+\(\|r_1-r_2\|_{\infty,T}\le C d\).
+
+The same difference is zero on the exterior half of \(P\). Its second
+derivatives are uniformly bounded on \(P\) by the frozen-bounds
+subsection. In each coordinate one can take a one-sided difference of
+step \(h\le L/2\) staying in \(P\), even at a corner. Taylor's bound is
+\(C(d/h+h)\) for the first derivative. Taking \(h\) proportional to
+\(\sqrt d\) for small \(d\) and using the prior bound otherwise gives
+\(\|\nabla(r_1-r_2)\|_{\infty,P}\le C\sqrt d\).
+
+Finally the vector \((t_{1,v},-t_{1,s})\) keeps \(t_1\) constant and
+reaches the diagonal in uniformly bounded parameter length, since both
+derivatives are at least \(\nu m\). Along it the derivative of \(t_2\)
+equals
+
+\[
+ N_2\big[(r_{2,s}-r_{1,s})t_{1,v}+(r_{2,v}-r_{1,v})t_{1,s}\big]
+\]
+
+by (S.4). The clocks agree on the diagonal. Integrating yields, at
+common labels,
+
+\[
+ \boxed{\displaystyle
+ \|r_1-r_2\|_{\infty,T}\le C\varepsilon^{1/3},\qquad
+ \|t_1-t_2\|_{\infty,T}\le C\varepsilon^{1/6}.}
+ \tag{S.23}
+\]
+
+\subsection{A bound at fixed laboratory events}
+Write $\Phi_j=(t_j,r_j)$. For $0\le\varepsilon\le1$ we claim
+\[
+ \sup_{(t,r)\in\Phi_1(T)\cup\Phi_2(T)}
+ |n_1(t,r)-n_2(t,r)|\le C\varepsilon^{1/9}. \tag{S.24}
+\]
+The union need not be known to the observer. No bound through a center
+return or optimality of the powers is asserted.
+
+Fix $(s,v)\in T$ and choose a sign so that steps $u$ of that sign
+and length at most $L/2$ stay in $P$ along the first coordinate.
+On the exterior half the charts coincide, so (S.23) holds on $P$.
+Form the secant
+\[
+ D_j(u)=\frac{t_j(s+u,v)-t_j(s,v)}{r_j(s+u,v)-r_j(s,v)} .
+\]
+By (S.4) this is the average of $N_j$ weighted by $r_{j,s}$
+over the segment. The weight is uniformly Lipschitz and bounded below
+by $m$, and $N_j=n_j\circ\Phi_j$ has uniformly bounded second
+derivatives. Thus
+$D_j(u)=N_j(s,v)+(u/2)\partial_sN_j(s,v)+O(u^2)$.
+Indeed, in the centered first moment the constant part of the weight
+integrates to zero, leaving $O(|u|^3)$ before division by the mass.
+Consequently $2D_j(u/2)-D_j(u)$ approximates $N_j$ to order $u^2$
+even at a corner. Since $|D_j|\le 1+K$ and the denominator has
+magnitude at least $m|u|$, subtraction gives
+\[
+ |N_1-N_2|\le C\big(u^2+\varepsilon^{1/6}/|u|\big).
+\]
+Take $|u|=(L/2)\varepsilon^{1/18}$ for positive error and use a
+limit at zero. At $\Phi_1(s,v)$ the additional cost of replacing
+$n_2(\Phi_2)$ by $n_2(\Phi_1)$ is at most $C\varepsilon^{1/6}$
+by (S.23) and the laboratory derivative bound. Interchanging the
+indices proves (S.24).
+
+\section{Related results and scope}
+Kurylev, Lassas and Somersalo~\cite{KLS} use the boundary admittance
+map for a spatial metric and scalar impedance. Here the common
+constitutive factor varies in time, and we measure free states in
+one angular mode. Nursultanov, Oksanen and Stefanov~\cite{NOS}
+treat scalar backscattering for small time-dependent potentials
+with fixed principal speed. Our speed is unknown and no perturbative
+bound is used for uniqueness. The restriction to matched radial media
+is essential to the reduction used here. A companion manuscript by
+the author on recovery and single-pulse ambiguity treats independent
+permittivity and permeability with two dipole channels. The geometric
+reconstruction overlaps, while the quantitative estimates here use
+the matched model. No conclusion about a single prescribed waveform
+follows.
+
+For the Cauchy theory in Section 1 see Bär~\cite{Bar},
+Corollaries 5.4 and 5.5 and Theorem 5.6. One can take a constant
+Lorentz cone of speed larger than $\sup c$ on spacetime. The time
+slices are Cauchy and the symmetric symbol is positive on future
+timelike covectors with positive time component, since its spatial
+part has norm at most $c|\xi|$. The sharper front follows from (U.2).
+
+\section*{Declarations}
+No funding was received. The author declares no conflicts of interest.
+This analytical study generated no datasets.
+The author formulated the research questions and directed the research. The AI assistant carried out the research and drafted most of the manuscript under the author's direction. The author personally checked and understood some, but not all, parts of the work.
+
+\begin{thebibliography}{3}
+\bibitem{KLS} Y. Kurylev, M. Lassas and E. Somersalo,
+Maxwell's equations with scalar impedance: direct and inverse problems,
+\href{https://arxiv.org/abs/math/0212291}{arXiv:math/0212291}.
+\bibitem{NOS} M. Nursultanov, L. Oksanen and P. Stefanov,
+The backscattering problem for time-dependent potentials,
+\href{https://doi.org/10.1007/s00023-025-01579-7}{Annales Henri Poincaré},
+\href{https://arxiv.org/abs/2407.01922}{arXiv:2407.01922}.
+\bibitem{Bar} C. Bär, Green-hyperbolic operators on globally hyperbolic
+spacetimes, \href{https://arxiv.org/abs/1310.0738v2}{arXiv:1310.0738v2}.
+\end{thebibliography}
+\end{document}
