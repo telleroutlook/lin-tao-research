@@ -1904,5 +1904,68 @@
       "https://zenodo.org/records/25515242/files/P-286_Manuscript.pdf?download=1"
     ],
     "bundled": "zenodo-25515242.pdf"
+  },
+  "2612.06329v1": {
+    "path": "fulltext/hexagon-2612.06329v1.pdf",
+    "sha256": "29caef8abb755d9c54140122740036916818c76d589b4b128df60dcfebd0aa33",
+    "bytes": 329568,
+    "urls": [
+      "https://hexagonmath.org/pdf/2612.06329v1"
+    ],
+    "bundled": "hexagon-2612.06329v1.pdf"
+  },
+  "2612.06373v1": {
+    "path": "fulltext/hexagon-2612.06373v1.pdf",
+    "sha256": "cfab92060039093f8645ae819dc11dbd6d78d79e39dd514a9fc11ee14a072173",
+    "bytes": 271647,
+    "urls": [
+      "https://hexagonmath.org/pdf/2612.06373v1"
+    ],
+    "bundled": "hexagon-2612.06373v1.pdf"
+  },
+  "25551455": {
+    "path": "fulltext/zenodo-25551455.pdf",
+    "sha256": "9c977d8a4a831c2a8ba1dd7ac256df11e903940dad2ea1aedbbef1d09ddd7a7f",
+    "bytes": 202400,
+    "urls": [
+      "https://zenodo.org/records/25551455/files/P-277_Manuscript.pdf?download=1"
+    ],
+    "bundled": "zenodo-25551455.pdf"
+  },
+  "25551956": {
+    "path": "fulltext/zenodo-25551956.pdf",
+    "sha256": "c4e482e61c54941c98cb7c86b407636d85716430443d47978a94edfa60fa4465",
+    "bytes": 169700,
+    "urls": [
+      "https://zenodo.org/records/25551956/files/P-287_Manuscript.pdf?download=1"
+    ],
+    "bundled": "zenodo-25551956.pdf"
+  },
+  "25555874": {
+    "path": "fulltext/zenodo-25555874.pdf",
+    "sha256": "56980b9d9c4706f658d5dff94ea31550b9c473bbe73e67cce147ca4b17724e94",
+    "bytes": 184000,
+    "urls": [
+      "https://zenodo.org/records/25555874/files/P-284_Manuscript.pdf?download=1"
+    ],
+    "bundled": "zenodo-25555874.pdf"
+  },
+  "ssrn-7811118": {
+    "path": "fulltext/ssrn-7811118.pdf",
+    "sha256": "866592c049b4dfcbf79a7caf7ab2cb5e562dde5802b6084a8cf075ba42cf320f",
+    "bytes": 495597,
+    "urls": [
+      "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=7811118&mirid=1"
+    ],
+    "bundled": "ssrn-7811118.pdf"
+  },
+  "ssrn-7812278": {
+    "path": "fulltext/ssrn-7812278.pdf",
+    "sha256": "6347ca0d4450143a436caa5bcabe4bf1f70692648cfcac8cb7db3d743eefdd8e",
+    "bytes": 353288,
+    "urls": [
+      "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=7812278&mirid=1"
+    ],
+    "bundled": "ssrn-7812278.pdf"
   }
 }
