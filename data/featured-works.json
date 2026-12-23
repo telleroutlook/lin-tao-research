@@ -1,0 +1,17 @@
+[
+  {
+    "slug": "zenodo-25466534",
+    "area": "Quantum field theory",
+    "summary": "Finds the leading energy cost of removing correlations between two arcs while preserving the vacuum state on each arc."
+  },
+  {
+    "slug": "zenodo-25461955",
+    "area": "Gravity & inverse problems",
+    "summary": "Establishes the sharp error rate for recovering an exterior tidal reading from finite-band radiation in linearized gravity."
+  },
+  {
+    "slug": "zenodo-22763635",
+    "area": "Arithmetic geometry",
+    "summary": "Identifies the quotient that gives a K3 surface and connects it to a genus-two splitting and modular data."
+  }
+]

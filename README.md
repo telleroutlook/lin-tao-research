@@ -69,6 +69,7 @@ HTML contains paper links, citation metadata, and author abstracts where availab
 
 ## Maintain the collection
 
+- **Homepage selection:** edit `data/featured-works.json` to select three existing canonical paper slugs in distinct areas. HTML and Markdown use the same selections; new catalogue items do not replace them automatically.
 - **Catalogue:** edit one item in `data/public-records.json`. Keep a paper's existing key and path stable, link the exact public version and DOI (if issued), and mark shorter summaries as summaries.
 - **Public PDFs:** `data/pdf-manifest.json` pins the size and SHA-256 of mirrored downloads. At build time they are fetched from public URLs and mirrored beside their paper page only if they match the pinned bytes. If a mirror cannot be verified, the page keeps its official record link. Select verified PDFs are bundled in `paper-pdf/` when remote downloads are unreliable. Build output, PDF caches, and release ZIP archives are not tracked. Author copies are identified as such and do not replace the official record link.
 - **Public TeX:** `paper-tex/` contains only verified, already-public TeX. Some originals require companion files to reproduce the publication; use the publisher's source or supplement link for those. Code, data and complete submission packages need not be copied here.

@@ -57,12 +57,18 @@ def render_paper(work, origin, record_url):
     return "\n".join(out) + "\n"
 
 
-def render_home(works, origin, orcid, scholar):
+def render_home(works, origin, orcid, scholar, featured=()):
     out = ["# Lin Tao", "", "Independent Researcher · Shanghai, China", "",
            "Mathematical physics and number theory.", "",
            link("Research homepage", "/", origin), "",
            link("ORCID", orcid, origin) + " · " + link("Google Scholar", scholar, origin),
-           "", "## Papers", ""]
+           ""]
+    if featured:
+        out += ["## Selected works", ""]
+        for spec, work in featured:
+            out.append(f"- {md_inline(spec['area'])}: {link(work['title'], work['url'], origin)}. {md_inline(spec['summary'])}")
+        out.append("")
+    out += ["## Papers", ""]
     for w in works:
         out.append(f"- {link(w['title'], w['url'], origin)} · {w['displaydate']}")
     return "\n".join(out) + "\n"

@@ -28,6 +28,17 @@ class ResearchSite(unittest.TestCase):
         self.build({"SITE_URL":"https://example.org"})
         index=(dist/"index.html").read_text()
         self.assertNotIn("noindex", index)
+        import json
+        featured=json.loads((ROOT/"data/featured-works.json").read_text())
+        cards=re.findall(r'<article class="feature">(.*?)</article>',index)
+        self.assertEqual(len(cards),3)
+        selected=(dist/"index.md").read_text().split("## Selected works\n",1)[1].split("## Papers\n",1)[0]
+        for card, spec in zip(cards,featured):
+            path=f"/papers/{spec['slug']}/"
+            self.assertIn(f'href="{path}"',card)
+            self.assertIn("https://example.org"+path,selected)
+        self.assertIn("10.5281/zenodo.25286750",
+                      (dist/"papers/zenodo-22763635/index.md").read_text())
         paths=set(re.findall(r'href="(/papers/[0-9a-z.-]+/)"',index))
         self.assertGreater(len(paths),100)
         sitemap=ElementTree.parse(dist/"sitemap.xml")
