@@ -1,0 +1,616 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[utf8]{inputenc}\fi
+\usepackage{lmodern}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Exact dynamic input-noise thresholds for the AF process},pdfauthor={Lin Tao},pdfsubject={Quantum causal order},pdfkeywords={process matrices, causal separability, dynamical causal order, input noise, AF process}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Cs}{\mathcal C_{\mathrm s}}
+\newcommand{\Cd}{\mathcal C_{\mathrm d}}
+\newcommand{\Fs}{\mathcal F_{\mathrm s}}
+\newcommand{\Fd}{\mathcal F_{\mathrm d}}
+\newcommand{\vd}{v_{\mathrm d}^{*}}
+\newcommand{\vs}{v_{\mathrm s}^{*}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\ord}[1]{\mathrm{#1}}
+\setlength{\emergencystretch}{2em}
+\title{Exact dynamic input-noise thresholds\protect\\for the AF process}
+\author{Lin Tao\\[3pt]
+\small Independent Researcher, Shanghai, China\\
+\small \href{mailto:teller.lin@outlook.com}{teller.lin@outlook.com}\\
+\small ORCID: \href{https://orcid.org/0009-0004-1291-515X}{0009-0004-1291-515X}}
+\date{15 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+How much of the binary Ara\'ujo--Feix (AF) process can remain when the environment replaces its inputs by a draw from a fixed joint law $q$? For noise independent of all laboratory outputs, we prove that the largest causally separable visibility is $2q_{000}/(1+2q_{000})$. The formula includes correlated inputs and distributions with zero entries. Three controlled-order trees attain the boundary, and four diagonal entries certify optimality. For the convex hull of precommitted quantum total orders, we give a global upper bound and a matching mixture of twenty deterministic tables on a seven-dimensional region. At independent zero-input probabilities $(4/5,4/5,4/5)$ the exact static and dynamic thresholds are $86/211$ and $128/253$. Four necessary inequalities do not suffice to characterize equality in the static bound. Around $(3/4,4/5,4/5)$ a process witness detects separation missed by a specified instrument test. These results concern process membership. The global static threshold function and device-independent thresholds remain open.
+\end{abstract}
+\noindent\textbf{Keywords:} process matrices; causal separability; dynamical causal order; input noise; AF process.
+
+\section{Introduction and scope}
+
+A laboratory can use its output to select which of two other laboratories acts next. Sampling an entire order in advance need not reproduce this dependence \cite{OG2016,AGCB2016,WAB2019,MAB2026}. Equation~(41) of Ref.~\cite{WAB2019} already separates the two models. Recent work also studies circuit realizations of causal separability in general \cite{WABnew,WPnew}. Here we ask where a prescribed line of noisy processes leaves each set.
+
+Our object is a specific diagonal process, usually called the AF, AF/BW or Lugano process \cite{BW2016,WBO2023}. We keep its six binary input and output ports fixed. The question is whether one can give exact, elementary membership certificates when this process is mixed with input noise that is independent of all laboratory outputs. General cone characterizations and witness optimization are already available \cite{WAB2019,Branciard2016}. Here the dynamic calculation closes analytically on an entire seven-dimensional probability simplex of input distributions.
+
+The central certificate combines three controlled-order trees of a type already present in Fig.~10(f) of Ref.~\cite{BW2016}. Their sum is twice the AF process plus the constant-zero-input process. This identity, paired with a simple supporting witness, gives the exact dynamic boundary for every distribution in the noise family. A separate fixed-order inequality provides an explicit sufficient region of product noise exhibiting static exclusion at that boundary. The identity is an elementary combination of known objects, rather than a new family of causal structures.
+
+There is also a concrete overlap with prior correlation inequalities. The inequality $I_3\le7/8$ of Mothe, Abbott and Branciard \cite{MAB2026} pulls back, under specified local operations, to the static bound $v\le1/2$ on every noise line considered here. Section~\ref{sec:prior} gives this map explicitly. Our static certificate gives a stronger bound for the displayed example and a sufficient product region extending beyond that particular prior bound. We make no exhaustive priority claim: the precise contribution considered here is the explicit matching dynamic certificate and the exact static formula on a full-dimensional region of this family.
+
+\section{Processes, noise and the two cones}
+\label{sec:setup}
+
+Let $o=(a,b,c)\in\{0,1\}^3$ denote the outputs sent from laboratories $A,B,C$ to their environment, and let $i=(i_A,i_B,i_C)$ denote the inputs returned to those laboratories. Every port is two-dimensional. Basis vectors are ordered as $\ket{i,o}$, with input ports first and the order $A,B,C$ within each group. For any operator $T$, write
+\begin{equation}
+ T(i\mid o)=\bra{i,o}T\ket{i,o}.
+\end{equation}
+This notation denotes a process-matrix diagonal entry. It is not an identification of arbitrary observed behavior probabilities with process entries.
+
+Define
+\begin{equation}
+ \omega(a,b,c)=\bigl((1-b)c,(1-c)a,(1-a)b\bigr),\qquad
+ L=\sum_o\ket{\omega(o),o}\bra{\omega(o),o}.
+ \label{eq:AF}
+\end{equation}
+This is Eq.~(4) of Ref.~\cite{WBO2023}, also described in Ref.~\cite{BW2016}. A unitary extension with extra past and future ports is a different object and is not used here. For outputs in lexicographic order $000,\ldots,111$, the corresponding inputs, encoded as octal digits, form the word \texttt{04112420}. The image of $\omega$ is $\{000,e_A,e_B,e_C\}$, where $e_A=100$, $e_B=010$ and $e_C=001$. The zero input occurs at outputs $000$ and $111$; each other image occurs twice.
+
+For an input string $j$, let
+\begin{equation}
+ C_j=\sum_o\ket{j,o}\bra{j,o},\qquad
+ N_q=\sum_jq_j C_j,\quad q_j\ge0,\quad\sum_jq_j=1.
+ \label{eq:noise}
+\end{equation}
+Each $C_j$ is compatible with every fixed total order, so $N_q$ belongs to both sets compared below. The general family allows correlations among the inputs. Its independent product subfamily is
+\begin{equation}
+ q_i=\prod_{X=A,B,C}p_X^{1-i_X}(1-p_X)^{i_X},
+ \qquad p_X=\Pr(i_X=0).
+ \label{eq:product}
+\end{equation}
+We use unnormalized Choi operators, for which $\tr L=\tr N_q=8$, and study
+\begin{equation}
+ W(v;q)=vL+(1-v)N_q,\qquad 0\le v\le1.
+ \label{eq:line}
+\end{equation}
+
+Compatibility with one fixed order means satisfying the sequential trace constraints for that order. Allowing any one order gives a union. Taking a convex hull additionally allows a random choice before the experiment. The \emph{static cone} $\Cs$ is the sum of the six quantum fixed-total-order process cones. Its trace-eight base is $\Fs$. The \emph{dynamic cone} $\Cd$ uses tripartite causal separability in Definition~5 of Ref.~\cite{WAB2019}; its trace-eight base is $\Fd$. This definition includes arbitrary finite-dimensional shared ancillary input states and the recursive conditioning requirement. We use ``static'' and ``dynamic'' only for these specified sets. In particular, $\Fs\subseteq\Fd$.
+
+For clarity, we state the complete tripartite characterization on which the dynamic proof relies. Define the replacement map
+\begin{equation}
+ R_U(T)=\frac{I_U}{d_U}\otimes\tr_U T,
+\end{equation}
+with the tensor factors restored to their original positions. By Proposition~3 of Ref.~\cite{WAB2019}, a dynamic decomposition consists of six positive operators $T_{XYZ}$, indexed by the permutations of $A,B,C$, such that
+\begin{align}
+ W&=\sum_{XYZ}T_{XYZ},\qquad T_{XYZ}\succeq0, \label{eq:WAB0}\\
+ (1-R_{X_O})R_{Y_{IO}Z_{IO}}(T_{XYZ}+T_{XZY})&=0, \label{eq:WAB1}\\
+ (1-R_{Y_O})R_{Z_{IO}}T_{XYZ}&=0, \label{eq:WAB2}\\
+ (1-R_{Z_O})T_{XYZ}&=0. \label{eq:WAB3}
+\end{align}
+Here $Y_{IO}$ means both ports of party $Y$. The first-party condition applies to a sum of two continuations. An individual terminal block need not itself be a valid fixed-order process. Imposing the first condition separately on every terminal block would change the problem.
+
+For a single order the same equations hold with only its block present. In either model the positive blocks at trace eight form a closed bounded set, since each has trace at most eight. Its image under summation is compact.
+
+Let $\vs(q)$ and $\vd(q)$ be the largest feasible $v$ in Eq.~\eqref{eq:line} for $\Fs$ and $\Fd$, respectively. Convexity and the feasibility of $N_q$ imply that the feasible parts of each line are initial intervals.
+
+\section{An exact dynamic boundary for all input distributions}
+\label{sec:dynamic}
+
+\subsection{A supporting witness}
+
+Set $h_o(T)=T(000\mid o)$ and define
+\begin{equation}
+ F(T)=h_{100}(T)+h_{010}(T)+h_{001}(T)-h_{000}(T).
+ \label{eq:F}
+\end{equation}
+For a terminal block whose last party is $Z$, Eq.~\eqref{eq:WAB3} gives $h_{e_Z}=h_{000}$. Therefore
+\begin{equation}
+ F(T_{XYZ})=h_{e_X}(T_{XYZ})+h_{e_Y}(T_{XYZ})\ge0.
+ \label{eq:Fblock}
+\end{equation}
+This proves $F\ge0$ on the full quantum cone $\Cd$, even for non-diagonal terminal blocks. Direct evaluation gives
+\begin{equation}
+ F(L)=-1,\qquad F(N_q)=2q_0,\qquad
+ F(W(v;q))=2q_0-(1+2q_0)v,
+ \label{eq:Fline}
+\end{equation}
+where $q_0=q_{000}$. Thus $\vd(q)\le2q_0/(1+2q_0)$.
+
+\subsection{Three controlled-order trees}
+
+Define $D_X$ by setting the $X$-coordinate of $\omega(o)$ to zero and leaving its other coordinates unchanged. Table~\ref{tab:trees} gives causal implementations. Every first party receives input zero. The later order is selected using only the first party's already available output.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}ccll@{}}
+\toprule
+Tree & Input word & First output $0$ & First output $1$\\
+\midrule
+$D_A$ & \texttt{00112020} & $A\prec B\prec C$: $i_B=0,\ i_C=b$ & $A\prec C\prec B$: $i_C=0,\ i_B=1-c$\\
+$D_B$ & \texttt{04110400} & $B\prec C\prec A$: $i_C=0,\ i_A=c$ & $B\prec A\prec C$: $i_A=0,\ i_C=1-a$\\
+$D_C$ & \texttt{04002420} & $C\prec A\prec B$: $i_A=0,\ i_B=a$ & $C\prec B\prec A$: $i_B=0,\ i_A=1-b$\\
+\bottomrule
+\end{tabular}
+\caption{Three explicit members of the known controlled-order tree family. An input word lists one octal input digit at each output $000,\ldots,111$.}
+\label{tab:trees}
+\end{table}
+
+For a direct check of the full quantum characterization, the nonzero diagonal blocks of $D_A$ are
+\begin{align}
+ T_{ABC}(i\mid o)&=\ind[a=0]\delta_{i_A,0}\delta_{i_B,0}\delta_{i_C,b},\\
+ T_{ACB}(i\mid o)&=\ind[a=1]\delta_{i_A,0}\delta_{i_C,0}\delta_{i_B,1-c}.
+ \label{eq:blocksDA}
+\end{align}
+Each block is positive and independent of the last output. Summing the last input removes any dependence of the remaining marginal on the second output. Summing both continuations over the other inputs gives $\delta_{i_A,0}$, independent of $a$. These are exactly Eqs.~\eqref{eq:WAB1}--\eqref{eq:WAB3}. The other two trees follow by cyclic permutation. The ancillary quantifiers in the definition are covered by the cited complete characterization, rather than by a restriction to classical interventions.
+
+\begin{proposition}[Three-tree identity]
+\begin{equation}
+ D_A+D_B+D_C=2L+C_{000}.
+ \label{eq:three}
+\end{equation}
+\end{proposition}
+\begin{proof}
+If $\omega(o)=000$, all three trees return $000$. If $\omega(o)=e_X$, tree $D_X$ returns $000$ and the other two return $e_X$. These exhaust the image of $\omega$, proving the equality at all 64 diagonal entries; all other entries vanish.
+\end{proof}
+
+\begin{theorem}[Exact dynamic input-noise threshold]
+For every probability distribution $q$ in Eq.~\eqref{eq:noise},
+\begin{equation}
+ \boxed{\displaystyle \vd(q)=\frac{2q_{000}}{1+2q_{000}}.}
+ \label{eq:vd}
+\end{equation}
+The boundary process
+\begin{equation}
+ W_F(q)=\frac{2q_0L+N_q}{1+2q_0}
+ \label{eq:WF}
+\end{equation}
+lies in $\Fd\cap\{F=0\}$. For $q_0>0$, the least relative noise weight $r$ with $L+rN_q\in\Cd$ is $r_{\mathrm d}^{*}=1/(2q_0)$. For $q_0=0$, no finite $r$ is feasible.
+\end{theorem}
+\begin{proof}
+Equation~\eqref{eq:three} gives the identity
+\begin{equation}
+ 2q_0L+N_q=q_0(D_A+D_B+D_C)+\sum_{i\ne000}q_iC_i.
+ \label{eq:universal}
+\end{equation}
+All coefficients are nonnegative, the components are dynamically feasible, and the coefficients sum to $1+2q_0$. Hence $W_F(q)\in\Fd$. Every smaller $v$ is obtained by mixing this process with $N_q$. The matching upper bound is Eq.~\eqref{eq:Fline}. If $q_0=0$, that upper bound is zero and Eq.~\eqref{eq:WF} reduces to $N_q$. Finally, $v=1/(1+r)$ yields the stated relative-noise formulation.
+\end{proof}
+
+The distribution enters the exact threshold only through $q_{000}$. This is a statement about this output-independent family and this fixed AF endpoint. It says nothing comparable about arbitrary output-dependent noise.
+
+\section{A static exclusion witness}
+\label{sec:static}
+
+Define linear functionals
+\begin{align}
+ \tau(T)&=\sum_iT(i\mid000),\\
+ H(T)&=T(000\mid000)+T(000\mid111),\\
+ R(T)&=\sum_{o\notin\{000,111\}}T(\omega(o)\mid o),\\
+ G(T)&=6\tau(T)-R(T)-2H(T).
+ \label{eq:G}
+\end{align}
+On the valid process cone, $\tau(T)=\tr(T)/8$ is its normalization weight. This identity follows by inserting local channels that prepare the fixed outputs $000$; it is not an identity on arbitrary Hermitian operators. In particular, $\tau=1$ on normalized valid processes.
+
+\begin{proposition}[Static inequality]
+For every quantum fixed-order mixture $T\in\Cs$,
+\begin{equation}
+ G(T)\ge0.
+ \label{eq:staticG}
+\end{equation}
+\end{proposition}
+\begin{proof}
+First consider a normalized deterministic table compatible with a total order $X\prec Y\prec Z$. The first input is constant, the second input depends only on the first output, and the last input depends only on the first two outputs.
+
+If the first input is one, then $H=0$. Of the six nonzero AF targets, only the two with target $e_X$ can match, so $R\le2$. If the first input is zero, the two targets $e_X$ cannot match, so $R\le4$. This proves $R+2H\le6$ whenever $H\le1$.
+
+It remains to consider $H=2$. Matching the zero input at outputs $000$ and $111$ forces the second input to be zero for both possible values of the first output. Both the first and second inputs are therefore constant zero. Among the six nonzero targets, only the two with target $e_Z$ can match. Thus $R\le2$, and again $R+2H\le6$.
+
+Now let $T$ be a quantum fixed-order process. Completely dephase all six original ports in the computational basis. This map is positive and commutes with every replacement map, so it preserves the fixed-order trace constraints \cite{WAB2019}. Since $G$ is diagonal, dephasing does not change its value. For order $XYZ$, summing over $i_Z$ gives a marginal $m(i_X,i_Y\mid o_X)$ independent of $o_Y,o_Z$. Summing also over $i_Y$ gives $u(i_X)$ independent of all outputs. Hence the table factors as $u$, $m/u$ and $T/m$ on positive histories. The last factor is independent of $o_Z$. Pre-sampling each conditional choice gives a convex decomposition into deterministic prefix tables; zero-probability histories can be completed arbitrarily. The preceding inequality thus applies to the dephased process. Nonnegative scaling and summation over the six orders prove the assertion on $\Cs$.
+\end{proof}
+
+This proof addresses all quantum fixed-order components. A finite enumeration of classical tables is useful as an independent check, but is not the proof of the quantum assertion.
+
+Write $s=q_{100}+q_{010}+q_{001}$. Direct substitution gives
+\begin{equation}
+ G(L)=-4,\qquad G(N_q)=6-4q_0-2s,\qquad
+ G(W_F(q))=\frac{6-12q_0-2s}{1+2q_0}.
+ \label{eq:Gvalues}
+\end{equation}
+
+\begin{corollary}[A sufficient separation region]
+For any output-independent $q$,
+\begin{equation}
+ 6q_0+s>3\quad\Longrightarrow\quad W_F(q)\in\Fd\setminus\Fs.
+ \label{eq:qregion}
+\end{equation}
+For independent product inputs with $0<p_A,p_B,p_C<1$, a sufficient condition is
+\begin{equation}
+ \boxed{3p_Ap_Bp_C+p_Ap_B+p_Bp_C+p_Cp_A>3.}
+ \label{eq:productregion}
+\end{equation}
+\end{corollary}
+\begin{proof}
+The dynamic inclusion follows from Eq.~\eqref{eq:universal}, while Eq.~\eqref{eq:Gvalues} gives a negative static witness under Eq.~\eqref{eq:qregion}. For a product distribution,
+\begin{equation}
+ q_0=p_Ap_Bp_C,\qquad
+ s=p_Ap_B+p_Bp_C+p_Cp_A-3p_Ap_Bp_C,
+\end{equation}
+which gives Eq.~\eqref{eq:productregion}.
+\end{proof}
+
+The strict condition defines an open region in the three product parameters. We do not assert that it is the complete separation region, nor an open subset of the whole process-matrix face. Failure of this condition only means that the present witness does not strictly exclude the point.
+
+\subsection{An exact rational example}
+
+Choose $p_A=p_B=p_C=4/5$. In lexicographic input order,
+\begin{equation}
+ q=\frac1{125}(64,16,16,4,16,4,4,1),\qquad
+ W_F=\frac{128}{253}L+\frac{125}{253}N_q.
+ \label{eq:example}
+\end{equation}
+All noise probabilities are positive. The left side of Eq.~\eqref{eq:productregion} is $432/125>3$. The dynamic decomposition uses the three trees with weights $64/253$ each and the seven constant-input processes with weights listed in Table~\ref{tab:weights}.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Component & $D_A,D_B,D_C$ (each) & $C_{001}$ & $C_{010}$ & $C_{011}$ & $C_{100}$ & $C_{101}$ & $C_{110}$ & $C_{111}$\\
+\midrule
+Numerator & $64$ & $16$ & $16$ & $4$ & $16$ & $4$ & $4$ & $1$\\
+\bottomrule
+\end{tabular}
+\caption{Dynamic weights with common denominator $253$. The seven constant-input numerators sum to $61$, so the ten weights sum to one.}
+\label{tab:weights}
+\end{table}
+
+In this example,
+\begin{equation}
+ F(W_F)=0,\qquad G(W_F)=-\frac{114}{253},\qquad
+ G(W(v;q))=\frac{398-898v}{125}.
+\end{equation}
+Consequently,
+\begin{equation}
+ \boxed{\displaystyle \vs(q)\le\frac{199}{449}<\frac{128}{253}=\vd(q),}
+ \qquad
+ \vd(q)-\vs(q)\ge\frac{7125}{113597}>0.
+ \label{eq:gap}
+\end{equation}
+The bound $199/449$ uses only $G$. In relative-noise units the dynamic threshold is $125/128$ and the sharper static threshold derived below is $125/86$.
+
+\section{Where the static bound is exact}
+\label{sec:exact}
+Index both triples by $0,\ldots,7$ in binary order. For $v<1$ put
+$t=v/(1-v)$, so that static membership is equivalent to $N_q+tL\in\Cs$.
+Define
+\[
+ d=(1,2,2,1,2,1,1,0),\qquad T(q)=d\cdot q/2.
+\]
+The following four linear forms describe a sufficient region:
+\begin{align*}
+ A&=q_0-2q_2-q_3+q_5-q_6,& B&=q_0-2q_1-q_3-q_5+q_6,\\
+ C&=q_0+q_3-2q_4-q_5-q_6,& D&=q_4-q_5.
+\end{align*}
+\begin{theorem}
+For every joint input law independent of the outputs,
+$\vs(q)\le T(q)/(1+T(q))$. Equality holds if $A,B,C,D\ge0$.
+This includes the closed cube $|q_k-q_k^*|\le1/2000$ for $1\le k\le7$,
+where $q^*$ is the law in Eq.~\eqref{eq:example} and $q_0$ is fixed by normalization.
+In particular,
+\[
+ \vs(q^*)=86/211 < 128/253=\vd(q^*).
+\]
+\end{theorem}
+\begin{proof}
+By the dephasing and conditional factorization in Section~\ref{sec:static},
+a diagonal process is static precisely when it is a mixture of prefix tables.
+Indeed each deterministic table can itself be implemented by storing the earlier outputs
+and supplying the prescribed inputs in its chosen order.
+
+Use zero-based coordinates $p=8o+i$ for the entry at $(i\mid o)$.
+Write $E_p$ for evaluation there. Define $Y$ by its nonzero coefficients:
+\[
+\begin{array}{c|l}
+ Y_p & p\\ \hline
+ 1 &25,34,44\\
+ -2 &2\\
+ -1 &0,1,3,4,6,9,13,36,42,57,60
+\end{array}
+\]
+Here is a finite enumeration rule for the sign check. For each ordering of the
+parties and each seven-bit vector $h$, assign the inputs in that order as
+$h_0,h_{1+x},h_{3+x+2y}$, where $x,y$ are the first two outputs.
+Restore party order and concatenate the eight input digits to form a word $w$.
+Discard duplicate words. Tally $\sum_o Y_{8o+w_o}$ over the remaining words:
+\[
+\begin{array}{c|rrrr}
+\text{value}&-3&-2&-1&0\\ \hline
+\text{count}&27&152&225&84
+\end{array}
+\]
+Thus $Y\le0$ on $\Cs$. Since $Y(L)=2$ and $Y(C_i)=-d_i$, this excludes
+$v=1$ and gives $t\le T(q)$.
+
+For the converse the following weights multiply the indicated tables.
+Each word in a group receives the full displayed weight.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Weight & Words\\ \midrule
+$A/2$ & \texttt{00002020}\\
+$B/2$ & \texttt{00110000}\\
+$C/2$ & \texttt{04000400}\\
+$D$ & \texttt{44114400}\\
+$q_1$ & \texttt{00111100 04110411 11112020}\\
+$q_2$ & \texttt{00112222 02022020 24202420}\\
+$q_3$ & \texttt{00113333 33332020}\\
+$q_4$ & \texttt{04042424 04400440}\\
+$q_5$ & \texttt{04550455 44115500 55114400}\\
+$q_6$ & \texttt{06062626 64606460}\\
+$q_7$ & \texttt{77777777}\\
+\bottomrule
+\end{tabular}
+\end{center}
+All twenty occur in the zero class. For each output $o$, collecting the weights
+of words with $w_o=i$ gives $q_i+T(q)\ind_{\{i=\omega(o)\}}$.
+For instance at $o=i=0$ the sum is
+$(A+B+C)/2+2q_1+2q_2+q_3+2q_4+q_5+q_6=q_0+T(q)$.
+The supplementary script \texttt{static.py} checks every cell on each of the
+eight coordinate vectors, which suffices by linearity. In particular a transfer
+from input zero to input $k$ changes the noise in \emph{all eight} output blocks.
+The total weight is $1+T(q)$, so division gives the required mixture, including
+when some weights vanish. Smaller visibilities follow by mixing with $N_q$.
+
+At $q^*$ the four exceptional weights are $(14,14,14,12)/125$ and
+$T=86/125$. After eliminating $q_0$, each weight has gradient of
+$\ell^1$ norm at most five, so its change on the cube is at most $5/2000$,
+below the smallest initial weight $1/125$. Also $q_0$ changes by at most
+$7/2000$. This proves the full-dimensional assertion.
+\end{proof}
+
+\subsection{Necessary tests for equality}
+Equality forces $N_q+T(q)L$ to use only the 84 zero words.
+The following functionals are nonnegative on those words. The right column
+gives their values on $N_q+T(q)L$.
+\[
+\begin{array}{ll}
+2(-E_0+E_8+E_{16}+E_{32}) & 4q_0-2T(q)\\
+-E_4+E_8+E_{10}+E_{14}-E_{16}+E_{28} &\\[-2pt]
+\quad{}-E_{35}-2E_{41}-E_{42}+E_{48} & q_0-2q_1-q_3+q_6\\
+E_{16}-E_{14} & q_0-q_6\\
+E_{48}-E_{13} & q_0-q_5
+\end{array}
+\]
+To reproduce the sign checks, retain the words scoring zero above and substitute
+$E_p=\ind_{\{w_{\lfloor p/8\rfloor}=p\bmod 8\}}$ in each row.
+The values on the right follow by substituting the eight constant tables and $L$.
+The first test also follows from the dynamic bound $t\le2q_0$.
+
+For example, $(q_0,q_5,q_6)=(1,2,1)/4$ with other entries zero passes
+the first three tests and fails the fourth. Even all four tests together
+are insufficient. The law $q_0=q_2=1/2$ passes them, but cyclically relabeling
+the parties sends it to $q_0=q_1=1/2$, which fails the second test.
+Such relabeling preserves $\omega$ up to the same permutation of its inputs,
+permutes the six orders and leaves $T$ unchanged. Hence equality would be
+preserved as well. We do not determine the maximal equality region.
+
+\section{Relation to an existing static-order inequality}
+\label{sec:prior}
+
+The known correlation inequality in Eqs.~(7)--(8) and Appendix~B.1 of Ref.~\cite{MAB2026} must be taken into account when assessing the significance of separation. Use external settings $x,y,z\in\{0,1\}$, chosen uniformly. Laboratory $A$ discards its input and prepares process output $a=x$. Laboratories $B,C$ read their process inputs in the computational basis and prepare $b=y,c=z$. Their recorded outcomes are
+\begin{equation}
+ \beta=y(1-i_B),\qquad\gamma=z i_C.
+\end{equation}
+Thus $A$ has no recorded outcome, and $B,C$ have fixed outcome zero when their corresponding setting is zero. These are specified local instruments, not an inference from uncharacterized devices.
+
+For example, when $B$ precedes $C$, the branch $x=1,y=1$ requires $B$ to guess the independent later bit $z$. Its conditional error is one half, costing at least $1/8$ overall. When $C$ precedes $B$, use $x=0,z=1$ instead. Convexity thus recovers the cited inequality
+\begin{equation}
+ I_3=\Pr(x=0,\gamma=yz)+\Pr(x=1,\beta=yz)\le\frac78
+ \label{eq:I3}
+\end{equation}
+for convex mixtures of fixed causal orders. Define the pulled-back score
+\begin{align}
+ S(T)={}&\sum_{b=0}^1\sum_{i:i_C=b}T(i\mid0,b,1)\nonumber\\
+ &+\sum_{c=0}^1\sum_{i:i_B=1-c}T(i\mid1,1,c).
+ \label{eq:S}
+\end{align}
+For any normalized valid process with these instruments, $I_3=(4+S)/8$. A quantum fixed-order process produces a fixed-order correlation under local instruments. Hence the prior inequality implies $S\le3$ throughout $\Fs$.
+
+On the present family, $S(L)=4$ and $S(N_q)=2$ for every $q$: the two sums for the noise each add the complementary marginals of one input bit. Therefore this prior inequality already gives
+\begin{equation}
+ S(W(v;q))=2+2v,\qquad \vs(q)\le\frac12.
+ \label{eq:oldbound}
+\end{equation}
+Combined with our exact dynamic boundary, this excludes static feasibility at $W_F(q)$ whenever $q_0>1/2$. In particular, it already excludes the example in Eq.~\eqref{eq:example}. The existence of separation at that example is therefore not, by itself, a distinguishing contribution of the stronger certificate.
+
+The distinction is quantitative and extends to the certified region. Equation~\eqref{eq:gap} improves the upper bound $1/2$ to $199/449$, and Section~\ref{sec:exact} sharpens this to the exact value $86/211$. Moreover, Eq.~\eqref{eq:qregion} contains all points with $q_0>1/2$ and also some with $q_0<1/2$. For example, direct substitution of
+\begin{equation}
+ (p_A,p_B,p_C)=(3/4,4/5,4/5)
+\end{equation}
+gives $q_0=12/25$ and the left side of Eq.~\eqref{eq:productregion} equal to $82/25>3$. In fact,
+\[
+ \vd=24/49,\qquad G(W_F)=-2/7,\qquad S(W_F)=146/49<3.
+\]
+Both strict inequalities persist in a neighborhood by continuity in the three product parameters. Here $\vd<1/2$, so the specific prior bound~\eqref{eq:oldbound} does not exclude the face point, while $G$ does. This comparison does not rule out other prior witnesses or combinations of them; it identifies the precise overlap and distinction for the inspected inequality.
+
+An eight-event Lugano guessing inequality in Eqs.~(11)--(14) of Ref.~\cite{Dourdent2026} has the form $R+H\le6$ in the corresponding target-event notation. Its domain is causal correlations and its weighting differs from the fixed-order process inequality $R+2H\le6$ used here. General correlation polytopes \cite{AGCB2016} and simulations involving quantum inputs \cite{SD2026} likewise require explicit translations before they can be identified with this process-noise problem. None of these distinctions licenses an exhaustive originality claim.
+
+\section{Comparison directions, verification and limitations}
+
+Two directions illustrate why a strict inclusion of process sets need not produce a threshold gap on every noise line:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Zero-input probabilities $(p_A,p_B,p_C)$ & Static threshold & Dynamic threshold\\
+\midrule
+$(1/2,1/2,1/2)$ & $1/5$ & $1/5$\\
+$(2/3,3/5,4/7)$ & $16/51$ & $16/51$\\
+$(4/5,4/5,4/5)$ & $86/211$ & $128/253$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The dynamic values follow from Eq.~\eqref{eq:vd}; the first two static equalities also have explicit fixed-order decompositions, reproduced in Appendix~\ref{app:comparisons}. They are comparison certificates, rather than additional claims about the general static boundary.
+
+The supplementary material contains exact certificates and a Python standard-library verifier. It checks the 64 integer entries of Eq.~\eqref{eq:three}, reconstructs the six terminal blocks for the rational example, verifies their trace constraints, and checks the exact witness pairings. It also enumerates $6\cdot2\cdot4\cdot16=768$ labeled fixed-order tables (488 distinct tables) as a cross-check of the analytic static inequality. Its checks use integers and rational arithmetic, with no floating-point feasibility tolerance or noise-parameter scan. The proof of the general distribution formula is the identity above, not an extrapolation from this finite computation.
+
+The results are restricted to the fixed six-port process and output-independent input noise. We have not classified the entire product family or supporting face, proved that any of the witnesses defines a facet, or established a minimal number of trees. Neither the process parameter $v$ nor its exact dynamic threshold is identified with the best violation threshold of a behavioral inequality. No claim about a new experimental implementation of the pure AF process is made.
+
+Our comparison concerns the displayed instruments. Other instruments or combinations of witnesses may yield additional exclusions.
+
+\paragraph{Data availability.}
+No experimental data were used. The supplementary archive contains the exact certificates and verification code.
+
+\paragraph{Funding.} None.
+\paragraph{Conflicts of interest.} The author declares no conflicts of interest.
+\paragraph{AI assistance.}
+The author formulated the research questions and directed the research. The AI assistant carried out the research and drafted most of the manuscript under the author's direction. The author personally checked and understood some, but not all, parts of the work. OpenAI ChatGPT and Codex were used for mathematical exploration, proof review, literature checks, drafting, verification code and typesetting.
+
+\appendix
+\section{Saturation on the supporting face}
+\label{app:saturation}
+
+For $q_0>0$, scale the face point to $X=2L+M$, where $M(i\mid o)=q_i/q_0$ and $M(000\mid o)=1$. If $X$ has terminal blocks satisfying Eqs.~\eqref{eq:WAB0}--\eqref{eq:WAB3}, then $F(X)=0$ forces every nonnegative summand in Eq.~\eqref{eq:Fblock} to vanish. Hence
+\begin{equation}
+ T_{XYZ}(000\mid e_X)=T_{XYZ}(000\mid e_Y)=0.
+\end{equation}
+A zero diagonal element of a positive matrix makes the corresponding row and column zero, since $|T_{uv}|^2\le T_{uu}T_{vv}$. The last-output identity propagates these zeros after flipping the last output.
+
+Group the blocks by last party: $U_Z=T_{XYZ}+T_{YXZ}$. Their zero-input diagonals therefore vanish whenever $o_X\ne o_Y$. The zero-input row of $X$ is $(3,1,1,1,1,1,1,3)$. At output $e_Z$, only group $U_Z$ can be nonzero, and its value is one. The last-output identity extends this value to output $000$. The same argument at the output with $o_X=o_Y=1,o_Z=0$ extends to $111$. It follows that
+\begin{equation}
+ U_A(000\mid o)=\ind[b=c],\quad
+ U_B(000\mid o)=\ind[a=c],\quad
+ U_C(000\mid o)=\ind[a=b].
+\end{equation}
+These fixed grouped rows explain the support used by the construction. They do not determine the entire decomposition, and they do not impose a separate fixed-order first-party constraint on each terminal block.
+
+\section{Static comparison certificates}
+\label{app:comparisons}
+
+The words in the following tables encode deterministic processes $D_k$ as in Table~\ref{tab:trees}. A word has the displayed fixed order if each input depends only on outputs earlier in that order.
+
+For uniform input noise $Q=I_{64}/8$, the ten rows below all have weight $1/10$. Their integer sum at every cell is $1+2L(i\mid o)$, proving $L/5+4Q/5\in\Fs$.
+\begin{center}
+\begin{tabular}{@{}lclc@{}}
+\toprule
+Word & Order & Word & Order\\
+\midrule
+\texttt{33333333} & $ABC$ & \texttt{02022020} & $ACB$\\
+\texttt{55555555} & $ABC$ & \texttt{00111100} & $ABC$\\
+\texttt{66666666} & $ABC$ & \texttt{11112222} & $ABC$\\
+\texttt{77777777} & $ABC$ & \texttt{44114411} & $BAC$\\
+\texttt{04400440} & $BCA$ & \texttt{24242424} & $CAB$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Together with $F$, this gives $\vs=\vd=1/5$. The white-noise fraction is $4/5$ and the relative noise weight is four; these are different parameterizations of the same process point.
+
+For $(p_A,p_B,p_C)=(2/3,3/5,4/7)$, let
+\begin{equation}
+ c=(24,18,16,12,12,9,8,6),\qquad q_i=c_i/105.
+\end{equation}
+The following rows have weights $n_k/459$ and satisfy
+\begin{equation}
+ \sum_k n_kD_k(i\mid o)=144L(i\mid o)+3c_i.
+\end{equation}
+Since $144/459=16/51$, this is a static decomposition at the exact dynamic threshold. The supplementary checker reads both tables directly from the source and verifies the prefix rules and each weighted entry.
+\begin{center}\small
+\begin{tabular}{@{}lcrlcr@{}}
+\toprule
+Word & Order & $n_k$ & Word & Order & $n_k$\\
+\midrule
+\texttt{00111100} & $ABC$ & 15 & \texttt{33663366} & $BAC$ & 9\\
+\texttt{00112222} & $ABC$ & 48 & \texttt{33773377} & $BAC$ & 6\\
+\texttt{00113333} & $ABC$ & 9 & \texttt{37373535} & $CAB$ & 12\\
+\texttt{02022020} & $ACB$ & 48 & \texttt{44115500} & $BAC$ & 7\\
+\texttt{04042424} & $CAB$ & 24 & \texttt{44404440} & $BCA$ & 5\\
+\texttt{04110411} & $BCA$ & 54 & \texttt{44447766} & $ABC$ & 12\\
+\texttt{04550455} & $BCA$ & 15 & \texttt{44554444} & $ABC$ & 12\\
+\texttt{06460646} & $CBA$ & 3 & \texttt{51405140} & $BCA$ & 8\\
+\texttt{11111100} & $ABC$ & 22 & \texttt{55114400} & $BAC$ & 19\\
+\texttt{11112020} & $ACB$ & 12 & \texttt{64206420} & $CBA$ & 9\\
+\texttt{13132020} & $ACB$ & 12 & \texttt{64606460} & $CBA$ & 3\\
+\texttt{15401540} & $BCA$ & 8 & \texttt{66666677} & $ABC$ & 6\\
+\texttt{24202420} & $CBA$ & 39 & \texttt{66667777} & $ABC$ & 6\\
+\texttt{26332633} & $BCA$ & 9 & \texttt{71715353} & $CAB$ & 12\\
+\texttt{33331100} & $ABC$ & 9 & \texttt{77336633} & $BAC$ & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\begingroup\raggedright
+\begin{thebibliography}{99}
+\bibitem{OG2016}
+O.~Oreshkov and C.~Giarmatzi,
+``Causal and causally separable processes,''
+\emph{New J. Phys.} \textbf{18}, 093020 (2016).
+\href{https://doi.org/10.1088/1367-2630/18/9/093020}{doi:10.1088/1367-2630/18/9/093020}.
+
+\bibitem{AGCB2016}
+A.~A.~Abbott, C.~Giarmatzi, F.~Costa and C.~Branciard,
+``Multipartite causal correlations: Polytopes and inequalities,''
+\emph{Phys. Rev. A} \textbf{94}, 052131 (2016).
+\href{https://doi.org/10.1103/PhysRevA.94.052131}{doi:10.1103/PhysRevA.94.052131}.
+
+\bibitem{WAB2019}
+J.~Wechs, A.~A.~Abbott and C.~Branciard,
+``On the definition and characterisation of multipartite causal (non)separability,''
+\emph{New J. Phys.} \textbf{21}, 013027 (2019).
+\href{https://doi.org/10.1088/1367-2630/aaf352}{doi:10.1088/1367-2630/aaf352}.
+
+\bibitem{MAB2026}
+R.~Mothe, A.~A.~Abbott and C.~Branciard,
+``Correlations and quantum circuits with dynamical causal order,''
+\emph{PRX Quantum} \textbf{7}, 043037 (2026).
+\href{https://doi.org/10.1103/bt67-n8kx}{doi:10.1103/bt67-n8kx}.
+Version inspected: \href{https://arxiv.org/abs/2507.07992v4}{arXiv:2507.07992v4}.
+
+\bibitem{BW2016}
+\"A.~Baumeler and S.~Wolf,
+``The space of logically consistent classical processes without causal order,''
+\emph{New J. Phys.} \textbf{18}, 013036 (2016).
+\href{https://doi.org/10.1088/1367-2630/18/1/013036}{doi:10.1088/1367-2630/18/1/013036}.
+
+\bibitem{WBO2023}
+J.~Wechs, C.~Branciard and O.~Oreshkov,
+``Existence of processes violating causal inequalities on time-delocalised subsystems,''
+\emph{Nat. Commun.} \textbf{14}, 1471 (2023).
+\href{https://doi.org/10.1038/s41467-023-36893-3}{doi:10.1038/s41467-023-36893-3}.
+
+\bibitem{Branciard2016}
+C.~Branciard,
+``Witnesses of causal nonseparability: An introduction and a few case studies,''
+\emph{Sci. Rep.} \textbf{6}, 26018 (2016).
+\href{https://doi.org/10.1038/srep26018}{doi:10.1038/srep26018}.
+
+\bibitem{Dourdent2026}
+H.~Dourdent, K.~Simonov, A.~Leitherer, E.-C.~Boghiu, R.~Kunjwal,
+S.~Halder, R.~Augusiak and A.~Ac\'in,
+``Paradox-free classical non-causality and unambiguous non-locality without entanglement are equivalent,''
+\href{https://arxiv.org/abs/2512.23599v2}{arXiv:2512.23599v2} (2026).
+
+\bibitem{SD2026}
+A.~Steffinlongo and H.~Dourdent,
+``Simulating noncausality with quantum control of causal orders,''
+\emph{Phys. Rev. Research} \textbf{8}, 013127 (2026).
+\href{https://doi.org/10.1103/9jss-yf1c}{doi:10.1103/9jss-yf1c}.
+\bibitem{WABnew}
+J. Wechs, A. A. Abbott and C. Branciard,
+All causally separable quantum processes are quantum circuits with classical control of causal order,
+\href{https://arxiv.org/abs/2609.20774}{arXiv:2609.20774} (2026).
+\bibitem{WPnew}
+W. Wei and S. Pang,
+Extensibly causally separable processes admit realizations as quantum circuits with classical control of causal order,
+\href{https://arxiv.org/abs/2609.18559}{arXiv:2609.18559} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}

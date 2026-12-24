@@ -1,0 +1,555 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\usepackage{array}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,pdftitle={Local Two-Point Regularity and Point-Splitting Stability from a Finite Divergence Bound},pdfauthor={Lin Tao}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\setlist{nosep}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.2em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\Mloc}{\mathcal M_\beta(Q)}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\WF}{\operatorname{WF}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cM}{\mathfrak S_M}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\kappaN}{\kappa}
+
+\title{Local Two-Point Regularity and Point-Splitting Stability from a Finite Divergence Bound}
+\author{Lin Tao\\
+Independent Researcher, Shanghai, China\\
+\href{mailto:teller.lin@outlook.com}{teller.lin@outlook.com}\\
+ORCID: \href{https://orcid.org/0009-0004-1291-515X}{0009-0004-1291-515X}}
+\date{15 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How does local state distance control relative stress values and higher correlations of a massive free scalar field? On a flat ultrastatic torus in spatial dimension d, we fix a local algebra and a faithful thermal reference. We impose a common standard quantum divergence budget for a logarithmic kernel of order p = 12d + 24. For every normal local state under this bound, we construct a two-point distribution whose difference from the reference is twice continuously differentiable. For pairs of such states, the predual distance controls the two-point difference through total derivative order two on interior compact sets with Hölder exponent (1 \(-\) 1/p)/3. The same bound holds for point-split stress differences in a common point-splitting scheme of total order at most two. Spectral truncation controls low frequencies, while local oscillator estimates and lattice summation control the joint Fourier tail. For Hadamard pairs these are differences of renormalized expectations. We also construct ordered products of four fixed smeared fields on each cyclic vector and bound their expectation differences with exponent 1 \(-\) 2/p. As a qualitative consequence, finiteness at every integer order from two onward implies local Hadamard regularity. For global thermal input this recovers the local conclusion of the reference-tail criterion.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Hadamard states; local quantum field theory; relative quantum divergence; predual norm; Gevrey localization; two-point function; point-splitting; renormalized stress tensor.
+
+\section{Introduction}
+
+The Hadamard condition controls the short-distance singularity of the two-point function of a free scalar field. It ensures that the difference between two Hadamard two-point functions is smooth and permits local point-splitting definitions of Wick powers and the stress tensor. The qualitative microlocal structure, the extended Wick algebra, and the renormalization freedom of local Wick polynomials are established parts of quantum field theory in curved spacetime \cite{Radzikowski,Sanders2009,HollandsRuan,HollandsWald}.
+
+A different question is quantitative. Suppose two normal states are close as functionals on one fixed local observable algebra. Does this operational distance control how much their two-point functions, and hence their renormalized stress-tensor expectation values, can differ? A norm bound alone does not control unbounded field observables. Conversely, the fact that each state is individually Hadamard gives smoothness of the difference but no uniform modulus over a family of states. A common ultraviolet budget is needed to turn local state-space convergence into a point-splitting error estimate.
+
+This paper establishes such a result in one fixed model. We work on a massive flat ultrastatic torus, use a single faithful positive-temperature thermal quasifree reference, and impose one finite-order standard quantum divergence bound on normal local states. We derive the field vectors and their commutator directly from local Weyl groups. This lets us prove regularity relative to the thermal state before evaluating a difference on the diagonal. A uniform lattice bound keeps both packet variances bounded at every frequency. Spectral truncation and quadratic polarization then transfer the predual distance to each localized Fourier coefficient. Independently, local oscillator projections control one field vector away from the positive null cone. Simultaneous frequency reversal puts the larger argument in this region. Balancing the resulting joint tail against the integrated distance estimate gives the modulus.
+
+Spectral truncation also controls ordered four-point expectations after smearing. Section~\ref{sec:all} gives a separate all-orders sufficient condition for regularity. We do not infer the Hadamard property from the finite divergence bound. We do not optimize the divergence order or the Hölder exponent. The predual norm is an ideal local distinguishability metric; we do not provide a finite measurement protocol that estimates it. The stress-tensor conclusion concerns a relative point-split value in a fixed renormalization scheme, not a quantum energy inequality, a fluctuation, or a variance.
+
+\section{Model and main theorem}
+
+Let
+\[
+  M=\R\times\T^d,\qquad d\geq 1,\qquad m>0,
+\]
+with the flat ultrastatic metric and period \(2\pi\) in each spatial coordinate. Write
+\[
+  \omega_k=(|k|^2+m^2)^{1/2},\qquad k\in\mathbb Z^d,
+\]
+and let \(H_0=d\Gamma(\omega)\) on the standard positive-frequency bosonic Fock space \(\mathcal F=\Gamma_s(\ell^2(\mathbb Z^d))\). Fix an inverse temperature \(\beta>0\) and the thermal quasifree state
+\[
+  \sigma_\beta=Z_\beta^{-1}e^{-\beta H_0},\qquad
+  n_k=(e^{\beta\omega_k}-1)^{-1}.
+\]
+Since \(\sum_k e^{-\beta\omega_k}<\infty\), the Gibbs density is trace class. The state is normal and faithful, and its two-point function differs smoothly from the ultrastatic vacuum two-point function because \(n_k\) decays exponentially in \(\omega_k\).
+
+Fix a relatively compact causally convex open region \(Q\subset M\), and let \(\Mloc\) be the von Neumann algebra generated in the thermal reference representation by Weyl operators with real test functions supported in \(Q\). Fix a compact set \(K\Subset Q\). Choose a finite family of real Gevrey-2 cutoffs \(\chi_a\in G_c^2(Q)\) such that each \(\chi_a\) is supported inside a lifted flat coordinate chart and equals one on a neighborhood of a compact patch \(K_a\), and the patches cover \(K\). Such cutoffs follow by taking products of one-dimensional Gevrey steps built from \(e^{-1/t}\) for \(t>0\), extended by zero, and extracting a finite subcover. All ordered cutoff pairs \((a,b)\) will be retained below. No nonzero compactly supported analytic cutoff is used.
+The Gevrey constants are part of the fixed data. For each member of this finite family there are constants \(C_\chi,A_\chi,c_\chi>0\) such that
+\[
+  \|\partial^\alpha\chi\|_{L^1}
+  \leq C_\chi A_\chi^{|\alpha|}(|\alpha|!)^2,
+  \qquad
+  |\widehat\chi(\zeta)|
+  \leq C'_\chi e^{-c_\chi|\zeta|^{1/2}}.
+\]
+All constants below may depend on these finitely many Gevrey constants, but not on the individual target state or state pair.
+
+For integers \(p\geq 2\), define the operator-convex kernel
+\begin{equation}\label{eq:gp}
+  g_p(t)=\int_e^\infty
+  \frac{(t-1)^2}{t+s}\,\frac{(\log s)^{p-1}}{s}\,ds,
+  \qquad t>0.
+\end{equation}
+The standard divergence is taken in the target/reference order
+\[
+  D_p(\rho)=S_{g_p}^{\rm std}(\rho\Vert\sigma_\beta)_{\Mloc}.
+\]
+Fix the single finite order
+\begin{equation}\label{eq:pstar}
+  p_*=12d+24.
+\end{equation}
+For a constant \(M_0<\infty\), let \(\cM\) be any family of normal local states on the same algebra \(\Mloc\) satisfying
+\begin{equation}\label{eq:budget}
+  D_{p_*}(\rho)\leq M_0\qquad(\rho\in\cM).
+\end{equation}
+For \(\rho,\rho'\in\cM\), set
+\begin{equation}\label{eq:delta}
+  \delta=\|\rho-\rho'\|_{\Mloc_*}
+  =\sup_{\substack{A\in\Mloc\\\|A\|\leq1}}
+       |\rho(A)-\rho'(A)|.
+\end{equation}
+This is a local predual norm. It is not a norm between global extensions of the states.
+
+\begin{theorem}[Local two-point and stress-tensor stability]\label{thm:main}
+Each target has a two-point distribution defined by its local field vectors, with \(W_\rho-W_{\sigma_\beta}\in C^2_{\rm loc}(Q\times Q)\). There exist constants \(C,\delta_0>0\), depending only on \(d,m,\beta,Q,K,M_0\), the chosen coordinate charts, and the fixed finite Gevrey cutoff family, such that for all \(\rho,\rho'\in\cM\) with \(0\leq\delta\leq\delta_0\),
+\begin{equation}\label{eq:C2}
+  \|W_\rho-W_{\rho'}\|_{C^2(K\times K)}
+  \leq C\,\delta^{(1-1/p_*)/3}.
+\end{equation}
+Here \(C^2\) means derivatives of total spacetime order at most two in the two variables together. For any fixed point-splitting prescription whose state-dependent bidifferential operator has total order at most two, the same constants up to a scheme-dependent factor give
+\begin{equation}\label{eq:T}
+  \sup_{x\in K}
+  \left|S_{\mu\nu}(\rho,\rho';x)\right|
+  \leq C_{\rm ren}\,\delta^{(1-1/p_*)/3}.
+\end{equation}
+Here \(S_{\mu\nu}\) is the diagonal restriction of the prescribed operator applied to \(W_\rho-W_{\rho'}\). For Hadamard pairs it equals the difference of renormalized stress expectations.
+\end{theorem}
+
+For \(d=3\), the fixed order is \(p_*=60\) and the elementary exponent is \(1/15\) before lattice summation. The final two-point exponent is \(59/180\) and the smeared four-point exponent is \(29/30\). We do not assert optimality.
+
+\section{The finite divergence budget gives local field moments}
+
+\subsection{Operator convexity and the binary event estimate}
+
+The identity
+\[
+  \frac{(t-1)^2}{t+s}=t-(s+2)+\frac{(s+1)^2}{t+s}
+\]
+and operator convexity of the resolvent show that each \(g_p\) is operator convex. Also \(g_p(1)=g_p'(1)=0\), \(g_p(0^+)<\infty\), and its recession slope is infinite. Since \(\log s\geq1\) for \(s\geq e\),
+\begin{equation}\label{eq:kernelmon}
+  g_{p_*}(t)\geq g_2(t),\qquad D_2(\rho)\leq D_{p_*}(\rho)\leq M_0.
+\end{equation}
+For \(t\geq e^2\), restricting the integral in \eqref{eq:gp} to \(e\leq s\leq t\) gives
+\begin{equation}\label{eq:growth}
+  g_p(t)\geq c_p t(\log t)^p,
+  \qquad c_p=\frac{1-2^{-p}}{8p}>0.
+\end{equation}
+
+Let \(P\in\Mloc\) be a projection and write \(x=\rho(P)\), \(q=\sigma_\beta(P)\), and \(L=\log(1/q)\). The cases \(q=0\) and \(q=1\) are trivial because the reference is faithful. The inclusion of the binary algebra \(\operatorname{span}\{P,1-P\}\) into \(\Mloc\) is a normal unital Schwarz map. Hiai's data-processing theorem for standard operator-convex divergences therefore gives the binary lower bound
+\[
+  D_p(\rho)\geq qg_p(x/q)+(1-q)g_p((1-x)/(1-q)),
+\]
+with the standard endpoint/support terms retained \cite{Hiai}. If \(L\geq4\), split into the cases \(x\leq e^{-L/2}\) and \(x>e^{-L/2}\). In the second case, \(x/q>e^{L/2}\geq e^2\), so \eqref{eq:growth} implies \(D_p(\rho)\geq c_p x(L/2)^p\). Thus
+\begin{equation}\label{eq:event}
+  \rho(P)\leq e^{-L/2}+\frac{2^p}{c_p}D_p(\rho)L^{-p},
+  \qquad L\geq4.
+\end{equation}
+For \(L<4\), the trivial bound \(\rho(P)\leq1\) applies. If \(q=0\), faithfulness of \(\sigma_\beta\) gives \(P=0\); the infinite recession slope also rules out a positive target mass at a zero reference probability. This event estimate is uniform over all projections of the fixed local algebra.
+
+\subsection{Uniform fourth moments}
+
+For real \(f\in C_c^\infty(Q)\), take the spectral projections of the generator \(A_f\) of \(U(tf)\) in the reference algebra. In each normal target GNS representation their images give the spectral resolution of the corresponding generator by normal functional calculus. We use the same notation for both. Put
+\[
+  v_f=\sigma_\beta(A_f^2).
+\]
+The reference is centered quasifree; hence the spectral law of \(A_f\) in \(\sigma_\beta\) is Gaussian with variance \(v_f\). For
+\[
+  P_t=\mathbf 1_{\{|A_f|>t\sqrt{v_f}\}},
+\]
+we have \(q_t=\sigma_\beta(P_t)\leq2e^{-t^2/2}\). Applying \eqref{eq:event} and integrating the spectral tail yields
+\begin{equation}\label{eq:fourth}
+  \rho(A_f^4)
+  =4\int_0^\infty s^3\rho(|A_f|>s)\,ds
+  \leq C_{M_0}v_f^2.
+\end{equation}
+The integral converges because \(p_*>2\). This is a genuine local spectral moment derived from the divergence budget, not an assumed field-moment condition. If \(v_f=0\), faithfulness forces all nonzero reference spectral projections to vanish and the same conclusion follows.
+
+\paragraph{Field vectors and the form commutator.}
+By \eqref{eq:fourth}, the cyclic vector belongs to every individual generator domain and
+\(\|F_\rho(f)\|=\|A_f\Omega\|\le C\sqrt{v_f}\).
+The Weyl law \(U(v)U(w)=e^{-iE(v,w)/2}U(v+w)\) gives real linearity of \(F_\rho\) by differentiating on \(\Omega\) along \(v=tf,w=tg\). The scalar phase has zero derivative there and the unitaries are strongly continuous. Extend complex linearly. Continuity of the thermal covariance and the kernel theorem now give a distribution
+\[
+ W_\rho(f,g)=\langle F_\rho(\bar f),F_\rho(g)\rangle .
+\]
+It vanishes on equation-of-motion tests in either slot by the variance bound. For real inputs take the inner product of
+\((U(tf)-I)\Omega/t\) and \((U(sg)-I)\Omega/s\)
+and subtract the corresponding expression with \(f,g\) exchanged at the same step \(s=t\), averaging each expression over \(t\) and \(-t\) first. Single-variable terms cancel. Writing \(\phi(v)=\rho(U(v))\), the remainder is
+\[
+ \frac{i\sin(t^2E(f,g)/2)}{t^2}
+ [\phi(t(g-f))+\phi(t(f-g))]\longrightarrow iE(f,g).
+\]
+The vector limits therefore give the form commutator \(W_\rho(f,g)-W_\rho(g,f)=iE(f,g)\). Products in the quadratic polarization below denote forms on the cyclic vector. No common product domain is needed.
+
+
+\section{Uniform packet bounds and spectral truncation}\label{sec:cut}
+\subsection{Lattice summation}
+Fix a real cutoff \(\chi\in G_c^2(Q)\). Its Fourier transform satisfies
+\[
+  |\widehat\chi(\zeta)|\leq C_\chi e^{-c_\chi|\zeta|^{1/2}}.
+\]
+For \(h_\xi=\chi e^{-i\xi\cdot x}\), \(\lambda=1+|\xi|\), put \(\kappa_k=(\omega_k,-k)\). Let \(K_0\) denote the vacuum one-particle map. Up to the fixed mode normalization,
+\[
+  A^0_\xi=\|K_0h_\xi\|^2
+  =\sum_k\omega_k^{-1}|\widehat\chi(\xi-\kappa_k)|^2,
+  \qquad
+  B^0_\xi=\|K_0\overline{h_\xi}\|^2
+  =\sum_k\omega_k^{-1}|\widehat\chi(\xi+\kappa_k)|^2.
+\]
+In a lifted chart write \(z\) for the spatial part of the packet frequency. For either sign, dropping the time component from the Gevrey bound gives
+\[
+ \sum_k \omega_k^{-1}|\widehat\chi(\xi\pm\kappa_k)|^2
+ \le C m^{-1}\sum_{k\in\mathbb Z^d}e^{-c|z\mp k|^{1/2}}\le C'.
+\]
+Indeed, translation by a nearest lattice point leaves a shift of length at most \(\sqrt d/2\). Outside a fixed ball the shifted distance is at least half the lattice radius. Thermal weights are bounded by \(1+n_0^{\rm th}\), where \(n_0^{\rm th}=(e^{\beta m}-1)^{-1}\). Chart translations contribute only phases. This argument controls both ordered variances everywhere while using only spatial decay.
+
+The thermal covariance adds the same nonnegative correction to both ordered variances:
+\[
+  A_\xi=A^0_\xi+T_\xi,\qquad
+  B_\xi=B^0_\xi+T_\xi,
+\]
+\[
+  T_\xi=\langle K_0h_\xi,n_\beta K_0h_\xi\rangle
+       +\langle K_0\overline{h_\xi},n_\beta K_0\overline{h_\xi}\rangle.
+\]
+
+Here \(A_\xi,B_\xi\) are the squared reference field-vector norms for \(h_\xi,\bar h_\xi\), respectively, by the quasifree contractions. Thus both are uniformly bounded.
+For the real packets
+\[
+  f_{\xi,c}=\chi\cos(\xi\cdot x),\qquad
+  f_{\xi,s}=\chi\sin(\xi\cdot x),
+\]
+the sum of variances equals \((A_\xi+B_\xi)/2\) by the parallelogram law. The thermal seminorm of any signed sum of two such real packets is therefore uniformly bounded, even across charts. By Section~3 and the triangle inequality, in every direction
+\begin{equation}\label{eq:poly}
+ \|F_\rho(h_\xi)\|^2\le C_{M_0,\chi}.
+\end{equation}
+
+\subsection{Spectral truncation and polarization}
+Write \(p=p_*\), \(a=1-1/p\) and \(\kappa(h)=\sqrt{v_h}\) for real tests. We work first with normal local states under the common budget alone. The spectral projections used below are those of the reference local Weyl group, carried to each GNS representation by normality. The Gaussian bound and \eqref{eq:event} give, for \(t\ge1\),
+\[
+ \rho(|A_h|>t\kappa(h))\le C t^{-2p}.
+\]
+Here the Gaussian tail is at most \(2e^{-t^2/2}\), and a larger constant covers bounded \(t\). A null direction has trivial Weyl group by faithfulness. For \(r=2,4\) and \(\kappa(h)>0\), put \(X=|A_h|/\kappa(h)\). Truncate \(X^r\) at \(T^r\). Its bounded part costs at most \(\delta T^r\) in expectation difference. In either state the discarded expectation is bounded by
+\(\int_T^\infty r t^{r-1} C t^{-2p}\,dt\).
+Thus for \(0<\delta\le1\), choosing \(T=\delta^{-1/(2p)}\) yields
+\begin{equation}\label{eq:clip}
+ |(\rho-\rho')(A_h^r)|\le C_r\kappa(h)^r\delta^{1-r/(2p)} .
+\end{equation}
+Unbounded expectations here denote spectral integrals. Equality of states handles zero distance. No moment at the endpoint \(2p\) is used.
+
+
+Set \(\Delta W=W_\rho-W_{\rho'}\). By the form commutator in Section~3 this difference is symmetric. Hence for real tests
+\[
+ 4\Delta W(f,g)=(\rho-\rho')(A_{f+g}^2)-(\rho-\rho')(A_{f-g}^2).
+\]
+This identity uses only squared vector norms. Apply \eqref{eq:clip} with \(r=2\) and expand both complex packets into their cosine and sine parts. For every ordered chart pair and all frequencies,
+\begin{equation}\label{eq:lowfourier}
+ |\widehat{(\chi_a\otimes\chi_b)\Delta W}(\xi,\eta)|\le C\delta^{1-1/p}.
+\end{equation}
+
+\section{The uniform joint high-frequency tail}
+
+\subsection{One-sided local field-vector estimate}
+
+On a closed cone \(\Gamma\) separated in angle from the positive-frequency null cone, \( |\xi-\kappa_k|\ge c_\Gamma(\lambda+\omega_k)\) for large \(\lambda\). Indeed the normalized shell approaches the null directions at infinity, and bounded modes are separated by size. Gevrey decay and summation give \(A^0_\xi\le Ce^{-2b_0\sqrt\lambda}\).
+To estimate \(T_\xi\), split the lattice at \(\omega_k=\varepsilon_0\lambda\), with a fixed small \(\varepsilon_0>0\). In the low part, both Fourier arguments are separated from zero by a fixed multiple of \(\lambda\), so the Gevrey bound applies; in the high part, \(n_k\leq C_\beta e^{-\beta\varepsilon_0\lambda}\). Thus \(T_\xi\leq C\lambda^d(e^{-c\sqrt\lambda}+e^{-\beta\varepsilon_0\lambda})\), which is itself stretched-exponentially small. Consequently
+\begin{equation}\label{eq:thermalvariance}
+  A_\xi\leq Ce^{-2b\sqrt\lambda},\qquad
+  B_\xi\leq C.
+\end{equation}
+
+The local oscillator argument now gives, uniformly over \(\rho\in\cM\),
+\begin{equation}\label{eq:onesided}
+  \|F_\rho(\chi e^{-i\xi\cdot x})\|^2
+  \leq C_{M_0,\chi,\Gamma}
+  \left[e^{-b\sqrt\lambda}
+        +\lambda^{-p_*/2}\right]
+\end{equation}
+on \(\Gamma\). We prove this bound next.
+
+\subsection{The local oscillator tail behind the one-sided estimate}
+
+For completeness, we record the local oscillator step used in \eqref{eq:onesided}. Write a complex packet as \(h_\xi=g_\xi+i\ell_\xi\), with real local smearings, and put
+\[
+  A_\xi=\sigma_\beta(\Phi(h_\xi)^*\Phi(h_\xi)),\qquad
+  B_\xi=\sigma_\beta(\Phi(h_\xi)\Phi(h_\xi)^*),\qquad
+  c_\xi=B_\xi-A_\xi.
+\]
+The thermal covariance decomposition gives \(A_\xi\leq C e^{-2b\sqrt\lambda}\) on the forbidden cone and \(B_\xi\leq C\). If \(B_\xi\leq e^{-b_1\sqrt\lambda}\), the local second-moment estimate applied to \(g_\xi,\ell_\xi\) directly gives an exponentially small bound for \(\|F_\rho(h_\xi)\|^2\); no oscillator normalization is made. Here take \(b_1=b\), reducing the exponential rate in the conclusion whenever needed. Otherwise, for sufficiently large \(\lambda\), \(A_\xi\leq B_\xi/2\), so \(c_\xi\geq B_\xi/2>0\). The two local Weyl groups then define a genuine one-mode CCR oscillator
+\[
+  b_\xi=\Phi(h_\xi)/\sqrt{c_\xi},
+  \qquad N_\xi=b_\xi^*b_\xi,
+\]
+whose spectral projections belong to \(\Mloc\). These operators are defined first in the reference representation. Regularity and the nondegenerate two-dimensional symplectic form give the Schrödinger representation with multiplicity by the Stone--von Neumann theorem. Thus the mode algebra contains the number projections, and a normal target restricts to a density matrix on that mode. In the Hermite basis the squared norm of the lowering operator on a vector with coefficients \(v_j\) is \(\sum_j j|v_j|^2\). The two quadrature second moments are finite by \eqref{eq:fourth}; their common form calculation follows by adding their squared norms, which cancels the cross terms and gives the number form up to scale and a constant. Summing over a spectral decomposition of the density matrix identifies the target Gram norm below without assuming a domain for a product of fields. Its reference state is a centered Gaussian state on this one-mode algebra, not necessarily an unsqueezed thermal state. With
+\[
+  n_0=\sigma_\beta(b_\xi^*b_\xi)=A_\xi/c_\xi,
+  \qquad m_0=\sigma_\beta(b_\xi b_\xi),
+\]
+positivity gives \(|m_0|^2\leq n_0(n_0+1)\), and hence, when \(0<n_0\leq1\), Wick's rule yields
+\[
+  0\leq\sigma_\beta((N_\xi)_j)
+  =\sigma_\beta((b_\xi^*)^j b_\xi^j)
+  \leq(2j-1)!!(\sqrt{2n_0})^j.
+\]
+Here \((N)_j=N(N-1)\cdots(N-j+1)\). Set \(u=(4\sqrt{2n_0})^{-1}\). Since \((2j-1)!!/j!\leq2^j\),
+\[
+  \sigma_\beta((1+u)^{N_\xi})
+  =\sum_{j=0}^\infty\frac{u^j}{j!}
+       \sigma_\beta((N_\xi)_j)
+  \leq\sum_{j=0}^\infty(2u\sqrt{2n_0})^j=2.
+\]
+If \(n_0=0\), faithfulness of the reference makes all positive-number spectral projections zero, and the event estimate forces the same for the target. For \(0<n_0\leq1\), Markov's inequality therefore gives
+\[
+  q_j:=\sigma_\beta(\mathbf 1_{[j,\infty)}(N_\xi))
+  \leq2(1+u)^{-j}
+  \leq e^{-c_1j\sqrt\lambda}
+\]
+for sufficiently large \(\lambda\), because \(n_0\leq C e^{-b_2\sqrt\lambda}\). Apply the local event estimate \eqref{eq:event} to these projections. With \(p=p_*\) and the common budget \(M_0\),
+\[
+  \rho(\mathbf 1_{[j,\infty)}(N_\xi))
+  \leq e^{-c_2j\sqrt\lambda}
+       +C_{p_*}M_0(j\sqrt\lambda)^{-p_*}.
+\]
+Summing the actual spectral tail gives
+\[
+  \rho(N_\xi)\leq C e^{-c_3\sqrt\lambda}
+       +C_{p_*}M_0\zeta(p_*)\lambda^{-p_*/2}.
+\]
+Finally, \(\|F_\rho(h_\xi)\|^2=c_\xi\rho(N_\xi)\) and \(c_\xi\leq B_\xi\leq C\), which proves \eqref{eq:onesided}. This argument uses only local oscillator projections and local divergence data.
+
+\subsection{Simultaneous sign change and all ordered cutoff pairs}
+
+For each state, Hermiticity gives \(\overline{W_\rho(x,y)}=W_\rho(y,x)\). The two states have the same CCR, so the antisymmetric parts agree. Their difference is therefore both symmetric and real:
+\[
+  \Delta W(x,y)=\Delta W(y,x)=\overline{\Delta W(x,y)}.
+\]
+For real cutoffs \(\chi_a,\chi_b\), the localized Fourier transform
+\[
+  \mathcal F_{ab}(\xi,\eta)
+  =\widehat{(\chi_a\otimes\chi_b)\Delta W}(\xi,\eta)
+\]
+satisfies
+\begin{equation}\label{eq:sign}
+  \mathcal F_{ab}(-\xi,-\eta)
+  =\overline{\mathcal F_{ab}(\xi,\eta)}.
+\end{equation}
+This is a relation for the scalar difference of the two states. It is not a separate sign change of each state and does not compare vectors from different GNS representations.
+
+Let \(\mathcal N_+\) and \(\mathcal N_-=-\mathcal N_+\) be the compact positive- and negative-frequency null direction sets on the Euclidean unit sphere. They are disjoint, so their angular distance \(\vartheta\) is positive. Fix \(0<\alpha<\vartheta/3\) and let
+\[
+  G=\{u:\operatorname{dist}(u,\mathcal N_+)\geq\alpha\}.
+\]
+Then every direction belongs to \(G\) or its negative: if \(u\notin G\), the triangle inequality gives \(\operatorname{dist}(-u,\mathcal N_+)\geq\vartheta-\alpha>\alpha\). Thus the closed safe set \(G\) covers all directions modulo simultaneous sign. Compactness gives a finite cover by closed cones that remain a positive angle away from \(\mathcal N_+\). The finite cutoff family and all ordered cutoff pairs contribute only a finite maximum of Gevrey and cone constants.
+
+Let \(\Lambda=\max(1+|\xi|,1+|\eta|)\). With the Fourier convention used here, the Gram factors are \(F_\rho(\chi_a e^{+i\xi\cdot x})=F_\rho(h_{-\xi})\) and \(F_\rho(\chi_b e^{-i\eta\cdot y})=F_\rho(h_{\eta})\). Choose the larger-frequency slot. If it is the first slot, choose one sign \(s\in\{\pm1\}\) such that \(-s\xi/|\xi|\in G\); if it is the second slot, choose \(s\) such that \(s\eta/|\eta|\in G\). Equation \eqref{eq:sign} leaves the absolute value of the difference Fourier coefficient unchanged when both slots are simultaneously changed from \((\xi,\eta)\) to \((s\xi,s\eta)\). At the transformed pair, estimate each state's two-point function in its own GNS representation by its Gram product: the large slot uses \eqref{eq:onesided}, and the other slot uses \eqref{eq:poly}. The same sign is used for both states; no vector from one GNS representation is subtracted from a vector in the other. A zero or small second frequency is covered by \eqref{eq:poly}; no division by the smaller frequency occurs.
+
+Taking square roots in \eqref{eq:onesided} and multiplying by the polynomial bound for the other slot gives
+\begin{equation}\label{eq:jointtail}
+  |\mathcal F_{ab}(\xi,\eta)|
+  \le C_{M_0}\Lambda^{-p_*/4}=C_{M_0}\Lambda^{-3d-6}
+\end{equation}
+for sufficiently large \(\Lambda\). The constant is uniform over the state family and over the finite ordered cutoff-pair family.
+
+
+\section{Fourier inversion and the Hölder modulus}
+The joint frequency space has dimension \(2d+2\). A derivative of total spacetime order at most two contributes at most a factor \(C\Lambda^2\), while the radial shell measure is bounded by \(Cr^{2d+1}dr\). Hence
+\[
+  \int_{\Lambda>R}\Lambda^2|\mathcal F_{ab}(\xi,\eta)|\,d\xi d\eta
+  \leq C_{M_0}\int_R^\infty r^{2d+1+2-3d-6}\,dr
+  \leq C_{M_0}R^{-d-2}.
+\]
+For existence, include the reference in the family since \(g_p(1)=0\). For each ordered chart pair the localized distribution has bounded Fourier transform at bounded frequencies by the Gram estimate. At infinity the weight \(1+|(\xi,\eta)|^2\) times its transform is integrable by the preceding integral bound. Distributional inversion therefore identifies it with a twice continuously differentiable function by dominated convergence, regardless of the distance to the reference. The representatives agree on overlaps where the cutoffs equal one. Arbitrary interior compact sets exhaust the region.
+
+For \(0<\delta\le1\), integrate \eqref{eq:lowfourier} over \(\Lambda\le R\) with the same derivative weight. Taking the maximum over the finite cover of \(K\times K\) gives the bound
+\[
+ C(\delta^a R^{2d+4}+R^{-d-2}),\qquad
+ R=\delta^{-a/(3d+6)}.
+\]
+Both terms have exponent \(a/3\), proving \eqref{eq:C2}.
+
+Enlarge the constant for bounded radii. At zero distance the two distributions coincide.
+
+\paragraph{Comparison with second differences.}
+The weaker exponents can be read off from the same balance. If one bounds the packet variances by \(C\Lambda^s\), with \(s=0\) or the crude lattice count \(s=d\), replacing a field square by \(2(1-\cos(\epsilon A))/\epsilon^2\) costs
+\(C(\delta/\epsilon^2+\epsilon^2\Lambda^{2s})\)
+by Taylor's inequality and \eqref{eq:fourth}. Minimizing gives \(C\sqrt\delta\,\Lambda^s\). In the oscillator estimate the factor \(c_\xi\) and the other squared norm each cost at most \(C\Lambda^s\). Thus the integrated powers are \(2d+4+s\) and \(-d-2+s\), yielding exponents \((d+2-s)/(6d+12)\), respectively \(1/6\) and \(1/(3d+6)\).
+
+\section{Relative point splitting}
+
+For every budget pair define
+\[
+  S_{\mu\nu}(\rho,\rho';x)
+  =\left.\mathcal D_{\mu\nu}(x,y)\Delta W(x,y)\right|_{y=x},
+\]
+where \(\mathcal D_{\mu\nu}\) has smooth coefficients and total order at most two. The continuous diagonal value exists by the preceding result. Boundedness of the coefficients on the compact diagonal gives \eqref{eq:T}. Linearity gives the difference of the two values relative to the thermal state. For Hadamard pairs the common parametrix and geometric counterterms cancel, so this equals the usual difference of renormalized expectations. For general targets this is a relative prescription only. We establish neither extension to the Wick algebra nor finiteness of stress fluctuations.
+
+\section{Ordered products of four smeared fields}\label{sec:ordered}
+
+\begin{theorem}\label{thm:four}
+For normal local states under the same budget at \(p=p_*\), take any four real smooth tests supported in a fixed compact subset of \(Q\). In each state's own GNS representation the vector
+\(A_{f_4}A_{f_3}A_{f_2}A_{f_1}\Omega\)
+exists as a successive operator product. Its expectation \(W_4(f_4,f_3,f_2,f_1)\) satisfies
+\[
+ |\Delta W_4(f_4,f_3,f_2,f_1)|
+ \le C\delta^{1-2/p}\prod_{j=1}^4\kappa(f_j),\qquad 0\le\delta\le1 .
+\]
+No Hadamard assumption enters this estimate.
+\end{theorem}
+
+\begin{proof}
+Restrict the Weyl representation to the real span of the tests modulo null directions. It is strongly continuous by normality and the finite product Weyl law. Use
+\(U(v)U(w)=e^{-iE(v,w)/2}U(v+w)\) and \(U(th)=e^{itA_h}\).
+The restricted symplectic form may be degenerate. Integrating the tail in Section~\ref{sec:cut} gives eighth moments bounded by \(C\kappa(h)^8\), so \(\Omega\in\operatorname{Dom} A_h^4\) for every direction.
+
+Average \(U(v)\Omega\) against a smooth compactly supported approximate identity at zero in this finite-dimensional span. The averages are smooth vectors since left translation shifts the integration kernel and multiplies it by a smooth phase. On these vectors the generators are real linear and have commutators \(iE(h,g)I\), by differentiation. The equality
+\[
+ A_h^jU(v)\Omega=U(v)(A_h-E(h,v)I)^j\Omega,\qquad j\le4,
+\]
+follows by conjugating the one-parameter group. Its right side is norm continuous in \(v\). Integration in the graph norm therefore gives convergence of every pure power through order four on the averages to its value on \(\Omega\).
+
+On smooth vectors the average of all permutations of a word of length \(r\le4\) equals
+\[
+ \frac{1}{2^r r!}\sum_{\nu\in\{-1,1\}^r}
+ \left(\prod_j\nu_j\right) A_{\sum_j\nu_j f_j}^{\,r}.
+\]
+Each adjacent exchange adds a scalar commutator times a word shorter by two. Induction gives convergence for every ordered word on the averages. Starting with the rightmost generator, apply closedness to the converging vector for each suffix and its image under the next generator. This identifies all limits with successive strong products on \(\Omega\). In particular the expectation equals
+\(\langle A_{f_3}A_{f_4}\Omega,A_{f_2}A_{f_1}\Omega\rangle\)
+with the first entry antilinear.
+
+Normalize each non-null test to unit \(\kappa\). Each signed sum has seminorm at most four. Equation~\eqref{eq:clip} bounds the symmetrized difference with \(r=4\). The exchange terms contain two-field differences bounded by the same polarization with \(r=2\), or constants which cancel. Indeed \(|E(f,g)|\le2\kappa(f)\kappa(g)\) by reference Cauchy--Schwarz. Since \(\delta^{1-1/p}\le\delta^{1-2/p}\), multilinearity gives the stated bound after rescaling. Null inputs give zero.
+\end{proof}
+
+The same argument with individual moments gives a continuous multilinear form in the test topology since the thermal covariance is continuous. This construction concerns finite words on each cyclic vector. It supplies neither a common invariant domain for all fields nor control of a coincident-point four-field observable.
+
+\section{An all-orders sufficient condition}\label{sec:all}
+
+\begin{theorem}\label{thm:all}
+If a normal local state has \(D_p(\rho)<\infty\) separately for every integer \(p\ge2\), its two-point function differs smoothly from the thermal one on \(Q\times Q\). Thus it is locally Hadamard. No uniformity in \(p\) is required.
+\end{theorem}
+\begin{proof}
+The construction in Section~3 gives field vectors linear in real tests. Their norms are bounded by \(C_\rho\kappa(h)\) by tail integration. Complexification and the Gram formula give a two-point distribution with the prescribed commutator. In particular the difference from the thermal distribution is real and symmetric before any smoothness is known.
+
+Take arbitrary interior Gevrey cutoffs of order two in two charts. Repeat the oscillator estimate of Section~5 for any integer \(p\ge p_*\) with budget \(D_p(\rho)+1\), including the reference whose divergence vanishes. The argument uses only local number projections, the event bound and the field-vector estimates. With uniform lattice summation and simultaneous reversal in the larger slot it gives
+\[
+ |\mathcal F_{ab}(\xi,\eta)|\le C_{p,\rho,a,b}\Lambda^{-p/4}
+\]
+for the localized difference. For any derivative order \(j\), choose \(p/4>2(d+1)+j\). Fourier inversion then gives continuous derivatives through order \(j\). Cutoffs equal to one near each of two arbitrary points cover cross terms as well as the diagonal. Smoothness follows for all orders, and the reference is Hadamard.
+\end{proof}
+A family satisfying this condition pointwise and sharing the single budget at \(p_*\) therefore satisfies Theorem~\ref{thm:main}. The separate finiteness conditions alone supply no common constant.
+
+\section{Relation to prior work}
+
+Theorems~\ref{thm:main} and~\ref{thm:four} compare pairs of states under one common bound. In Theorem~\ref{thm:main}, the cost of taking two derivatives and restricting to the diagonal enters through the joint Fourier integral. For four fixed smearings in Theorem~\ref{thm:four}, polarization and the scalar commutator allow direct truncation without that integral. These two estimates are the quantitative contributions of this paper.
+
+\paragraph{Overlap with global and exterior criteria.}
+Theorem~\ref{thm:all} records a qualitative consequence of the same local estimates. The global criterion in \cite[Theorem~3.1]{Tail} asks when all orders of the same \(g_p\) guarantee smoothness relative to the vacuum for every normal Fock target at a fixed geometric product reference with rapidly decaying occupations. For mode ratios \(e^{-b_k}\), the condition is \(b_k\ge c\omega_k^a\) eventually for some \(a,c>0\). Here \(b_k=\beta\omega_k\) meets it. If all global divergences are finite, restriction to the local algebra preserves finiteness by data processing \cite{Hiai}. The global conclusion already gives the smooth difference on \(Q\times Q\), since the thermal correction is smooth. The shared thermal case thus gives no additional global regularity result. Our proof starts directly on \(Q\) and needs no global divergence bound. A single smooth target cannot certify the reference threshold.
+
+In Minkowski space, \cite[Theorem~9.1(iii)]{Exterior} constructs a finite-energy quasifree pair with a Hadamard reference and bounds at every logarithmic order on exterior double cones, yet no Hadamard extension of the target restriction. The logarithmic tests there agree on finiteness for fixed integer \(p\): above \(e\) the weight ratio \(s^2/(1+s)^2\) lies between \(1/4\) and one, and the lower interval contributes at most a constant times \((t-1)^2/(1+t)\), controlled by integrating \eqref{eq:gp} over \([e,2e]\). This comparison preserves neither numerical budgets nor the thermal mode estimate. The example changes the reference and geometry. Our interior conclusion supplies no exterior extension criterion.
+
+\paragraph{Hollands--Ruan.} Hollands and Ruan characterize the continuous states on the extended Wick algebra by the Hadamard property of the two-point function together with smoothness of the truncated higher-point functions \cite{HollandsRuan}. Their topology is a microlocal distribution topology: common support and wavefront restrictions, weak distributional convergence, and smooth convergence after pseudodifferential operators away from the controlling cone. Theorem~\ref{thm:main} addresses a different quantitative question. Its input is the predual norm on one local von Neumann algebra together with a uniform finite standard-divergence budget; its output is an explicit Hölder modulus. We do not claim to introduce the topology of Hadamard states or the extended Wick algebra.
+
+\paragraph{Hollands--Wald.} Hollands and Wald establish the local covariant Wick-polynomial framework and show that the renormalization ambiguity at fixed polynomial order is finite and local \cite{HollandsWald}. Their Theorem 5.1 concerns the classification of local Wick-product ambiguities, not continuity of the state-dependent stress-tensor expectation in a local predual metric. The present paper uses a fixed point-splitting prescription and makes no new renormalization claim.
+
+\paragraph{Sanders (2009).} Sanders proves that, for generalized free fields with scalar commutation relations, a Hadamard two-point function controls the singularity structure of all higher-point distributions; in particular, truncated higher-point distributions are smooth \cite{Sanders2009}. This is a qualitative microlocal result under a generalized-free-field framework. It does not provide a quantitative modulus in the local predual norm from a finite relative-divergence bound.
+
+\paragraph{Strohmaier.} Strohmaier studies parameter-dependent Hadamard states and continuity properties of pure quasifree Hadamard one-particle structures, including smooth dependence on a metric parameter and associated microlocal splittings \cite{Strohmaier}. Sections 4.3--4.6 concern smooth parameter dependence in a restricted pure quasifree setting. They do not treat arbitrary normal local Hadamard states controlled by a common finite local standard-divergence budget, nor do they give the predual-to-\(C^2\) Hölder modulus proved here.
+
+\paragraph{Sanders (2023/2024).} Sanders' Theorem 3.1 is a quantum energy inequality relating a smeared stress-tensor quantity to a smeared field-square expectation for all Hadamard states \cite{SandersStress}. Remark 3.2 extends that bound to adiabatic Hadamard states of sufficiently high order. It is a one-state energy-bound statement, not a modulus of continuity between two states. The present result instead bounds the difference of two relative point-split stress values by their local predual distance, under a common local divergence budget. We do not claim a QEI or a fluctuation bound.
+
+\paragraph{Fewster--Verch.} Fewster and Verch relate finiteness of fluctuations of all time-derivative Wick squares to rapid decay of Bogoliubov data in a specified Fock class \cite{FewsterVerch}. Their criterion is an important spectral-regularity antecedent, but it is not a continuity estimate between arbitrary normal local Hadamard states in the predual norm.
+
+The low/high-frequency split and optimization used here are standard interpolation machinery. Spectral truncation also gives an ordered four-field estimate on fixed tests. A further contribution is the derivation of a uniform joint high-frequency tail from one finite local standard-divergence budget, and the resulting explicit local state-distance modulus for the two-point function and the fixed-scheme one-point stress tensor. The literature comparison is targeted, not exhaustive; no absolute priority claim is made.
+
+\section{Scope and limitations}
+
+The theorem has the following exact boundaries:
+\begin{enumerate}[label=(\roman*)]
+  \item The spacetime is the fixed massive flat ultrastatic torus. No curved-spacetime or horizon extension is claimed.
+  \item Normality and the common budget suffice for relative point splitting. Full Hadamard regularity requires separate justification.
+  \item The reference state, local algebra, kernel, and divergence order are common to the entire family. The constant depends on the common budget \(M_0\) and the fixed Gevrey cutoff family.
+  \item The exponent \((1-1/p_*)/3\) and the order \(p_*=12d+24\) are sufficient choices, not optimality results.
+  \item The predual norm is an ideal supremum over the unit ball of the local algebra. We do not give a finite-measurement protocol for estimating it.
+  \item The stress-tensor conclusion is about relative point splitting in one fixed prescription. No point-split stress fluctuation, variance, higher-point diagonal pullback, or QEI is proved.
+  \item No global target-state density matrix, particle number, energy, or divergence is assumed or used.
+\end{enumerate}
+
+\section*{Declarations}
+Funding: None.
+
+Competing interests: None.
+
+Author contributions: Lin Tao is the sole author.
+
+AI assistance: The author formulated the research questions and directed the research. The AI assistant carried out the research and drafted most of the manuscript under the author's direction. The author personally checked and understood some, but not all, parts of the work. OpenAI ChatGPT and Codex were used for mathematical derivations, proof checking, drafting, editing and verification code.
+
+Data availability: All proofs are included. The supplement checks exponent arithmetic only.
+
+\begin{thebibliography}{99}
+\raggedright
+\sloppy
+\bibitem{HollandsRuan}
+S. Hollands and W. Ruan,
+\emph{The State Space of Perturbative Quantum Field Theory in Curved Spacetimes},
+arXiv:gr-qc/0108032 (2001), Theorem III.1.
+
+\bibitem{HollandsWald}
+S. Hollands and R. M. Wald,
+\emph{Local Wick Polynomials and Time Ordered Products of Quantum Fields in Curved Spacetime},
+Commun. Math. Phys. \textbf{223} (2001), 289--326, arXiv:gr-qc/0103074, Theorem 5.1.
+
+\bibitem{Radzikowski}
+M. J. Radzikowski,
+\emph{Micro-local approach to the Hadamard condition in quantum field theory on curved space-time},
+Commun. Math. Phys. \textbf{179} (1996), 529--553, DOI: 10.1007/BF02100096.
+
+\bibitem{Hiai}
+F. Hiai,
+\emph{Quantum \(f\)-divergences in von Neumann algebras I: Standard \(f\)-divergences},
+J. Math. Phys. \textbf{59} (2018), 102202, arXiv:1805.02050, Theorem 4.1(iv).
+
+\bibitem{Sanders2009}
+K. Sanders,
+\emph{Equivalence of the (generalised) Hadamard and microlocal spectrum condition for (generalised) free fields in curved spacetime},
+Commun. Math. Phys. \textbf{295} (2010), 485--501, arXiv:0903.1021, Theorem 4.2.
+
+\bibitem{Strohmaier}
+A. Strohmaier,
+\emph{An analytic approach to the stress energy tensor in quantum field theory},
+arXiv:2508.00487v4 (2026), Sections 4.3--4.6.
+
+\bibitem{SandersStress}
+K. Sanders,
+\emph{Stress tensor bounds on quantum fields},
+Commun. Math. Phys. \textbf{405} (2024), Article 132, arXiv:2308.15218, Theorem 3.1.
+
+\bibitem{FewsterVerch}
+C. J. Fewster and R. Verch,
+\emph{The necessity of the Hadamard condition},
+Class. Quantum Grav. \textbf{30} (2013), 235027, arXiv:1307.5242, Theorem 2.2.
+
+\bibitem{Tail}
+L. Tao, \emph{A Reference-Tail Threshold for Global Hadamard Regularity from Standard Quantum \(f\)-Divergences}, unpublished manuscript (14 December 2026).
+
+\bibitem{Exterior}
+L. Tao, \emph{Hadamard extension under exterior information bounds and compact causal preparation}, unpublished manuscript (15 December 2026).
+\end{thebibliography}
+
+\end{document}

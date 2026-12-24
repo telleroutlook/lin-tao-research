@@ -1,0 +1,814 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,pdftitle={Dipole isoscattering and calibrated quadrupole readouts of black-hole shells}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Ric}{\mathcal R}
+\newcommand{\pr}[1][]{\bar p_{r\if\relax\detokenize{#1}\relax\else,#1\fi}}
+\newcommand{\pt}[1][]{\bar p_{t\if\relax\detokenize{#1}\relax\else,#1\fi}}
+\newcommand{\rh}{\bar\rho}
+\newcommand{\dif}{\mathrm d}
+\allowdisplaybreaks[1]
+\title{Dipole isoscattering and calibrated quadrupole readouts of black-hole shells}
+\hypersetup{pdfauthor={Lin Tao}}
+\author{Lin Tao\\
+  {\small Independent Researcher, Shanghai, China}\\[-1pt]
+  {\small \href{mailto:teller.lin@outlook.com}{teller.lin@outlook.com}
+  \quad ORCID \href{https://orcid.org/0009-0004-1291-515X}{0009-0004-1291-515X}}}
+\date{}
+\setlength{\emergencystretch}{2em}\begin{document}
+\maketitle
+\begin{abstract}
+Does the full complex scattering matrix of one scalar multipole fix
+curvature outside a black hole if the surrounding matter satisfies the
+dominant energy condition? We construct two static, spherically symmetric
+Einstein exteriors with the same ADM mass, identical Schwarzschild
+neighborhoods at both ends, and the same inner lapse normalization.
+Their massless, minimally coupled scalar dipole potentials coincide
+in a common tortoise coordinate, so their reflection and transmission
+amplitudes agree at every positive frequency. Both shells obey the strict
+dominant energy condition wherever matter is present. Their Ricci scalars
+nevertheless differ by at least \(10^{-4}M^{-2}\) throughout a fixed interval
+of areal radii. The obstruction is an explicit change of the areal-radius
+function with a compensating lapse, not an ambiguity in recovering the
+one-dimensional potential or a loss of scattering phase. A rational
+interval certificate gives quantitative bounds for a fixed-width example.
+On the specified unsmoothed one-parameter deformation, a calibrated quadrupole
+reflection phase at any one common frequency in a narrow band is pairwise bi-Lipschitz in the amplitude.
+In a broader unsmoothed shape slice two exact quadrupole transmission
+probabilities still do not determine a fixed areal-radius curvature
+average. Neither assertion is a general scattering inverse theorem.
+\par\medskip\noindent\textbf{Keywords.} black holes, inverse scattering, dominant energy condition, scalar waves, curvature\end{abstract}
+
+\section{Inverse question and result}
+
+A scalar wave on a static spherical black hole reduces at fixed angular
+momentum to a one-dimensional scattering problem. The effective
+potential is a combination of metric functions, not the metric itself.
+The combination for a general two-function exterior is known
+\cite{Boonserm}. This leaves a geometric question even if the potential
+were measured directly: can distinct exteriors realize it without
+violating an energy condition or changing either Schwarzschild end? The end restrictions matter because
+changing the tortoise origin changes scattering phases, and because
+a nonnegative mass density limits which two end masses can be joined.
+
+We work in four spacetime dimensions, with signature \((-+++)\) and
+\(G=c=1\). The shell stress is the Einstein tensor divided by \(8\pi\);
+as measured by static orthonormal observers it is diagonal with energy
+density \(\rho\), radial pressure \(p_r\), and repeated tangential
+pressure \(p_t\). The dominant energy condition (DEC) in this class is
+\(\rho\ge |p_r|,|p_t|\). Strictness is asserted where \(\rho>0\), not in
+vacuum. No constitutive law is imposed.
+
+\begin{theorem}[Exact degeneracy in the strict-DEC class]\label{thm:main}
+For every \(M>0\) there are two smooth, static, spherical exteriors
+\(g_0,g_1\) with ADM mass \(M\) and unit lapse at infinity. They are
+the same redshifted Schwarzschild metric of mass \(7M/10\) on
+\(7M/5<r\le6M\), and the same Schwarzschild metric of mass \(M\) on
+\(r\ge10M\). There is no other exterior horizon. Their shell stresses
+satisfy \(p_r,p_t\ge0\) and \(\rho>p_r+2p_t\) on \(6M<r<10M\), and
+vanish outside that interval.
+
+Their massless minimally coupled scalar dipole scattering matrices
+agree for all \(\omega>0\) in a common asymptotic phase convention.
+At equal areal radii their Ricci scalars satisfy
+\begin{equation}\label{eq:main-gap}
+ \Ric_{g_1}(r)-\Ric_{g_0}(r)\le-10^{-4}M^{-2},
+ \qquad 7.97M\le r\le 8.03M .
+\end{equation}
+\end{theorem}
+
+The explicit \(C^3\) example before smoothing has the stronger
+bound \(-1.4\times10^{-4}M^{-2}\) in \eqref{eq:main-gap}.
+The equality concerns the whole dipole channel, not a finite set of
+samples, and holds for either incident end of the radial scattering
+problem. In particular it includes the reflection and transmission
+accessible to incidence from infinity. The curvature interval and
+the shell width are fixed multiples of \(M\), independent of the
+precision and bandwidth of the observations.
+
+\begin{corollary}[Irreducible curvature error]\label{cor:minimax}
+Any estimate of \(\Ric(r)\) at a radius in \eqref{eq:main-gap} based on
+one dipole scattering matrix has worst absolute error at least
+\(5\times10^{-5}M^{-2}\) on the class of Theorem~\ref{thm:main}, even
+with exact data. The same bound holds for an average of \(\Ric\) against
+any fixed nonnegative probability measure supported on that interval.
+\end{corollary}
+\begin{proof}
+The common datum requires one output for the pair. At least one error
+is at least half the target separation. The sign and uniformity of
+\eqref{eq:main-gap} give the same separation for the averages.
+\end{proof}
+
+\section{A compact background with strict stress margin}\label{sec:background}
+
+Let \(z=r/M\), and write the background metric as
+\begin{equation}\label{eq:metric0}
+ \dif s_0^2=-A_0(z)\dif t^2+\frac{\dif r^2}{F_0(z)}+r^2\dif\Omega^2,
+ \qquad F_0=1-\frac{2\mu_0(z)}z,\qquad \nu_0=\tfrac12\log A_0.
+\end{equation}
+Here the physical mass function is \(M\mu_0\).
+Primes in this section denote \(z\) derivatives, and bars on the
+stress variables mean multiplication by \(8\pi M^2\).
+The time-time and radial Einstein equations and the radial conservation
+equation give
+\begin{equation}\label{eq:background-einstein}
+ \rh_0=\frac{2\mu_0'}{z^2},\quad
+ \nu_0'=\frac{\mu_0+\pr[0] z^3/2}{z(z-2\mu_0)},\quad
+ \pt[0]=\pr[0]+\frac z2\left[\pr[0]'+(\rh_0+\pr[0])\nu_0'\right].
+\end{equation}
+
+Take a smooth nondecreasing step \(\tau\) equal to zero on
+\(({-\infty},0]\) and one on \([1,\infty)\), strictly rising on
+\((0,1)\), with \(\tau(1-u)=1-\tau(u)\) and \(0\le\tau'\le2\).
+For example, let \(\tau'\) be the convolution of
+\(2\mathbf1_{[1/4,3/4]}\) with an even, nonnegative smooth
+unit-integral function positive on \((-1/4,1/4)\) and zero outside.
+Set
+\begin{equation}\label{eq:tapers}
+ \mu_0'=\tfrac1{10}\tau(z-6)\tau(10-z),\quad
+ \mu_0(6)=\tfrac7{10},\quad
+ \pr[0]=q\,\tau(2(z-7))\tau(2(9-z)),\qquad q=\frac1{200000}.
+\end{equation}
+Each density taper integrates to half its unit-width plateau
+height, and the central plateau is two units wide. Thus the total
+mass added is \(3M/10\). In particular \(\mu_0(z)=1\) above the
+shell, and
+\begin{equation}\label{eq:baseline-on-plateau}
+ \mu_0(z)=\frac z{10}+\frac1{20},\qquad
+ \rh_0(z)=\frac1{5z^2},\qquad 7\le z\le9 .
+\end{equation}
+Integrating \(\nu_0'\) with \(\nu_0(\infty)=0\) gives outside the shell
+\(A_0=F_0=1-2/z\). On the inner vacuum region
+\(A_0=\alpha F_0\) for a positive constant \(\alpha\), with
+\(F_0=1-7/(5z)\); this is Schwarzschild with constant time redshift.
+On the shell \(2\mu_0\le2<z\), so no other horizon is introduced.
+
+Where \(\rho_0>0\) and \(z\notin[7,9]\), the stress is of the
+Einstein-cluster type \cite{Cardoso}, with
+\[
+ \pr[0]=0,\qquad
+ \frac{2\pt[0]}{\rh_0}=\frac{\mu_0}{z-2\mu_0}\le\frac14.
+\]
+On \([7,9]\), equation~\eqref{eq:baseline-on-plateau} gives
+\(\rh_0\ge1/405\) and \(1/108\le\nu_0'<0.029\).
+The two pressure taper derivative supports do not intersect, so
+\(|\pr[0]'|\le4q\). The last equation of
+\eqref{eq:background-einstein}, together with
+\((405\cdot108)^{-1}>4q\) and
+\(\rh_0+\pr[0]<0.0041\), yields
+\[
+ 0<\pt[0]
+ \le q+\tfrac92(4q+0.0041\cdot0.029)<0.00064,\qquad
+ \pr[0]+2\pt[0]<\rh_0 .
+\]
+In particular all three strict inequalities \(\pr[0]>0\),
+\(\pt[0]>0\) and \(\rh_0-\pr[0]-2\pt[0]>0\) have a
+positive minimum on any compact subinterval of the pressure
+plateau \((7.5,8.5)\).
+
+\section{Keeping one radial potential fixed}\label{sec:deform}
+
+Fix the dimensionless tortoise coordinate \(x\) by
+\(z_x=\sqrt{A_0 F_0}\) and by the value
+\(x=z+2\log(z/2-1)\) for \(z\ge10\).
+Write a second metric in this coordinate as
+\begin{equation}\label{eq:tortoise}
+ \dif s^2=A(-\dif t^2+M^2\dif x^2)+M^2R(x)^2\dif\Omega^2 .
+\end{equation}
+In its own areal coordinate \(r=MR(x)\), the radial factor is
+\(F=R_x^2/A\) when \(R_x>0\).
+Put \(k=M\omega\), \(\Lambda_\ell=\ell(\ell+1)\), and separate
+\(\square_g\varphi=0\) with
+\(\varphi=e^{-i\omega t}Y_{\ell m}\psi/(MR)\).
+The radial divergence of the orbit metric gives
+\(R^{-2}\partial_x(R^2\partial_x(\psi/R))\); multiplication by \(R\)
+therefore leaves \(\psi_{xx}-R_{xx}\psi/R\).
+The mode equation is
+\begin{equation}\label{eq:scalar-potential}
+ -\psi_{xx}+V_\ell(x)\psi=k^2\psi,\qquad
+ V_\ell=\frac{R_{xx}}{R}+\Lambda_\ell\frac{A}{R^2}.
+\end{equation}
+
+For one nonzero multipole, fixing \(V_\ell\) does not fix both
+\(R\) and \(A\). Denote the background dipole potential by
+\(V_\star(x)=z_{xx}/z+2A_0/z^2\).
+For a deformation of \(R(x)\) that equals \(z(x)\) off the shell,
+set
+\begin{equation}\label{eq:compensation}
+ A_\epsilon=\frac{R^2}{2}\left(V_\star-\frac{R_{xx}}{R}\right),
+ \qquad F_\epsilon=\frac{R_x^2}{A_\epsilon}.
+\end{equation}
+This fixes the dipole potential by an exact algebraic identity.
+The challenge is to realize a nontrivial deformation while keeping
+\(A_\epsilon>0\), \(R_x>0\) and the strict stress bounds.
+
+We use the fixed profile
+\begin{equation}\label{eq:profile}
+ v=z-8,\qquad f(v)=
+ \begin{cases}
+ \dfrac{v^2}{2}\left(1-\dfrac{25v^2}{4}\right)^6,& |v|<2/5,\\
+ 0,& |v|\ge 2/5,
+ \end{cases}\quad
+ R=z+\epsilon f(v),\quad J=1+\epsilon f'(v).
+\end{equation}
+Its support is wholly inside the constant radial pressure band.
+On the whole exterior put \(C_0=F_0\nu_0'+F_0'/2\). Then
+\(z_{xx}=A_0 C_0\) and \(R_{xx}=A_0(C_0J+\epsilon F_0 f'')\).
+Substitution into \eqref{eq:compensation} gives
+\begin{align}
+ A_\epsilon&= A_0G,\qquad F_\epsilon=F_0J^2/G,\label{eq:metrics-new}\\
+ G&=1+\epsilon\left[\frac{2f}{z}+\epsilon\frac{f^2}{z^2}
+             +\frac R2\left\{C_0(f/z-f')-F_0 f''\right\}\right].
+ \label{eq:G}
+\end{align}
+This also shows that the stress depends on at most four derivatives
+of \(f\). On the compact deformation support, the positive baseline
+bounds from Section~\ref{sec:background} and continuity already
+guarantee a nontrivial admissible example for sufficiently small
+\(\epsilon>0\). In fact \eqref{eq:compensation} works for any
+sufficiently small \(C^4\) deformation of \(R\) supported strictly
+within the pressure plateau. The next section verifies one fixed
+amplitude quantitatively.
+
+For every member of this construction with \(G,J>0\),
+\(R_x=\sqrt{A_\epsilon F_\epsilon}\) and \(x\) is the new metric's
+tortoise coordinate as well. Both geometries coincide off the
+deformation, including the inner redshift, time normalization and both
+end phase conventions. The potential is integrable at both ends:
+exponentially decaying as \(x\to-\infty\) and \(O(x^{-2})\) as
+\(x\to+\infty\). For \(k>0\), the incoming and outgoing radial
+solutions normalized at each end by \(e^{\pm ikx}\) solve the
+same ordinary differential equation with the same asymptotic
+normalizations. Indeed the Jost solution at the right end is given by
+\[
+ u_+(x)=e^{ikx}+\int_x^\infty \frac{\sin(k(y-x))}{k}V_\star(y)u_+(y)\,\dif y.
+\]
+The iterates of the integral operator on a bounded function are bounded
+in sup norm by its norm times \((\|V_\star\|_1/k)^n/n!\) at order \(n\),
+giving existence and uniqueness. Differentiating the integral shows
+the derivative has the corresponding plane-wave asymptotics.
+Reflection of the coordinate gives the left solution, and conjugation
+gives the opposite waves. A nonzero purely outgoing solution would
+have currents of opposite signs at the two ends, impossible by
+current conservation for the real potential.
+The currents, proportional to
+\(\operatorname{Im}(\bar\psi\psi_x)\), are normalized the same way.
+Thus all dipole reflection and transmission amplitudes, including
+phases, are exactly equal. This argument does not invoke inverse
+scattering uniqueness or a Born approximation.
+
+\section{Certified energy inequalities and invariant curvature}\label{sec:cert}
+
+Put \(\epsilon_* = 1/5{,}000{,}000\). To verify
+\(0\le\epsilon\le\epsilon_*\) on the deformation, define
+\(D_R=J^{-1}\partial_z\) and \(\nu=\tfrac12\log A_\epsilon\).
+In these formulas the stress is evaluated in the \emph{new}
+areal coordinate:
+\begin{align}
+ \rh_\epsilon&=\frac{1-F_\epsilon}{R^2}
+                   -\frac{D_RF_\epsilon}{R},\label{eq:rho}\\
+ \pr[\epsilon]&=\frac{2F_\epsilon D_R\nu}{R}
+                   -\frac{1-F_\epsilon}{R^2},\label{eq:pr}\\
+ \pt[\epsilon]&=F_\epsilon
+ \left(D_R^2\nu+(D_R\nu)^2+\frac{D_R\nu}{R}\right)
+ +\frac{D_RF_\epsilon}{2}\left(D_R\nu+\frac1R\right).
+ \label{eq:pt}
+\end{align}
+Here \(\partial_z\nu=\nu_0'+G'/(2G)\) and on the perturbation support
+\begin{equation}\label{eq:rational-baseline}
+ F_0=\frac45-\frac1{10z},\qquad
+ \nu_0'=\frac{z/10+1/20+qz^3/2}{z[z-2(z/10+1/20)]}.
+\end{equation}
+These rational inputs eliminate the need to compute the lapse
+integration constant for the stress and the curvature checks.
+
+Appendix~\ref{app:interval} specifies the rational interval procedure
+and executable reproduction. It gives the following enclosures
+on all of the deformation support, uniformly in
+\(\epsilon\in[0,\epsilon_*]\):
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & Lower bound & Upper bound\\
+\midrule
+\(J\) & \(0.99999998\) & \(1.00000002\)\\
+\(G\) & \(0.99999936\) & \(1.00000063\)\\
+\(\rh_\epsilon\) & \(0.002834\) & \(0.003463\)\\
+\(\pr[\epsilon]\) & \(0.00000368\) & \(0.00000632\)\\
+\(\pt[\epsilon]\) & \(0.0000929\) & \(0.000332\)\\
+\(\rh_\epsilon-\pr[\epsilon]-2\pt[\epsilon]\) & \(0.002318\) & \(0.003044\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Outside that support the background inequalities apply. The
+statements are pointwise and hold up to the vacuum boundaries,
+where the stress itself vanishes smoothly.
+
+The scalar curvature in our conventions is
+\(M^2\Ric=\rh-\pr-2\pt\). We compare it at the same areal
+radius \(MR\), not at equal old radial coordinates. On the central
+comparison interval \(z\in[7.96,8.04]\), the background value
+at the new areal radius is calculated exactly from
+\begin{equation}\label{eq:ricci-background}
+ M^2\Ric_0(MR)
+ =\frac1{5R^2}-3q
+  -R\left(\frac1{5R^2}+q\right)\nu_0'(R),
+\end{equation}
+where \(\nu_0'(R)\) is \eqref{eq:rational-baseline} at \(R\).
+The same interval procedure with \(\epsilon=\epsilon_*\) yields
+\[
+ -2.25\times 10^{-4}\ \le M^2\left(\Ric_{\epsilon_*}(MR)-\Ric_0(MR)\right)
+ \ \le\ -1.40\times 10^{-4}
+\]
+on this entire old coordinate interval. Its image under \(R(z)\)
+contains \([7.97,8.03]\) by monotonicity and the certified
+endpoint values. Thus the obstruction is at fixed areal radius
+and is not a radial coordinate relabeling.
+
+There is a simpler direct check that the metrics are different.
+At \(z=8\), \(f=f'=0\), \(f''=1\), so \(R=z\),
+\(F_0=63/80\) and \(G=1-4\epsilon F_0\). The ambient
+sectional curvature of the angular tangent plane,
+\(K_\Omega=(1-F)/r^2\), changes by exactly
+\begin{equation}\label{eq:angular}
+ K_{\Omega,\epsilon}(8M)-K_{\Omega,0}(8M)
+ =-\frac{\epsilon(63/80)^2}{16M^2[1-4\epsilon(63/80)]}.
+\end{equation}
+For \(\epsilon=\epsilon_*\) this is about
+\(-7.752\times 10^{-9}M^{-2}\); the more sensitive Ricci difference
+at that radius is about \(-2.234\times10^{-4}M^{-2}\).
+
+\paragraph{Smooth realization.}
+The profile \eqref{eq:profile} is \(C^5\) across each support edge,
+and \eqref{eq:metrics-new} is at least \(C^3\) in the areal chart,
+so the explicit certificate involves no surface distribution.
+For smooth examples, convolve \(f\) with an even compactly supported
+smooth approximate identity of width tending to zero. A slightly
+larger support still fits in \((7.5,8.5)\) in \(z\). Subtract the
+value of the smoothed function at zero times a fixed even smooth
+cutoff supported in \((-2/5,2/5)\) and equal to one near zero, and divide by its second derivative
+at zero. The resulting functions converge to \(f\) in \(C^4\)
+and have the same first three central Taylor data. Strict positivity and the strict stress inequalities persist by continuity on a compact neighborhood of
+the deformation, using the strict background margins on the added
+support. The curvature comparison is uniform under this
+regularization: \(R_z\) stays bounded away from zero and the metrics'
+stress expressions, composed with the inverse areal maps, converge
+uniformly on \([7.97,8.03]\). For one sufficiently small, fixed
+smoothing width the curvature decrease is at least
+\(10^{-4}M^{-2}\) there. The potential identity
+\eqref{eq:compensation} applies exactly to that smooth profile;
+no limit is taken in the scattering data. This proves
+Theorem~\ref{thm:main}.
+
+\section{What one more angular channel determines}
+\label{sec:quadrupole}
+The dipole data leave open which further observations separate
+the metrics. A single relative phase suffices along a calibrated
+curve. Even two probability measurements can fail once two
+additional deformations are allowed. The following comparisons use the certified \(C^3\) profiles
+before any optional smoothing of the compact areal deformation.
+Freeze the background taper by taking its derivative to be
+\(\phi_\delta*\mathbf1_{[\delta,1-\delta]}/(1-2\delta)\),
+where \(\delta=2^{-16}\) and \(\phi_\delta\) is the normalized, even
+smooth bump proportional to \(\exp[-1/(1-(y/\delta)^2)]\) on
+\((-\delta,\delta)\), zero elsewhere. This is an admissible smooth
+background taper. It is not a free calibration, and all metrics
+share the exterior time and tortoise origin. Use dimensionless
+frequency \(k=M\omega\).
+
+\subsection{A calibrated quadrupole phase determines the amplitude}
+Use the original deformation \(H(z)=\epsilon f(z-8)\) in the areal
+function \(R=z+H\), where \(f\) is the fixed-width polynomial bump
+of the dipole construction, with \(0\le\epsilon\le2\times10^{-7}\).
+This whole ray satisfies the rational DEC certificate. Write
+\(r_\epsilon(k)\) for unit-flux complex quadrupole reflection
+for incidence from infinity with this common phase reference.
+
+\begin{theorem}[Pairwise phase and complex-amplitude separation]
+On the fixed band \(\mathcal I=[19/40-10^{-7},19/40+10^{-7}]\), let
+\(0\le\epsilon_1<\epsilon_2\le2\times10^{-7}\), \(\Delta=\epsilon_2-\epsilon_1\).
+At every \emph{same known} \(k\in\mathcal I\),
+\[
+\begin{aligned}
+ 1.7\times10^{-4}\Delta
+ &<\arg(r_{\epsilon_2}/r_{\epsilon_1})
+   <5\times10^{-4}\Delta,\\
+ 1.7\times10^{-4}\Delta
+ &<|r_{\epsilon_2}-r_{\epsilon_1}|
+   <4\times10^{-4}\Delta .
+\end{aligned}
+\]
+The angle is the principal signed relative angle in radians.
+The full dipole data remain identical along this ray.
+\end{theorem}
+In particular, the phase is bi-Lipschitz in the amplitude on this
+one-dimensional class, not merely nonconstant at zero. At a known
+\(k\), fitting a complex datum to this curve with deterministic
+absolute error at most \(\eta\) gives an amplitude uncertainty
+no greater than \(2\eta/(1.7\times10^{-4})\) between any two fits.
+This is not an instrumental noise assessment or a guarantee for
+independently shifted frequencies.
+
+\begin{proof}
+All potentials and waves here use the same dimensionless tortoise
+coordinate \(x\). Write \(L_\epsilon\) for the left outgoing Jost wave
+and \(R_+\) for the right outgoing wave, common to all amplitudes on
+the right of the compact perturbation. With
+\(W(f,g)=fg_x-f_xg\), define \(W_i=W(L_i,R_+)\) and
+\(B_i=W(\overline{R_+},L_i)\) on that unchanged right interval.
+There \(L_i=a_i\overline{R_+}+b_iR_+\), \(W_i=2ik a_i\),
+\(B_i=2ik b_i\), and \(r_i=b_i/a_i\). Integrating
+\(W(L_1,L_2)_x=(V_2-V_1)L_1L_2\) gives
+\[
+ \frac{r_2-r_1}{r_1}=\frac{2ik}{W_2 B_1}
+                    \int(V_2-V_1)L_1L_2\,dx.
+ \tag{Q1}
+\]
+The integral identity holds because the potentials agree on the left
+where \(L_1,L_2\) have the same outgoing data. Constant computational
+Jost phases cancel from the relative quotient.
+
+Set \(b=\sqrt{A_0F_0}\), \(B=z_x/z=b/z\), \(a=f(z-8)/z\), and
+\(u_\epsilon=\log(1+\epsilon a)\) (thus \(R=z e^{u_\epsilon}\)).
+The exact compensated quadrupole potential obeys
+\[
+ V_\epsilon-V_0=4A_0\left(\frac{G_\epsilon}{(z+\epsilon f)^2}
+                                         -\frac{1}{z^2}\right)
+            =-2(u_{\epsilon,xx}+2Bu_{\epsilon,x}+u_{\epsilon,x}^2).
+ \tag{Q2}
+\]
+The first equality is the compensated dipole identity with the
+angular coefficient difference \(6-2=4\). On 512 exact-rational
+subintervals the metric certificate gives
+\(G_\epsilon=1+\epsilon(g_0+\epsilon g_1)\),
+\(|g_0+\epsilon g_1|<3.2\) and \(g_1=ag_0-a^2\).
+Differentiating (Q2)'s algebraic form therefore gives
+\(\|\partial_\epsilon V_\epsilon\|_\infty<0.225\), and the
+common support length \(<16/15\) gives
+\(\|V_2-V_1\|_1<0.25\Delta\).
+The same interval data give \(|a_x|<0.015\) and the deformed
+potential modulus \(<0.111\). Bounds on the canonical Jost states
+\((L,L_x/k)\), \((R_+,R_{+,x}/k)\) on the perturbation support
+are \(24\) and \(1.5\), respectively. These are computed for the
+frozen physical smooth taper, enclosing the error from using a
+piecewise-linear center in the interval propagation. Duhamel's
+formula with canonical logarithmic growth bound \(|V|/(2k)\) then
+gives \(\|L_\epsilon-L\|<14.5\epsilon\).
+Replacing both left waves in the integral of (Q1) by \(L=L_0\)
+costs \(<3.481\times10^{-5}\Delta\).
+This estimate scales with the actual pairwise difference; it does
+not subtract two unrelated fixed-amplitude error bars.
+
+By integrating the remaining compact difference in (Q2) by parts,
+the integral with \(L^2\) is exactly
+\[
+ -4\int (u_2-u_1)\big[(L_x-BL)^2+(6A_0/z^2-k^2)L^2\big]\,dx
+ -2\int(u_{2,x}^2-u_{1,x}^2)L^2\,dx.
+ \tag{Q3}
+\]
+For this identity use
+\(L_{xx}=(V_0-k^2)L\) and \(V_0=z_{xx}/z+6A_0/z^2\).
+The last term has modulus \(<1.107\times10^{-7}\Delta\), using
+\(\partial_\epsilon u_{\epsilon,x}=a_x/(1+\epsilon a)^2\).
+In the first term the normalized logarithmic difference
+\((u_2-u_1)/\Delta\) is between \(a/(1+2\times10^{-7}a)\) and \(a\).
+Thus one and the same whole-cell complex interval integration
+certifies it for all pairs.
+
+The accompanying directed-interval replay integrates (Q3), enlarges
+its numerator by these bounds, and evaluates \(W_2B_1\) to the
+right of the support using the mixed Wronskian identity there.
+Indeed each change from its constant baseline value (evaluated at
+\(z=8\)) is bounded by \(\|\delta V\|_1(24+14.5\epsilon_*)1.5
+<1.81\times10^{-6}\). Its outward enclosures,
+rounded further here, are
+\[
+ \frac{\Re((r_2-r_1)/r_1)}{\Delta}
+      \in[-6.389,5.613]\,10^{-5},\qquad
+ \frac{\Im((r_2-r_1)/r_1)}{\Delta}
+      \in[1.855,3.831]\,10^{-4}.
+\]
+The normalized relative modulus is \(<3.884\times10^{-4}\).
+Flux conservation and \(|W_i|>8-1.81\times10^{-6}\) give
+\(|r_i|=\sqrt{1-4k^2/|W_i|^2}>0.9929\).
+The stated inequalities follow using the principal arctangent
+in the right half-plane for \(r_2/r_1\), and multiplying the
+relative complex modulus by \(|r_1|\).
+\end{proof}
+
+\subsection{Two exact transmission probabilities do not fix a curvature average}
+There is a different result if the shape is allowed to vary and
+only magnitudes are measured. Keep the same background and add two
+compact side hats:
+\[
+ H=s f(z-8)+a_L\big[1-((z-c_L)/w)^2\big]_+^6+
+                 a_R\big[1-((z-c_R)/w)^2\big]_+^6 ,
+\]
+where \(c_L=7.67,c_R=8.33,w=0.0225\),
+\(|s|\le10^{-12}\), and \(\max|a_i|\le10^{-14}\).
+This shape slice is compactly supported inside the pressure plateau.
+The exact compensation retains all dipole data. The rational
+certificate checks positive \(J,G,p_r,p_t\) and strict DEC over
+the whole amplitude box; outside the deformation the original
+geometry is unchanged. Freeze the normalized smooth weight
+\(\chi(r)\propto \exp[-1/(1-10^4(r-8)^2)]\) for \(7.99<r<8.01\),
+zero otherwise, as a function of common dimensionless areal radius.
+The target is \(\int\chi(r)M^2\mathcal R(Mr)\,dr\).
+
+\begin{theorem}[A two-magnitude alias]
+There is a member of this admissible shape slice with \(s=10^{-14}\)
+having exactly the baseline quadrupole transmission probabilities
+at \(k_1=19/40\) and \(k_2=2/5\), while its target differs from the
+baseline by more than \(10^{-11}\).
+\end{theorem}
+\begin{proof}
+The side hats vanish on a comparison neighborhood containing the
+same-radius evaluation chart for the target. Exact rational jets
+give \(-1120<\partial_s D<-1000\) throughout that chart, where
+\(D(s,z)=M^2(\mathcal R_s(MR_s(z))-\mathcal R_0(MR_s(z)))\).
+The inverse areal chart exists by \(J>0\); integrate in \(s\) at fixed
+\(z\), then evaluate at the inverse chart for the final \(s\).
+For positive \(s\) the signed target gap is therefore \(<-1000s\).
+
+For each fixed frequency put
+\(F_j=(|W_j(H)/W_j(0)|^2-1)/8\).
+Flux gives equality of transmission probabilities exactly when
+both \(F_j=0\). Expand \(F=s\beta+A a+e(a)\) at the
+baseline, \(a=(a_L,a_R)\). At each frequency the linear kernel in
+a direction \(H\) is
+\[
+ D F_j(0)[H]=\int H(z)\,\Re(K_j/W_j)\frac{dz}{z b},\qquad
+ K_j=(L_x-BL)(R_{+,x}-BR_+)+(6A_0/z^2-k_j^2)LR_+ .
+\]
+Indeed \(W(H)-W(0)=-\int (V_H-V_0)L_H R_+\,dx\).
+Replace \(L_H\) by \(L\) to first order and polarize (Q3).
+The factor four cancels against the derivative of the normalized
+squared modulus. Continuous dependence follows from the integral
+equation on the compact support, since \(R\) stays positive. The two side columns
+are non-proportional: the first kernel is strictly negative on
+both supports, and the second-to-first ratio is in
+\([0.0896,0.2726]\) on the left and \([0.4165,0.8852]\) on the
+right. Whole-cell directed interval integration certifies
+\(\det A>7.42\times10^{-8}\) and
+\(\|A^{-1}\|_\infty<1.996\times10^4\).
+The remainder separates the quadratic difference
+\(u-H/z\), the square of \(u_x\), the Duhamel change in the
+left Jost wave, and the quadratic Wronskian term in \(|W(H)/W|^2\).
+Its componentwise bound is \(6.591\times10^{-22}\) on the
+entire square at the frozen \(s\). The replay encloses
+\(-s A^{-1}\beta-A^{-1}e(a)\) in a square of radius
+\(5.758\times10^{-15}\), strictly below \(10^{-14}\).
+Brouwer gives an exact common zero. The curvature gap holds
+for every side-hat choice at that \(s\), including this zero.
+\end{proof}
+
+The second result concerns only the two stated exact magnitude
+samples; it is not an alias for a continuously known full band.
+The first result concerns phase on a specified ray, not phase
+recovery for the broader magnitude-alias family. These are
+distinct, complementary calibration statements. All scripts use
+the fixed background and profile regularity stated above.
+
+\section{Scope and two ways to remove the obstruction}\label{sec:discussion}
+
+\paragraph{Metric hypotheses.}
+Strict DEC alone does not tie the two radial functions together.
+If one instead fixes the tortoise map \(R(x)\) for all admissible
+metrics, \eqref{eq:scalar-potential} algebraically fixes \(A\)
+from a known nonzero-multipole potential. A related restriction
+fixes vacuum Schwarzschild mass \(M\) at \emph{both} ends.
+In any static DEC class the areal mass obeys
+\(\dif m/\dif r=4\pi r^2\rho\ge0\); equal end masses force
+\(\rho=0\) and then DEC forces \(p_r=p_t=0\).
+A nontrivial compact shell in such a clamped, equal-mass class would
+therefore require a signed effective density. Results with these
+restrictions are not contradicted by the variable two-function example.
+
+\paragraph{Additional potential information.}
+At the level of exact potentials in the common chart,
+two distinct angular coefficients \(\Lambda_a\ne\Lambda_b\) determine
+\[
+ H=\frac{A}{R^2}=\frac{V_b-V_a}{\Lambda_b-\Lambda_a},\qquad
+ Q=\frac{R_{xx}}R=V_a-\Lambda_a H .
+\]
+Given the exterior Schwarzschild data and the common origin of \(x\),
+the linear equation \(R_{xx}=Q R\) then has a unique solution with
+those exterior Cauchy data, and \(A=R^2H\).
+For the constructed pair, at the central \(x\) the potential
+difference in any other multipole is
+\((\Lambda_\ell-2)A_0(G-1)/64\ne0\).
+This algebraic statement concerns two known potentials; by itself it does
+not establish their recovery from noisy scattering. The separate calibrated
+quadrupole results above apply only on their specified ray and shape slice.
+Equality
+is not claimed for other channels, massive or nonminimally coupled
+scalars, or coupled metric--matter perturbations.
+
+\paragraph{Relation to earlier work.}
+The dirty-black-hole formalism and the potential formula are
+standard \cite{Visser,Boonserm}. The background uses the
+zero-radial-pressure relation also used for halos with horizons
+\cite{Cardoso}. Unlike a halo taken down to the horizon, where
+energy-condition issues can arise \cite{Datta}, the shell here is
+compact and detached from the horizon. The result is not a
+Darboux relation between different master potentials on a given
+black-hole background \cite{Darboux}, nor a reconstruction of
+potential widths from greybody probabilities
+\cite{Volkel}. Fixed-energy Dirac uniqueness within Reissner--Nordstr\"om--de Sitter
+and from information across angular momenta \cite{Daude} has a
+different probe and model class. The all-orders eikonal obstruction
+of \cite{Lobos} concerns a formal asymptotic expansion; the exact
+Reissner--Nordstr\"om--MOG comparison discussed there uses coincident
+normalized metrics. Here exact data agree for geometrically distinct
+metrics, without taking an eikonal limit. The contribution is the
+simultaneous realization of one identical scalar potential, fixed
+end geometries, strict DEC in the shell, and a certified curvature
+separation. No claim of priority for the underlying algebraic
+freedom is needed.
+
+\paragraph{Matter interpretation.}
+The stress satisfies the static Einstein equations and conservation;
+it is not a prescribed equation of state or a globally realized
+Einstein--Vlasov equilibrium. Its positive pressures and
+\(p_r+2p_t<\rho\) permit a pointwise representation by oppositely
+moving massive streams along principal axes with any common squared
+speed in \(((p_r+2p_t)/\rho,1)\), plus a residual rest component:
+the stream pairs have total energy density
+\((p_r+2p_t)/v^2<\rho\). This algebraic representation does not
+provide an evolution law, a causal sound speed, or dynamical stability.
+
+\section*{Declarations}
+\noindent\textbf{Funding.} No external funding was received.\\
+\textbf{Conflicts of interest.} The author declares no conflicts of interest.\\
+\textbf{Data and code.} All inputs are specified here. The supplementary
+archive contains the Python verifiers and instructions.\\
+\textbf{AI assistance.} The author formulated the research questions and directed the research. The AI assistant carried out the research and drafted most of the manuscript under the author's direction. The author personally checked and understood some, but not all, parts of the work.
+
+\appendix
+\section{Reproducing the rational certificate}\label{app:interval}
+
+The attached standard-library script
+\texttt{geometry.py} uses Python~3 with no dependencies.
+Run \texttt{python3 geometry.py} without optimization
+(the checks use Python assertions). The last line is
+\texttt{PASS (all assertions rational; point displays only rounded)}.
+The inputs are the fractions in \eqref{eq:profile},
+\eqref{eq:rational-baseline}, and the fixed amplitude
+\(\epsilon_*\); numerical scattering data are not inputs.
+
+The interval operations enclose each sum, product and quotient over
+the entire rectangular input cell; inversion is attempted only when
+the divisor excludes zero. For expressions requiring \(z\)-derivatives,
+the implementation carries coefficient intervals through second
+order of the formal Taylor polynomial. Multiplication uses convolution;
+division uses triangular recursion. In particular the
+second-degree coefficients stand for half the second derivative.
+The provided factored expressions for \(f^{(j)}/j!\), \(j\le4\),
+are direct polynomial derivatives on each closed support cell.
+The pressure calculation uses an equivalent form of
+\eqref{eq:pr} that avoids large baseline cancellation:
+\begin{align*}
+ \pr[\epsilon]-q={}&
+ 2F_0\nu_0'\left(\frac{J}{GR}-\frac1z\right)
+ +\frac{F_0 JG'}{G^2R}\\
+ &+(1-F_0)\left(\frac1{z^2}-\frac1{R^2}\right)
+ +\frac{F_0}{R^2}\left(\frac{J^2}{G}-1\right).
+\end{align*}
+In the code the parenthesized differences are expanded in
+\(\epsilon\) before enclosure, using \(R-z=\epsilon f\)
+and \(G-1\) from \eqref{eq:G}.
+
+The first check covers \([-2/5,2/5]\) by 512 equal closed cells
+in \(v=z-8\) and uses the full amplitude interval
+\([0,\epsilon_*]\) in every cell. The second covers
+\([-1/25,1/25]\) by 256 equal closed cells, sets
+\(\epsilon=\epsilon_*\), and evaluates
+\eqref{eq:ricci-background} at the deformed areal radius.
+Thus the printed decimal limits are rational bounds on continua,
+not estimates from sampled curvatures. All physical dimensions were
+restored using \(8\pi M^2(\rho,p_r,p_t)=(\rh,\pr,\pt)\) and
+\(\Ric\sim M^{-2}\).
+
+\section{Enclosing the quadrupole waves and nonlinear errors}
+Run \texttt{waves.py}, \texttt{phase.py}, \texttt{shape.py} and
+\texttt{alias.py} after \texttt{geometry.py}. Use binary64 arithmetic
+rounded to nearest with gradual underflow. Basic operations are widened
+by adjacent floats. Square roots are checked by squaring. The exponential
+on \(|t|\le1/2\) uses degree 16 with error \(2(1/2)^{17}/17!\).
+
+\paragraph{Background enclosure.}
+The calibrated step differs from the clipped linear ramp by at most
+\(3\delta\) by shifting the ramp by at most \(\delta\) and rescaling
+its width. Symmetry cancels each complete shoulder integral, so the
+mass error is at most \(3\delta/20\) on each shoulder and zero elsewhere.
+The pressure error is bounded by \(3q\delta\) on ramps of total length
+one. In \(\nu'_0\) the partial derivatives in mass and pressure are
+bounded by \((1+100q)/16\) and \(25/2\), respectively, since
+\(z-2\mu\ge4\). For the linear ramps, differentiating the quotient
+using \(|\mu'|\le1/10,\ |p'|\le2q\) gives Lipschitz constant \(1/20\)
+for \(\nu'_0\). Composite midpoint integration with spacing \(h=2^{-13}\)
+thus costs at most \(4h/80\), in addition to the integrated model errors.
+Monotonicity brackets intermediate lapse values.
+
+\paragraph{Tail data and propagation.}
+In vacuum propagate \((\psi,\psi_x/k)\), dropping constant phases.
+On the left truncate at \(z=7/5+(23/5)2^{-27}\).
+If \(v=\int |V|\,dx/k\) on the omitted tail, the free rotation
+and Duhamel give error at most \(\sqrt2 v/(1-v)\).
+Here \(v\le\sqrt\alpha(23/5)2^{-27}7/((7/5)^2 k)\).
+On the right use \(e^{ikx}m(z)\) at \(z=40\), choosing a polynomial
+in \(1/z\) of degree five with constant one to cancel orders
+two through six of
+\[
+ b m''+(b'+2ik)m'-(6/z^2+2/z^3)m
+\]
+at the central frequency. The remaining powers and the detuning
+term are integrated in absolute value in \(dz\). This bounds the
+integrated wave residual in \(dx\), since \(dx=dz/b\).
+Variation of constants bounds the state error by that integral
+times \(\sqrt2/[k(1-v)]\), with \(v=(6/40+1/40^2)/k\).
+
+On the shell use \((\psi,(\psi_x-B\psi)/k)\). Its matrix in \(z\)
+has rows \((1/z,k/b)\) and
+\((6A_0/(kbz^2)-k/b,-1/z)\). On each cell of width \(d\)
+freeze the interval matrix at its midpoint \(C\).
+The square of \(dC\) is scalar, so the exponential reduces to
+even and odd series with geometric tail bounds. If \(\eta\)
+bounds the Frobenius deviation from \(C\), a center \(y\) and radius
+\(r\) propagate with radius at most
+\(e^{d\lambda}(r+d\eta e^{d\lambda_C}\|y\|)\)
+plus rounding, by Duhamel. Here the logarithmic norm bounds use
+the spectral norm of the symmetric part, valid in either direction.
+For whole cells add the possible center motion
+\(dN e^{dN}\|y\|\) to \(e^{d\lambda}r\), with \(N\) bounding the
+matrix norm. All growth factors use \(e^t\le1/(1-t)\) for \(0\le t<1\).
+
+\paragraph{Two-probability remainder.}
+For unit side hats the sup bounds on derivatives of orders zero
+through two are \(1,150,30000\). For the two disjoint hats together
+the corresponding integral bounds in \(dz\) are \(0.1,4,1200\).
+Indeed each derivative of order one has two extrema inside the
+support, giving total variation at most \(4\cdot150\) per hat.
+For \(f\) use \(0.08,0.1,13\) times support length for integral bounds.
+Set \(Q=H/z,\ u=\log(1+Q)\). In (Q2) the combination
+\(u_{xx}+u_x^2=Q_{xx}/(1+Q)\) and \(|b'|<0.04,\ b\le1\)
+give \(D=\|\delta V\|_1<3.192\times10^{-12}\) at the specified
+\(s\), using \(dx=dz/b\). Write \(l=16/15\),
+\(d_L=e^{0.111l/(2k)}80D/k\), \(t=D(80+d_L)2/8\).
+With baseline state bounds \(80,2\), \(|W|>8\) and
+\(|\Re(K/W)|<1\), each component of the remainder is bounded by
+\[
+ l\|u-Q\|_\infty+
+ \frac{80\cdot2l}{16}\|u_x\|_\infty^2+
+ \frac{2D d_L}{32}+\frac{t^2}{8}.
+\]
+These terms follow by polarizing (Q3), retaining the left-wave
+change separately, then expanding the squared modulus.
+The code evaluates the bounds by outward rounding, with
+\(|u-Q|\le Q^2/(2(1-|Q|))\).
+
+\clearpage\begin{thebibliography}{8}
+\bibitem{Visser}
+M.~Visser,
+Dirty blackholes: Thermodynamics and horizon structure,
+\emph{Phys. Rev. D} \textbf{46}, 2445--2451 (1992).
+\href{https://arxiv.org/abs/hep-th/9203057}{arXiv:hep-th/9203057}.
+\bibitem{Boonserm}
+P.~Boonserm, T.~Ngampitipan, and M.~Visser,
+Regge--Wheeler equation, linear stability, and greybody factors for dirty black holes,
+\emph{Phys. Rev. D} \textbf{88}, 041502(R) (2013).
+\href{https://arxiv.org/abs/1305.1416}{arXiv:1305.1416}.
+\bibitem{Cardoso}
+V.~Cardoso, K.~Destounis, F.~Duque, R.~P.~Macedo, and A.~Maselli,
+Black holes in galaxies: Environmental impact on gravitational-wave generation and propagation,
+\emph{Phys. Rev. D} \textbf{105}, L061501 (2022).
+\href{https://arxiv.org/abs/2109.00005}{arXiv:2109.00005}.
+\bibitem{Datta}
+S.~Datta,
+Black holes immersed in dark matter: Energy condition and sound speed,
+\href{https://arxiv.org/abs/2312.01277}{\mbox{arXiv:2312.01277}} (2024).
+\bibitem{Darboux}
+K.~Glampedakis, A.~D.~Johnson, and D.~Kennefick,
+The Darboux transformation in black hole perturbation theory,
+\emph{Phys. Rev. D} \textbf{96}, 024036 (2017).
+\href{https://arxiv.org/abs/1702.06459}{arXiv:1702.06459}.
+\bibitem{Volkel}
+S.~H.~V\"olkel, R.~Konoplya, and K.~D.~Kokkotas,
+The inverse problem for Hawking radiation,
+\emph{Phys. Rev. D} \textbf{99}, 104025 (2019).
+\href{https://arxiv.org/abs/1902.07611}{arXiv:1902.07611}.
+\bibitem{Daude}
+T.~Daud\'e and F.~Nicoleau,
+Inverse scattering at fixed energy in de Sitter--Reissner--Nordstr\"om black holes,
+\emph{Ann. Henri Poincar\'e} \textbf{12}, 1--47 (2011).
+\href{https://arxiv.org/abs/1004.1466}{arXiv:1004.1466}.
+\bibitem{Lobos}
+N.~J.~L.~S.~Lobos and E.~T.~Rodulfo,
+Photon sphere jet equivalence and the non-uniqueness of black-hole thermodynamics,
+\href{https://arxiv.org/abs/2607.20573}{arXiv:2607.20573} (2026).
+\end{thebibliography}
+\end{document}

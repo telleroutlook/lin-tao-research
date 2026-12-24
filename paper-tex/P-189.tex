@@ -1,0 +1,704 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Sharp joint-regulator growth of negative null energy at fixed mean energy},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Sharp joint-regulator growth of negative null energy at fixed mean energy}
+\ifdefined\AnonymousReview
+  \author{Anonymous}
+  \hypersetup{pdfauthor={}}
+\else
+  \author{Lin Tao\\[2pt]\small Independent Researcher, Shanghai, China\\
+    \small\href{mailto:teller.lin@outlook.com}{teller.lin@outlook.com}\enspace
+    \href{https://orcid.org/0009-0004-1291-515X}{ORCID: 0009-0004-1291-515X}}
+  \hypersetup{pdfauthor={Lin Tao}}
+\fi
+\date{Revised public manuscript, Revision 3}
+
+\allowdisplaybreaks[2]
+\microtypesetup{expansion=false}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the massive free scalar field in four-dimensional Minkowski spacetime we minimize a transversely averaged null energy at fixed mean laboratory Hamiltonian on finite smooth Fock superpositions. With transverse momentum cap \(\Lambda\), the sharp negative divergence is proportional to \(\sqrt{\log(\Lambda/m)}\). If the missing null coordinate is instead averaged with a smooth normalized window of width \(\epsilon\), the logarithm is replaced by \(\tfrac12\log(1/(m\epsilon))\) without a hard cap. With both regulators the minimum of these logarithms applies uniformly along all joint vanishing-regulator paths. We determine the same explicit coefficient and matching error for all three cases using an energy-weighted pair kernel, a uniform bound on the stimulated term, and actual fixed-mean-energy vacuum--pair trial states.
+
+For a thin second-null window competing with the same hard transverse cap, we obtain an explicit finite positive subtraction in the energy-weighted vacuum contraction. The subtraction resolves a strictly positive inverse-square-root-logarithmic rise of the optimized negative expectation throughout a fixed compact crossover interval.
+The uncapped contraction also has a finite part and a strictly positive linear width correction, with the mass scale kept fixed.
+\end{abstract}
+\section{Statement and conventions}\label{statement-and-conventions}
+
+Use natural units, \(x^\pm=(t\pm z)/\sqrt2\), \(u=x^+\) and
+\(y=x_\perp\). Put \[
+Q=\int du\,d^2y\, f(u)h(y):(\partial_+\phi)^2:(u,0,y).
+\] Both tests are real, nonnegative, smooth, compactly supported and
+nonzero. No normalization is imposed. Interpret this as a form on the
+stated packets by integrating their smooth normal-ordered expectations.
+No operator restriction theorem on the null plane is assumed. Write \[
+F(s)=\int f(u)e^{-isu}du,\qquad G(P)=\int h(y)e^{iP\cdot y}d^2y .
+\] Let \(q_\Lambda^{\rm fin}(E)\) be the infimum over normalized finite
+sums of smooth compact-momentum Fock sectors, with no common bound on
+their particle numbers, each particle having transverse momentum of
+length at most \(\Lambda\) and the vacuum-subtracted laboratory
+Hamiltonian expectation at most \(E\). For fixed \(m,E>0\), set
+\(L=\log(\Lambda/m)\). Then as \(\Lambda\to\infty\), \[
+\boxed{q_\Lambda^{\rm fin}(E)=-2\sqrt{E C L}+O(L^{-1/2})},\qquad
+C=\frac{2\sqrt2\,\pi}{30(2\pi)^6}
+\left(\int_0^\infty s^4|F(s)|^2ds\right)
+\left(\int_{\mathbb R^2}|G(P)|^2d^2P\right).
+\] Equivalently \(C=\sqrt2\,\|f''\|_2^2\|h\|_2^2/(240\pi^2)>0\).
+Constants may depend on the fixed inputs. Every finite cutoff gives a
+finite lower bound.
+
+\section{Light-front variables and the pair
+kernel}\label{light-front-variables-and-the-pair-kernel}
+
+Use \(a=(k,p)\) with \(p\in\mathbb R^2\), \(k=(\omega-p_z)/\sqrt2>0\),
+measure \(da=dk\,d^2p\), and \(b=(l,q)\). Then \[
+\omega_a=\frac{1}{\sqrt2}\left(k+\frac{m^2+|p|^2}{2k}\right),\qquad W=\omega_a+\omega_b .
+\] Indeed \(p_z=((m^2+|p|^2)/(2k)-k)/\sqrt2\) and
+\(|dp_z/dk|=\omega_a/k\). Absorbing the square root Jacobian into
+delta-normalized annihilators \(A(a)\), the annihilation part of the
+derivative is \[
+D(u,y)=-i\int da\,d_a e^{-iku+ip\cdot y}A(a),\qquad
+d_a=\frac{\sqrt k}{\sqrt{2(2\pi)^3}}.
+\] The coordinate change preserves smooth compact packets supported away
+from \(k=0\) in both directions. For the trial states used to attain the
+leading coefficient, write \[
+c|0\rangle+2^{-1/2}\int da\,db\,\psi(a,b) A^\dagger(a)A^\dagger(b)|0\rangle ,
+\quad c=\sqrt{1-\|\psi\|^2},\quad \psi(a,b)=\psi(b,a).
+\] A global phase allows \(c\ge0\). Its actual cost is
+\(\int W|\psi|^2\). From \(D^2+ D^{\dagger 2}+2D^\dagger D\) one gets \[
+\langle Q\rangle=-2c\,\mathrm{Re}\int K\psi\,da\,db+N,\qquad
+K=\sqrt2\, d_a d_b F(k+l)G(p+q),
+\] \[
+N=4\int db\,du\,d^2y\, f(u)h(y)
+\left|\int da\, d_a e^{-iku+ip\cdot y}\psi(a,b)\right|^2 .
+\] Here the factor \(\sqrt2\) comes from annihilating the pair. The
+factor four includes the two choices for the surviving leg. Plancherel
+on \((u,y)\) with zero extension to negative \(k\), followed by
+symmetry, gives \[
+0\le N\le 2\|fh\|_\infty\int k|\psi|^2
+=\|fh\|_\infty\int (k+l)|\psi|^2 .
+\] All unlabeled pair integrals use \(da\,db\). Define
+\(\mathcal D_\Lambda\) by both transverse cuts and \[
+I_\Lambda=\int_{\mathcal D_\Lambda}|K|^2/W .
+\] Weighted Cauchy--Schwarz gives this lower bound in the
+vacuum-plus-two-particle sector. The next section gives a lower bound
+with the same leading coefficient for the complete stated class.
+
+\section{A bound uniform in particle
+number}\label{a-bound-uniform-in-particle-number}
+
+Let \(B(a,b)=K(a,b)/\sqrt{2}\). Use delta-normalized annihilators
+\(A(a)\) and inner products linear in the second slot. Put \[
+e=\int_\Omega \omega_a\|A(a)\Psi\|^2da
+=\langle H_{\rm lab}\rangle_\Psi\le E,\qquad
+Z=\int_{\Omega^2}B(a,b)\langle\Psi,A(b)A(a)\Psi\rangle\,da\,db .
+\] With \(D=-i\int_\Omega d_a e^{-iku+ip\cdot y}A(a)\,da\), Wick
+ordering gives \[
+\langle Q\rangle_\Psi=2\int f(u)h(y)\|D(u,y)\Psi\|^2du\,d^2y-2\operatorname{Re}Z
+\ge -2|Z|.
+\] Here \(\Omega=(0,\infty)\times\{|p|\leq\Lambda\}\). The support
+constraint permits these restrictions because every annihilator acting
+on the vector outside the cap gives zero. The restriction precedes use
+of the commutator.
+
+Bosonic symmetry and exchange of integration variables allow insertion
+of \(2\omega_a/W\) in \(Z\) since its symmetrization is one. Define \[
+R(a,b)=\frac{2\sqrt{\omega_a}}{W}B(a,b),\qquad
+Y_a=\int_\Omega R(a,b) A(b)\,db,\qquad
+X_a=\sqrt{\omega_a}A(a)\Psi .
+\] Then \(Z=\int\langle Y_a^\dagger\Psi,X_a\rangle da\). Cauchy--Schwarz
+followed by the canonical commutation relations gives \[
+|Z|^2\le e\int\|Y_a^\dagger\Psi\|^2da
+=e\left(\int_{\Omega^2}|R(a,b)|^2da\,db+S\right),
+\qquad S=\int_\Omega\|Y_a\Psi\|^2da .
+\] The scalar contraction uses \(\|\Psi\|=1\). In particular \[
+\int |R|^2=\int\frac{4\omega_a}{W^2}|B|^2
+=\int\frac{2}{W}|B|^2=I_\Lambda .
+\] This second exchange is essential for the coefficient. At finite
+cutoff the contraction is finite by the integral estimate below, so the
+rows are square integrable almost everywhere. The identities can also be
+taken first on a common bounded longitudinal interval away from zero
+containing the packet supports and then exhausted to \((0,\infty)\),
+with the scalar contraction increasing to the displayed value.
+
+\subsection{Uniform stimulated term}\label{uniform-stimulated-term}
+
+Write \(Y_a\Psi=\int T(a,b)X_b\,db\). The pointwise estimate \[
+|T(a,b)|=\frac{2\sqrt{\omega_a}}{W\sqrt{\omega_b}}|B(a,b)|
+\le\frac{2|B(a,b)|}{\sqrt{\omega_a\omega_b}}
+\le \frac{\sqrt2}{(2\pi)^3}|F(k+l)|\,|G(p+q)|
+\] uses \(\omega_a/W\le1\) and \(\omega_a\ge k/\sqrt2\) on each leg.
+Thus no inverse longitudinal endpoint singularity remains. Define \[
+D_*=\frac{\sqrt2}{(2\pi)^3}
+\int_0^\infty |F(s)|ds\int_{\mathbb R^2}|G(P)|d^2P<\infty .
+\] For each fixed \(a\), integrating the majorant in \(b\) uses
+\(s\in(k,\infty)\) and a translated disk in \(P\), hence costs at most
+\(D_*\). The column bound is identical with \(s\in(l,\infty)\). Both
+hold even after removing the transverse cap from the majorant. The
+vector-valued Schur estimate follows directly, \[
+S\le\int da\,\left(\int |T(a,b)|db\right)
+                 \left(\int |T(a,b)|\|X_b\|^2db\right)
+\le D_*^2 e .
+\] This controls arbitrary coherence and occupation. Using the squared
+integral of the bare Fourier majorant over both transverse labels would
+lose uniformity along \(p\simeq-q\). Row and column integration avoid
+that loss. No particle-number bound, second energy moment, longitudinal
+window or hard total spectral cutoff enters.
+
+\subsection{Finite-cutoff lower bound}\label{finite-cutoff-lower-bound}
+
+For every admissible vector, \[
+\boxed{\langle Q\rangle_\Psi\ge -2\sqrt{e(I_\Lambda+D_*^2e)}
+\ge -2\sqrt{E(I_\Lambda+D_*^2E)}} .
+\] Relative to \(-2\sqrt{E I_\Lambda}\) the extra allowance in magnitude
+is at most \(D_*^2 E^{3/2}/\sqrt{I_\Lambda}\) for \(I_\Lambda>0\), by
+rationalization. The bounded error in \(I_\Lambda\) likewise costs only
+\(O(L^{-1/2})\) at fixed \(E\). The next sections establish this
+integral expansion and matching upper bound. No equality of subleading
+coefficients is asserted.
+
+\section{The logarithmic coefficient}\label{the-logarithmic-coefficient}
+
+Set \(s=k+l\), \(x=k/s\), \(P=p+q\), \(r=p-xP\). The measure becomes
+\(s\,ds\,dx\,d^2P\,d^2r\), with \(0<x<1\). Direct completion of the
+square gives \[
+W=\frac{|r|^2+B^2}{2\sqrt2\,s x(1-x)},\qquad
+B^2=m^2+x(1-x)(2s^2+|P|^2).
+\] In particular both positive longitudinal momenta enter the sum \(s\).
+Transverse components can cancel. The allowed \(r\) region is \[
+R=\{|r+xP|\le\Lambda,\ |(1-x)P-r|\le\Lambda\}.
+\] Since \(r=(1-x)p-xq\), it lies in the radius \(\Lambda\) disk. For
+\(|P|\le\Lambda/2\) it contains the radius \(\Lambda/2\) disk.
+Consequently \[
+I_\Lambda=\frac{\sqrt2}{(2\pi)^6}
+\int ds\,dx\,d^2P\,s^4 x^2(1-x)^2 |F(s)G(P)|^2\,J,\quad
+J=\int_R\frac{d^2r}{|r|^2+B^2}.
+\] For \(\Lambda\ge m\),
+\(J\le\pi\log(1+\Lambda^2/m^2)\le 2\pi L+\pi\log2\). On
+\(|P|\le\Lambda/2\), \[
+J\ge\pi\log(1+\Lambda^2/(4B^2))\ge 2\pi L-2\pi\log(2B/m).
+\] The logarithmic loss is integrable against the displayed weight by
+rapid decay. The discarded \(P\) tail times \(L\) is bounded by the same
+decay. Thus \(I_\Lambda=CL+O(1)\) using \(\int_0^1 x^2(1-x)^2 dx=1/30\).
+This also controls the two soft longitudinal endpoints and arbitrarily
+large \(s\). The norm expression for \(C\) follows by Parseval and
+reality of \(f\).
+
+A second integral needed for the trial is uniformly bounded even with
+both transverse cuts removed, \[
+M=\int (1+s/m)|K|^2/W^2 <\infty .
+\] Indeed replace \(J\) in the preceding formula by
+\((1+s/m)2\sqrt2\,s x(1-x)\pi/B^2\), using the whole-plane integral of
+\((|r|^2+B^2)^{-2}\). Now \(B\ge m\) suffices.
+
+\section{Matching trial states}\label{matching-trial-states}
+
+For clarity an explicit smooth exhaustion is given here. Let
+\(\theta(t)=e^{-1/t}\) for \(t>0\) and zero otherwise,
+\(U(t)=\theta(t)/(\theta(t)+\theta(1-t))\). For integers \(n\ge 3\) put
+\[
+v_n(k,p)=U(nk/m-1)\,U(2-k/(nm))\,U(n(1-|p|^2/\Lambda^2)-1),
+\qquad \chi_n=v_n(a)v_n(b).
+\] These symmetric pair cutoffs approach one almost everywhere inside
+both caps. At each fixed sufficiently large \(\Lambda\), choose the
+first \(n\) for which \[
+A_n=\int\chi_n^2 |K|^2/W\ge I_\Lambda-C .
+\] It exists by dominated convergence and \(C>0\). This choice precedes
+passage to the large-cutoff limit. Take \[
+\psi=\sqrt{E/A_n}\,\chi_n\,\overline K/W .
+\] It is a smooth compact packet also in laboratory momenta. Its mean
+energy is exactly \(E\), its squared norm is at most
+\(EM/A_n=O(L^{-1})\), and the vacuum amplitude is real for all
+sufficiently large cuts. Moreover \[
+N\le \|fh\|_\infty\,m EM/A_n=O(L^{-1}).
+\] Since \(\chi_n\ge\chi_n^2\), the interference integral is real and at
+least \(\sqrt{E A_n}\). Hence \[
+-2\sqrt{E I_\Lambda}\le q_\Lambda^{0+2}(E)
+\le -2\sqrt{1-EM/A_n}\sqrt{E A_n}
++\|fh\|_\infty m EM/A_n .
+\] The trial-state upper bound holds also for the larger finite-sector
+class. Together with the uniform lower bound it proves the stated
+expansion. No minimizer or simultaneous uniform compact support was
+assumed. The pair probability vanishes while its conditional mean energy
+diverges. A transverse cutoff does not impose a laboratory spectral cap.
+
+
+\section{A smooth second-null window and the joint limit}\label{regulators}
+
+Let \(g\) be fixed, real and nonnegative in \(C_c^\infty(\mathbb R)\), with integral one. Write \(v=x^-\) and \(g_\epsilon(v)=\epsilon^{-1}g(v/\epsilon)\). Replace evaluation at \(v=0\) by averaging against \(g_\epsilon\), with all other inputs unchanged. Allow \(\Lambda=\infty\), meaning there is no individual cap. Then uniformly as
+\[
+ L_g=\min\left\{\log(\Lambda/m),\tfrac12\log\bigl(1/(m\epsilon)\bigr)\right\}\longrightarrow\infty,
+ \qquad
+ q_{\Lambda,\epsilon}^{\rm fin}(E)=-2\sqrt{EC L_g}+O(L_g^{-1/2}).
+\]
+This statement is about the leading logarithm. It does not assert an order-one crossover function at comparable scales.
+
+Use the variables of Section~\ref{the-logarithmic-coefficient}, setting \(d=2s x(1-x)\) and \(A^2=m^2+x(1-x)|P|^2\), so \(B^2=A^2+ds\). The sum of the two positive momenta conjugate to \(v\) is \(b=(|r|^2+A^2)/d\). The pair kernel is multiplied by \(\widehat g(\epsilon b)\); the laboratory pair energy remains \((s+b)/\sqrt2\). In the radial integral \(J\), replacing \(|\widehat g(\epsilon b)|^2\) by \(\mathbf 1_{b\le 1/\epsilon}\) has uniform absolute cost at most
+\[
+ \pi\int_0^\infty
+ \left||\widehat g(t)|^2-\mathbf 1_{t\le1}\right|\,\frac{dt}{t}.
+\]
+To see this, extend the error integral to the full \(r\) plane, substitute \(b\), and use \((s+b)^{-1}\le b^{-1}\). The integral is finite because \(\widehat g(0)=1\), \(\widehat g\) is smooth, and it decreases rapidly at infinity.
+
+After this replacement, use the original disk comparison: the cap intersection always lies in the disk of radius \(\Lambda\), and contains the disk of radius \(\Lambda/2\) when \(|P|\le\Lambda/2\). The exact step integral on either disk of radius \(R_0\), divided by \(\pi\), is
+\[
+ \left[\min\left\{\log(1+R_0^2/B^2),\,
+      \log\left(\frac{s+1/\epsilon}{s+A^2/d}\right)\right\}\right]_+ .
+\]
+For \(R_0\in\{\Lambda,\Lambda/2\}\) and \(\Lambda\ge m\), the first entry differs from \(2\log(\Lambda/m)\) by at most a constant plus \(\log(B^2/m^2)\). For \(m\epsilon\le1\), the second differs from \(\log(1/(m\epsilon))\) by at most \(\log(1+s/m)+|\log((s+A^2/d)/m)|\). Both errors are integrable against the original external weight \(s^4 x^2(1-x)^2 |F(s)G(P)|^2\): the only endpoint growth is logarithmic, \(s+A^2/d\) has a positive lower bound, and the Fourier factors decrease rapidly. Taking a minimum and then a positive part does not increase the maximum error. The missing lower-bound mass at \(|P|>\Lambda/2\) times \(L_g\) remains bounded, since \(L_g\le\log(\Lambda/m)\). For \(\Lambda=\infty\) omit the first entry and the tail. Hence the new vacuum contraction is \(I_{\Lambda,\epsilon}=C L_g+O(1)\) with the original coefficient \(C\).
+
+The two exchanges and canonical contraction in Section~\ref{uniform-stimulated-term} apply with the symmetric multiplier. The absolute bound \(|\widehat g|\le1\) keeps the stimulated estimate uniform on the full momentum domain. For the upper trial, use the modified kernel and smooth compact exhaustion at fixed regulator values; if the hard cap is absent, exhaust the entire transverse plane. The integral controlling norm and the positive Wick term is bounded by the original uncapped weighted integral \(M\). For the number term, first use Plancherel at fixed \(v\): the additional input phase has modulus one. Then positively average against \(g_\epsilon\), retaining the same number-term bound. The actual mean energy is \(E\) by the same normalization. Combining the two sides yields the stated error without introducing a second energy moment.
+
+\section{Literature and scope}\label{literature-and-scope}
+
+\begin{itemize}
+\item
+  A single annulus \(c_0\Lambda<|r|<\Lambda\) with fixed \(0<c_0<1\)
+  contributes at most \(2\pi\log(1/c_0)\) to \(J\). Such a trial alone
+  cannot realize this divergence with the given mean budget. The
+  coherent sum across scales is essential to this construction.
+\item
+  As a normalization check, \(C\) uses
+  \(\int_0^\infty s^4|F|^2=\pi\|f''\|_2^2\) and
+  \(\int|G|^2=(2\pi)^2\|h\|_2^2\). The derivation is analytic.
+  Reproduction requires only the two Jacobians, the disk integrals and
+  the displayed smooth exhaustion. No numerical inputs or external
+  certificates enter.
+\item
+  \href{https://arxiv.org/pdf/2108.06068}{Fliss and Freivogel,
+  arXiv:2108.06068, §2.1}, especially (2.28)--(2.34) and (2.39)--(2.42),
+  identify opposite transverse momenta and exhibit shell enhancement
+  using squeezing. That mechanism is prior work. Their shell scaling
+  does not supply this fixed laboratory first-moment optimization. Here
+  the sum momentum has an ordinary smooth Fourier weight and a two-sector
+  trial already realizes the matching upper estimate.
+\item
+  \href{https://arxiv.org/pdf/gr-qc/0209036}{Fewster and Roman,
+  arXiv:gr-qc/0209036, §II}, especially (II.6)--(II.9), use vacuum--pair
+  interference and a momentum cone for a massless null worldline. The
+  transverse Fourier factor and the massive two-leg energy cost in this
+  optimization require separate estimates. No inference about their mean
+  energy is needed.
+\item
+  The comparison is targeted. Priority remains unverified. The lower
+  estimate is uniform in particle number on the finite-sector smooth
+  domain specified above. We do not identify an infinite-sector closed
+  form or treat interacting fields or gravity. The genuine smooth-window
+  estimate is for the same free field and fixed laboratory first moment.
+\item
+  \href{https://arxiv.org/abs/2510.26247}{Fliss and Rolph,
+  arXiv:2510.26247} derive quantum-null-energy inequalities using
+  entropy and modular Hamiltonians. Their state-independent semi-local
+  bounds address different observables and do not compute an infimum
+  under a fixed laboratory first moment and the present per-particle
+  transverse momentum cap.
+\item
+  \href{https://arxiv.org/abs/2111.05772}{Fliss, Freivogel and Kontou,
+  arXiv:2111.05772} derive finite double-null bounds without imposing our
+  fixed laboratory mean-energy budget. Two-null smoothing as a regulator is
+  not new; the distinct statement here is its sharp fixed-mean-energy law
+  with transverse averaging, including the joint asymptotic.
+\end{itemize}
+
+The transverse momentum cap used in this work is not a hard cutoff on
+the laboratory Hamiltonian spectrum; the longitudinal light-front
+momenta are unrestricted. The formal uncut instability is witnessed by
+smooth packets of finite energy expectation, not by an assertion about
+the spectrum of a null-restricted operator.
+
+\section{Finite mean-energy comparison of the two regulators}
+
+\subsection{Finite subtraction and the optimized rise}
+The following subtraction has a definite sign, explicit normalization and a uniform
+error. Its transfer to the all-finite-sector infimum holds at the
+stated precision. The two contraction expansions have an explicit common
+finite part. At the variational step each error is individually smaller
+than the effect to be resolved.
+
+\subsubsection{Fixed data and
+normalization}\label{Fine-fixed-data-and-normalization}
+
+Use \(u=x^+=(t+z)/\sqrt2,\ v=x^-=(t-z)/\sqrt2,\ y=x_\perp\). For the
+massive real free scalar of mass \(m>0\), average
+\(:(\partial_u\phi)^2:\) against \(f(u)h(y)g_\ell(v)\,du\,d^2y\,dv\).
+The two fixed nonzero, nonnegative tests \(f,h\) are smooth and
+compactly supported. The even nonnegative unit-mass smooth compact bump
+gives \(g_\ell(v)=g(v/\ell)/\ell\) or \(g_0=\delta_0\). Denote the
+expectation by \(Q_\ell(\Psi)\) and the infimum by
+\(q_{\Lambda,\ell}(E)\). The vectors are normalized finite sums of
+smooth compact-momentum Fock sectors, with no common particle ceiling,
+\(|p_\perp|\le\Lambda\) on every leg and vacuum-subtracted laboratory
+mean energy at most \(E>0\). We also prove the result with energy
+exactly \(E\).
+
+Use Fourier transforms \(F,G,j\) of \(f,h,g\) with phases
+\(-isu,+iP\cdot y,-itv\), respectively, and no prefactors. Set
+\(D(t)=1-|j(t)|^2\), \(L=\log(\Lambda/m)\). All estimates are uniform
+for \(\ell=\xi/(\Lambda^2 L_+)\), \(1/2\le\xi\le2\), at fixed \(L_+>0\),
+and include zero width when specified.
+
+For \(a=(k,p)\), \(p\in\mathbb R^2\), put \[
+ k=(\omega_a-p_z)/\sqrt2>0,\quad
+ \nu_a=(m^2+|p|^2)/(2k),\qquad
+ \omega_a=(k+\nu_a)/\sqrt2 .
+\] Since \(p_z=(\nu_a-k)/\sqrt2\), the absolute Jacobian is
+\(\omega_a/k\). Hence the invariant measure is \(da/[2k(2\pi)^3]\) for
+\(da=dk\,d^2p\). With delta-normalized annihilators \(A(a)\), the
+derivative annihilation coefficient is \(-ic_a\) times the plane wave
+with phase \(-iku-i\nu_av+ip\cdot y\), where \(c_a^2=k/[2(2\pi)^3]\).
+For \(b=(l,q)\), define \[
+ B=B_\ell(a,b)=c_ac_bF(k+l)G(p+q)j(\ell(\nu_a+\nu_b)),\quad
+ W=\omega_a+\omega_b,\qquad I=I_{\Lambda,\ell}=\int_{\Omega^2}2|B|^2/W\,da\,db ,
+\] with \(\Omega=(0,\infty)\times\{|p|\le\Lambda\}\). The factor two
+squares the vacuum-to-normalized-pair factor \(\sqrt2\). The two
+derivatives give the minus sign in the anomalous expectation.
+
+\subsubsection{The common finite part and the true
+window}\label{Fine-the-common-finite-part-and-the-true-window}
+
+Set \(s=k+l,\ x=k/s,\ P=p+q,\ r=p-xP,\ d=2sx(1-x)\). The Jacobian is
+\(s\). Expanding both transverse squares cancels the cross term and
+gives \[
+ A_0^2=m^2+x(1-x)|P|^2,\quad M^2=A_0^2+ds,\quad
+ b_-=\nu_a+\nu_b=(|r|^2+A_0^2)/d,\quad W=(s+b_-)/\sqrt2 .
+\] Thus, with \(s>0,\ 0<x<1,\ P\in\mathbb R^2\), \[
+ d\mu=\frac{\sqrt2}{(2\pi)^6}s^4x^2(1-x)^2|F(s)G(P)|^2\,ds\,dx\,d^2P,\qquad
+ I=\int d\mu\int_{\mathcal R}\frac{|j(\ell b_-)|^2}{|r|^2+M^2}\,d^2r ,
+\] where \(\mathcal R=\{|r+xP|\le\Lambda,\ |(1-x)P-r|\le\Lambda\}\).
+
+\textbf{Boundary test.} The vector \(r=(1-x)p-xq\) lies in the
+radius-\(\Lambda\) disk. For \(|P|\le\Lambda/2\) the disk of radius
+\(\Lambda-|P|\) lies inside the intersection. Filling the missing
+annulus costs at most
+\(2\pi\log(\Lambda/(\Lambda-|P|))\le4\pi|P|/\Lambda\). For the
+complementary tail even the full disk costs at most
+\(\pi\log(1+\Lambda^2/m^2)\), integrable there against a rapidly
+decreasing tail with total cost \(O(\Lambda^{-1})\). These bounds apply
+separately to \(1,|j|^2,D\). Thus the disk replacement has vanishing
+error even for the absolute contractions.
+
+At zero width the disk integral equals \[
+ 2\pi L-\pi\log(M^2/m^2)+\pi\log(1+M^2/\Lambda^2).
+\] The last term integrates to \(O(\Lambda^{-2})\). Define \[
+ C=2\pi\int d\mu>0,\qquad B_*=-\pi\int\log(M^2/m^2)\,d\mu .
+\] Both are finite. The sharing integral in \(C\) is \(1/30\), agreeing
+with the manuscript.
+
+\textbf{Longitudinal endpoint test.} For the disk subtraction
+\(I_{\Lambda,0}-I_{\Lambda,\ell}\), integrate in \(t=\ell b_-\). The
+exact radial factor is \[
+ \pi\int_\alpha^{\alpha+c}\frac{D(t)}{t+\beta}\,dt,\qquad
+ \alpha=\ell A_0^2/d,\quad c=\xi/(L_+d),\quad \beta=\ell s .
+\] This formula retains the entire mass shell. Since
+\(0\le D(t)\le K\min(t^2,1)\), both \(\sup_{t>0}D(t)/t\) and
+\(\int_0^\infty D(t)t^{-2}dt\) are finite. Dropping \(\beta\) costs at
+most \(K\beta\). Translating the integration interval to \([0,c]\) then
+costs at most \(K\alpha\) by the bounded integrand, even when the
+intervals are disjoint. The total integrated error is \[
+ O\left(\ell\int(s+A_0^2/d)\,d\mu\right)=O(\Lambda^{-2}).
+\] Indeed division by \(d\) leaves \(s^3x(1-x)/2\) in the polynomial
+weight. This handles simultaneous \(s\downarrow0\) and \(x\to0,1\),
+without any uniform smallness assumption on \(\alpha\). The limiting
+integral is finite by the same \(1/d\) bound.
+
+Consequently the expansions are \[
+ \boxed{\begin{aligned}
+ I_{\Lambda,0}&=CL+B_*+O(\Lambda^{-1}),\\
+ I_{\Lambda,\ell}&=CL+B_*-\mathcal A(\xi)+O(\Lambda^{-1}),\\
+ \mathcal A(\xi)&=\pi\int d\mu\int_0^{\xi/(L_+d)}
+                   (1-|j(t)|^2)\,\frac{dt}{t}.
+ \end{aligned}}
+\] The common term is computed before taking any square root. The
+density \(g\) is positive on an interval, so a nonzero frequency cannot
+have constant phase almost everywhere on its support. Hence \(D(t)>0\)
+for \(t>0\) and \(\mathcal A(\xi)\ge\mathcal A(1/2)>0\). A sharp step in
+frequency would generally change this finite term.
+
+\subsubsection{A uniform lower bound sensitive to near
+minimizers}\label{Fine-a-uniform-lower-bound-sensitive-to-near-minimizers}
+
+All operators below act on the capped space before applying the
+commutation relations. Use the integrated vector norm in \(a\) and inner
+products linear in the second argument. Write \[
+ U=2\overline B/W,\quad R(a,b)=\sqrt{\omega_a}\,\overline{U(a,b)},\quad
+ X_a=\sqrt{\omega_a}A(a)\Psi,\quad
+ V_a=\int\overline{R(a,b)}A^\dagger(b)\Psi\,db .
+\] Let \(e=\|X\|^2,\ n=\int\|A(a)\Psi\|^2da\) and
+\(S=\int\|\int R(a,b)A(b)\Psi\,db\|^2da\). Symmetry averages
+\(2\omega_a/W\) to one in the anomalous pairing. In the scalar
+contraction it gives \(\int|R|^2=I\). Thus for normalized \(\Psi\) \[
+ Q_\ell=N-2\operatorname{Re}\langle V,X\rangle,\quad
+ \|V\|^2=I+S,\quad
+ 0\le N\le\|fh\|_\infty\int k\|A(a)\Psi\|^2da .
+\] For the last inequality the number term is twice the weighted squared
+derivative annihilation norm. Apply Plancherel in \(u,y\) at each fixed
+\(v\), using \(2(2\pi)^3c_a^2=k\), then average over the probability
+window.
+
+Two uniform estimates suffice, \[
+ \|R\|_{\rm op}\le K,\qquad \int(1+k)|U|^2\,da\,db\le K .
+\] For the first, \(\sqrt{\omega_a}/W\le(2m)^{-1/2}\) and
+\(\sqrt{kl}\le(k+l)/2\) give uniform row and column integrals by
+\(\int s|F(s)|ds\,\|G\|_1\). For the second,
+\(|U|^2\le |B|^2/(\omega_a\omega_b)\). The resulting majorant is a
+constant times \[
+ \frac{k^2l^2|F(k+l)G(p+q)|^2}{(m^2+|p|^2)(m^2+|q|^2)} .
+\] At fixed \(P\), Cauchy--Schwarz in \(p\) bounds the transverse
+convolution of the reciprocal denominators by \(\pi/m^2\). The extra
+\(k\) is integrable. These proofs use \(|j|\le1\), including the
+unsmeared case.
+
+For a row creation field with kernel \(J\), its squared integrated norm
+on \(\Psi\) is at most \(\|J\|_{\rm HS}^2(1+n)\) by commuting once and
+applying Cauchy--Schwarz. Let \(t_0=\sqrt{E/I}\) and
+\(\rho=\|X-t_0 V\|^2\). Dividing the residual by \(\sqrt{\omega_a}\)
+yields \[
+ n\le 2\rho/m+2t_0^2\|U\|_{\rm HS}^2(1+n),\qquad
+ S\le\|R\|_{\rm op}^2 n\le K_E(\rho+t_0^2),
+\] where \(n\le E/m\). This argument avoids relying on any cancellation
+in an operator product. It also distinguishes the growing
+Hilbert--Schmidt norm of \(R\) from its bounded operator norm.
+
+Expansion of the square gives exactly \[
+ Q_\ell+2\sqrt{EI}=N+(E-e)/t_0+\rho/t_0-t_0S .
+\] For large \(I\) this implies \[
+ Q_\ell+2\sqrt{EI}\ \ge\
+ N+(E-e)/t_0+\rho/(2t_0)-K_E t_0^3 . \tag{Fine.1}
+\] In particular the lower error is \(O_E(I^{-3/2})\) with no particle
+ceiling. Using only \(S=O_E(1)\) here would lose the requested
+coefficient.
+
+\subsubsection{Directly calibrated smooth trials for both
+widths}\label{Fine-directly-calibrated-smooth-trials-for-both-widths}
+
+For each large cap choose one real smooth \(0\le\chi\le1\) compactly
+supported in the interior of \(\Omega\) with \[
+ \|\sqrt{\omega_a}(1-\chi(a)\chi(b))U_0\|_{\rm HS}\le L^{-1},
+\] where \(U_0\) uses zero width. Such cutoffs exist by exhaustion at
+fixed cap since the squared norm without the cutoff factor is
+\(I_{\Lambda,0}<\infty\). The same estimate holds simultaneously for
+every width by \(|U_\ell|\le|U_0|\). Write \(U_c=\chi(a)\chi(b)U_\ell\),
+and define \(V_c\) by substituting \(U_c\) for \(U\). The cutoffs can
+approach both the cap and the longitudinal endpoints as \(\Lambda\)
+grows.
+
+Set \[
+ P^\dagger=\tfrac12\int U_c(a,b)A^\dagger(a)A^\dagger(b)\,da\,db,\quad
+ \Psi(t)=\frac{(1+tP^\dagger+t^2(P^\dagger)^2/2)|0\rangle}
+ {\|(1+tP^\dagger+t^2(P^\dagger)^2/2)|0\rangle\|}.
+\] These are actual smooth compact laboratory packets by the mass-shell
+change of coordinates. The sector-\(j\) to sector-\(j+2\) creator norm
+is at most \(\sqrt{(j+1)(j+2)}\|U_c\|_{\rm HS}/2\) by symmetrization.
+Hence \(n(t)=O(t^2)\) and \(\|\Psi_4(t)\|=O(t^2)\) for
+\(0\le t\le2t_0\), uniformly.
+
+The annihilator commutator cancels the \(1/2\) in the pair creator, and
+its two placements in the square cancel the Taylor factor \(1/2\).
+Consequently \(X=tV_c[\Psi_0+\Psi_2]\), where brackets specify the input
+vector. Compared with the full physical \(V[\Psi]\), the discrepancy
+obeys \[
+ \|X-tV[\Psi]\|
+ \le t\sqrt5 L^{-1}+t\sqrt{5I}\,\|\Psi_4\|
+ =O_E(I^{-1}) . \tag{Fine.2}
+\] The first term uses the common cutoff bound on sectors zero and two,
+and the second uses the full creation field on sector four. The estimate
+is uniform since \(I\asymp L\). Omitting sector four would leave the
+creation field on sector two with an error estimate of order
+\(I^{-1/2}\) in norm, too large for this argument.
+
+For these vectors \(S=O(t^2)\) by the operator bound on \(R\). The
+reverse triangle inequality in (Fine.2) therefore gives \[
+ |\sqrt{e(t)}-t\sqrt I|
+ \le O_E(I^{-1})+tS/(\sqrt{I+S}+\sqrt I)=O_E(I^{-1}).
+\] Energy is continuous, vanishes at zero and exceeds \(E\) at \(2t_0\)
+for large caps. For each width choose a root \(e(t)=E\). Every such root
+on this interval satisfies \(|t-t_0|=O_E(I^{-3/2})\). Thus (Fine.2)
+still gives \(\|X-t_0V\|=O_E(I^{-1})\) at the calibrated root. The
+scalar \(t\) and kernel adapt to the width while the laboratory budget
+and admissible domain remain identical.
+
+Finally the same commutator without \(\sqrt{\omega_a}\) gives \[
+ N\le 3\|fh\|_\infty t^2\|\sqrt{k}\,U_c\|_{\rm HS}^2=O_E(I^{-1}).
+\] Apply the exact square identity at \(t_0\), with \(e=E\) and
+\(\rho=O_E(I^{-2})\). The upper error is \(O_E(I^{-1})\). No passage to
+a nonsmooth optimizer or infinite-sector trial is required.
+
+\subsubsection{Transfer and scope of the
+decision}\label{Fine-transfer-and-scope-of-the-decision}
+
+For each width, including zero, (Fine.1) and the trials give \[
+ -K_E I^{-3/2}\le q_{\Lambda,\ell}(E)+2\sqrt{EI}\le K_E I^{-1}.
+\] The same bounds hold for the equality-constrained infimum. Moreover,
+any admissible sequence within \(O_E(I^{-1})\) of its infimum has
+\(N=O_E(I^{-1})\), \(E-e=O_E(I^{-3/2})\), \(\rho=O_E(I^{-3/2})\), and
+\(n,S=O_E(I^{-1})\) by (Fine.1). Thus hidden occupation in higher
+sectors cannot modify the tested coefficient. These assertions concern
+sufficiently accurate sequences and assume no attainment.
+
+Subtract the two infima using the exact contractions. The leading
+difference is
+\(2\sqrt E(I_{\Lambda,0}-I_{\Lambda,\ell})/(\sqrt{I_{\Lambda,0}}+\sqrt{I_{\Lambda,\ell}})\).
+Substitution gives \[
+ \boxed{\begin{aligned}
+ I_{\Lambda,\ell}-I_{\Lambda,0}&=-\mathcal A(\xi)+O(\Lambda^{-1}),\\
+ q_{\Lambda,\ell}(E)-q_{\Lambda,0}(E)
+ &=\sqrt{E/C}\,\mathcal A(\xi)L^{-1/2}+O_E(L^{-1}) .
+ \end{aligned}}
+\] The strictly positive minimum of \(\mathcal A\) makes the rise
+uniform for sufficiently large caps. Translation averaging in \(v\)
+independently checks the weak sign because those translations preserve
+the cap and laboratory energy. The strict coefficient comes from the
+subtraction and the finer two-sided variational estimates. The
+conclusion is confined to this massive scalar and the stated
+finite-sector class.
+
+
+\section{Finite part and linear correction without a transverse cap}
+
+Keep the same massive scalar and profiles \(f,h,g\) and fix the physical
+mass scale \(m>0\). Here \(I_{\infty,\ell}\) denotes only the
+energy-weighted vacuum contraction in the preceding sections. Put
+\(H(t)=|\widehat g(t)|^2\) and \(D(t)=1-H(t)\), with the Fourier transform
+without normalization factors as above. For \(s>0,\ 0<x<1,\ P\in\mathbb R^2\),
+set
+\[
+ d=2sx(1-x),\quad A_0^2=m^2+x(1-x)|P|^2,\quad a=A_0^2/d.\]
+\[
+ d\mu=\frac{\sqrt2}{(2\pi)^6}s^4x^2(1-x)^2
+       |\widehat f(s)\widehat h(P)|^2\,ds\,dx\,d^2P .
+\]
+Writing the relative transverse momentum as \(r=p-xP\) gives the
+combined conjugate frequency \(a+|r|^2/d\). In the uncapped plane its
+radial measure is \(\pi d\,db\), where \(b=a+|r|^2/d\). The longitudinal
+Jacobian is \(s\), so the exact positive integral becomes
+\[
+ I_{\infty,\ell}=\pi\int J(\ell a,\ell s)\,d\mu,\qquad
+ J(\alpha,\beta)=\int_\alpha^\infty\frac{H(t)}{t+\beta}\,dt,\qquad
+ C=2\pi\int d\mu .
+\]
+The identity is obtained by monotone exhaustion at each fixed
+\(\ell>0\). In particular, no small-longitudinal-momentum window is
+discarded.
+
+The finite part and coefficient at this fixed scale are
+\[
+ \begin{split}
+ \kappa_g&=-\int_0^\infty H'(t)\log t\,dt,\qquad
+ K_g=-\int_0^\infty H'(t)\frac{dt}{t}=\int_0^\infty \frac{D(t)}{t^2}\,dt,\\
+ B_\infty&=\pi\int\left[\kappa_g-\log((s+a)/m)\right]d\mu,\qquad
+ D_g=\pi K_g\int s\,d\mu>0 .
+ \end{split}
+\]
+Then the exact expansion is
+\[
+ I_{\infty,\ell}
+ =\frac C2\log\frac1{m\ell}+B_\infty+\ell D_g+O((m\ell)^{3/2}).
+\]
+For the error, \(H\) is Schwartz and even, \(H(0)=1\), and \(H'(t)=O(t)\)
+at the origin. Integrating \(J\) by parts and subtracting the logarithm,
+finite part and linear term gives
+\begin{align*}
+ J+\log(\alpha+\beta)-\kappa_g-\beta K_g
+ &=\int_0^\alpha H'(t)\left[\log\frac{t}{\alpha+\beta}
+                           +\frac{\beta}{t}\right]dt\\
+ &\quad+\int_\alpha^\infty H'(t)
+     \left[\frac{\beta}{t}-\log(1+\beta/t)\right]dt .
+\end{align*}
+The first integral is bounded by \(C_g(\alpha^2+\alpha\beta)\), using
+\(|H'|\le C_g t\) and \(\log(1+\beta/\alpha)\le\beta/\alpha\).
+For the second use \(0\le z-\log(1+z)\le z^{3/2}\) and
+\(\int_0^\infty |H'(t)|t^{-3/2}dt<\infty\). Upon substituting
+\(\alpha=\ell a,\ \beta=\ell s\) the error is integrable uniformly:
+the \(a^2\) term cancels the \(x^2(1-x)^2\) in \(d\mu\), leaving
+\(s^2 A_0^4/4\) times the Fourier weights, and the other moments are
+controlled by \(2as\le a^2+s^2\) and Schwartz decay. The logarithm is
+also integrable, since \((s+a)/m\ge 2/(s/m)+s/m\). No monotonicity of
+\(H\) is required. Strict positivity of \(K_g\) follows because a
+nonnegative smooth density supported on a set with interior cannot
+have constant Fourier phase at any positive frequency.
+
+At fixed \(m,f,h\), \(B_\infty\) need not have a fixed sign. For the
+admissible dilation \(g_\lambda(v)=\lambda^{-1}g(v/\lambda)\) with
+constant dimensionless \(\lambda>0\), one has
+\(\kappa_{g_\lambda}=\kappa_g-\log\lambda\) and
+\(K_{g_\lambda}=\lambda K_g\). Thus a unique \(\lambda\) along this
+dilation family makes \(B_\infty=0\), and the linear term there is
+still positive. This is a statement about the contraction, not about
+a linear-width correction to the optimized all-sector energy bound.
+In particular the larger variational remainders established above
+cannot be discarded in order to infer such a correction.
+
+
+\section*{Declarations}
+Funding: None.
+
+Conflicts of interest: None.
+
+Data availability: All derivations are included in the article. The accompanying algebra checks are optional and do not establish the asymptotic estimates. No datasets were used.
+
+AI assistance: The author formulated the research questions and directed the research. The AI assistant carried out the research and drafted most of the manuscript under the author's direction. The author personally checked and understood some, but not all, parts of the work. OpenAI Codex assisted with manuscript revision, literature comparison, proof checking and the supplementary algebra checks in the preceding version.
+
+\end{document}

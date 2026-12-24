@@ -1,0 +1,322 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{theorem}{Theorem}{Theorems}
+\newcommand{\Pp}{\mathsf P}
+\newcommand{\Qq}{\mathsf Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\KL}{D}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PhiN}{\Phi}
+\title{The Optimal Second-Order Stein Law for Finite Adaptive Classical Channels}
+\author{Lin Tao\\Independent Researcher, Shanghai, China\\\texttt{teller.lin@outlook.com}\\ORCID: 0009-0004-1291-515X}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the optimal second-order Stein coefficient for fixed-length binary testing of two finite classical channels with full support. The controller uses the same predictable policy under both hypotheses and may use independent randomness. At any fixed type-I tolerance strictly between zero and one, the leading term in the negative logarithm of the optimal type-II error is the blocklength times the largest input divergence. For positive largest divergence, the coefficient of the square root of the blocklength is a quantile of the lower distribution envelope from volatility control. Only the extreme likelihood variances among maximizing inputs enter this quantile. A stopped martingale comparison controls all other inputs uniformly. A discrete Bellman argument and a shifted threshold give matching bounds, including in the presence of likelihood atoms. In a two-input example, a single feedback decision already gives a positive median coefficient while every precommitted randomized schedule has coefficient at most zero.
+\end{abstract}
+\noindent\textbf{Keywords:} adaptive hypothesis testing, Stein exponent, channel discrimination, martingales, feedback
+
+\section{Introduction}
+The classical channel discrimination problem asks how well one can distinguish two transition laws when the experimenter may choose an input at each use. In the adaptive setting the input at time $i$ may depend on the previous inputs and outputs. Hayashi proved that adaptivity does not improve the first-order Stein exponent for classical channel pairs \cite{Hayashi}. The question addressed here is the corresponding fixed-error refinement: can adaptation change the coefficient of $\sqrt n$ while leaving the coefficient of $n$ unchanged, and what is the exact optimum over all predictable policies?
+
+The answer is governed only by the range of variances among inputs that attain the maximum one-use relative entropy. The relevant controlled-diffusion digital tail is already known in the G-normal literature of Peng and Zhou \cite{PengZhou}. A related variance-control mechanism also appears in second-order feedback channel coding by Wagner, Shende, and Altu\u{g} \cite{WagnerShendeAltug}. Neither result, however, is the fixed-type-I binary Stein theorem proved here: the coding problem has a different operational objective and constraints, while the G-normal calculation is a stochastic-control limit rather than a channel-testing converse and achievability theorem.
+
+Our main technical point is a policy-uniform reduction. Actions with KL divergence strictly below the maximum either occur often enough to incur a drift loss much larger than $\sqrt n$, or occur few enough that their centered increments can be replaced by increments from a maximum-KL action at an $o_P(\sqrt n)$ cost. The resulting surrogate process has predictable variances in a fixed interval. A digital Bellman function then controls its lower tail uniformly, including under additional past-measurable side information. The likelihood-ratio identity converts this lower-tail control into an operational converse for every test.
+
+\paragraph{Contributions.} Under the exact assumptions in \cref{sec:model}, we establish: (i) the explicit optimal second-order coefficient; (ii) a global digital terminal squeeze and a one-step Bellman estimate uniform over predictable conditional laws; (iii) a stopped replacement-martingale argument that eliminates arbitrary unequal-KL actions uniformly over policies; and (iv) matching fixed-$\alpha$ converse and finite-action achievability. We do not claim a new G-normal tail formula or a new general variance-control principle.
+
+\section{Model and statement of the theorem}\label{sec:model}
+Let $\mathcal X$ and $\mathcal Y$ be finite nonempty sets. For each $x\in\mathcal X$, let $P_x$ and $Q_x$ be probability distributions on $\mathcal Y$ satisfying
+\[
+P_x(y)>0,\qquad Q_x(y)>0\qquad(x\in\mathcal X,\ y\in\mathcal Y).
+\]
+At time $i$, the controller selects $X_i$ predictably from the public transcript up to time $i-1$ and an independent auxiliary random seed. Conditional on $X_i=x$ and the past, the output $Y_i$ has law $P_x$ under hypothesis $H_P$ and law $Q_x$ under hypothesis $H_Q$. The same policy (the same measurable input rule and seed law) is used under both hypotheses. The final test may use the complete transcript and the seed.
+
+Logarithms are natural unless a base is indicated. Define
+\begin{align}
+Z_x(y)&=\log\frac{P_x(y)}{Q_x(y)},&
+D_x&=\E_{P_x}Z_x=D(P_x\Vert Q_x),\\
+v_x&=\Var_{P_x}(Z_x),&
+D_*&=\max_{x\in\mathcal X}D_x,\\
+M&=\{x\in\mathcal X:D_x=D_*\},&
+ v_-&=\min_{x\in M}v_x,\quad v_+=\max_{x\in M}v_x.
+\end{align}
+Assume $D_*>0$. Finite alphabets and common full support imply that all $Z_x$ are uniformly bounded. Moreover $v_->0$: if $D_x>0$ and $v_x=0$, then $Z_x$ is constant on the full support, and normalization forces $P_x=Q_x$, a contradiction. Put $\sigma_-=\sqrt{v_-}$, $\sigma_+=\sqrt{v_+}$ and $d=\sigma_-+\sigma_+$.
+
+Let $\beta_n^*(\alpha)$ be the infimum type-II error over all common predictable policies and all randomized tests with type-I error at most $\alpha$. A test is represented by $T\in[0,1]$, the conditional probability of accepting $H_P$. Thus
+\[
+\E_P(1-T)\le\alpha,\qquad \beta=\E_QT.
+\]
+For $z\in\R$, define
+\begin{equation}\label{eq:F}
+F_-(z)=\begin{cases}
+\displaystyle\frac{2\sigma_-}{d}\PhiN\!\left(\frac z{\sigma_-}\right),&z\le0,\\[1ex]
+\displaystyle 1-\frac{2\sigma_+}{d}\PhiN\!\left(-\frac z{\sigma_+}\right),&z\ge0.
+\end{cases}
+\end{equation}
+This function is continuous and strictly increasing from zero to one. Hence there is a unique $q_\alpha$ with $F_-(q_\alpha)=\alpha$. Inverting the two branches gives the explicit coefficient
+\begin{equation}\label{eq:qalpha}
+q_\alpha=\begin{cases}
+\displaystyle \sigma_-\PhiN^{-1}\!\left(\frac{\alpha d}{2\sigma_-}\right),&0<\alpha\le\frac{\sigma_-}{d},\\[1ex]
+\displaystyle -\sigma_+\PhiN^{-1}\!\left(\frac{(1-\alpha)d}{2\sigma_+}\right),&\frac{\sigma_-}{d}\le\alpha<1.
+\end{cases}
+\end{equation}
+The two expressions agree at $\alpha=\sigma_-/d$, where $q_\alpha=0$.
+
+\begin{theorem}[Optimal adaptive second-order Stein law]\label{thm:main}
+For every finite pair of classical channels with common full support and $D_*>0$, every fixed $\alpha\in(0,1)$, and the common predictable policy class specified above,
+\begin{equation}\label{eq:main}
+-\log\beta_n^*(\alpha)=nD_*+\sqrt n\,q_\alpha+o(\sqrt n).
+\end{equation}
+The lower-tail diffusion uses variance $v_+$ below its terminal threshold and variance $v_-$ above it. Both endpoint variances are attained by actual inputs in $M$.
+\end{theorem}
+
+\begin{remark}[Scope]
+The theorem concerns finite classical alphabets, common full support, fixed length, a fixed type-I tolerance, and one common predictable policy. It does not cover quantum channels, singular supports, infinite alphabets, $D_*=0$, variable stopping, or hypothesis-dependent policies.
+\end{remark}
+
+\section{The digital Bellman equation}\label{sec:bellman}
+Let $\phi$ and $\PhiN$ denote the standard normal density and distribution function. For $t>0$, $x,z\in\R$, define
+\begin{equation}\label{eq:U}
+U_z(t,x)=\begin{cases}
+\displaystyle 1-\frac{2\sigma_+}{d}\PhiN\!\left(\frac{x-z}{\sigma_+\sqrt t}\right),&x\le z,\\[1.1ex]
+\displaystyle \frac{2\sigma_-}{d}\PhiN\!\left(\frac{z-x}{\sigma_-\sqrt t}\right),&x\ge z.
+\end{cases}
+\end{equation}
+At $x=z$, the two values equal $\sigma_-/d$. The first derivatives agree and equal $-2\phi(0)/(d\sqrt t)$; the second derivatives from both sides are zero. Thus $U_z(t,\cdot)\in C^2(\R)$. For each $\tau>0$, its second spatial derivative is globally Lipschitz, uniformly in $x,z$ and $t\in[\tau,1+\tau]$. The needed time and mixed derivatives are bounded on this same strip.
+
+Direct differentiation gives
+\begin{equation}\label{eq:PDE}
+(U_z)_t(t,x)=\frac12\inf_{a\in[v_-,v_+]}a(U_z)_{xx}(t,x).
+\end{equation}
+Indeed, $(U_z)_{xx}<0$ for $x<z$ and $(U_z)_{xx}>0$ for $x>z$. The minimizing variance is therefore $v_+$ below $z$ and $v_-$ above $z$; at $x=z$ either endpoint minimizes. At $(t,x)=(1,0)$, $U_z(1,0)=F_-(z)$.
+
+\begin{lemma}[Global digital terminal squeeze]\label[lemma]{lem:squeeze}
+For every $z\in\R$ and $\eta,\tau>0$, with
+\[
+e(\eta,\tau)=2\PhiN\!\left(-\frac{\eta}{\sigma_+\sqrt\tau}\right),
+\]
+one has, for all $x\in\R$,
+\begin{equation}\label{eq:squeeze}
+U_{z-\eta}(\tau,x)-e(\eta,\tau)
+\le \1_{(-\infty,z]}(x)
+\le U_{z+\eta}(\tau,x)+e(\eta,\tau).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $x\le z$, the left inequality follows from $U\le1$. For $x>z$, the right branch of $U_{z-\eta}$ is bounded above by
+\[
+\frac{2\sigma_-}{d}\PhiN\!\left(-\frac{\eta}{\sigma_-\sqrt\tau}\right)
+\le 2\PhiN\!\left(-\frac{\eta}{\sigma_+\sqrt\tau}\right)=e(\eta,\tau),
+\]
+which proves the left inequality. For $x>z$, the right inequality follows from $U\ge0$. For $x\le z$, the left branch of $U_{z+\eta}$ is at least $1-e(\eta,\tau)$. This proves the claim. For fixed $\eta>0$, $e(\eta,\tau)\to0$ as $\tau\downarrow0$.
+\end{proof}
+
+\begin{lemma}[Uniform one-step estimate]\label[lemma]{lem:onestep}
+Fix $\tau>0$. Let $\xi$ be conditionally centered given a sigma-field $\mathcal G$, with $|\xi|\le B$ and conditional variance $a=\E(\xi^2\mid\mathcal G)\in[v_-,v_+]$. For $h=1/n$ and $t\in[\tau+h,1+\tau]$,
+\begin{align}
+&\E\left[U_z(t-h,x+\sqrt h\xi)\mid\mathcal G\right]\notag\\
+&\quad=U_z(t,x)+h\left(\frac a2(U_z)_{xx}(t,x)-(U_z)_t(t,x)\right)+O_\tau(h^{3/2}),\label{eq:onestep}
+\end{align}
+where the remainder is uniform in $x,z$, in the conditional law, and in the underlying filtration. Its constant depends only on $B,v_-,v_+,\tau$.
+\end{lemma}
+\begin{proof}
+Taylor-expand in space through second order. The global Lipschitz bound on $U_{xx}$ makes the remainder at most $C_\tau h^{3/2}\E(|\xi|^3\mid\mathcal G)$. A time Taylor expansion and replacement of $U_{xx}(t-h,\cdot)$ by $U_{xx}(t,\cdot)$ contribute $O_\tau(h^2)$, uniformly on $t\ge\tau$. The matching of $U,U_x,U_{xx}$ at $x=z$ ensures that the piecewise formulas have the required global regularity; bounded one-sided third spatial derivatives give the global Lipschitz estimate. Since $h^2=O(h^{3/2})$, the result follows.
+\end{proof}
+
+\begin{proposition}[Policy-uniform digital bounds]\label[proposition]{prop:digital}
+Let $\xi_1,\ldots,\xi_n$ be an adapted sequence of martingale differences relative to a filtration containing the initial seed, bounded by $B$, whose conditional variances lie in $[v_-,v_+]$. Put $S_k=n^{-1/2}\sum_{i=1}^k\xi_i$. Then, for fixed $z$,
+\begin{equation}\label{eq:digital-lower}
+\inf_{\pi}\Prob_\pi\{S_n\le z\}\ge F_-(z)-o(1),
+\end{equation}
+where the error is uniform over all such policies and enlarged predictable filtrations. If both endpoints are available, the infimum converges to $F_-(z)$. For any fixed $\eta>0$, the policy choosing $v_+$ below $z+\eta$ and $v_-$ above it (either at equality) gives a limiting upper bound $F_-(z+\eta)$ at $z$.
+\end{proposition}
+\begin{proof}
+Iterate \cref{lem:onestep} with time parameter $t_k=1+\tau-k/n$, $k=0,\ldots,n$. The full interval is $[\tau,1+\tau]$, so all $n$ increments are included before the terminal smoothing at time $\tau$. By \cref{eq:PDE}, the leading term in \cref{eq:onestep} is nonnegative for every admissible conditional variance. Thus
+\begin{equation}\label{eq:bellman-lower}
+U_z(1+\tau,0)-C_\tau n^{-1/2}\le\E U_z(\tau,S_n).
+\end{equation}
+For the endpoint selector, the leading term vanishes at each step and the reverse estimate holds:
+\begin{equation}\label{eq:bellman-upper}
+\E U_z(\tau,S_n)\le U_z(1+\tau,0)+C_\tau n^{-1/2}.
+\end{equation}
+Use \cref{eq:bellman-lower} at $z-\eta$ for every policy. For the upper bound use \cref{eq:bellman-upper} at $z+\eta$ with the selector for that same shifted threshold. By \cref{eq:squeeze}, the infimum of the closed-tail probabilities lies between
+\[
+ U_{z-\eta}(1+\tau,0)-e(\eta,\tau)-C_\tau n^{-1/2}
+ \quad\text{and}\quad
+ U_{z+\eta}(1+\tau,0)+e(\eta,\tau)+C_\tau n^{-1/2}.
+\]
+The upper expression also bounds the shifted policy's probability. First take limits in $n$, then send $\tau$ to zero at fixed $\eta$, and finally send $\eta$ to zero for the infimum. This avoids any assumption about atoms at the switching threshold.
+\end{proof}
+
+\section{Removing suboptimal-KL actions}\label{sec:reduction}
+Under $\Pp$, write the log-likelihood ratio as
+\[
+L_n=\sum_{i=1}^n Z_{X_i}(Y_i)=nD_*-G_n+M_n,
+\]
+where
+\begin{equation}\label{eq:decomp}
+G_n=\sum_{i:X_i\notin M}(D_*-D_{X_i}),\qquad
+M_n=\sum_{i=1}^n\bigl(Z_{X_i}(Y_i)-D_{X_i}\bigr).
+\end{equation}
+The process $M_n$ is a bounded-increment martingale. If $\mathcal X\setminus M$ is nonempty, set $\delta_D=\min_{x\notin M}(D_*-D_x)>0$ and let $N_n=\#\{i:X_i\notin M\}$. Then $G_n\ge\delta_DN_n$.
+
+\begin{lemma}[Uniform elimination of suboptimal actions]\label[lemma]{lem:bad}
+For every fixed $z\in\R$,
+\begin{equation}\label{eq:likelihood-lower}
+\inf_\pi\Prob_\pi\{L_n\le nD_*+z\sqrt n\}\ge F_-(z)-o(1),
+\end{equation}
+where the error is uniform over all common predictable policies, including policies with independent auxiliary randomness.
+\end{lemma}
+\begin{proof}
+Split according to $N_n\le n^{3/4}$ and $N_n>n^{3/4}$. On the high-count event, $G_n\ge\delta_Dn^{3/4}$, so for any fixed $c$,
+\[
+\Prob\{N_n>n^{3/4},\ L_n>nD_*+c\sqrt n\}
+\le \Prob\{M_n>\delta_Dn^{3/4}+c\sqrt n\}=o(1),
+\]
+uniformly by Chebyshev since orthogonality gives $\E M_n^2\le n B^2$ for a common increment bound $B$. Thus, except on an $o(1)$ event, every high-count path contributes to the lower likelihood tail.
+
+For the low-count event, enlarge the probability space by fresh independent replacement variables. Fix $x_0\in M$. At a time with $X_i\in M$, retain $Z_{X_i}(Y_i)-D_*$; at a time with $X_i\notin M$, replace $Z_{X_i}(Y_i)-D_{X_i}$ by an independent draw with the centered law of $Z_{x_0}(Y)-D_*$. Denote the sum by $\widetilde M_n$. The original policy continues to use only the original transcript; the replacement variables are proof auxiliaries and are not fed back into the policy. In the enlarged filtration, each surrogate increment is conditionally centered, bounded, and has conditional variance in $[v_-,v_+]$. The conditional law may depend on the original past, which is permitted by \cref{prop:digital}.
+
+Stop the difference martingale $M-\widetilde M$ when the number of replacements first exceeds $n^{3/4}$. Its increments are uniformly bounded and its predictable quadratic variation is at most $C(n^{3/4}+1)$. Orthogonality and Chebyshev's inequality give, for each $\varepsilon>0$,
+\begin{equation}\label{eq:replacement}
+\sup_\pi\Prob\{N_n\le n^{3/4},\ |M_n-\widetilde M_n|>\varepsilon\sqrt n\}
+\le \frac{C(n^{3/4}+1)}{\varepsilon^2 n}=o(1).
+\end{equation}
+On the low-count event, the stopped and unstopped differences agree.
+
+Apply \cref{prop:digital} to $\widetilde M_n/\sqrt n$. For any fixed $z$ and $\varepsilon>0$,
+\[
+\Prob\{N_n\le n^{3/4},\ \widetilde M_n\le(z-\varepsilon)\sqrt n\}
+\ge F_-(z-\varepsilon)-o(1)-\Prob\{N_n>n^{3/4}\}.
+\]
+On this event, outside the exceptional set in \cref{eq:replacement}, $M_n\le z\sqrt n$. Since $G_n\ge0$, it follows that $L_n\le nD_*+z\sqrt n$. Add the high-count contribution, use the preceding high-count estimate, then let $\varepsilon\downarrow0$ and use continuity of $F_-$. This proves \cref{eq:likelihood-lower}. If there are no suboptimal actions, the conclusion follows directly from \cref{prop:digital}.
+\end{proof}
+
+\section{Operational converse and achievability}\label{sec:operational}
+\begin{proof}[Proof of \cref{thm:main}]
+Fix $\varepsilon>0$. By strict monotonicity of $F_-$, choose $0<\varepsilon'<\varepsilon$ with $F_-(q_\alpha+\varepsilon')>\alpha$. By \cref{lem:bad}, there is $\gamma_\varepsilon>0$, independent of the policy, such that for all sufficiently large $n$,
+\begin{equation}\label{eq:converse-margin}
+\Prob_P\{L_n\le r_n\}\ge\alpha+\gamma_\varepsilon,
+\qquad r_n=nD_*+\sqrt n(q_\alpha+\varepsilon).
+\end{equation}
+For any test $T\in[0,1]$ with $\E_P(1-T)\le\alpha$,
+\[
+\E_P[T\1_{\{L_n\le r_n\}}]\ge \Prob_P\{L_n\le r_n\}-\E_P(1-T)\ge\gamma_\varepsilon.
+\]
+Because the policy is common under both hypotheses and the auxiliary seed has the same independent law, the joint likelihood ratio on the full transcript is $e^{L_n}$, so $dQ/dP=e^{-L_n}$. Hence
+\[
+\beta=\E_QT=\E_P(e^{-L_n}T)
+\ge e^{-r_n}\E_P[T\1_{\{L_n\le r_n\}}]
+\ge\gamma_\varepsilon e^{-r_n}.
+\]
+This is uniform over policies and tests, and yields
+\[
+\limsup_{n\to\infty}\frac{-\log\beta_n^*(\alpha)-nD_*}{\sqrt n}
+\le q_\alpha+\varepsilon.
+\]
+
+For achievability, choose $\eta\in(0,\varepsilon)$ such that $F_-(q_\alpha-\varepsilon+\eta)<\alpha$, and put $z=q_\alpha-\varepsilon$. Use only actions in $M$. At step $i$, let
+\[
+s_{i-1}=n^{-1/2}\sum_{j<i}(Z_{X_j}(Y_j)-D_*).
+\]
+If $s_{i-1}<z+\eta$, choose an action in $M$ with variance $v_+$; if $s_{i-1}>z+\eta$, choose an action in $M$ with variance $v_-$; at equality choose either. This is a valid predictable finite-action policy and is the minimizing endpoint selector for $U_{z+\eta}$.
+
+The upper Bellman estimate and the upper terminal squeeze imply
+\[
+\Prob_P\{L_n\le nD_*+z\sqrt n\}
+\le F_-(z+\eta)+o(1)<\alpha
+\]
+for all sufficiently large $n$. Thus the deterministic test $T_n=\1_{\{L_n\ge nD_*+z\sqrt n\}}$ satisfies the type-I constraint (indeed strictly). No boundary randomization is needed because the bound controls the closed event. Moreover,
+\[
+\beta_n=\E_P(e^{-L_n}T_n)\le e^{-nD_*-z\sqrt n},
+\]
+which gives
+\[
+\liminf_{n\to\infty}\frac{-\log\beta_n^*(\alpha)-nD_*}{\sqrt n}
+\ge q_\alpha-\varepsilon.
+\]
+Letting $\varepsilon\downarrow0$ proves the theorem.
+\end{proof}
+
+\section{A single feedback decision at the median}
+\begin{proposition}
+On three outputs let
+\[
+ P_A=(1,1,1)/3,\quad Q_A=(1,1,4)/6,\qquad
+ P_B=(4,1,13)/18,\quad Q_B=(1,4,13)/18.
+\]
+At $\alpha=1/2$ a two-stage policy attains
+$-\log_2\beta_n=n/3+c_*\sqrt n+o(\sqrt n)$ with $c_*>0$.
+The optimal coefficient in bits for schedules chosen before observing any outputs is zero, even with a random seed available to the test.
+\end{proposition}
+\begin{proof}
+In bits the scores are $(1,1,-1)$ and $(2,-2,0)$, with common mean $1/3$ and respective variances $8/9$ and $1$ under $P$. Use $B$ for $\lfloor n/2\rfloor$ steps. If their total score exceeds their mean total, use $A$ for the remainder. Otherwise continue with $B$.
+
+Write $H_n=L_n/\log 2$. Generate two independent potential second blocks, also independent of the first. The ordinary central limit theorem for each block and the continuous mapping theorem give
+\[
+ (H_n-n/3)/\sqrt n\ \Rightarrow\ Y=Z+s(Z)W,\quad
+ s(z)=\begin{cases}2/3&z>0,\\1/\sqrt2&z\le0,\end{cases}
+\]
+where $Z\sim N(0,1/2)$ and $W\sim N(0,1)$ are independent. The switch has discontinuity set of limiting probability zero. In the isotropic plane $(\sqrt2 Z,W)$ the switch removes from the all-$B$ event on the positive horizontal half-axis the wedge between slopes $-1$ and $-3/(2\sqrt2)$. Thus
+\[
+ \Prob(Y\le0)=\frac12-\frac{\arctan(3/(2\sqrt2))-\pi/4}{2\pi}<\frac12.
+\]
+The density is continuous and positive by conditioning on $Z$. Its median $c_*$ is positive. Choose a median threshold $b_n$ for $H_n$, accepting above it and randomizing at equality for exact size $1/2$. Convergence at $c_*\pm\varepsilon$ implies $(b_n-n/3)/\sqrt n\to c_*$. For every $\varepsilon>0$,
+\[
+ 2^{-b_n-\varepsilon\sqrt n}\Prob_P(b_n<H_n\le b_n+\varepsilon\sqrt n)
+ \le\beta_n\le 2^{-b_n}.
+\]
+The probability tends to $\Prob(c_*<Y\le c_*+\varepsilon)>0$. Sending $\varepsilon$ to zero proves the expansion.
+
+Conditional on a precommitted schedule the centered summands are independent and bounded, with total variance $n v_n$, $8/9\le v_n\le1$. The standardized sum converges to a standard normal uniformly over schedules at each fixed argument. Indeed any violating sequence of schedules satisfies the triangular-array Lindeberg condition by boundedness, a contradiction. For $c>0$ the closed tail at $n/3+c\sqrt n$ therefore has probability at least $\PhiN(c)-o(1)$, also after averaging over the seed. The change of measure in \cref{sec:operational} gives $\beta_n\ge 2^{-n/3-c\sqrt n}(\PhiN(c)-1/2-o(1))$. Let $c$ decrease to zero. The all-$A$ schedule attains zero by the same median argument with a centered normal limit. To compare with \cref{thm:main}, multiply coefficients in bits by $\log 2$.
+\end{proof}
+
+\section{Relation to prior work}\label{sec:prior}
+\paragraph{G-normal digital tails.} Peng's sublinear central limit theorem provides the foundational G-normal limit \cite{Peng}. Peng and Zhou formulate predictable variance selection as a stochastic-control problem and compute the one-sided digital tail capacity by a nonlinear heat equation \cite{PengZhou}. The function $F_-$ in \cref{eq:F} is that known digital law expressed as a lower CDF. We do not claim the formula or the controlled-volatility mechanism as new.
+
+\paragraph{Feedback channel coding.} Wagner, Shende, and Altu\u{g} establish second-order feedback gains for compound-dispersion DMCs through controlled diffusions and a timid/bold variance-selection mechanism \cite{WagnerShendeAltug}. This is the closest mechanism-level precedent. Its objective is fixed-blocklength channel coding and its constraints are capacity/dispersion constraints; the present theorem concerns binary fixed-type-I Stein testing, a maximum-KL action set, arbitrary unequal-KL inputs, and a policy-uniform likelihood-ratio converse. 
+
+\paragraph{Adaptive channel discrimination.} Hayashi proves that adaptive input choice does not improve the first-order Stein, Chernoff, Hoeffding, and Han--Kobayashi exponents for classical channels \cite{Hayashi}. The present statement refines the fixed-error Stein exponent at order $\sqrt n$ and does not contradict the first-order result. Gao, Ji, and Liu prove a first-order fixed-error quantum channel Stein theorem and an exponential strong converse under adaptive strategies \cite{GaoJiLiu}; their setting and conclusion are quantum and first-order, respectively, and do not establish the present classical second-order coefficient.
+
+\paragraph{Fixed-horizon active testing.} Kartik, Nayyar, and Mitra study fixed-horizon active hypothesis testing with an abstention option and constraints in which the type-I error tends to zero subexponentially; their asymptotic results identify first-order error exponents \cite{KartikNayyarMitra}. Nitinawarat, Atia, and Veeravalli study controlled sensing for multihypothesis testing; for fixed-sample binary testing they identify the maximal-error Chernoff exponent and show stationary open-loop optimality at first order, while causal advantages arise in their multihypothesis setting \cite{Nitinawarat}. These are important neighboring models, but the inspected statements do not give the fixed-$\alpha$, binary, asymmetric Stein $\sqrt n$ coefficient in \cref{thm:main}.
+
+\section{Conclusion}
+For finite full-support classical channel pairs under a common predictable policy, the optimal fixed-type-I second-order Stein coefficient is the unique quantile of the lower digital CDF envelope generated by the variance interval of maximum-KL inputs. The proof is uniform over adaptive policies and handles suboptimal-KL actions by a stopped surrogate-martingale argument. The exact diffusion tail is prior work; the result established here is its operational identification with the optimal second-order Stein coefficient in this channel model. The theorem should not be extrapolated beyond the assumptions stated above.
+
+\section*{Declarations}
+\noindent\textbf{Funding.} None. \textbf{Conflicts of interest.} None.\\
+\textbf{Data availability.} All inputs are specified in the text. No external datasets were used.\\
+\textbf{AI assistance.} The author formulated the research questions and directed the research. The AI assistant carried out the research and drafted most of the manuscript under the author's direction. The author personally checked and understood some, but not all, parts of the work.
+
+\begin{thebibliography}{99}
+\bibitem{Peng} S. Peng, ``A new central limit theorem under sublinear expectations,'' arXiv:0803.2656, 2008.
+\bibitem{PengZhou} S. Peng and Q. Zhou, ``A hypothesis-testing perspective on the G-normal distribution theory,'' arXiv:1909.03530, 2019.
+\bibitem{WagnerShendeAltug} A. B. Wagner, N. V. Shende, and Y. Altu\u{g}, ``A new method for employing feedback to improve coding performance,'' arXiv:1908.11428, 2019; IEEE Trans. Inf. Theory, 2020.
+\bibitem{Hayashi} M. Hayashi, ``Discrimination of two channels by adaptive methods and its application to quantum system,'' arXiv:0804.0686, 2008; IEEE Trans. Inf. Theory 55 (2009), 3807--3820.
+\bibitem{GaoJiLiu} M. Gao, Z. Ji, and C. Liu, ``Quantum channel Stein's lemma with an exponential strong converse,'' arXiv:2609.27196, 2026, Theorem 2.1.
+\bibitem{KartikNayyarMitra} D. Kartik, A. Nayyar, and U. Mitra, ``Fixed-horizon active hypothesis testing,'' IEEE Trans. Autom. Control 67 (2022), 1882--1897; arXiv:1911.06912.
+\bibitem{Nitinawarat} S. Nitinawarat, G. K. Atia, and V. V. Veeravalli, ``Controlled sensing for multihypothesis testing,'' IEEE Trans. Autom. Control 58 (2013), 2451--2464; arXiv:1205.0858.
+\end{thebibliography}
+\end{document}

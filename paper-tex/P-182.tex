@@ -1,0 +1,1199 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Detectable scattering with small vacuum production, and a massless obstruction},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Detectable scattering with small vacuum production, and a
+massless obstruction}
+  \author{Lin Tao\\[2pt]\small Independent Researcher, Shanghai, China\\
+    \small\href{mailto:teller.lin@outlook.com}{teller.lin@outlook.com}\enspace
+    \href{https://orcid.org/0009-0004-1291-515X}{ORCID: 0009-0004-1291-515X}}
+  \hypersetup{pdfauthor={Lin Tao}}
+\date{}
+
+\allowdisplaybreaks[2]
+\begin{document}
+\maketitle
+\begin{abstract}
+We study weak, slow potential pulses for two real Klein--Gordon fields
+in four-dimensional Minkowski spacetime, with amplitude \(T^{-1}\) and
+spacetime support of size \(T\). At fixed positive mass the entire
+outgoing creation block is smaller than every power of \(T^{-1}\) in
+each fixed energy-weighted Hilbert--Schmidt norm. Nevertheless a choice
+of pulse gives a limiting relative phase of \(\pi\) for a normalized moving
+one-particle packet, with an unconditional global readout tending to
+unit contrast. The same suppression does not hold uniformly over
+massless profiles: a fixed smooth nonnegative pulse with an interior
+quadratic zero populates a strictly band-limited outgoing mode near
+\(|p|=T^{-3/4}/2\) by an amount bounded away from zero. Integrating over packet centers gives a lower bound of order
+\(T^{3/4}\) on the total mean number for this compact spatial pulse.
+\end{abstract}
+\noindent\textbf{Keywords:} Klein--Gordon scattering, particle creation,
+Bogoliubov transformations, adiabatic limit, massless fields
+
+\medskip
+Perturbations confined to a bounded spacetime region cannot induce a
+nontrivial relative scattering while exactly preserving the free vacuum
+in the chosen Fock representation. The reason is elementary: the
+implementer commutes with fields in the causal complement of the pulse support.
+Indeed, free solutions sourced there by compact tests vanish on that
+support by finite propagation and hence scatter trivially. The associated
+Weyl operators therefore commute with the implementer. A
+vacuum-preserving implementer then fixes a dense set, by vacuum
+cyclicity for that complement. We use this only as an exact calibration,
+not as an estimate of closeness to the vacuum or an originality claim
+{[}9{]}.
+
+Here the operation region is allowed to grow. This separates two
+questions: whether the exact outgoing vacuum is altered, and how much it
+is altered relative to a detectable action on an incoming particle. We
+treat a fixed massive field and then exhibit a massless profile with
+strictly positive infrared production. In the first part the trace
+estimate is global in momentum and volume, and the contrast is a
+projection on the full outgoing Fock space with no postselection. In the
+second the global readout is a single strictly band-limited normalized
+mode, not a local detector.
+
+For comparison, the scalar cis-critical protocol of Das, Galante and
+Myers [8] also touches zero quadratically. Its homogeneous mass squared
+returns to a positive constant. Here the field is massless at both
+ends, and we count all outgoing particles after an interaction of finite,
+growing spatial extent. The distinction between endpoint particle numbers and
+intermediate choices of basis is discussed in [4]. For fixed geometries
+the smoothing comparison in [5] concerns regularity, whereas our
+estimate tracks a Hilbert--Schmidt norm through dilation.
+
+\section{Fixed positive mass}\label{fixed-positive-mass}
+
+\textbf{Massive result.} Fix \(m>0\) and use the same free
+representation for both real Klein--Gordon fields before and after the
+pulse. For every fixed real \(f\in C_c^\infty(\mathbb R)\) and
+\(W\in C_c^\infty(\mathbb R^3,\operatorname{Sym}_2\mathbb R)\), set, for
+\(T\ge1\),
+
+\[
+V_T(t,x)=T^{-1} f(t/T)W(x/T),\qquad A=\sqrt{-\Delta+m^2}.
+\]
+
+The exact outgoing antilinear block obeys, for every fixed \(r\ge0\) and
+every integer \(N\ge0\),
+
+\[
+\boxed{\ \|A^r\beta_T\|_{\mathrm{HS}}\le C_{r,N}T^{-N}.\ }
+\tag{M.1}
+\]
+
+In particular, the \textbf{total} outgoing particle number and
+normal-ordered free energy on vacuum input both decay faster than every
+inverse power. For a fixed choice of profiles below, the relative
+one-particle phase tends to \(\pi\) modulo \(2\pi\). A single bounded
+output projection has probability zero under free propagation and at
+least \(1-C/T\) with the pulse, with no conditioning on particle number.
+
+The vacuum bound holds for all the profiles above. The signal is an
+existence statement. Its value depends on transport along the chosen
+ray. The example works for every fixed mass, with \(m=1\) and carrier
+\(p_*=(1,0,0)\) as a concrete choice in natural units.
+
+\subsection{Exact scattering in slow
+time}\label{exact-scattering-in-slow-time}
+
+Use \(\hbar=c=1\), \(s=t/T\), and a fixed interval \([a,b]\) with
+\(\operatorname{supp}f\subset(a,b)\). Let \(U_V(t_2,t_1)\) propagate
+Cauchy data for \(\ddot q+(A^2+V)q=0\). Compare free solutions at
+reference time zero by
+
+\[
+S_T=U_0(0,Tb)U_{V_T}(Tb,Ta)U_0(Ta,0).
+\]
+
+The real data coordinate is \(z=(A^{1/2}q+iA^{-1/2}\dot q)/\sqrt2\) in
+\(\mathfrak h=L^2(\mathbb R^3,\mathbb C^2)\). Write \(\mathcal C\) for
+position-space conjugation. In this coordinate
+\(S_Tz=\alpha_Tz+\beta_T\mathcal C z\). Reality and symmetry of \(V_T\)
+give an invertible symplectic map by Cauchy uniqueness and conservation
+of the symplectic form.
+
+Use the doubled interaction coordinates
+\((e^{itA}z,e^{-itA}\mathcal C z)\), and extend the two slots
+independently by complexification. Put \(W_T=W(x/T)\) and
+\(B_T=\tfrac12 A^{-1/2}W_T A^{-1/2}\). Differentiating the coordinates
+gives the exact propagator \(Y_T\) with \(Y_T(a)=I\), \(Y_T'=G_TY_T\),
+where for \(\sigma,\tau\in\{+1,-1\}\),
+
+\[
+G_{T,\sigma\tau}(s)
+   =-i\sigma f(s)e^{i\sigma TsA} B_T e^{-i\tau TsA},
+\qquad
+Y_T(b)=
+\begin{pmatrix}
+\alpha_T&\beta_T\\
+\mathcal C\beta_T\mathcal C&\mathcal C\alpha_T\mathcal C
+\end{pmatrix}.
+\tag{M.2}
+\]
+
+The factor \(T\) from changing time cancels exactly the strength
+\(T^{-1}\). Since \(\|B_T\|\le\|W\|_\infty/(2m)\),
+
+\[
+\int_a^b\|G_T(s)\|\,ds\le m^{-1}\|W\|_\infty\|f\|_1=:M,\qquad
+\sup_s\|Y_T(s)\|\le e^M .
+\]
+
+The time-ordered series thus converges in operator norm, uniformly in
+\(T\). For each fixed \(T\), compact spatial support and local Rellich
+compactness make \(B_T\) compact, so the blocks in (M.2) are norm
+continuous. No uniform bound on the spatial volume is used.
+
+\subsection{The full outgoing block}\label{the-full-outgoing-block}
+
+\subsubsection{A derivative that preserves time
+ordering}\label{a-derivative-that-preserves-time-ordering}
+
+Use the unitary spatial Fourier transform with phase \(e^{-ip\cdot x}\)
+in \textbf{both} slots. With \(\omega_p=\sqrt{|p|^2+m^2}\), define
+
+\[
+K_T(k)=(2\pi)^{-3/2}T^3\widehat W(Tk),\qquad
+k_T(k)=\|K_T(k)\|_{\mathrm{op}}.
+\]
+
+The kernel of \(B_T\) is \(K_T(p-q)/(2\sqrt{\omega_p\omega_q})\).
+Conjugation is already in the lower position-space slot. In a convention
+using conjugated momentum amplitudes one reflects the input momentum,
+leaving the norm estimates unchanged. Spatial scaling gives
+
+\[
+\|k_T\|_1=\|k_1\|_1,\qquad \|k_T\|_2=T^{3/2}\|k_1\|_2 .
+\tag{M.3}
+\]
+
+Consider the order \(n\ge1\) contribution \(\beta_T^{(n)}\) to the upper
+right block. Follow the vertices in increasing time order
+\(s_1<\cdots<s_n\), with input \((\sigma_0,p_0)=(-1,q)\) and output
+\((\sigma_n,p_n)=(+1,p)\). For each sequence of intermediate signs and
+momenta, the time integral is
+
+\[
+I_n=\int_{s_1<\cdots<s_n}
+  \exp\!\left(iT\sum_{j=1}^n s_j\Delta_j\right)
+  \prod_{j=1}^n f(s_j)\,d^ns,\qquad
+\Delta_j=\sigma_j\omega_{p_j}-\sigma_{j-1}\omega_{p_{j-1}} .
+\]
+
+The remaining factors are the time-independent matrix kernels of \(B_T\)
+in chronological product order and scalars \(-i\sigma_j\). Intermediate
+momenta are integrated over \(\mathbb R^3\). For fixed \(n\) the product
+of absolute kernels is integrable against compactly supported smooth
+momentum tests by \(\|k_T\|_1<\infty\) and \(\omega\ge m\). Thus time
+integrations can be performed first.
+
+A common translation of \textbf{all} vertex times has frequency
+
+\[
+\sum_j\Delta_j=\omega_p+\omega_q\ge 2m .
+\tag{M.4}
+\]
+
+Individual differences can vanish. They never appear in denominators. To
+integrate by parts take \(u=s_1\) and keep the gaps \(s_{j+1}-s_j>0\)
+fixed. Then \(\partial_u=\sum_j\partial_{s_j}\), \(u\) runs over
+\(\mathbb R\), and the amplitude is smooth and compactly supported in
+\(u\). There are no endpoint terms and no terms on coincident-time
+faces, even after repeated differentiation. Equivalently the common
+derivative annihilates the ordering indicator distributionally.
+
+Let \(L=b-a\) and \(F_k=\max(1,\max_{0\le j\le k}\|f^{(j)}\|_\infty)\).
+Taking \(k\) common derivatives gives at most \(n^k\) terms counted with
+multiplicities. They are supported in the ordered part of \([a,b]^n\),
+of volume \(L^n/n!\). Thus
+
+\[
+|I_n|\le
+  \frac{n^k(LF_k)^n}{n!\,T^k(\omega_p+\omega_q)^k}.
+\tag{M.5}
+\]
+
+This cancellation uses the completed scattering interval. A cut through
+the pulse would introduce a moving boundary in the common-time variable.
+
+\subsubsection{Volume, high momentum and the infinite
+sum}\label{volume-high-momentum-and-the-infinite-sum}
+
+Each kernel factor costs at most \(k_T(p_j-p_{j-1})/(2m)\) and there are
+\(2^{n-1}\) sign paths. Submultiplicativity, (M.5) and integration over
+the intermediate momenta yield
+
+\[
+\|\beta_T^{(n)}(p,q)\|_{\mathrm{op}}
+ \le \frac{n^k(LF_k/m)^n}{n!\,T^k}
+      \frac{k_T^{*n}(p-q)}{(\omega_p+\omega_q)^k},
+\tag{M.6}
+\]
+
+where \(*n\) denotes \(n\)-fold convolution. This bound keeps the matrix
+ordering and does not require the values of \(W\) to commute.
+
+Choose an integer \(k>r+3/2\). For any scalar kernel profile \(H\) one
+has
+
+\[
+\int dp\,dq\,
+ \frac{\omega_p^{2r}|H(p-q)|^2}{(\omega_p+\omega_q)^{2k}}
+ \le \|H\|_2^2\int_{\mathbb R^3}\omega_p^{-2(k-r)}\,dp <\infty
+\quad(H\in L^2).
+\]
+
+Here \(m>0\) controls the low momenta. The exponent controls the entire
+ultraviolet tail. Young's inequality gives
+\(\|k_T^{*n}\|_2\le T^{3/2}\|k_1\|_2\|k_1\|_1^{n-1}\). Hence, including
+the fixed factor that converts the matrix operator norm to the Frobenius
+norm,
+
+\[
+\sum_{n\ge1}\|A^r\beta_T^{(n)}\|_{\mathrm{HS}}
+ \le C_{m,r,k,W}\, T^{3/2-k}
+       \sum_{n\ge1}\frac{n^k D_k^n}{n!}
+ \le C'_{m,r,k,f,W}T^{3/2-k},
+\tag{M.7}
+\]
+
+where \(D_k=(LF_k/m)\max(1,\|k_1\|_1)\). The factorial controls every
+fixed number of derivatives. Only \textbf{one} spatial \(L^2\) factor
+survives across all orders.
+
+The sum is the weighted exact block. Indeed, applying the bounded
+\(A^{-r}\) to the Hilbert--Schmidt limit gives the operator-norm sum in
+(M.2), so the range and weight are justified even for unbounded \(A^r\).
+Taking \(k\) arbitrarily large proves (M.1). This accounts
+simultaneously for the growing volume, the soft region and the long
+duration.
+
+\subsection{What the vacuum bound means in Fock
+space}\label{what-the-vacuum-bound-means-in-fock-space}
+
+Use Weyl displacements \(\mathcal W(h)=\exp(a^\dagger(h)-a(h))\), with
+\(a(h)\) antilinear. By Shale's criterion {[}3, Thm. A.2{]} there is an
+implementer \(\mathcal U_T\) such that
+
+\[
+\mathcal U_T\mathcal W(h)\mathcal U_T^*=\mathcal W(S_T h).
+\]
+
+This convention carries an incoming displacement \(h\) to the outgoing
+displacement \(S_T h\). Set \(\Phi_T=\mathcal U_T\Omega\). The inverse
+symplectic map has blocks \((\alpha_T^*,-\beta_T^{\mathsf t})\) with
+\(\beta_T^{\mathsf t}=\mathcal C\beta_T^*\mathcal C\). Differentiating
+the inverse Weyl transformation on \(\Omega\) in the directions \(h,ih\)
+gives
+\(\mathcal U_T^*a(h)\Phi_T=a^\dagger(\beta_T^{\mathsf t}\mathcal C h)\Omega\).
+The derivatives exist because the right-hand Weyl displacements act on
+the vacuum. Consequently \(\|a(h)\Phi_T\|^2=\|\beta_T^*h\|^2\). Thus the
+outgoing vacuum-input one-body density is \(\beta_T\beta_T^*\). With
+\(\mathcal N=d\Gamma(I)\) and \(H_0=d\Gamma(A)\),
+
+\[
+\langle\mathcal N\rangle_{\Phi_T}=\|\beta_T\|_{\mathrm{HS}}^2,\qquad
+\langle H_0\rangle_{\Phi_T}=\|A^{1/2}\beta_T\|_{\mathrm{HS}}^2 .
+\tag{M.8}
+\]
+
+These follow by a basis sum, using monotone spectral truncation for the
+energy. Both are \(O(T^{-N})\) for every \(N\). They count all outgoing
+modes of both fields after switch-off, with no division by volume. In
+what follows \(O(T^{-\infty})\) denotes such bounds for every power,
+with separate constants.
+
+\subsection{Positive-frequency transport for a normalized
+packet}\label{positive-frequency-transport-for-a-normalized-packet}
+
+\subsubsection{Effect of excursions to the opposite
+sign}\label{effect-of-excursions-to-the-opposite-sign}
+
+The endpoint bound alone would not control a phase accumulated through
+virtual transitions. Split \(G_T=G_{\mathrm{d}}+G_{\mathrm{o}}\) into
+its diagonal and off-diagonal frequency blocks. Let \(D_T(s,u)\) be the
+unitary propagator of \(G_{\mathrm{d}}\). For
+\(R_T(s)=\int_a^s G_{\mathrm{o}}(u)\,du\),
+
+\[
+\sup_{s\in[a,b]}\|R_T(s)\|\le C/T.
+\tag{M.9}
+\]
+
+Indeed, for either off-diagonal kernel the scalar time integral is
+bounded by \((\|f\|_\infty+\|f'\|_1)/(T(\omega_p+\omega_q))\) by one
+integration by parts including the upper endpoint. Use \(2m\) in the
+denominator, the \(1/(2m)\) kernel bound and the \(L^1\) convolution
+estimate in (M.3). This is an operator-norm estimate for partial
+evolutions.
+
+The exact difference is
+\(Y_T(s)-D_T(s,a)=\int_a^s D_T(s,u)R_T'(u)Y_T(u)\,du\). Integrating by
+parts gives the endpoint \(R_T(s)Y_T(s)\) and the integral of
+\(D_T(s,u)(G_{\mathrm{d}}(u)R_T(u)-R_T(u)G_T(u))Y_T(u)\). Equation (M.9)
+and the integrable bound in the first subsection of the massive part
+imply
+
+\[
+\sup_{s\in[a,b]}\|Y_T(s)-D_T(s,a)\|\le C/T .
+\tag{M.10}
+\]
+
+Thus all excursions together change the leading positive-frequency
+transport by at most \(O(T^{-1})\). No superpolynomial claim at
+intermediate times is needed.
+
+\subsubsection{Packet and limiting internal
+evolution}\label{packet-and-limiting-internal-evolution}
+
+Fix \(p_*=m(1,0,0)\), \(\omega_*=\sqrt2\,m\) and \(v_*=p_*/\omega_*\).
+Define \(\rho(u)=e^{-1/u}\) for \(u>0\) and zero otherwise. Let
+\(h(k)=c_h\rho(1-|k|^2)\) with \(c_h^{-2}=\int\rho(1-|k|^2)^2\,dk\) and
+\(c_h>0\). The scalar packet at the free reference time is
+
+\[
+\widehat\psi_T(p)=\delta_T^{-3/2}h((p-p_*)/\delta_T),
+\qquad \delta_T=\tfrac12\sqrt{m/T}.
+\tag{M.11}
+\]
+
+It has norm one by change of variables, mean momentum \(p_*\) and a
+momentum band bounded away from zero for \(mT\ge1\). Its center at
+reference time is the origin. The physical incoming free coordinate at
+\(Ta\) is \(e^{-iTaA}\psi_T c\) for the same unit internal vector \(c\)
+in both experiments.
+
+Write \(P=-i\nabla\). Plancherel gives
+\(\|x\psi_T\|_2=O(\delta_T^{-1})\) and
+\(\|(P-p_*)\psi_T\|_2=O(\delta_T)\). The Fourier identity
+\(e^{itA}xe^{-itA}=x+tP/A\) and Lipschitz continuity of \(p/\omega_p\)
+give uniformly for \(s\in[a,b]\),
+
+\[
+\|(x/T-sv_*)e^{-iTsA}\psi_T\|_2
+ \le T^{-1}\|x\psi_T\|_2
+       +|s|\,\|(P/A-v_*)\psi_T\|_2
+ = O(T^{-1/2}).
+\tag{M.12}
+\]
+
+Thus the freely propagated packet samples \(W(x/T)\) within
+\(O(T^{-1/2})\) in norm of \(W(sv_*)\), by the bounded gradient of
+\(W\). Also \(\|(A^{-1/2}-\omega_*^{-1/2})\psi_T\|_2=O(T^{-1/2})\). In
+\(B_T\) first replace the right factor \(A^{-1/2}\) on the free packet,
+then replace \(W_T\) by \(W(sv_*)\), and finally replace the left factor
+on the resulting constant-matrix multiple of that packet. All remaining
+factors are bounded. This proves, uniformly for unit \(c\),
+
+\[
+e^{iTsA}B_Te^{-iTsA}(\psi_T c)
+   =\psi_T\,\frac{W(sv_*)}{2\omega_*}c
+       +O_{\mathfrak h}(T^{-1/2}).
+\]
+
+Let \(Z(a)=I_2\) and solve the finite-dimensional unitary equation
+
+\[
+iZ'(s)=\frac{f(s)}{2\omega_*}W(sv_*) Z(s).
+\tag{M.13}
+\]
+
+Inserting \(\psi_T Z(s)c\) into the positive diagonal evolution leaves a
+residual bounded by \(C|f(s)|T^{-1/2}\). Duhamel with that unitary
+evolution, followed by (M.10), gives
+
+\[
+\boxed{\quad \alpha_T(\psi_T c)=\psi_T Z(b)c+O_{\mathfrak h}(T^{-1/2}).\quad}
+\tag{M.14}
+\]
+
+Equation (M.13) also states the profile dependence if the matrices along
+the ray do not commute. The time ordering in it is essential in that
+case.
+
+\subsection{\texorpdfstring{A relative phase of \(\pi\) and an
+unconditional
+measurement}{A relative phase of \textbackslash pi and an unconditional measurement}}\label{a-relative-phase-of-pi-and-an-unconditional-measurement}
+
+Use \([a,b]=[-2,2]\) and fix, once for all \(T\),
+
+\[
+f(s)=\frac{\rho(1-s^2)}{\int_{\mathbb R}\rho(1-u^2)\,du},
+\qquad
+\chi(y)=\frac{\rho(4-|y|^2)}{\rho(4-|y|^2)+\rho(|y|^2-1)},
+\qquad
+W(y)=\pi\omega_*\,\chi(y)
+        \begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\tag{M.15}
+\]
+
+These profiles are real and smooth, with \(\chi=1\) on the unit ball and
+zero outside radius two. For \(f(s)\ne0\), \(|sv_*|<1\). The
+instantaneous squared mass is positive for all sufficiently large \(T\)
+since \(\|V_T\|_\infty=O(T^{-1})\). Equation (M.13) gives
+
+\[
+Z(b)=\operatorname{diag}(e^{-i\pi/2},e^{i\pi/2}),\qquad
+c_\pm=2^{-1/2}(1,\pm1)^{\mathsf t},\qquad
+Z(b)c_+=-i c_- .
+\]
+
+Take the same input
+\(|\mathrm{in}_T\rangle=a^\dagger(\psi_T c_+)\Omega\) with and without
+the pulse. It remains to control the physical output in the full Fock
+norm.
+
+Choose the harmless overall phase of \(\mathcal U_T\) so
+\(\langle\Omega,\Phi_T\rangle\ge0\). With
+\(\epsilon_T=\|\beta_T\|_{\mathrm{HS}}\), (M.8) gives
+\(\|\Phi_T-\Omega\|^2\le 2\epsilon_T^2\) and
+\(\|\mathcal N^{1/2}(\Phi_T-\Omega)\|=\epsilon_T\). Differentiating the
+Weyl relations in directions \(h\) and \(ih\) gives
+
+\[
+\mathcal U_T a^\dagger(h)\Omega
+ =\big(a^\dagger(\alpha_T h)-a(\beta_T\mathcal C h)\big)\Phi_T .
+\]
+
+The derivatives act on \(\Omega\) and \(\Phi_T\), which lie in the form
+domain of \(\mathcal N\) by (M.8). The creation and annihilation bounds
+with \((\mathcal N+1)^{1/2}\) and \(\mathcal N^{1/2}\) therefore give,
+uniformly for \(\|h\|=1\),
+
+\[
+\|\mathcal U_T a^\dagger(h)\Omega-a^\dagger(\alpha_T h)\Omega\|
+ \le \sqrt3\,\|\alpha_T\|\epsilon_T+\|\beta_T\|\epsilon_T
+ =O(T^{-\infty}).
+\tag{M.16}
+\]
+
+In particular all leakage out of the one-particle sector is covered.
+Using (M.14),
+
+\[
+\|\mathcal U_T|\mathrm{in}_T\rangle
+        +i\,a^\dagger(\psi_T c_-)\Omega\|=O(T^{-1/2}).
+\]
+
+Measure the projection \(\Pi_-\) equal to
+\(I_{L^2}\otimes |c_-\rangle\langle c_-|\) on the one-particle sector
+and zero elsewhere. This is the event ``exactly one particle, in the
+difference channel'' after a fixed real orthogonal mixing of the two
+equal-mass fields. It neither resolves a plane wave nor requires a
+vacuum-to-one-particle phase reference. All other outcomes count as
+failure. The target vector lies in its range, so squaring the norm of
+the orthogonal complement yields
+
+\[
+\boxed{\quad P_{\mathrm{free}}(\Pi_-)=0,\qquad
+ P_{\mathrm{pulse}}(\Pi_-)\ge 1-C/T .\quad}
+\tag{M.17}
+\]
+
+Equivalently, the outgoing amplitudes in the two original packet modes,
+after removing the common phase, are \((-i,i)/\sqrt2+O(T^{-1/2})\).
+Their ratio tends to \(-1\) while the free ratio is \(+1\). Neither the
+factor \(-i\) nor the overall phase convention of the implementer
+affects (M.17). The common free propagation to the detection time
+commutes with this channel projection.
+
+\section{Zero mass}\label{zero-mass}
+
+\textbf{Massless counterexample.} There is a single fixed pair of
+smooth, nonnegative, compactly supported profiles in the prescribed
+family \(V_T(t,x)=T^{-1}f(t/T)W(x/T)\) and a normalized outgoing
+one-particle mode \(g_T\) for which
+
+\[
+\boxed{\displaystyle
+\liminf_{T\to\infty}\|\beta_T\|_{\mathrm{HS}}^2
+\ \ge\ \liminf_{T\to\infty}\|\beta_T^*g_T\|^2
+\ \ge\ \frac{n_*^2}{1+2n_*}>0,\qquad n_*=e^{-\pi/4}.}
+\tag{Z.1}
+\]
+
+In fact, for the same profiles and some \(c>0\), we will show that
+\(\|\beta_T\|_{\mathrm{HS}}^2\ge cT^{3/4}\) for all sufficiently large \(T\).
+
+The middle quantity in (Z.1) is the mean occupation of \textbf{one} output mode
+on vacuum input. The left side concerns the total number in both fields.
+For all sufficiently large \(T\) the mode has strict momentum support in
+
+\[
+\left|T^{3/4}|p|-\tfrac12\right|\le T^{-1/8}.
+\tag{Z.2}
+\]
+
+The bound holds along the full large-\(T\) limit. The mechanism is an
+interior quadratic zero of the nonnegative squared-mass pulse. The
+smooth switch-on and switch-off produce vanishing additional mixing on
+the band used here. No squared frequency becomes negative.
+
+\subsection{Fixed profiles and the massless
+normalization}\label{fixed-profiles-and-the-massless-normalization}
+
+Work in fixed units with propagation speed one. Define
+\(\rho(v)=e^{-1/v}\) for \(v>0\) and zero otherwise. Take
+
+\[
+\begin{aligned}
+\eta(s)&=\frac{\rho(2-|s|)}{\rho(2-|s|)+\rho(|s|-1)},&
+b(s)&=s\eta(s),& f(s)&=b(s)^2,\\
+\chi(y)&=\frac{\rho(7-|y|)}{\rho(7-|y|)+\rho(|y|-6)},&
+W(y)&=\chi(y)I_2 .
+\end{aligned}
+\tag{Z.3}
+\]
+
+The cutoffs are constant near their origins. Thus \(f=s^2\) for
+\(|s|\le1\), \(f=0\) for \(|s|\ge2\), and \(\chi=1\) on the ball of
+radius six and zero outside radius seven. The support grows only through
+the displayed dilation. The operator \(-\Delta+V_T(t,\cdot)\) is
+nonnegative at every time. We use just the first field for the test.
+
+For free real data \((q,\dot q)\) let \(A=|D|=\sqrt{-\Delta}\) and
+
+\[
+z(q,\dot q)=\frac{A^{1/2}q+iA^{-1/2}\dot q}{\sqrt2}
+\in \mathfrak h=L^2(\mathbb R^3;\mathbb C^2).
+\]
+
+Use the unitary Fourier transform and the homogeneous data completion
+\(\dot H^{1/2}\oplus\dot H^{-1/2}\). For real data, \(2\|z\|^2\) is the
+sum of the squared homogeneous norms. We use \(|D|^{-1/2}\) as a
+homogeneous Fourier multiplier. The singular weight \(1/|p|\) for the
+velocity is locally integrable in three dimensions. No spatially
+constant oscillator is included.
+
+Set \(s=t/T\), \(y=x/T\), \(Q(s,y)=Tq(Ts,Ty)\) and \(P=\partial_s Q\).
+With \(L=T^{1/4}\) the \textbf{exact} scaled equation is
+
+\[
+Q_{ss}-\Delta_y Q+L^4 f(s)\chi(y)Q=0 .
+\tag{Z.4}
+\]
+
+The data coordinate scales by the unitary
+\(\mathcal D_T h(y)=T^{3/2}h(Ty)\), because \(P=T^2\dot q(Ts,Ty)\). In
+particular \(\xi=Tp\) is the scaled momentum. The coefficient \(L^4=T\)
+in (Z.4) comes from the two derivatives and the original strength
+\(T^{-1}\).
+
+Let \(F_T\) be forward propagation of (Z.4) from \(s=-2\) to \(s=2\) in
+the \(z\) coordinate. With free reference time zero the physical
+relative scattering map is
+
+\[
+S_T=e^{2iTA}\mathcal D_T^{-1} F_T\mathcal D_T e^{2iTA}
+    =\alpha_T+\beta_T\mathcal C ,
+\tag{Z.5}
+\]
+
+where \(\mathcal C\) is position-space conjugation. A final scaled unit
+vector \(h\) gives the outgoing free label
+\(g=e^{2iTA}\mathcal D_T^{-1}h\). Hence \(\|S_T^{-1}g\|=\|F_T^{-1}h\|\).
+The free unitary factors in (Z.5) change no momentum support.
+
+\subsubsection{Why backward amplification
+suffices}\label{why-backward-amplification-suffices}
+
+For a symplectic map in (Z.5),
+\(S_T^{-1}g=\alpha_T^*g-\mathcal C\beta_T^*g\) and
+\(\|\alpha_T^*g\|^2-\|\beta_T^*g\|^2=1\) for unit \(g\). Thus, writing
+\(x=\|\beta_T^*g\|\),
+
+\[
+\|S_T^{-1}g\|\le\sqrt{1+x^2}+x,\qquad
+\|S_T^{-1}g\|\ge d>1\ \Longrightarrow\
+ x^2\ge \tfrac14(d-d^{-1})^2 .
+\tag{Z.6}
+\]
+
+The final massless subsection verifies implementability and the number
+formula at zero mass. The advantage of (Z.6) is that only one pair of
+real, compactly supported final data needs to be propagated through the
+spatial plateau. Applying a positive-frequency projector to local data
+before using finite propagation could destroy the support argument.
+
+\subsection{Exact transfer on the
+plateau}\label{exact-transfer-on-the-plateau}
+
+As an auxiliary Cauchy calculation set \(\chi=1\) in (Z.4). For
+\(r=|\xi|>0\) a Fourier mode obeys
+
+\[
+w''(s)+\Omega(s)^2w(s)=0,\qquad
+\Omega(s)^2=r^2+L^4 b(s)^2 .
+\tag{Z.7}
+\]
+
+Denote its positive-to-negative frequency coefficient between \(-2\) and
+\(2\) by \(B_L(r)\), using the endpoint frequency \(r\) and unit
+Wronskian normalization. We will prove
+
+\[
+|B_L(L\kappa)|^2=e^{-\pi\kappa^2}+o(1)
+\quad\text{uniformly for }\ \tfrac14\le\kappa\le\tfrac34 .
+\tag{Z.8}
+\]
+
+This calculation uses scalar transfer matrices only. No particle number
+or unitary implementer for an infinite homogeneous field is used.
+
+\subsubsection{The interior zero}\label{the-interior-zero}
+
+On \([-1,1]\) put \(u=Ls\) and \(r=L\kappa\). The exact equation in
+\(u\) is
+
+\[
+v''(u)+(u^2+\kappa^2)v(u)=0,\qquad |u|\le L.
+\tag{Z.9}
+\]
+
+For matching, use the solutions of this same Weber equation on the line.
+The corresponding parabolic scattering coefficient is familiar from
+{[}6, Eqs. (50), (54)--(55){]}. We check its normalization and the
+finite endpoints explicitly.
+
+Let \(a=i\kappa^2/2\), \(z_u=\sqrt2\,e^{i\pi/4}u\) and take
+
+\[
+v_+(u)=2^{-1/4}e^{-\pi\kappa^2/8}U(a,z_u),
+\qquad v_{\mathrm{in}}(u)=\overline{v_+(-u)}.
+\]
+
+Here \(U_{zz}=(z^2/4+a)U\) {[}7{]}. As \(u\to+\infty\),
+
+\[
+\begin{aligned}
+v_+(u)&=(2u)^{-1/2}\exp\!\left(-i\left[
+  u^2/2+(\kappa^2/2)\log(\sqrt2 u)+\pi/8\right]\right)
+       (1+O(u^{-2})),\\
+v_+'(u)&=-iu\,v_+(u)+O(u^{-3/2}).
+\end{aligned}
+\tag{Z.10}
+\]
+
+For uniformity, use {[}7, Eq. (12.5.1){]}
+
+\[
+U(a,z)=\frac{e^{-z^2/4}}{\Gamma(a+1/2)}
+ \int_0^\infty t^{a-1/2}e^{-zt-t^2/2}\,dt .
+\]
+
+At \(z=z_u\) the real part is \(u\). Replacing \(e^{-t^2/2}\) by one
+gives the leading Laplace integral, with absolute error \(O(u^{-5/2})\)
+since \(|1-e^{-t^2/2}|\le t^2/2\). Differentiating the integral
+contributes \(O(u^{-3/2})\). The constants are uniform on the stated
+\(\kappa\) interval.
+
+With \(\mathcal W(v,w)=vw'-v'w\), (Z.10) gives
+\(\mathcal W(v_+,\overline{v_+})=i\). The values at zero from {[}7, Eqs.
+(12.2.6)--(12.2.7){]} and gamma reflection give, for
+\(d=\pi\kappa^2/4\),
+
+\[
+\begin{aligned}
+\overline{v_+(0)}\,v_+'(0)
+ &= -\frac{\pi e^{-d}e^{i\pi/4}}
+ {\Gamma(3/4-a/2)\Gamma(1/4+a/2)}\\
+ &= -e^{-d}e^{i\pi/4}\sin(\pi/4+id)
+ =-\tfrac12(e^{-2d}+i).
+\end{aligned}
+\]
+
+It follows that
+\(\mathcal W(v_+,v_{\mathrm{in}})=-2\operatorname{Re}(\overline{v_+(0)}v_+'(0))=e^{-2d}\).
+In the expansion \(v_{\mathrm{in}}=A_c v_++B_c\overline{v_+}\) this
+gives \(B_c=-i e^{-\pi\kappa^2/2}\) and \(|A_c|^2=1+|B_c|^2\). Both
+coefficients are uniformly bounded.
+
+To return to the finite interval, use \(L^{-1/2}v(Ls)\) to preserve the
+Wronskian in \(s\). Measure endpoint data in coordinates
+\((\sqrt\Omega\,w,w'/\sqrt\Omega)\). At \(s=1\) the column for \(v_+\)
+is a unit phase times \((1,-i)^{\mathsf t}/\sqrt2\) up to \(O(L^{-2})\),
+by (Z.10) and \(\sqrt{L^2+\kappa^2}/L=1+O(L^{-2})\). The same holds at
+\(-1\) for \(v_{\mathrm{in}}\). Conjugates give the other columns. These
+bases have uniformly bounded inverses. The exact central transfer
+therefore has the above connection matrix up to diagonal unit phases and
+a uniform \(O(L^{-2})\) error.
+
+\subsubsection{Control of both smooth switching
+regions}\label{control-of-both-smooth-switching-regions}
+
+On \(1\le s\le2\) put \(\delta=\kappa/L\), \(D=(b^2+\delta^2)^{1/2}\),
+so \(\Omega=L^2D\). Use the two comparison columns formed by
+\(w_0=(2\Omega)^{-1/2}\exp(-i\int_1^s\Omega)\) and its conjugate,
+together with their derivatives. Their determinant is \(i\), and
+
+\[
+w_0''+\Omega^2 w_0=Ew_0,\qquad
+E=\tfrac34(\Omega'/\Omega)^2-\tfrac12\Omega''/\Omega .
+\]
+
+Express an exact solution and its derivative in this moving basis. If
+\(J\) is the matrix of comparison columns, the coefficient generator is
+\(-J^{-1}(0,1)^{\mathsf t}(Ew_0,E\overline{w_0})\). Its norm is at most
+\(C|E|/\Omega\) because both the second column of \(J^{-1}\) and the
+first row of \(J\) have norm \(\Omega^{-1/2}\). Thus the coefficient
+transfer differs from identity by at most \(\exp(C\int |E|/\Omega)-1\).
+Using \(|D'|\le |b'|\) and \(D''=\delta^2(b')^2/D^3+bb''/D\) gives
+
+\[
+\int_1^2\frac{|E|}{\Omega}\,ds
+ \le C L^{-2}\int_1^2
+ \left(\frac{|b'|^2}{D^3}+\frac{|b''|}{D^2}\right)ds=o(1).
+\tag{Z.11}
+\]
+
+For the second term, \(L^{-2}D^{-2}\le16\) and it tends to zero at every
+\(s<2\). For the first, away from \(2\) there is a strictly positive
+minimum of \(b\). Near \(2\), \(b\) decreases to zero with
+\(b'(2)=0\). Indeed, on \((1,2)\) one has
+\(\eta'=-\eta(1-\eta)((2-s)^{-2}+(s-1)^{-2})\). Given any
+\(\varepsilon>0\), take a terminal interval where \(|b'|\le\varepsilon\)
+and \(b\) is monotone. Its first term is bounded by
+
+\[
+\varepsilon L^{-2}\int_0^\infty \frac{dv}{(v^2+\delta^2)^{3/2}}
+  =\varepsilon/\kappa^2\le16\varepsilon .
+\]
+
+These estimates are uniform. At \(s=2\) the columns are exact frequency
+columns up to phases, since \(\Omega'=0\). At \(s=1\) their normalized
+derivative correction is \(O(|\Omega'|/\Omega^2)=O(L^{-2})\). The
+reflected interval has the same bounds by evenness of \(f\). In the
+frequency basis each outer transfer is therefore a diagonal phase matrix
+plus \(o(1)\). Composing with the uniformly bounded central transfer
+proves (Z.8). The potentially large accumulated phases cannot cancel the
+single order-one conversion.
+
+\subsection{From a scalar transfer to compact final
+data}\label{from-a-scalar-transfer-to-compact-final-data}
+
+Let \(M_L(r)\) be the \textbf{backward} transfer of (Z.7) from \(2\) to
+\(-2\) in real coordinates \((\sqrt r\,w,w'/\sqrt r)\). It is a real
+determinant-one matrix. The unitary change of coordinates to
+\((X+iY,X-iY)/\sqrt2\) sends the forward matrix to a Bogoliubov matrix
+with squared entry moduli \(1+|B_L|^2\) on the diagonal and \(|B_L|^2\)
+off it. Inversion preserves their sum. Hence
+
+\[
+\operatorname{tr}(M_L^{\mathsf t}M_L)=2+4|B_L(r)|^2 .
+\tag{Z.12}
+\]
+
+A single packet will test both columns of this matrix. Using just a
+field displacement could miss the expanding direction for some phases.
+
+Take a fixed real \(\varphi\in C_c^\infty(B_1)\) of \(L^2\) norm one,
+for instance the normalized bump \(\rho(1-4|y|^2)\). Set \(K=L/2\) and
+at \(s=2\) take real data in field one,
+
+\[
+Q_L(y)=\varphi(y)\cos(Ky_1),\qquad P_L(y)=-\partial_{y_1}Q_L(y).
+\tag{Z.13}
+\]
+
+Field two has zero data. Their backward propagation under (Z.7) is
+supported at time \(s\) in the ball of radius \(1+2-s\le5\), by finite
+speed for a wave operator with a smooth lower-order term. The entire
+solution therefore solves (Z.4) on \([-2,2]\), since \(\chi=1\) on the
+larger ball of radius six. Uniqueness gives equality of the
+\textbf{whole} backward Cauchy data, including their values outside the
+initial support. This is the only use of the homogeneous auxiliary
+equation.
+
+For \(r=|\xi|\), let \(Z_L=z(Q_L,P_L)\) and \(d_L=\|Z_L\|\). In the
+active field,
+
+\[
+\widehat Z_L(\xi)=\frac{r+\xi_1}{\sqrt{2r}}\,\widehat Q_L(\xi),
+\qquad
+d_L^2=\tfrac12\int (r+\xi_1^2/r)|\widehat Q_L|^2\,d\xi .
+\tag{Z.14}
+\]
+
+The odd term integrates to zero. All weights here are bounded by a
+constant times \(r\) near zero. The two input coordinates of the real
+transfer are \(\sqrt r\,\widehat Q_L\) and
+\(-i\xi_1\widehat Q_L/\sqrt r\). Their cross term has zero real part
+pointwise. Thus for any band \(\mathcal B\) the reality of \(M_L\),
+positivity outside the band, and (Z.12) imply
+
+\[
+\begin{aligned}
+\|F_T^{-1}Z_L\|^2
+ &=\tfrac12\int |\widehat Q_L|^2
+ \left(r\,|M_L e_1|^2+\frac{\xi_1^2}{r}|M_L e_2|^2\right)d\xi\\
+ &\ge\int_{\mathcal B}\frac{\xi_1^2}{r}
+       (1+2|B_L(r)|^2)|\widehat Q_L|^2\,d\xi .
+\end{aligned}
+\tag{Z.15}
+\]
+
+Here \(e_1,e_2\) label the two real Cauchy coordinates. In the
+inequality we used \(\xi_1^2/r\le r\). The norm equality uses the
+integrated real-data norm also at the early time. No pointwise
+cancellation of the complex \(z\) cross term at that time is needed.
+
+Use the shell \(\mathcal B_L=\{\xi:||\xi|-K|\le L^{1/2}\}\). With
+\(H=\widehat\varphi\),
+\(\widehat Q_L=(H(\xi-K\mathbf e_1)+H(\xi+K\mathbf e_1))/2\), where
+\(\mathbf e_1\) is the first spatial unit vector. We have
+
+\[
+\frac{d_L^2}{K}\longrightarrow \frac12,\qquad
+\frac1K\int_{\mathcal B_L}\frac{\xi_1^2}{r}|\widehat Q_L|^2\,d\xi
+       \longrightarrow\frac12 .
+\tag{Z.16}
+\]
+
+Indeed, after translating either peak, \(r/K\) and \(\xi_1^2/(rK)\) both
+tend to one and are dominated by \(1+|\zeta|\) for translated variable
+\(\zeta\) and \(K\ge1\). Each weighted diagonal term contributes \(1/4\)
+and the cross term vanishes by Schwartz decay. Off the shell each
+translated argument has length at least \(L^{1/2}\), so the omitted
+weighted tails decay faster than every power of \(L\).
+
+On this shell \(\kappa=r/L=1/2+O(L^{-1/2})\). Equations (Z.8), (Z.15)
+and (Z.16) give
+
+\[
+\liminf_{T\to\infty}
+  \|F_T^{-1}(Z_L/d_L)\|^2\ge 1+2n_* .
+\tag{Z.17}
+\]
+
+This already gives a normalized test with soft momentum concentration.
+The next step removes its tails in the true spatially varying dynamics.
+
+\subsection{A strictly band-limited outgoing
+mode}\label{a-strictly-band-limited-outgoing-mode}
+
+To control the cutoff error it suffices to have a polynomial bound on
+the actual transfer. For (Z.4) use the auxiliary energy
+
+\[
+\mathcal E(s)=\|\nabla Q\|_2^2+\|P\|_2^2+
+ (1+Tf(s))\|\chi^{1/2}Q\|_2^2 .
+\]
+
+The added term with coefficient one is only part of the estimate.
+Differentiation using (Z.4) leaves
+\(2\operatorname{Re}\langle\chi Q,P\rangle+Tf'(s)\|\chi^{1/2}Q\|_2^2\).
+Consequently
+
+\[
+|\mathcal E'|\le\left(1+\frac{T|f'|}{1+Tf}\right)\mathcal E .
+\]
+
+The integral of the fraction is the total variation of \(\log(1+Tf)\),
+which is \(O(\log(2+T))\). Indeed \(f\) has finitely many monotonicity
+intervals. On \((1,2)\) the derivative of \(b\) is real analytic,
+positive near \(1\) and negative near \(2\) by the formula in the
+switching estimate above, so its zeros lie in a compact interior
+interval and are finite. The remaining pieces follow from (Z.3).
+
+At the free endpoints the energy is uniformly equivalent to the squared
+\(\dot H^1\oplus L^2\) norm by
+\(\|\chi^{1/2}Q\|_2\le\|\chi^{1/2}\|_3\|Q\|_6\le C\|\nabla Q\|_2\).
+Grönwall in both directions gives polynomial bounds on this space. The
+symplectic pairing \(\int(Q\cdot\widetilde P-P\cdot\widetilde Q)\,dy\)
+between two data pairs identifies its dual with
+\(L^2\oplus\dot H^{-1}\). Conservation transfers the inverse bound to
+the forward dual bound and conversely. Interpolating these weighted
+Fourier \(L^2\) spaces at \(1/2\) gives the required estimate on
+\(\dot H^{1/2}\oplus\dot H^{-1/2}\),
+
+\[
+\|F_T\|+\|F_T^{-1}\|\le C(1+T)^C .
+\tag{Z.18}
+\]
+
+These identities first hold on smooth compact data and extend by
+density. In particular no inhomogeneous low-frequency norm was
+substituted for the one-particle norm.
+
+Now take the Fourier projection \(P_{\mathcal B_L}\) and define, for
+large \(T\),
+
+\[
+h_L=\frac{P_{\mathcal B_L}Z_L}{\|P_{\mathcal B_L}Z_L\|},\qquad
+g_T=e^{2iTA}\mathcal D_T^{-1}h_L .
+\tag{Z.19}
+\]
+
+The denominator is nonzero by (Z.14)--(Z.16), and \(\|g_T\|=1\). The
+shell rescales to (Z.2). Equation (Z.14) and the Schwartz tails give
+\(\|h_L-Z_L/d_L\|=O(L^{-j})\) for every \(j\). Since \(T=L^4\), (Z.18)
+sends this difference to \(o(1)\) under the true backward map. Finite
+propagation was applied \textbf{before} this cutoff. Equations (Z.5) and
+(Z.17) now give \(\liminf\|S_T^{-1}g_T\|^2\ge1+2n_*\). Applying (Z.6)
+and taking \(d\uparrow\sqrt{1+2n_*}\) proves the mode bound in (Z.1).
+
+\subsection{A growing lower bound for the total number}
+
+The single-mode argument can be integrated over a family of packets.
+One must control their overlap before counting their contributions.
+In scaled momentum let
+\[
+  D_L=\{\lambda\in\mathbb R^3:2L/5\le|\lambda|\le3L/5\}.
+\]
+For each center \(\lambda\in D_L\), use the radial bump in (Z.13),
+replace \(Ky_1\) by \(\lambda\cdot y\) and take the negative directional
+derivative along \(\lambda/|\lambda|\) for the velocity. Write
+\(h_\lambda\) for the normalized projected label of (Z.19), now using
+the shell \(||\xi|-|\lambda||\le L^{1/2}\), and \(g_\lambda\) for
+its physical image. All labels here depend on \(L\).
+
+Rotations preserve the plateau and the data norms. In (Z.16) the
+translated-peak errors tend to zero uniformly since \(K=|\lambda|\ge
+2L/5\) and the discarded tails start at \(L^{1/2}\). The shells lie
+in \(1/4\le r/L\le3/4\) for large \(L\). Thus (Z.8) gives
+\(|B_L(r)|^2\ge e^{-9\pi/16}/2=:b_0\) throughout them. By (Z.15)
+and the uniform cutoff estimate following (Z.19),
+\(\|S_T^{-1}g_\lambda\|^2\ge 1+2b_0-o(1)\) uniformly. Hence (Z.6)
+gives \(\|\beta_T^*g_\lambda\|^2\ge c_0>0\) for large \(L\).
+
+On each shell the multiplier in (Z.14) is at most \(\sqrt{2r}\)
+in modulus and the projected norm is bounded below by a constant
+times \(\sqrt L\). Consequently, extending by zero off that shell,
+\[
+ |\widehat h_\lambda(\xi)|\le C\big(
+ |H(\xi-\lambda)|+|H(\xi+\lambda)|\big).
+\]
+Since \(H\) is Schwartz, Young's convolution inequality yields
+\(\int_{D_L}|\langle u,h_\lambda\rangle|^2\,d\lambda
+\le C'\|u\|^2\), with \(C'\) independent of \(L\). The same bound
+holds for \(g_\lambda\) by the common unitary in (Z.19). Applying
+it to the images under \(\beta_T\) of an orthonormal basis and
+summing by Tonelli gives
+\[
+ c_0|D_L|\le\int_{D_L}\|\beta_T^*g_\lambda\|^2\,d\lambda
+ \le C'\|\beta_T\|_{\mathrm{HS}}^2 . \tag{Z.20}
+\]
+The volume is a positive constant times \(L^3=T^{3/4}\). This
+argument uses a wider annulus than (Z.2) and gives no matching upper
+bound.
+
+\subsection{Finiteness and identification of the particle
+number}\label{finiteness-and-identification-of-the-particle-number}
+
+For each fixed \(T\), the massless spatial factor
+\(B=\tfrac12|D_y|^{-1/2}\chi |D_y|^{-1/2}\) is bounded and compact. To
+see this, split \(\chi^{1/2}|D_y|^{-1/2}\) at \(|\xi|=R\). The low part
+is Hilbert--Schmidt by \(\chi^{1/2}\in L^2\) and
+\(\int_{|\xi|\le R}|\xi|^{-1}d\xi<\infty\). The high part has norm at
+most \(R^{-1/2}\). Take the product with its adjoint in the order giving
+\(2B\).
+
+In the free interaction picture on the doubled coordinates
+\((z,\mathcal C z)\), with \(A_y=|D_y|\), the block generator of (Z.4)
+is
+
+\[
+G_{\sigma\tau}(s)=-i\sigma\, T f(s)
+     e^{i\sigma sA_y} B e^{-i\tau sA_y},\qquad \sigma,\tau=\pm1 .
+\]
+
+It is bounded and norm continuous at fixed \(T\). Let \(Y'=GY\) with
+\(Y(-2)=I\). The primitive \(R(s)=\int_{-2}^s G_{+-}(v)\,dv\) has
+Fourier kernel bounded in modulus by
+
+\[
+C_T\,\frac{|\widehat\chi(\xi-\zeta)|}
+{\sqrt{|\xi||\zeta|}\,(|\xi|+|\zeta|)} .
+\tag{Z.21}
+\]
+
+This follows by a single integration by parts with the upper boundary
+included. The square is bounded by a constant times
+\(|\widehat\chi(\xi-\zeta)|^2/(|\xi|^2|\zeta|^2)\). For \(k\ne0\),
+
+\[
+\int_{\mathbb R^3}\frac{d\xi}{|\xi|^2|\xi-k|^2}
+ =\frac{C}{|k|}.
+\]
+
+Scaling and rotation give the formula. The two separate inverse-square
+singularities and the fourth-power tail give a finite constant. The
+remaining integral \(\int |\widehat\chi(k)|^2/|k|\,dk\) is finite also
+at zero. This proves Hilbert--Schmidt continuity of \(R(s)\) by
+domination, without an infrared cutoff.
+
+Integrating the off-diagonal equation by parts gives
+
+\[
+Y_{+-}(s)=\int_{-2}^sG_{++}(v)Y_{+-}(v)\,dv
+ {}+R(s)Y_{--}(s)-\int_{-2}^sR(v)Y_{--}'(v)\,dv .
+\]
+
+The last two terms are Hilbert--Schmidt. Iteration in that ideal and
+uniqueness of the bounded solution show that the exact off-diagonal
+block is Hilbert--Schmidt. Free endpoint rotations and the unitary
+dilation preserve this property. These estimates establish finiteness
+for each \(T\) and are not used for the large-\(T\) lower bound.
+
+By the bosonic Shale criterion [3, Thm. A.2], choose the Fock implementer
+\(\mathcal U_T\) with
+\(\mathcal U_T\mathcal W(g)\mathcal U_T^*=\mathcal W(S_Tg)\) for
+displacements \(\mathcal W(g)=\exp(a^\dagger(g)-a(g))\). The inverse
+Weyl action differentiated in \(g,ig\) gives
+\(\mathcal U_T^* a(g)\mathcal U_T\Omega=a^\dagger(\mathcal C\beta_T^*g)\Omega\).
+Thus the mode occupation equals \(\|\beta_T^*g\|^2\) and summing over an
+orthonormal basis gives the total mean \(\|\beta_T\|_{\mathrm{HS}}^2\).
+This completes (Z.1).
+
+\textbf{Scope.} The counterexample uses the allowed nonnegative class,
+in which a smooth interior zero is permitted. It disproves a statement
+for all profiles. It asserts neither that every massless profile causes
+the same effect nor that (Z.1) is a sharp estimate for the total number.
+All dilations, the shrinking physical momentum band and the conclusion
+concern \(T\to\infty\) only.
+
+\section{Scope and provenance}\label{scope-and-provenance}
+
+The stated rates concern outgoing free data. They do not give uniform
+rates at a fixed operation region, in intermediate states during the
+switching, or for a mass closing with \(T\). There is no exponential claim
+or detector implementation. The massive estimate controls every fixed
+energy weight at each fixed positive mass. The massless example is an
+existence result within the nonnegative class; no assertion is made for
+every permitted pulse or about the sharp maximum of the total number.
+The scalar Weber connection is a prior result {[}6{]}; here it is
+converted into a lower bound for a bona fide normalized mode of the
+compact spatial problem. Slow massive decay is not inferred merely from
+adiabatic weak covariance convergence {[}1{]}, fixed-pulse
+implementability {[}2{]}, or the off-diagonal Born term [3].
+
+\section*{Declarations}
+\textbf{Funding.} None. \textbf{Conflicts of interest.} None.
+
+\textbf{Data availability.} This analytical study generated no datasets.
+
+\textbf{AI assistance.} The author formulated the research questions and directed the research. The AI assistant carried out the research and drafted most of the manuscript under the author's direction. The author personally checked and understood some, but not all, parts of the work.
+OpenAI Codex contributed to proof checking, drafting the integrated particle-number bound, and revising the manuscript.
+
+\section*{References}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  N. Drago and C. Gérard,
+  \href{https://arxiv.org/pdf/1609.03080}{\emph{On the adiabatic limit
+  of Hadamard states}},
+  \href{https://doi.org/10.1007/s11005-017-0947-x}{Lett. Math. Phys.
+  \textbf{107}, 1409--1438 (2017)}. Eq. (3.8) and Theorems 3.4 and 4.4.
+\item
+  S. N. M. Ruijsenaars,
+  \href{https://www.ilorentz.org/IL-publications/dissertations/sources/Ruijsenaars_1976.pdf}{\emph{Quantum
+  Theory of Relativistic Charged Particles in External Fields}}, Leiden
+  dissertation (1976), Ch. 2, §4.D, Theorem 4.4, Eqs. (4.66)--(4.71) and
+  Corollary 4.5. The spin-zero analysis exhibits the energy sum in the
+  integrated off-diagonal kernel and gives implementability for the
+  specified external electric or scalar fields. Fixed-pulse
+  implementability does not give the decay in (M.1).
+\item
+  J. Dereziński, \href{https://arxiv.org/pdf/1307.1162}{\emph{Quantum
+  fields with classical perturbations}}, §2.3.4, Eqs.
+  (2.104)--(2.107), and Appendix A, Theorem A.2. The neutral scalar
+  mass-like coupling is the relevant model. The displayed repeated
+  integrations by parts for scattering there use the Born kernel. The
+  simultaneous derivative in §1.2 above applies at every Dyson order and
+  permits summation in the energy-weighted Hilbert--Schmidt norm.
+\item
+  R. Dabrowski and G. V. Dunne,
+  \href{https://arxiv.org/pdf/1606.00902}{\emph{On the Time Dependence
+  of Adiabatic Particle Number}},
+  \href{https://doi.org/10.1103/PhysRevD.94.065005}{Phys. Rev.~D
+  \textbf{94}, 065005 (2016)}. Section II, especially Eqs. (1)--(2) and
+  (11)--(14), describes temporal Klein--Gordon scattering for a
+  spatially homogeneous electric background and distinguishes the final
+  frequency decomposition from intermediate basis choices. Its separated
+  modes do not supply the spatial trace estimate needed here.
+\item
+  C. Gérard and M. Wrochna,
+  \href{https://arxiv.org/pdf/1609.00190}{\emph{Hadamard property of the
+  in and out states for Klein-Gordon fields on asymptotically static
+  spacetimes}}, Theorem 5.5, Eq. (5.9). The in/out projections differ
+  from reference projections by smoothing remainders in their setting.
+  Smoothing on a noncompact slice by itself gives neither spatial trace
+  control nor a rate in the dilation parameter.
+\item
+  L. Kofman, A. Linde and A. A. Starobinsky,
+  \href{https://arxiv.org/pdf/hep-ph/9704452}{\emph{Towards the Theory
+  of Reheating After Inflation}},
+  \href{https://doi.org/10.1103/PhysRevD.56.3258}{Phys. Rev.~D
+  \textbf{56}, 3258 (1997)}, Eqs. (50), (54)--(55). The single parabolic
+  passage gives the scalar coefficient used for comparison. The finite
+  switching and compact spatial transfer are established above.
+\item
+  NIST Digital Library of Mathematical Functions,
+  \href{https://dlmf.nist.gov/12.2}{§12.2, Weber equation and values at
+  zero}, \href{https://dlmf.nist.gov/12.5\#E1}{§12.5, Eq. (12.5.1)}, and
+  \href{https://dlmf.nist.gov/5.5\#E3}{§5.5, Eq. (5.5.3)}. These fix the
+  special-function conventions in §2.2.1.
+\item
+  S. R. Das, D. A. Galante and R. C. Myers,
+  \href{https://arxiv.org/abs/1602.08547}{\emph{Quantum Quenches in Free
+  Field Theory: Universal Scaling at Any Rate}}, §3.2, Eq. (3.12).
+\item
+  C. J. Fewster and R. Verch,
+  \href{https://arxiv.org/abs/1810.06512}{Quantum fields and local
+  measurements}, relative scattering and its causal localization.
+\end{enumerate}
+
+\end{document}

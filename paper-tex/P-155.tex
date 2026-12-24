@@ -1,0 +1,794 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Tr}{\operatorname{Tr}}
+\hypersetup{hidelinks,pdftitle={Total-Laboratory-Energy Moment Thresholds for Null Energy on a Line and a Transverse Beam},pdfauthor={Lin Tao}}
+\setlist{nosep}
+\providecommand{\tightlist}{}
+\setlength{\emergencystretch}{3em}
+\title{Total-Laboratory-Energy Moment Thresholds for Null Energy on a Line and a Transverse Beam}
+\author{Lin Tao\\Independent Researcher, Shanghai, China\\\texttt{teller.lin@outlook.com}\\ORCID 0009-0004-1291-515X}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the free massless real scalar field in four-dimensional Minkowski spacetime, we study three related observables under a fixed softened moment bound on the actual total laboratory Hamiltonian, over all global Fock-normal Hadamard states and without particle-number or ultraviolet-bandlimit restrictions. For minimal coupling on a fixed true null segment with no transverse smearing, the infimum is finite exactly for moment order $p>2$. For a true null hyperplane with a fixed nonzero smooth nonnegative transverse profile, it is finite exactly for $p>1$. For minimal coupling and a normalized transverse profile of width $\sigma$ and each fixed $1<p<2$, the optimal negative magnitude scales as $\Theta(\sigma^{-(2-p)})$. The same line threshold holds for conformal coupling, by separate estimates on the signed improvement terms. The minimal upper bounds use a finite-dimensional uncentered-covariance comparison, an ordered weighted Hilbert--Schmidt estimate, and a controlled finite-bin and spatial-mollifier limit. The lower bounds use smooth compact-momentum vacuum-plus-two-particle states with the exact total-H moment and the actual number contribution controlled. The results are restricted to the stated free-field model and laboratory-frame resource; no aperture endpoint or optimal coefficient is claimed.
+\end{abstract}
+\noindent\textbf{Keywords.} null energy, total energy moments, conformal coupling, transverse smearing.
+\section{The sharp total-laboratory-energy moment threshold on a true null segment}\label{j85-r01-the-sharp-total-laboratory-energy-moment-threshold-on-a-true-null-segment}
+
+\subsection{Question and frozen
+assumptions}\label{question-and-frozen-assumptions}
+
+Work in 3+1-dimensional Minkowski spacetime with a minimally coupled
+real massless scalar field in the standard Minkowski Fock
+representation. Fix
+
+\[
+ x(s)=(s,0,0,s),\qquad k^a=(1,0,0,1),\qquad
+ h(s)=g(s)^2,
+\]
+
+where \(g\in C_c^\infty(\mathbb R)\) is real and nonzero. The observable
+is the actual unsmeared-transversely null-line observable
+
+\[
+ Q=\int_{\mathbb R}h(s):T_{ab}k^ak^b:(x(s))\,ds
+   =\int h(s):(k\!\cdot\!\partial\phi)^2:(x(s))\,ds.
+\]
+
+There is no transverse or conjugate-null smearing, UV cutoff,
+particle-number bound, bandlimit, or Gaussian-state restriction. The
+state class consists of all global Fock-normal Hadamard states for which
+the stated expectation and moment exist. Let \(H=d\Gamma(|\mathbf k|)\)
+be the true total laboratory Hamiltonian and impose
+
+\[
+ \operatorname{Tr}\rho\left[(1+H/E_*)^p-1\right]\le M,
+ \qquad E_*>0,\ M>0,\ p\ge1.
+\]
+
+The question is whether the infimum of \(\langle Q\rangle_\rho\) over
+this class is finite exactly when \(p>2\). The result is frame-dependent
+because the resource is the laboratory Hamiltonian.
+
+\subsection{Result}\label{result}
+
+For every fixed nonzero real \(g\in C_c^\infty\), every \(E_*,M>0\), and
+every \(p\ge1\),
+
+\[
+ \inf_{\rho:\,\operatorname{Tr}\rho[(1+H/E_*)^p-1]\le M}
+       \langle Q\rangle_\rho
+ \begin{cases}
+ >-\infty,&p>2,\\
+ =-\infty,&1\le p\le2.
+ \end{cases}
+\]
+
+The upper-bound constant for \(p>2\) is not optimized. The endpoint
+\(p=2\) is genuinely excluded; no assertion is made about an exact
+asymptotic rate of the infimum as a function of a varying budget.
+
+\subsection{Exact null coordinates and the
+kernel}\label{exact-null-coordinates-and-the-kernel}
+
+Write a positive-energy on-shell momentum as
+
+\[
+ E=|\mathbf k|,\quad r=E-k_z,\quad
+ k_\perp^2=2Er-r^2,\quad 0<r<\infty,\quad E\ge r/2.
+\]
+
+With cylindrical transverse angle \(\theta\),
+
+\[
+ \left|\frac{\partial(k_z,k_\perp^2)}{\partial(r,E)}\right|
+ =\left|\det\begin{pmatrix}-1&1\\2(E-r)&2r\end{pmatrix}\right|=2E.
+\]
+
+Since \(d^3k=\tfrac12d(k_\perp^2)d\theta dk_z\), this gives the exact
+light-front Jacobian
+
+\[
+ \boxed{\frac{d^3k}{2E}=\frac12\,dr\,dE\,d\theta.}
+\]
+
+Use the mode and Fourier conventions
+\[
+ d\mu(\mathbf k)=\frac{d^3k}{(2\pi)^3 2E},\qquad
+ [a(\mathbf k),a^*(\mathbf l)]=\delta_\mu(\mathbf k,\mathbf l),
+ \qquad \widehat h(\omega)=\int_{\mathbb R}h(s)e^{-i\omega s}ds,
+\]
+\[
+ \phi(x)=\int d\mu(\mathbf k)\bigl(a(\mathbf k)e^{-iEt+i\mathbf k\cdot\mathbf x}
+ +a^*(\mathbf k)e^{iEt-i\mathbf k\cdot\mathbf x}\bigr).
+\]
+Then \(k\cdot\partial\) acting on an annihilation mode gives
+\(-ir\), and on a creation mode gives \(+ir\). Consequently, in
+\[
+ Q=Q_{11}+\frac12\iint d\mu(\mathbf k)d\mu(\mathbf l)
+ \bigl(B(\mathbf k,\mathbf l)a^*(\mathbf k)a^*(\mathbf l)
+ +\overline{B(\mathbf k,\mathbf l)}a(\mathbf k)a(\mathbf l)\bigr),
+\]
+the exact pair-creation kernel and number kernel are
+\[
+ B(\mathbf k,\mathbf l)=-2rs\,\widehat h(-(r+s))
+ =-2rs\,\overline{\widehat h(r+s)},\qquad
+ N(\mathbf k,\mathbf l)=2rs\,\widehat h(s-r),
+ \quad s=|\mathbf l|-l_z.
+\]
+The actual vacuum-to-two-particle Fock wavefunction is \(A_g=B/\sqrt2\).
+In particular, neither kernel has decay in the independent large
+laboratory energies \(E,F\) at fixed \(r,s\). The number kernel is
+positive as an operator because it is the integral of the rank-one
+positive forms generated by the real sampled derivative vectors:
+
+\[
+ N=2\int ds\,h(s)\,|v_s\rangle\langle v_s|\ge0.
+\]
+
+The Fourier transform \(\widehat h\) is Schwartz. Also
+\(\widehat h(0)=\int g^2>0\), so there are compact intervals
+\(I,J\Subset(0,\infty)\), chosen sufficiently close to zero, on which
+\(|rs\widehat h(r+s)|\) is bounded below by a positive constant. This
+supplies the nonzero pair region used below.
+
+\subsection{Upper bound for \texorpdfstring{$p>2$}{p>2}}\label{upper-bound-for-p2}
+
+\subsubsection{Transfer of the true total-energy
+moment}\label{transfer-of-the-true-total-energy-moment}
+
+Set \(X=H/E_*\). The budget implies
+
+\[
+ \langle X^p\rangle\le \langle(1+X)^p-1\rangle\le M,
+\]
+
+because \((1+x)^p-1\ge x^p\) for \(x\ge0,p\ge1\). Choose
+
+\[
+ 2<q<\min(p,3),\qquad W(E)^2=E/E_*+(E/E_*)^q.
+\]
+
+For nonnegative one-particle energies \(E_j\) and \(q\ge1\),
+
+\[
+ \sum_j(E_j/E_*)^q\le\left(\sum_jE_j/E_*\right)^q.
+\]
+
+Consequently the actual total-energy budget gives
+
+\[
+ \operatorname{Tr}\big(d\Gamma(W(H_1)^2)\rho\big)
+ \le \langle X+X^q\rangle
+ \le M^{1/p}+M^{q/p}.
+\]
+
+The same bound holds for the centered one-particle covariance. No
+product-moment assumption and no particle-number bound is inserted.
+
+\subsubsection{Ordered covariance
+comparison}\label{ordered-covariance-comparison}
+
+Regularize the observable first by a real spatial mollifier with
+on-shell multiplier \(m_\epsilon(\mathbf k)\), \(|m_\epsilon|\le1\),
+tending pointwise to one. On a bounded spectral cutoff and a finite-rank
+real-conjugation-invariant subspace, the observable is a sum of
+vacuum-normal-ordered real squares. The finite-dimensional uncentered
+covariance comparison of reference [4] gives a pure covariance below the
+original covariance in positive-semidefinite order. Its Takagi
+decomposition separates the vacuum-coherence contribution from a
+classical positive covariance remainder. The latter contracts
+nonnegatively with the Gram matrix of the sampled real squares.
+Therefore the number contribution is retained together with the
+anomalous contribution; it is not discarded by an unjustified sign
+argument.
+
+Order the symmetric pair kernel by the larger row-side dyadic laboratory-energy
+bin, splitting equal-bin blocks symmetrically. With \(D=W(\mathsf h)\),
+\(G=\bar\gamma_0^{1/2}\), and the Douglas contraction \(K\), the exact
+finite-dimensional identity is
+
+\[
+ \operatorname{Tr}(B_>KG)
+ =\operatorname{Tr}(D^{-1}B_>KGD),
+\]
+
+and hence
+
+\[
+ |\operatorname{Tr}(B\alpha_v)|
+ \le 2\,\|D^{-1}B_>\|_2
+       [\operatorname{Tr}(D^2\bar\gamma_0)]^{1/2}.
+\]
+
+The rightmost \(D\) stays to the right of \(G\); no commutation through
+\(K\) is used. The covariance comparison and trace factorization are
+applied only after finite-rank compression, not asserted as an
+infinite-dimensional Williamson theorem.
+
+\subsubsection{The decisive Hilbert--Schmidt
+integral}\label{the-decisive-hilbertschmidt-integral}
+
+Using the exact Jacobian, the squared ordered kernel norm is bounded, up
+to fixed constants, by
+
+\[
+ \int_0^\infty\!dr\int_0^\infty\!ds\ r^2s^2|\widehat h(r+s)|^2
+ \int_{\substack{E\ge F\\E\ge r/2,\ F\ge s/2}}
+       \frac{dE\,dF}{W(E)^2}.
+\]
+
+For \(E\le E_*\), \(W(E)^2\asymp E/E_*\); the ordered inner interval in
+\(F\) has length at most \(E\), so the apparent \(E^{-1}\) singularity
+is integrable. For \(E\ge E_*\), \(W(E)^2\ge c(E/E_*)^q\), and
+
+\[
+ \int_{E_*}^\infty\frac{dE}{E^q}
+       \int_{s/2}^{E}dF
+ \le C\int_{E_*}^\infty E^{1-q}\,dE<\infty
+ \quad\Longleftrightarrow\quad q>2.
+\]
+
+The remaining \((r,s)\) integral is finite: at the axes the factor
+\(r^2s^2\) is integrable, and at infinity \(\widehat h(r+s)\) is rapidly
+decreasing. Thus
+
+\[
+ \|W(H_1)^{-1}B_>\|_2<\infty.
+\]
+
+There is also a direct two-sided kernel check, useful for comparison with
+occupied-block arguments but not needed to discard any term here. For
+\(q>2\), set
+\[
+ I_W(r)=\int_{r/2}^{\infty}\frac{dE}{W(E)^2}.
+\]
+The chosen weight gives \(I_W(r)=O(1+|\log r|)\) as
+\(r\downarrow0\), and \(I_W(r)=O(r^{1-q})\) as
+\(r\to\infty\). Therefore
+\[
+ \|W(H_1)^{-1}B W(H_1)^{-1}\|_2^2
+ \le C\int_0^\infty\!dr\int_0^\infty\!ds\,
+ r^2s^2|\widehat h(r+s)|^2 I_W(r)I_W(s)<\infty.
+\]
+This is a kernel integrability statement only; it is not used as an
+unproved estimate on a weighted occupied covariance. The actual number
+and residual anomalous terms are instead retained together in the
+positive covariance remainder described above. Hence no positive number
+term is silently dropped, and no occupied-block estimate from a different massive or timelike observable is transplanted to this null problem.
+
+Combining this with the moment-controlled covariance factor proves a
+state-uniform finite lower bound for the mollified observable,
+independent of the finite-rank and spectral cutoffs.
+
+\subsubsection{Return to the actual null-line
+observable}\label{return-to-the-actual-null-line-observable}
+
+The passage is ordered as follows: (i) fix the spatial mollifier; (ii)
+perform finite-rank compression within bounded dyadic laboratory-energy
+bins, preserving real conjugation and defining the larger-leg ordering
+before compression; (iii) exhaust the spectral bands and finite-rank
+subspaces using the uniform weighted Hilbert--Schmidt majorant above;
+(iv) remove the spatial mollifier at fixed state. For a global
+Fock-normal Hadamard state, the difference of its two-point function
+from the Minkowski vacuum two-point function is smooth. Its
+differentiated point-split stress tensor therefore converges to the
+actual unsmeared-transversely null-line expectation on the fixed compact
+sampling segment. No projected or compressed state is claimed to be
+Hadamard. This yields the same lower bound for the actual \(Q\).
+
+For completeness, the fixed-mollifier form-domain statement is explicit
+here. Choose a real even \(\rho\in C_c^\infty(\mathbb R^3)\),
+nonnegative with integral one, and let \(m_\epsilon(\mathbf k)
+=\widehat\rho(\epsilon\mathbf k)\). The one-particle vector
+associated with the sampled derivative at parameter \(s\) is, up to
+the fixed mode normalization,
+\[
+ f_{s,\epsilon}(\mathbf k)=r e^{irs}m_\epsilon(\mathbf k).
+\]
+Using \(d\mu=dr\,dE\,d\theta/[2(2\pi)^3]\),
+\(E\ge r/2\), and rapid decay of \(m_\epsilon\), one obtains
+\[
+ \sup_{s\in\operatorname{supp}g}
+ \left(\|f_{s,\epsilon}\|_{L^2(d\mu)}^2+
+ \|E^{-1/2}f_{s,\epsilon}\|_{L^2(d\mu)}^2\right)<\infty
+ \quad(\epsilon>0\text{ fixed}).
+\]
+For the weighted term, the only potentially delicate corner is
+\(r\downarrow0\): its energy integral is bounded by a constant
+multiple of \(r^2(1+|\log r|)\), which is integrable. The compact
+\(s\)-dependence is continuous in both norms (differentiate the phase
+in \(s\), using the same fixed-mollifier majorant). Hence the image
+of the compact sampling interval is compact in the form norm, and the
+real-conjugation-preserving finite-rank projections converge uniformly
+on that image. This supplies the uniform-in-
+\(s\) convergence needed when the finite-bin and mollifier limits
+are taken in the stated order.
+
+\subsection{Critical counterexample at \texorpdfstring{$p=2$}{p=2}}\label{critical-counterexample-at-p2}
+
+Choose one compact interval \(I_0\Subset(0,\infty)\) for both radial
+legs, sufficiently close to zero that the pair amplitude is nonzero
+throughout \(I_0\times I_0\). Fix the same smooth angular cutoff for
+both legs, supported away from the polar coordinate singularity. This
+makes the trial wavefunction symmetric without an additional
+symmetrization step. Choose \(E_0\) larger than the radial
+lower endpoints. For each \(R>E_0\), let \(\chi_R(E,F)\) be a smooth
+symmetric cutoff, supported in \([E_0,2R]^2\), equal to one on
+\([2E_0,R]^2\), with smooth transitions. Define a symmetric smooth
+two-particle wavefunction
+
+\[
+ \zeta_R(\mathbf k,\mathbf l)
+ =-c_R\,\chi_R(E,F)\,
+       \frac{A_g(\mathbf k,\mathbf l)}{(E+F)^2},
+ \qquad A_g= B/\sqrt2,
+\]
+
+on the fixed radial/angular region. With the standard Hilbert-space
+inner product, \(2\operatorname{Re}\langle\zeta_R,A_g\rangle\) is
+strictly negative and proportional to
+\(-c_R\int\chi_R|A_g|^2/(E+F)^2\); this fixes the pair conjugation
+without relying on an unspecified phase convention. Each \(\zeta_R\) is compactly supported
+and smooth in physical momentum variables; in particular, each
+corresponding vacuum-plus-two-particle vector is a genuine Fock-normal
+Hadamard state. No bandlimit is imposed on the admissible class: the
+finite smooth cutoff is only part of each individual trial state and is
+removed along the sequence.
+
+The exact light-front measure and the fixed nonzero radial/angular
+region give
+
+\[
+ \int d\mu(\mathbf k)d\mu(\mathbf l)\,
+   \chi_R\frac{|A_g(\mathbf k,\mathbf l)|^2}{(E+F)^2}
+ \asymp \int_{E_0}^{R}\!dE\int_{E_0}^{R}\!dF\,(E+F)^{-2}
+ \asymp \log R.
+\]
+
+The last asymptotic follows by setting \(t=E+F\): the length of the
+diagonal slice is comparable to \(t\) for \(2E_0\ll t\ll R\), giving
+\(\int dt/t\). On the other hand,
+
+\[
+ \int d\mu d\mu'\,\chi_R^2\frac{|A_g|^2}{(E+F)^4}=O(1),
+\]
+
+uniformly in \(R\). The actual softened moment on the two-particle
+sector is
+
+\[
+ \left(1+\frac{E+F}{E_*}\right)^2-1
+ =\frac{2(E+F)}{E_*}+\frac{(E+F)^2}{E_*^2}.
+\]
+
+Its leading contribution to the unnormalized trial vector is
+
+\[
+ c_R^2 E_*^{-2}\int dE\,dF\,(E+F)^{-2}\asymp c_R^2\log R;
+\]
+
+the linear term is uniformly bounded by a constant times \(c_R^2\).
+Choose
+
+\[
+ c_R=\frac{c}{\sqrt{\log R}}
+\]
+
+with a fixed sufficiently small \(c>0\), depending on \(E_*,M,g\) and
+the fixed cutoffs. The normalized state
+
+\[
+ \Psi_R=\frac{\Omega+\zeta_R}{\sqrt{1+\|\zeta_R\|^2}}
+\]
+
+then obeys the exact true total-energy p=2 budget with strict margin for
+every sufficiently large \(R\). Its vacuum-to-two-particle interference
+is
+
+\[
+ -C c_R\int dE\,dF\,(E+F)^{-2}
+ =-C'\sqrt{\log R}+O((\log R)^{-1/2}),
+\]
+
+for constants \(C,C'>0\). The normalization denominator tends to one
+because \(\|\zeta_R\|^2=O(1/\log R)\).
+
+\subsubsection{The positive number term is controlled, not
+dropped}\label{the-positive-number-term-is-controlled-not-dropped}
+
+The number kernel depends on the null frequencies \(r,s\) through
+\(rs\widehat h(s-r)\), not on the independent laboratory energies
+\(E,F\). Its expectation in the two-particle component is bounded in
+absolute value by a fixed constant times
+
+\[
+ c_R^2\int_{E_0}^{2R}\!dE\,dE'\,dF\,
+       \frac{1}{(E+F)^2(E'+F)^2}.
+\]
+
+Extending the domain to infinity gives the finite bound
+
+\[
+ \int_{E_0}^{\infty}\!dF
+ \left(\int_{E_0}^{\infty}\frac{dE}{(E+F)^2}\right)^2
+ =\int_{E_0}^{\infty}\frac{dF}{(E_0+F)^2}<\infty.
+\]
+
+Thus the positive number term is \(O(c_R^2)=O(1/\log R)\), and cannot
+cancel the negative \(\sqrt{\log R}\) interference. This estimate uses
+the actual number kernel and the actual reduced one-particle density; it
+does not delete the positive contribution.
+
+It follows that \(\langle\Psi_R,Q\Psi_R\rangle\to-\infty\) while the
+actual softened second moment stays below \(M\). Hence the infimum is
+\(-\infty\) at \(p=2\).
+
+\subsection{All \texorpdfstring{$p<2$}{p<2}}\label{all-p2}
+
+For \(x\ge0\) and \(1\le p\le2\),
+
+\[
+ (1+x)^p-1\le (1+x)^2-1.
+\]
+
+The same critical sequence therefore satisfies every weaker \(p\)-moment
+budget (after retaining the same strict p=2 margin), and its
+\(Q\)-expectation still tends to \(-\infty\). No separate construction
+is required.
+
+\section{A fixed transverse beam on the true null hyperplane}\label{sec:fixed-beam}
+
+We now change the observable, but not the field, representation, or laboratory resource. Let $x^-=t-z=0$, let $s=t=z$, and let $y\in\mathbb R^2$ be the transverse coordinate. Fix nonzero functions $g\in C_c^\infty(\mathbb R;\mathbb R)$ and $\eta\in C_c^\infty(\mathbb R^2)$ with $\eta\geq0$. In this section the transverse profile is fixed, not scaled. Define
+\[
+ Q_{g,\eta}=\int ds\,d^2y\;g(s)^2\eta(y):T_{ab}k^ak^b:(s,y),
+ \qquad k=\partial_t+\partial_z.
+\]
+There is no smearing in $x^-$, no cutoff in the observable, and no particle-number restriction. The state class and resource are exactly those of Section~1.
+
+\begin{theorem}[Fixed-beam threshold]\label{thm:fixed-beam}
+For every fixed nonzero $g$ and nonzero nonnegative $\eta$ as above, and every $E_*,M>0$,
+\[
+ \inf_{\rho:\,\Tr\rho[(1+H/E_*)^p-1]\leq M}
+ \langle Q_{g,\eta}\rangle_\rho
+ \begin{cases}
+ >-\infty,&p>1,\\
+ =-\infty,&p=1.
+ \end{cases}
+\]
+Thus, within the considered range $p\geq1$, the fixed true null-hyperplane observable has a finite lower bound exactly when $p>1$.
+\end{theorem}
+
+\subsection{On-shell measure and the two transverse channels}
+
+Use $r=E-k_z>0$, $v=k_\perp\in\mathbb R^2$, and
+\[
+ E_r(v)=\frac{r^2+|v|^2}{2r},\qquad
+ d\mu(k)=c_\mu\frac{dr\,d^2v}{r},
+\]
+where $c_\mu=1/[2(2\pi)^3]$. Use the transverse Fourier convention $\widehat\eta(q)=\int_{\mathbb R^2}\eta(y)e^{-iq\cdot y}d^2y$. With $h=g^2$, the pair and number kernels have the forms
+\begin{align}
+ B((r,v),(s,w))&=-2rs\,\widehat h(-(r+s))\widehat\eta(v+w),\label{eq:beam-pair}\\
+ N((r,v),(s,w))&=2rs\,\widehat h(s-r)\widehat\eta(v-w).\label{eq:beam-number}
+\end{align}
+The pair channel contains the transverse sum; the number channel contains the transverse difference. In particular,
+\[
+ |B|^2d\mu(k)d\mu(l)\asymp rs|\widehat h(r+s)|^2|\widehat\eta(v+w)|^2
+ \,dr\,ds\,d^2v\,d^2w.
+\]
+Because $h$ and $\eta$ are nonnegative and nonzero, $\widehat h(0)>0$ and $\widehat\eta(0)>0$. Hence both Fourier factors are bounded away from zero on sufficiently small fixed neighborhoods of the origin.
+
+\subsection{Upper bound in the supercritical range}
+
+Fix $1<q<p$ and put
+\[
+ W(E)^2=E/E_*+(E/E_*)^q,\qquad X=H/E_*.
+\]
+The exact budget implies $\langle X^p\rangle\leq M$. Lyapunov's inequality gives $\langle X\rangle\leq M^{1/p}$ and $\langle X^q\rangle\leq M^{q/p}$. On each particle sector,
+\[
+ \sum_j(E_j/E_*)^q\leq\Big(\sum_jE_j/E_*\Big)^q,
+\]
+so
+\begin{equation}
+ \Tr\big(d\Gamma(W(E)^2)\rho\big)
+ \leq M^{1/p}+M^{q/p}.
+ \label{eq:beam-moment-transfer}
+\end{equation}
+This is a consequence of the actual total-H moment; it is not a separate one-particle moment assumption.
+
+The ordered pair-kernel norm is controlled by
+\[
+ \mathcal I_q=\int_0^\infty dr\int_0^\infty ds\;rs|\widehat h(r+s)|^2
+ \int d^2u\,|\widehat\eta(u)|^2
+ \int d^2v\,\frac{1}{W(\max\{E_r(v),E_s(u-v)\})^2}.
+\]
+Split the inner integral into the regions where the first or second laboratory energy is larger, and drop each region indicator. The exact transverse-to-laboratory-energy change of variables is
+\[
+ |v|^2=2rE-r^2,\qquad d^2v=2\pi r\,dE,
+\]
+so, with
+\[
+ J_q(r)=\int_{r/2}^\infty\frac{dE}{E/E_*+(E/E_*)^q},
+\]
+one obtains
+\[
+ \int d^2v\,W(E_r(v))^{-2}=2\pi rJ_q(r).
+\]
+For $0<r\leq1$, splitting the energy integral at a fixed positive scale gives
+\[
+ J_q(r)\leq C(1+|\log r|),
+\]
+while for $r\geq1$ the power tail gives $J_q(r)\leq Cr^{1-q}$. Consequently,
+\[
+ \mathcal I_q\leq C\|\widehat\eta\|_2^2
+ \int_0^\infty dr\int_0^\infty ds\;rs|\widehat h(r+s)|^2
+ [rJ_q(r)+sJ_q(s)]<\infty.
+\]
+The soft axes are integrable because the factors include $r^2s$ or $rs^2$ times at most a logarithm. At large radial frequencies the Schwartz decay of $\widehat h(r+s)$ dominates the polynomial factors. The convergence of the transverse energy integral at high laboratory energy is exactly $q>1$.
+
+For completeness, the two-leg weighted kernel is also finite. Since $\widehat\eta$ is bounded,
+\begin{align}
+ &\int dr\,ds\;rs|\widehat h(r+s)|^2
+ \int d^2v\,d^2w\,
+ \frac{|\widehat\eta(v\pm w)|^2}{W(E_r(v))^2W(E_s(w))^2}\\
+ &\quad\leq C\|\widehat\eta\|_\infty^2
+ \int dr\,ds\;rs|\widehat h(r+s)|^2
+ [2\pi rJ_q(r)][2\pi sJ_q(s)]<\infty.
+ \label{eq:beam-two-leg}
+\end{align}
+This is a kernel estimate, not a termwise sign assertion about the number operator.
+
+The finite-dimensional uncentered-covariance comparison and Takagi decomposition from Section~\ref{ordered-covariance-comparison} apply to the actual positive Gram form of the sampled squares. The number term and residual anomalous term form a positive covariance remainder and are retained together. For the ordered trace estimate, the dyadic step energy is introduced before finite-rank compression; the projections commute with that step operator, not with the continuous Hamiltonian. The rightmost weight remains to the right of the Douglas contraction, as in the identity
+\[
+ \Tr(B_>KG)=\Tr(D^{-1}B_>KGD),
+\]
+with no weight commuted through $K$ or $G$. Combining the ordered Hilbert--Schmidt estimate, \eqref{eq:beam-moment-transfer}, and the covariance comparison gives a state-uniform lower bound for each fixed spatial mollifier.
+
+To return to the true hyperplane observable, first fix the real spatial approximate-identity mollifier, then exhaust finite rank inside bounded dyadic energy bins, then exhaust the spectral bands. The sampled one-particle vectors at fixed mollifier lie in the ordinary and inverse-energy form domains; the first-moment consequence of the true budget controls number forms and CCR Cauchy--Schwarz controls anomalous forms. Only after these limits is the spatial mollifier removed at fixed original state. The difference between a global Fock-normal Hadamard two-point function and the Minkowski vacuum two-point function is smooth, so differentiated point splitting converges to the actual observable. No compressed state is asserted to be Hadamard.
+
+\subsection{The critical first-moment packet}
+
+Choose compact $I\Subset(0,\infty)$ and $U\Subset\mathbb R^2$ on which $|\widehat h(r+s)|$ and $|\widehat\eta(u)|$ are bounded below. Let $\beta\in C_c^\infty(I)$ and $b\in C_c^\infty(U)$ be nonnegative and nonzero. Choose smooth radial annular cutoffs $a_R$ supported in $1\leq|v|\leq R$, equal to one on $2\leq|v|\leq R/2$. Set
+\[
+ \chi_R((r,v),(s,w))=\beta(r)\beta(s)b(v+w)a_R(v)a_R(w).
+\]
+This cutoff is symmetric under exchange of the two particles. On a fixed smaller region, $u=v+w$ stays in $U$ and $|w|\asymp|v|$, so $E_r(v)+E_s(w)\asymp|v|^2$. Let $A_{g,\eta}$ denote the actual vacuum-to-two-particle wavefunction generated by the pair-creation part of $Q_{g,\eta}$. Define the symmetric smooth compactly supported two-particle wavefunction
+\[
+ \zeta_R(k,l)=-c_R\chi_R(k,l)\frac{A_{g,\eta}(k,l)}{E_k+E_l},
+ \qquad c_R=c(\log R)^{-1/2}.
+\]
+By definition of $A_{g,\eta}$ as the vacuum-to-two-particle wavefunction, this phase makes the vacuum interference negative. Every finite-$R$ vector is a genuine Fock-normal Hadamard vector. By the exact pair measure and the two-dimensional transverse annulus,
+\[
+ \int d\mu(k)d\mu(l)\,\chi_R\frac{|B|^2}{E_k+E_l}\asymp\int^{R}\frac{\rho\,d\rho}{\rho^2}\asymp\log R,
+\]
+whereas
+\[
+ \int d\mu(k)d\mu(l)\,\chi_R^2\frac{|B|^2}{(E_k+E_l)^2}=O(1).
+\]
+The exact unnormalized first total-energy moment of the two-particle component is bounded by $Cc_R^2\log R=Cc^2$. After normalization, choose fixed $c>0$ sufficiently small to satisfy any prescribed positive budget with strict margin. The vacuum interference is $-C'c\sqrt{\log R}$.
+
+The actual number kernel is not omitted. Its transverse factor is $\widehat\eta(v-v')$, not the pair factor $\widehat\eta(v+w)$. The constraints $u=v+w\in U$ and $u'=v'+w\in U$ imply $v-v'\in U-U$ and $|v'|\asymp|v|$ in the large-annulus region. The two energy denominators give $(1+|v|)^{-4}$. The genuine $L^1$ convolution bound
+\[
+ \int d^2v\,(1+|v|)^{-4}\int d^2\delta\,|\widehat\eta(\delta)|<\infty
+\]
+therefore bounds the positive number contribution by $O(c_R^2)=O(1/\log R)$. It cannot cancel the negative $\sqrt{\log R}$ term. Thus the infimum is $-\infty$ at $p=1$. For $p>1$ the upper bound above applies, proving Theorem~\ref{thm:fixed-beam}.
+
+\section{The shrinking-aperture cost for a true null hyperplane}\label{sec:shrinking-aperture}
+
+We now use the same hyperplane observable but shrink its normalized transverse profile. Let $\eta\in C_c^\infty(\mathbb R^2)$ be nonnegative with $\int\eta=1$, and set
+\[
+ \eta_\sigma(y)=\sigma^{-2}\eta(y/\sigma),\qquad
+ Q_\sigma=\int ds\,d^2y\;g(s)^2\eta_\sigma(y):T_{ab}k^ak^b:(s,y).
+\]
+For each fixed $1<p<2$, define
+\[
+ E_-(\sigma)=\max\left(0,-\inf_{\rho:\,\Tr\rho[(1+H/E_*)^p-1]\leq M}
+ \langle Q_\sigma\rangle_\rho\right).
+\]
+
+\begin{theorem}[Fixed-exponent shrinking-aperture law]\label{thm:aperture}
+For every fixed $1<p<2$, there are constants $0<c<C<\infty$, independent of sufficiently small $\sigma>0$, such that
+\[
+ c\,\sigma^{-(2-p)}\leq E_-(\sigma)\leq C\,\sigma^{-(2-p)}.
+\]
+No endpoint statement at $p=1$ or $p=2$ is included.
+\end{theorem}
+
+\subsection{Exact kernels and total-moment transfer}
+
+With $r=E-k_z>0$, $v=k_\perp$, and $E_r(v)=(r^2+|v|^2)/(2r)$, the pair and number kernels are
+\begin{align}
+ B_\sigma((r,v),(s,w))&=-2rs\widehat h(-(r+s))\widehat\eta(\sigma(v+w)),\\
+ N_\sigma((r,v),(s,w))&=2rs\widehat h(s-r)\widehat\eta(\sigma(v-w)).
+\end{align}
+The transverse sum occurs in the pair channel and the transverse difference in the number channel. Put $X=H/E_*$ and choose the exact one-particle weight
+\[
+ W(E)^2=E/E_*+(E/E_*)^p.
+\]
+The budget gives $\langle X^p\rangle\leq M$ and $\langle X\rangle\leq M^{1/p}$. On each particle sector, $\sum_j(E_j/E_*)^p\leq(\sum_jE_j/E_*)^p$, whence
+\[
+ \Tr(d\Gamma(W(E)^2)\rho)\leq M^{1/p}+M.
+\]
+The finite-dimensional uncentered-covariance comparison is applied after fixing a spatial mollifier and compressing inside bounded laboratory-energy bands. The number and residual anomalous covariance remain a positive remainder; only the vacuum-coherence pair term is estimated from below. Use the ordered larger-leg split and the rightmost-weight trace identity of Section~\ref{ordered-covariance-comparison}, with dyadic step weights introduced before finite-rank projections.
+For the dual-weight pair-kernel majorant, the bound is uniform in the aperture because $|\widehat\eta(\sigma(v+w))|\leq\|\widehat\eta\|_\infty$. With the exact weight above, define
+\[
+ J_p(r)=\int_{r/2}^\infty\frac{dE}{E/E_*+(E/E_*)^p}.
+\]
+Then $J_p(r)=O(1+|\log r|)$ as $r\downarrow0$ and $J_p(r)=O(r^{1-p})$ as $r\to\infty$. For the pair channel,
+\[
+ \begin{aligned}
+ &\int dr\,ds\;rs|\widehat h(r+s)|^2
+ \int d^2v\,d^2w\,
+ \frac{|\widehat\eta(\sigma(v+w))|^2}
+ {W(E_r(v))^2W(E_s(w))^2}\\
+ &\qquad\leq C\|\widehat\eta\|_\infty^2
+ \int dr\,ds\;rs|\widehat h(r+s)|^2
+ [2\pi rJ_p(r)][2\pi sJ_p(s)]<\infty,
+ \end{aligned}
+\]
+with a bound independent of $\sigma$. This estimate is for the two-leg pair kernel only. It does not replace the separate number kernel, whose longitudinal Fourier factor depends on the difference frequency. The sign of the retained number-plus-residual-anomalous covariance remainder comes from the finite-dimensional positive-covariance comparison.
+
+\subsection{The aperture-dependent ordered Hilbert--Schmidt estimate}
+
+The squared ordered-kernel norm is bounded by a constant times
+\[
+ I_\sigma=\int_0^\infty dr\,ds\;rs|\widehat h(r+s)|^2
+ \int_{\mathbb R^2}du\,|\widehat\eta(\sigma u)|^2
+ \int_{\mathbb R^2}dv\,W(\max\{E_r(v),E_s(u-v)\})^{-2}.
+\]
+Set $a=\max(r,s)$, $U=u/a$, $z=v/a$, and $T=1+|z|^2+|U-z|^2$. Directly from the energy formula,
+\[
+ \max\{E_r(v),E_s(u-v)\}\geq c aT,
+\]
+and hence the inner integral $J(a,u)$ obeys
+\[
+ J(a,u)\leq Ca\int_{\mathbb R^2}\frac{d^2z}{T[1+(aT)^{p-1}]}.
+\]
+For $a\leq1$, splitting at $T=a^{-1}$ gives
+\[
+ J(a,u)\leq\begin{cases}
+ Ca(1+|\log a|),&|u|\leq\sqrt a,\\
+ Ca^p|u|^{2-2p},&|u|\geq\sqrt a.
+ \end{cases}
+\]
+For the second regime, $aT\geq1$ and the integral of $(|U|^2+|z-U/2|^2)^{-p}$ is proportional to $|U|^{2-2p}$. The first regime follows by integrating $T^{-1}$ up to the scale $a^{-1}$ and the $a^{1-p}T^{-p}$ tail beyond it. The region $|u|\leq\sqrt a$ has area $O(a)$.
+
+Since $\widehat\eta$ need not be radial, define the radial Schwartz majorant
+\[
+ A(\rho)=\sup_{|\omega|=1}|\widehat\eta(\rho\omega)|.
+\]
+It is bounded near zero and decays faster than every inverse power as $\rho\to\infty$. Therefore
+\[
+ \int_{|u|\geq\sqrt a}d^2u\,|\widehat\eta(\sigma u)|^2|u|^{2-2p}
+ \leq C\int_0^\infty d\rho\,\rho^{3-2p}A(\sigma\rho)^2
+ \leq C\sigma^{-2(2-p)},
+\]
+where integrability at the origin uses $p<2$. Combining the two regions gives, for $a\leq1$,
+\[
+ \int d^2u\,|\widehat\eta(\sigma u)|^2J(a,u)
+ \leq C\left[a^2(1+|\log a|)+a^p\sigma^{-2(2-p)}\right].
+\]
+For $a\geq1$,
+\[
+ J(a,u)\leq Ca^{2-p}(1+|u|^2/a^2)^{1-p}.
+\]
+The radial majorant and the split at $|u|\sim a$ show
+\[
+ \int d^2u\,|\widehat\eta(\sigma u)|^2(1+|u|^2/a^2)^{1-p}
+ \leq Ca^{2p-2}\sigma^{-2(2-p)}
+\]
+for $a\geq1$ and $0<\sigma\leq\sigma_0$. Thus the full $u$ integral is at most $Ca^p\sigma^{-2(2-p)}$. The remaining $(r,s)$ integrals converge: near the soft axes the factor $rs$ absorbs the displayed powers and logarithms, and at large $r+s$ the Schwartz decay of $\widehat h(r+s)$ dominates every polynomial. It follows that
+\[
+ I_\sigma\leq C\sigma^{-2(2-p)},\qquad
+ \|W(E)^{-1}B_{\sigma,>}\|_2\leq C\sigma^{-(2-p)}.
+\]
+The covariance estimate therefore gives $\langle Q_\sigma\rangle_\rho\geq-C\sigma^{-(2-p)}$ uniformly over all admissible states.
+
+For each fixed $\sigma$, the finite-rank and spectral-band limits are taken at fixed spatial mollifier, and the mollifier is then removed at fixed original Hadamard state. Only after recovering the actual $Q_\sigma$ is the limit $\sigma\downarrow0$ considered. No uniform mollifier bound in $\sigma$ is assumed.
+
+\subsection{Matching lower bound with smooth two-particle states}
+
+Choose compact positive radial intervals for $r,s$ on which $|\widehat h(r+s)|$ is bounded below, a small compact ball $U_0$ on which $|\widehat\eta(U)|$ is bounded below, and a compact annulus $A_0$ bounded away from zero such that $U-V$ remains in a compact annulus for $U\in U_0$, $V\in A_0$. Choose a nonnegative smooth compact cutoff $\chi(r,s,U,V)$, positive on a product subregion and symmetric under particle exchange $(r,s,U,V)\mapsto(s,r,U,U-V)$. Put
+\[
+ v=V/\sigma,\qquad w=(U-V)/\sigma.
+\]
+Both transverse momenta are of order $\sigma^{-1}$, their sum is $U/\sigma$, and $E_r(v)+E_s(w)\asymp\sigma^{-2}$. The exact transverse Jacobian is $d^2v\,d^2w=\sigma^{-4}d^2V\,d^2U$.
+
+Let $A_\sigma$ denote the actual vacuum-to-two-particle wavefunction generated by the pair-creation part of $Q_\sigma$, and let $\chi_\sigma$ be the symmetric cutoff in physical variables. Define
+\[
+ I_\sigma^{\rm low}=\int d\mu(k)d\mu(l)\,
+ \chi_\sigma\frac{|A_\sigma(k,l)|^2}{(E_k+E_l)^p},\qquad
+ \zeta_\sigma=-c_\sigma\chi_\sigma
+ \frac{A_\sigma}{(E_k+E_l)^p}.
+\]
+The Fourier factors stay nonzero on the chosen scaled support. Both the interference integral with $\chi_\sigma$ and the budget integral with $\chi_\sigma^2$ have the same two-sided scaling, because the fixed cutoff is bounded and is bounded below on a product subregion. Thus
+\[
+ I_\sigma^{\rm low}\asymp\sigma^{-4}\sigma^{2p}
+ =\sigma^{2p-4}.
+\]
+Likewise, the exact budget integral with $\chi_\sigma^2$ is $\asymp\sigma^{2p-4}$, and
+\[
+ \|\zeta_\sigma\|^2\asymp c_\sigma^2\sigma^{4p-4}.
+\]
+Take $c_\sigma=c(I_\sigma^{\rm low})^{-1/2}\asymp c\sigma^{2-p}$. On the two-particle sector the exact resource is $(1+(E_k+E_l)/E_*)^p-1$, which is comparable to $(E_k+E_l)^p/E_*^p$ on this high-energy support. Thus the normalized vacuum-plus-two-particle state has true total-H moment bounded by $Cc^2E_*^{-p}$; choose fixed $c>0$ sufficiently small to leave strict budget margin. Its norm correction tends to one because $\|\zeta_\sigma\|^2=O(c^2\sigma^{2p})$.
+
+The phase in $\zeta_\sigma$ is fixed by the actual vacuum-to-two-particle wavefunction, so the vacuum interference is negative and has magnitude
+\[
+ 2c_\sigma I_\sigma^{\rm low}\asymp c\sigma^{-(2-p)}.
+\]
+The number term is retained. On the fixed compact radial support its longitudinal integral operator is uniformly bounded. Its transverse difference-frequency factor is convolution by $\widehat\eta(\sigma\cdot)$, whose $L^2$ operator norm is $C\sigma^{-2}\|\eta\|_\infty$ by Fourier transformation. Therefore its actual expectation is nonnegative and bounded above by
+\[
+ C\sigma^{-2}\|\zeta_\sigma\|^2=O(c^2\sigma^{2p-2})=o(1),
+\]
+where $p>1$ is essential. It cannot cancel the diverging negative pair interference. Each finite-$\sigma$ trial vector is smooth and compactly supported in physical momentum variables, hence Fock-normal Hadamard. This proves the lower estimate and completes Theorem~\ref{thm:aperture}.
+
+\section{Conformal improvement on the line}
+ Keep the conventions and budget of Section 1. For coupling $1/6$ replace the line observable by
+ \[
+  Q_{\rm conf}=Q-\tfrac16\int h''(u):\phi^2:(u,0,0,u)\,du .
+ \]
+ This follows by two integrations by parts. As in the timelike problem of Fewster and Osterbrink (arXiv:0708.2450), positivity of a square cannot be assumed for the full stress.
+ \begin{theorem}
+ For this improved line observable the infimum is finite exactly when $p>2$ in the stated range $p\ge1$.
+ \end{theorem}
+ The additional number and creation kernels are respectively
+ \[
+  N_i=(r-s)^2\widehat h(s-r)/3,\qquad
+  B_i=(r+s)^2\widehat h(-(r+s))/3.
+ \]
+ At $r=s$ the total creation coefficient multiplying $\widehat h(-2r)$ is $-2r^2/3$. Thus the critical trial of Section 1 works on a small interval around a sufficiently small positive $r$, using the full creation vector in place of $A_g$. The number kernel is bounded on this longitudinal region. In absolute value its contribution is bounded by a constant times
+ \[
+  c_R^2\int_{E_0}^\infty
+  \left(\int_{E_0}^\infty (E+F)^{-2}dE\right)^2dF
+  =c_R^2/(2E_0).
+ \]
+ Hence the negative interference still diverges at $p=2$, and the same trial covers smaller exponents.
+
+ For $p>2$ keep the minimal estimate and choose $2<q<\min(3,p)$. Set $W(E)^2=E/E_*+(E/E_*)^q$ and $J(r)=\int_{r/2}^\infty W(E)^{-2}dE$. This is at most logarithmic near zero and $O(r^{1-q})$ at infinity. On the real compression of Section 1 let $D$ be the dyadic lower step of this weight. The uncentered density obeys $\Tr D^2\gamma\le M^{1/p}+M^{q/p}$ by the sector moment bound. The squared Hilbert--Schmidt norms of the two kernels with inverse weights on both sides are bounded, up to constants, by
+ \[
+  \int_0^\infty\!\!\int_0^\infty J(r)J(s)(r\pm s)^4
+  |\widehat h(r\pm s)|^2\,dr\,ds .
+ \]
+ For the difference, comparable large variables give an integrable $r^{2-2q}$ tail after integration in the difference. Elsewhere Schwartz decay or local log integrability suffices. The number pairing is bounded by the weighted operator norm times $\Tr D^2\gamma$.
+
+ Let $L$ denote the conjugate creation kernel ordered with the larger bin on the row, using half on ties. Then $\|D^{-1}L\|_2$ is bounded since the energy integral is at most a constant times $\int_0^\infty E/W(E)^2\,dE<\infty$ and the sum-frequency integral decays rapidly. All these estimates hold before compression and hence after it by ideal contraction. Write $\alpha_{ij}=\langle a_i a_j\rangle$. The positive CCR block with diagonal $1+\gamma,\bar\gamma$ gives
+ $\alpha=(1+S)KG$, where $G=\bar\gamma^{1/2}$, $S=(1+\gamma)^{1/2}-1$, $S^2\le\gamma$ and $\|K\|\le1$.
+ By symmetry the full anomalous trace is twice
+ \[
+  \Tr(L\alpha)=\Tr[(D^{-1}L)K(GD)]
+  +\Tr[(D^{-1}LD^{-1})(DS)K(GD)] .
+ \]
+ Both terms are bounded by Hilbert--Schmidt inequalities since $\|DS\|_2^2,\|GD\|_2^2\le\Tr D^2\gamma$. No weight crosses $K$. The spatial mollifier multiplies the kernels by contractions on each leg. For the undifferentiated smeared field its inverse square-root energy norm is also finite at zero, since $d\mu/E$ is radially proportional to $dE$. Thus the same compression and smooth Hadamard difference limit as in Section 1 applies to the signed term, finishing the proof.
+
+ \section{Literature, attribution, and scope}\label{sec:literature}
+
+Fewster and Roman proved that the null-contracted stress averaged along a null geodesic is unbounded below on the class of Hadamard states for the four-dimensional free massless minimally coupled scalar field, without the total-laboratory-energy moment constraint imposed here. Their explicit construction is the relevant no-resource predecessor. Their 2009 erratum corrects the example following their Eq.~(2.10) and Eq.~(2.17), while stating that the properties needed for the Sec.~II~A argument and its conclusion remain valid. The present paper does not attribute either of the resource-conditioned thresholds to that work.
+
+Fliss and Freivogel studied transverse smearing on a light-sheet in Secs.~2.1--2.2 of their paper. Their squeezed-state construction uses transverse momentum configurations for which the pair-channel transverse sum avoids the smearing suppression; this is the closest structural predecessor to the fixed-beam and shrinking-aperture constructions here. Their analysis concerns the SNEC/UV-cutoff setting and does not impose the fixed total laboratory-H moment used here. Fliss, Freivogel, and Kontou prove DSNEC for smearing in both null directions. That is a different observable from the true null hyperplane with transverse smearing but no opposite-null smearing considered in Sections~\ref{sec:fixed-beam}--\ref{sec:shrinking-aperture}.
+
+The finite-dimensional covariance comparison, Takagi split, dyadic larger-leg ordering, and rightmost-weight trace identity of reference [4] are used only as tools. Its accelerated timelike theorem is not asserted as a theorem about the present null observables. The three results here concern different sampling geometries under the same actual total laboratory Hamiltonian: a true null line, a fixed-width true null hyperplane, and a shrinking transverse profile on that hyperplane.
+
+The conclusions are restricted to the 3+1-dimensional free massless minimally coupled real scalar field in Minkowski spacetime, the stated Fock-normal Hadamard class, and the exact softened total-H moment. No claim is made for interacting fields, curved spacetime, other dimensions, other couplings or improved beam observables, aperture endpoints $p=1,2$ in the shrinking-profile problem, optimal constants, or absolute priority. The literature check is targeted rather than exhaustive.
+
+\section*{Declarations}
+\noindent Funding. No external funding was received.\\
+Conflicts of interest. The author declares no conflicts of interest.\\
+Data availability. All arguments are analytical. No datasets were generated.\\
+AI assistance. The author formulated the research questions and directed the research. The AI assistant carried out the research and drafted most of the manuscript under the author's direction. The author personally checked and understood some, but not all, parts of the work.
+\begin{thebibliography}{9}
+\bibitem{ref1} C. J. Fewster and T. A. Roman, ``Null energy conditions in quantum field theory,'' Phys. Rev. D \textbf{67}, 044003 (2003), arXiv:gr-qc/0209036; Erratum, Phys. Rev. D \textbf{80}, 069903 (2009).
+\bibitem{ref2} J. R. Fliss and B. Freivogel, ``Semi-local bounds on null energy in QFT,'' SciPost Phys. \textbf{12}, 084 (2022), arXiv:2108.06068, especially Secs.~2.1--2.2.
+\bibitem{ref3} J. R. Fliss, B. Freivogel, and E.-A. Kontou, ``The double smeared null energy condition,'' SciPost Phys. \textbf{14}, 024 (2023), arXiv:2111.05772.
+\bibitem{ref4} L. Tao, ``A Three-Phase Law and the Sharp First-Moment Endpoint for Late-Time Negative Energy under Total-Energy Moment Constraints,'' manuscript (2026).
+\end{thebibliography}
+
+\end{document}

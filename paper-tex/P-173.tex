@@ -1,0 +1,565 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1.06in,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,fancyhdr,longtable,booktabs,array}
+\usepackage[hidelinks,pdfauthor={Lin Tao},pdftitle={Independent return of finite spin references in a two-station singlet experiment}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Independent return of finite spin references}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathbb I}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\M}{\mathcal M}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\out}{\mathrm{out}}
+\newcommand{\inn}{\mathrm{in}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Independent return of finite spin references\\[4pt]
+in a two-station singlet experiment\par}
+\vspace{10pt}
+{\large Lin Tao\par}
+Independent Researcher, Shanghai, China\par
+{\small \href{mailto:teller.lin@outlook.com}{\texttt{teller.lin@outlook.com}}\quad ORCID \href{https://orcid.org/0009-0004-1291-515X}{0009-0004-1291-515X}\par}
+\end{center}
+
+\begin{abstract}
+Two stations use spin-$j$ directional references and two shared singlets.
+We score all sixteen outcomes. For arbitrary joint instruments covariant
+under independent station rotations, the sharp asymptotic record-error
+constant is one in units of $1/j$, even when the stations independently prepare different axial seeds. The proof uses angular momentum
+reduction at three relative directions and does not assume a product
+instrument. With coherent references, independent joint return at any
+fixed feasible record budget $C_0/j$ has error at least of order
+$j^{-1/2}$. A sequential total-spin measurement matches that rate and
+attains the record constant, including the budget $C_0=1$.
+\end{abstract}
+\noindent\textbf{Keywords.} quantum reference frames, spin coherent states, covariant instruments, singlet correlations, measurement disturbance.
+
+\begin{theorem}[Independent return for coherent references]\label{main}
+For each fixed finite $C_0\ge0$, there exist $c_*>0$ and $j_0$ such that
+every instrument with the coherent reference preparation below, $j\ge j_0$,
+and $\delta_j\le C_0/j$ satisfies $\varepsilon_j\ge c_*j^{-1/2}$.
+A coherent sequential construction has $\delta_j\le1/j$ for $j\ge31/2$ and $\varepsilon_j=O(j^{-1/2})$. Thus at each
+fixed $C_0\ge1$ the optimal coherent-reference joint return error is
+$\Theta(j^{-1/2})$.
+\end{theorem}
+
+\begin{theorem}[Record accuracy for axial seeds]\label{axial}
+At each station \(\nu=A,B\) independently prepare a spin-\(j\)
+density operator \(\rho_{\nu,j,z}\) with \([\rho_{\nu,j,z},J_z]=0\),
+rotated to that station's direction. The seeds may differ and vary
+with \(j\). With the same
+two singlets and sixteen outcomes, every sequence of joint instruments
+covariant under independent station rotations satisfies
+$\liminf_{j\to\infty}j\delta_j\ge1$. The sequential coherent strategy
+attains this constant, so every fixed $C_0<1$ is eventually infeasible
+throughout the axial class. If both stations use the seed $\ket{j,j-k}$ with fixed
+integer $k\ge0$, the lower bound is $\liminf j\delta_j\ge2k+1$; no matching
+upper bound for $k>0$ is asserted.
+\end{theorem}
+
+\section{Model and the unnormalized event}\label{model-and-the-unnormalized-event}
+
+For the coherent return problem, at each station the input consists of a spin-\(j\) coherent reference and two spin-\(1/2\) challenges. The returned system is spin \(j\). Write \(P_n\) for the joint reference projector at directions \(n_A,n_B\), \(c=n_A\cdot n_B\), and \(\Omega=|\psi^-\rangle^{\otimes2}\) for the two shared singlets. The sixteen scalar outcomes are \(\omega=(a,b,x,y)\in\{\pm1\}^4\), in station order within each pair. With unnormalized joint reference blocks \(\sigma_\omega\), put \begin{equation*}
+ p_\omega=\operatorname{Tr}\sigma_\omega,\qquad
+ q_\omega=(1-ab c)(1-xy c)/16,
+\end{equation*} \begin{equation*}
+ \delta_j=\sup_n\tfrac12\sum_\omega|p_\omega-q_\omega|,\qquad
+ \varepsilon_j=\sup_n\tfrac12\sum_\omega
+ \|\sigma_\omega-p_\omega P_n\|_1 .
+\end{equation*} The second expression is the joint trace distance to \(P_n\) times the \textbf{actual} full record, maximized over directions. Every label map is completely positive and covariant under independent station rotations before inserting the singlets. The maps sum to a trace-preserving map. At each station the input representation is \(D^j\otimes(D^{1/2})^{\otimes2}\) and the output representation is \(D^j\). No postselection is allowed. The axial extension changes only the reference input as specified in Theorem~\ref{axial}. Its record metric uses the same first expression; the reference projector and the independent-return metric above belong to the coherent model.
+
+Write \(\varepsilon=\varepsilon_j\). Use inner products conjugate-linear in the first argument, with \(L_\pm=L_x\pm iL_y\) and \(\hbar=1\). Let \(S_{\nu,k}\) denote the sum of the two challenge spins at station \(\nu\). Rotate both references to the north-pole vector \(r=|j,j\rangle_A|j,j\rangle_B\), writing \(P=|r\rangle\langle r|\). Starting with \(B\) north and \(A\) rotated by \(-(\pi+t)\) about \(y\), the compensating rotation at \(A\) gives the challenge curve \begin{equation*}
+ x(t)=e^{-i(\pi+t)S_{A,y}}\Omega .
+\end{equation*} Here \(x(t)\) denotes a vector, distinct from the scalar label \(x\). Covariance preserves the errors for the whole period. For the diagnostic event \(C=\{a=+,b=-\}\), summed over the second pair, let \(p(t)\) be its actual probability. Then \begin{equation}
+ q(t)=(1-\cos t)/4,\qquad |p(t)-q(t)|\le C_0/j. \label{eq:1}
+\end{equation}
+
+Use one covariant event contraction \(V\). Explicitly, stack independent minimal Kraus families for the fine maps in \(C\) with orthogonal environment labels \((\omega,\alpha)\). Then \(V^\dagger V\le I\). For each label the transformed family \(U_{\rm out}(g)^\dagger K_{\omega,\alpha}U_{\rm in}(g)\) is related to the original one by a unitary coefficient matrix. Linear independence gives the representation law for these matrices, and their direct sum gives \begin{equation*}
+ VU_{\rm in}(g)=(U_{\rm out}(g)\otimes U_E(g))V
+\end{equation*} for the full product group. The environment is finite-dimensional at each \(j\), with unrestricted multiplicities. Its generators are denoted by \(E_{\nu,k}\).
+
+Put \(Wv=V(r\otimes v)\), \(F=(\langle r|\otimes I)W\) and \(G_\nu=(\langle r_\nu^-|\otimes I)W\), where \(r_\nu^-=J_{\nu,-}r/\sqrt{2j}\) uses the returned spin. Write \(f=Fx(t)\), \(g_\nu=G_\nu x(t)\), \(f_0=f(0)\). The event block minus \(p(t)P\) is traceless Hermitian of trace norm at most \(2\varepsilon\) by the full-record triangle inequality. Testing \(I-P\) and the phase-optimized Hermitian contraction \(e^{i\phi}|r\rangle\langle r_\nu^-|+\mathrm{h.c.}\) gives \begin{equation}
+ 0\le p-\|f\|^2\le\varepsilon,\quad
+ \|g_\nu\|^2\le\varepsilon,\quad
+ |\langle f,g_\nu\rangle|\le\varepsilon,\quad
+ \|f_0\|\le\sqrt{C_0/j}. \label{eq:2}
+\end{equation} The last estimate uses \(q(0)=0\). No probability was divided out.
+
+Project the differentiated intertwiner onto \(r\). The raising operator kills the input highest weight and the two \(z\) weights cancel, giving separately for \(\nu=A,B\) \begin{equation}
+ FS_{\nu,+}=\sqrt{2j}\,G_\nu+E_{\nu,+}F,\qquad
+ E_{\nu,z}F=FS_{\nu,z}. \label{eq:3}
+\end{equation} Diagonal covariance alone would not justify these separate identities. Set \(D=1+\sqrt{j\varepsilon}\). Since \(\|S_{\nu,+}\|=\sqrt2\) and \(\|S_{\nu,z}\|=1\), for every real \(t\) \begin{equation}
+ \|E_{\nu,+}f\|\le\sqrt2 D,\qquad
+ \|E_{\nu,-}f\|^2=\|E_{\nu,+}f\|^2+
+ 2\langle f,E_{\nu,z}f\rangle\le2D^2+2\le4D^2. \label{eq:4}
+\end{equation}
+
+\section{Differentiation at the zero}\label{differentiation-at-the-zero}
+
+The spectrum of \(S_{A,y}\) lies in \(\{-1,0,1\}\). Every fixed linear image of \(x(t)\) has only these frequencies, even when the linear map depends on \(j\). Its derivative at zero equals half the difference of its values at \(\pi/2\) and \(-\pi/2\). In particular \begin{equation*}
+ \|E_{\nu,+}f'(0)\|\le\sqrt2 D,\qquad
+ \|E_{\nu,-}f'(0)\|\le2D.
+\end{equation*} For a complex trigonometric polynomial \(u\) of degree at most two, each Fourier coefficient is bounded by \(\|u\|_\infty\) over a full period. Summing \(|k|\) and \(k^2\) over \(-2\le k\le2\) gives \begin{equation}
+ |u'(0)|\le6\|u\|_\infty,\qquad |u''(0)|\le10\|u\|_\infty. \label{eq:5}
+\end{equation} Conjugation in the first slot changes the frequency sum to a difference, still in this range.
+
+Let \(A_\nu(t)=\langle f(t),FS_{\nu,+}x(t)\rangle\). In \eqref{eq:3} the scalar \(\langle f,g_\nu\rangle\) has degree at most two and uniform modulus at most \(\varepsilon\). For the other term the real-parameter product rule gives exactly \begin{equation*}
+ \left.\frac{d}{dt}\langle f,E_{\nu,+}f\rangle\right|_0
+ =\langle E_{\nu,-}f'(0),f_0\rangle
+ +\langle f_0,E_{\nu,+}f'(0)\rangle .
+\end{equation*} The first equality of matrix elements uses \(E_{\nu,+}^\dagger=E_{\nu,-}\). No real-part reduction is legitimate here in general. Consequently \begin{equation}
+ |A_\nu'(0)|\le6\sqrt{2j}\,\varepsilon+
+ (2+\sqrt2)D\sqrt{C_0/j}. \label{eq:6}
+\end{equation} The bound uses neither a uniform environment operator norm nor smallness of \(E_{\nu,+}f_0\).
+
+\section{Curvature and the nonzero tangent}\label{curvature-and-the-nonzero-tangent}
+
+The scalar \(u(t)=\|f(t)\|^2-q(t)\) has degree at most two. By \eqref{eq:1}--\eqref{eq:2} its uniform norm is at most \(C_0/j+\varepsilon\). Since \(q''(0)=1/4\), \begin{equation*}
+ 2\|f'(0)\|^2+2\operatorname{Re}\langle f_0,f''(0)\rangle
+ \ge\tfrac14-10(C_0/j+\varepsilon).
+\end{equation*} Here \(\|f''(0)\|\le\|S_{A,y}\|^2\le1\), so \begin{equation}
+ \boxed{\|f'(0)\|^2\ge\tfrac18-5(C_0/j+\varepsilon)-\sqrt{C_0/j}.} \label{eq:7}
+\end{equation} This step differentiates a uniformly controlled polynomial difference. A pointwise error bound at the zero alone would not suffice.
+
+Let \(R=e^{-i\pi S_{A,y}}\) and \(T=S_{A,+}-S_{B,+}\). The singlet relations and \(RS_{A,+}R^\dagger=-S_{A,-}\) give \(S_{B,+}x(0)=S_{A,-}x(0)\). Hence \(Tx(0)=2iS_{A,y}x(0)=-2x'(0)\). Differentiating the station difference gives the complex identity \begin{equation*}
+ A_A'(0)-A_B'(0)
+ =-2\|f'(0)\|^2+\langle f_0,FTx'(0)\rangle .
+\end{equation*} The remainder has modulus at most \(2\sqrt2\sqrt{C_0/j}\). Combining \eqref{eq:6} and \eqref{eq:7} therefore yields \begin{equation}
+ \frac14\le 12\sqrt{2j}\,\varepsilon+10(C_0/j+\varepsilon)
+ +\big[2+2\sqrt2+2(2+\sqrt2)D\big]\sqrt{C_0/j}. \label{eq:8}
+\end{equation}
+
+\textbf{Uniform quantifiers.} Fix \(C_0\). For any \(0<c_*<1/(48\sqrt2)\) there exists \(j_0(C_0,c_*)\) such that all admissible instruments with \(\delta_j\le C_0/j\) and \(j\ge j_0\) satisfy \(\varepsilon_j\ge c_*j^{-1/2}\). Indeed, under the opposite inequality the first term of \eqref{eq:8} is at most \(12\sqrt2 c_*<1/4\), and the rest tends uniformly to zero since \(D/\sqrt j=j^{-1/2}+\sqrt\varepsilon\). This proves the endpoint without an angular scaling limit.
+
+\section{Sharp record accuracy for axial seeds}\label{record-floor}
+
+The trace effects of the joint label maps are invariant under independent
+station rotations. The argument below applies to any joint POVM with this
+invariance, regardless of the returned state, and makes no assumption of
+factorization between stations.
+
+\subsection{Reduction to the angular momentum multiplicities}
+
+Put \(s=-c\). Rotate both references to north. At \(s=1\), a rotation by
+\(\pi\) about \(y\) at one station turns each shared singlet into the
+standard maximally entangled two-qubit vector up to phase. Thus in the real
+triplet/singlet basis the resulting challenge vector is
+\[
+ \tfrac12\left(\sum_{q=-1}^{1}\ket{T_q T_q}+\ket{SS}\right).
+\]
+At general \(s\), a spin-one rotation about \(y\) with cosine \(s\) acts on
+one triplet factor, while the singlet is unchanged. In particular at
+\(s=-1\) the extreme triplets pair oppositely and the \(T_0T_0\)
+coefficient changes sign. The singlet-pair coefficient is unchanged.
+
+Let \(\gamma_{\nu,j}(m)\) be the diagonal law of the seed at
+station \(\nu\). For \(j\ge1\), the local spins \(j+1,j,j-1\),
+denoted \(+,0,-\), have multiplicities \(1,2,1\); the two central
+multiplicities are the triplet and singlet channels. Schur's lemma
+reduces each joint invariant effect to a positive multiplicity matrix
+in each local sector pair. For fixed reference weight \(m\), tracing
+over the irreducible spin factors kills coherence between different
+challenge weights \(q\), since total magnetic weight is \(m+q\).
+The only singlet/triplet coherence left is between \(S,T_0\) in the
+central sector. The two independent seed draws have law
+\(\gamma_{A,j}(m_A)\gamma_{B,j}(m_B)\). Thus the reduced state is
+obtained by applying the tensor product of the two local reduction
+maps to the joint challenge density operator.
+
+For fixed \(m\), the following central and outer weights give the local
+triplet reduction. Write \(w_\alpha(q;m)\) for the weight of \(T_q\) in
+sector \(\alpha\):
+\begin{align*}
+ w_+(1;m)&=\frac{(j+m+1)(j+m+2)}{2(j+1)(2j+1)},&
+ w_-(1;m)&=\frac{(j-m)(j-m-1)}{2j(2j+1)},\\
+ w_+(0;m)&=\frac{(j+1)^2-m^2}{(j+1)(2j+1)},&
+ w_-(0;m)&=\frac{j^2-m^2}{j(2j+1)},\\
+ w_0(\pm1;m)&=\frac{(j\mp m)(j\pm m+1)}{2j(j+1)},&
+ w_0(0;m)&=\frac{m^2}{j(j+1)}.
+\end{align*}
+The remaining outer entries follow by \(w_\pm(-1;m)=w_\pm(1;-m)\).
+For verification, \(X=\mathbf J\cdot\mathbf S\) on the reference times
+the spin-one channel has eigenvalues \(j,-1,-(j+1)\). The projectors
+onto the two outer sectors are \((X+1)(X+j+1)/[(j+1)(2j+1)]\) and
+\((X-j)(X+1)/[j(2j+1)]\). The first and second \(X\)-moments on \(T_0\)
+at fixed \(m\) are \(0,j(j+1)-m^2\), and on \(T_1\) they are
+\(m,m^2+(j-m)(j+m+1)/2\). Substitution gives the outer weights;
+the central weights follow by subtraction.
+
+The singlet goes wholly to \(0S\). The spin-\(j\) projection on the
+triplet channel is the normalized intertwiner whose \(T_0\) component is
+\(J_z/\sqrt{j(j+1)}\), in a fixed phase convention. Indeed its
+components are the spherical spin operators, and \(\sum_iJ_i^2=j(j+1)I\)
+gives the normalization. Write \(a_m=m/\sqrt{j(j+1)}\). In the \(00\)
+block the \(T_0T_0\) term and the singlet pair give the average of
+rank-one terms on \((\ket{SS}+s a_{m_A}a_{m_B}\ket{TT})/2\) under the two
+independent seed laws. All other terms in that block are nonnegative
+multiples of the triplet-pair projector: they have different magnetic
+weights and cannot interfere with \(SS\). In a sector pair with just
+one central index, only its triplet channel is populated. This describes
+the full multiplicity support needed below.
+
+\subsection{Vanishing error forces a single pole at each station}
+
+Let \(M\) be the event that exactly one pair has equal signs and \(D\)
+the event that both pairs have equal signs. Their ideal probabilities
+are \((1-s^2)/2\) and \((1+s)^2/4\), respectively. If the lower limit of
+\(j\delta_j\) is finite, pass to a subsequence attaining it. On a further
+subsequence the laws of \(m_A/j\) and \(m_B/j\) converge weakly to
+\(\gamma_A,\gamma_B\) on \([-1,1]\); the multiplicity effects of \(M,D\)
+also converge by finite-dimensional compactness. Since \(\delta_j\to0\),
+the limiting probabilities are ideal. The displayed weights and
+\(a_m\) converge uniformly as functions of \(m/j\), so independence
+gives the reduced-state limit from the two limiting laws.
+
+Suppose \(\gamma_A\) charges \((-1,1)\). The limiting sector-\(+\)
+weights of \(T_1\) and \(T_{-1}\) at \(t=m/j\) are
+\((1+t)^2/4,(1-t)^2/4\), so both averaged weights are positive.
+Choose a B sector \(\beta\) with positive averaged \(T_1\) weight;
+one exists because its weights sum to one. At \(s=1\) the
+\(T_1T_1\) term gives positive mass in the triplet vector of
+\((+,\beta)\). At \(s=-1\) the \(T_{-1}T_1\) term gives positive
+mass on the same vector. These weights are incoherent with other
+terms after magnetic trace. The limiting effect for \(D\) would
+have to be one on that vector because the ideal gives probability
+one at \(s=1\), and zero there because the ideal gives probability
+zero at \(s=-1\). This is impossible. The argument with stations
+interchanged excludes interior mass at B as well.
+
+Thus both laws are supported on the poles. Let
+\(r_\nu=\gamma_\nu(\{1\})\). The scalar \(++\) block has endpoint masses
+\[
+ \frac{r_A r_B+(1-r_A)(1-r_B)}4,\qquad
+ \frac{r_A(1-r_B)+(1-r_A)r_B}4
+\]
+at \(s=1,-1\), by independent preparation. If either \(r_\nu\) is
+strictly between zero and one, both masses are positive and the
+same zero/one test for \(D\) gives a contradiction. Each law therefore
+concentrates on a single pole, possibly a different one at each station.
+At any negative-pole station, reflecting the axial seed through a
+\(\pi\) rotation about \(y\) replaces its encoded direction by its
+opposite. Complement both output bits at that station. Under one
+such reflection, both pair products and \(c\) reverse sign in the
+ideal law, so the record error is unchanged; under two reflections they
+are unchanged. This lets us assume both limiting poles are positive.
+
+\subsection{Forbidden mass at parallel alignment}
+
+At this pole limit, the zero endpoint probabilities of \(M\) force
+its effect to vanish on the four extreme/extreme scalar blocks and to
+annihilate \((\ket{SS}\pm\ket{TT})/2\) in \(00\). At \(s=0\) each
+of the four extreme/central or central/extreme pairs has mass \(1/8\)
+on its central triplet component, since
+\(\lvert d^1_{\pm1,0}(\pi/2)\rvert^2=\lvert d^1_{0,\pm1}(\pi/2)\rvert^2=1/2\).
+All other accessible mass is annihilated by the effect. The required
+probability \(1/2\) therefore forces the four triplet diagonals of the
+limiting \(M\) effect to be one.
+
+At finite \(j\), let \(z_{\nu,q}=\sum_m\gamma_{\nu,j}(m)w_0(q;m)\) and
+\(\zeta_\nu=1-z_{\nu,0}=z_{\nu,1}+z_{\nu,-1}\). At \(s=-1\) the
+triplet pairs \((1,-1),(-1,1),(0,0)\) have weight \(1/4\) each.
+The exact mass they contribute on the four forced components is
+\begin{align*}
+ P_{\rm ec}
+ &=\frac{\zeta_A+\zeta_B}{2}
+   -\frac{\zeta_A\zeta_B+z_{A,1}z_{B,-1}+z_{A,-1}z_{B,1}}2\\
+ &\ge\frac{\zeta_A+\zeta_B}{2}-\zeta_A\zeta_B .
+\end{align*}
+Indeed a pair \((q_A,q_B)\) contributes to those components with
+conditional weight \(z_{A,q_A}(1-z_{B,q_B})+
+(1-z_{A,q_A})z_{B,q_B}\). The three terms add incoherently, and no
+singlet-pair term occurs there. Since the four effect diagonals tend
+to one and the event \(M\) is forbidden at \(s=-1\), the actual TV
+is at least \((1-o(1))P_{\rm ec}\).
+The pole limits imply \(\zeta_A,\zeta_B\to0\), while
+\(z_{\nu,0}=\mathbb E_\nu[m^2]/[j(j+1)]\) implies
+\(\zeta_\nu\ge1/(j+1)\) separately. For sufficiently large indices both leakages are below \(1/2\), so the lower bound is increasing in each. Substituting their common minimum gives \(P_{\rm ec}\ge j/(j+1)^2\). Consequently
+\(\liminf j\delta_j\ge1\). If both use the fixed seed \(m=j-k\),
+then both \(\zeta_\nu=[(2k+1)j-k^2]/[j(j+1)]\), yielding the
+stated lower bound \(2k+1\). An infinite lower limit needs no
+reduction. Neither argument assumes that the error at an endpoint
+maximizes the error for any particular strategy.
+
+\clearpage
+\subsection{A finite-spin bound for product-local readout}
+\begingroup\small
+
+\begin{corollary}[Aligned coherent references]\label{aligned}
+For \(j\ge1\), suppose both references are coherent and the joint effects
+are tensor products of two local invariant POVMs, with no additional
+shared random seed. At the aligned setting \(c=1\), the total variation
+error in the full sixteen-outcome law obeys
+\[
+ \operatorname{TV}\bigl(p(1),q(1)\bigr)
+ \ \ge\ \frac{j-\tfrac12}{j^2+6j+3}.
+\]
+The two local POVMs may differ and may include arbitrary private
+postprocessing. This is a lower bound, not an exact finite-spin optimum.
+\end{corollary}
+
+\begin{proof}
+Use station labels \(u,v\in\{\pm1\}^2\), with \(\bar u=-u\). The
+aligned target is uniform on \(v=\bar u\). Let \(\epsilon\) be its TV
+distance from the actual law. Write \(\alpha_u^\nu,\beta_u^\nu\) for
+the scalars on the \(+,-\) sectors of the local outcome effect at
+station \(\nu\), and \(t_u^\nu,h_u^\nu\) for the two diagonal entries
+in the \(0T,0S\) multiplicities. Each of these four families sums to one;
+the central block is positive semidefinite and its off-diagonal entries may be complex. Put
+\(\eta=1/(j+1)\), \(g=(2j-1)/(2j+1)\), and \(b_j=(2j+1)/(j+1)^2\).
+Compressing to the reference \(\ket{j,j}\) gives a two-qubit effect
+\(F_u^\nu\) with extreme entries
+\[
+ F_u^\nu(T_1,T_1)=\alpha_u^\nu,\qquad
+ F_u^\nu(T_{-1},T_{-1})=
+ \frac{\alpha_u^\nu}{(j+1)(2j+1)}+\eta\,t_u^\nu+g\,\beta_u^\nu .
+\]
+In the weight-zero block we have
+\(F_u^\nu=G_u^\nu+\eta\alpha_u^\nu\ket{T_0}\bra{T_0}\),
+where \(G_u^\nu\succeq0\) is the central multiplicity effect
+compressed by the diagonal amplitudes \(\sqrt{1-\eta},1\)
+on \(T_0,S\). In particular its two diagonal entries are
+\((1-\eta)t_u^\nu,h_u^\nu\). The local challenge marginal is
+\(I_4/4\), so the outcome marginal obeys
+\[
+ 4p_\nu(u)=\operatorname{Tr}F_u^\nu
+ =\frac{2j+3}{2j+1}\alpha_u^\nu+t_u^\nu+h_u^\nu+g\beta_u^\nu
+ \le 1+4\epsilon.
+\]
+The inequality is marginal TV contraction followed by testing a single
+outcome.
+
+At alignment \(4p(u,v)=\operatorname{Tr}(F_u^A \widetilde F_v^B)\),
+where the tilde is transpose followed by conjugation by
+\(\sigma_y\otimes\sigma_y\), from the two singlets. This operation
+swaps the extreme entries and preserves weight zero and its diagonals.
+Dropping nonnegative terms in the two scalar products and the
+weight-zero trace gives
+\begin{align*}
+ 4p(u,v)\ \ge\ 
+ &g(\alpha_u^A\beta_v^B+\beta_u^A\alpha_v^B)\\
+ &+b_j(\alpha_u^A t_v^B+t_u^A\alpha_v^B).
+\end{align*}
+In particular the coefficient \(b_j=\eta+\eta(1-\eta)\) includes both
+the bottom-state and weight-zero leakage. The product of the two
+positive residual weight-zero blocks has nonnegative trace and
+cannot cancel either term.
+
+Denote by \(X,Y\) the sums over \(v\ne\bar u\) of the two bracketed
+families, respectively. The forbidden mass is at most \(\epsilon\),
+so \(gX+b_jY\le4\epsilon\). The same bracketed families summed over all
+labels have mass two each. Using
+\(t_u^\nu\le1+4\epsilon-g\beta_u^\nu\) from the marginals on the
+allowed labels gives \(2-Y\le2(1+4\epsilon)-g(2-X)\).
+Thus
+\[
+ 4\epsilon\ge g(1-b_j)X+b_j(2g-8\epsilon).
+\]
+Here \(X\ge0\), \(g>0\), and \(1-b_j=j^2/(j+1)^2>0\). Discarding
+the first term and rearranging yields
+\(\epsilon\ge 2g b_j/(4+8b_j)=(j-\tfrac12)/(j^2+6j+3)\).
+\end{proof}
+
+This argument does not bound the finite-spin global joint-effect
+optimum by the same constant. The three-angle asymptotic theorem does
+not require the product structure used in this corollary.
+\par\endgroup
+
+\section{Matching under the same numerical budget}\label{matching-under-the-same-numerical-budget}
+
+We analyze the standard sequential construction. Both stations use the same pair order. At each use perform the Lüders measurement of total spin \(j\pm1/2\) on the local reference and current qubit. Keep the sign and reuse the returned spin. The projectors are \begin{equation*}
+ P_a=\tfrac12[(1+ah)I+2ah\,J\cdot\sigma],\qquad
+ h=(2j+1)^{-1},\quad \lambda=1-h .
+\end{equation*} They commute with the local joint rotations. All four signs are retained, with no conditioning on success.
+
+\subsection{Joint return}\label{joint-return}
+
+Compare the coherent measurement isometry \(\sum_a|a\rangle P_a\) to the ideal one measuring the qubit along the initial direction and leaving the reference alone. On a north-pole reference the difference vanishes on an up qubit. On a down qubit the plus branch differs by \(h|j,j\rangle|\downarrow\rangle+\sqrt{h\lambda}|j,j-1\rangle|\uparrow\rangle\), and the minus branch has the opposite difference. Thus the restricted isometry difference has norm \(\sqrt{2h}\), also with any spectator. Telescoping the four uses with the ideal operations first in each difference bounds the final vector difference by \(4\sqrt{2h}\). Every ideal prefix leaves the references intact. Dephasing the records and tracing out the challenges gives distance at most \(4\sqrt{2h}\) to \(P_n\) times the ideal record. Passing to the actual record by marginal contraction and the triangle inequality gives \begin{equation*}
+ \varepsilon_j^{\rm seq}\le8\sqrt{2h}.
+\end{equation*}
+
+\subsection{Full-record accuracy, including the boundary constant}\label{full-record-accuracy-including-the-boundary-constant}
+
+Write \(d(v)=\tfrac12\sum_\omega|v_\omega|\) for a signed record vector. We show \begin{equation}
+ \delta_j^{\rm seq}\le1/j\quad(j\ge31/2),\qquad
+ \lim_{j\to\infty}j\delta_j^{\rm seq}=1. \label{eq:9}
+\end{equation} The leading limit alone would leave equality of budgets undecided.
+
+At a station of direction \(n\), let \(Q_n=(I-n\cdot\sigma)/2\) and let \(i\) run over Cartesian components. On the first qubit define \begin{equation*}
+ M_a=\tfrac12[(1+ah)I+a\lambda\,n\cdot\sigma],\qquad
+ Z_a=\lambda M_a-2h^2\lambda Q_n,\qquad
+ H_{a,i}=n_i Z_a+h\lambda\,{\bf1}_{a=+}(\sigma_i-n_i n\cdot\sigma).
+\end{equation*} These are the coherent-state compressions of \(P_a\) and \(2hP_aJ_iP_a\) for \(M_a\) and \(H_{a,i}\), respectively. To check, at the north pole the top and once-lowered output amplitudes of \(P_a\) are \(M_a\) and \(a\sqrt{h\lambda}|\uparrow\rangle\langle\downarrow|\). Inserting \(J_z\) subtracts one unit on the latter amplitude. Inserting \(J_+\) before multiplication by \(2h\) gives \(a\lambda M_a|\uparrow\rangle\langle\downarrow|=\lambda{\bf1}_{a=+}|\uparrow\rangle\langle\downarrow|\). Rotation gives the displayed components.
+
+The local two-use effect is \begin{equation*}
+ \tfrac12[(1+xh)M_a\otimes I+x\sum_i H_{a,i}\otimes\sigma_i].
+\end{equation*} Denote expectation in the first singlet by brackets, with the first and second factors at \(A,B\). Contracting the second singlet gives \begin{equation}
+ p_{abxy}(c)=\tfrac14\left[(1+xh)(1+yh)\langle M_a\otimes M_b\rangle
+ -xy\sum_i\langle H_{a,i}\otimes H_{b,i}\rangle\right]. \label{eq:10}
+\end{equation} For \(uI+v\cdot\sigma\) and \(wI+z\cdot\sigma\) the first-singlet expectation is \(uw-v\cdot z\). Thus the longitudinal contraction is proportional to \(c\) times an affine function of \(c\), mixed terms involve \(1-c^2\), and the transverse contraction involves \(1+c^2\). The signed vector \(v(c)=p(c)-q(c)\) is exactly quadratic or lower in \(c\).
+
+Expanding \eqref{eq:10} gives \(v(c)=hL(c)+O(h^2)\) uniformly, with \begin{equation}
+ \begin{aligned}
+ 16L_{abxy}(c)={}&(a+b+2ab c)(1-xy c)\\
+ &+(1-ab c)(x+y+2xy c)\\
+ &+2xy\big(b{\bf1}_{a=+}+a{\bf1}_{b=+}\big)(1-c^2).
+ \end{aligned} \label{eq:11}
+\end{equation} In particular the first-order mixed contribution from reusing the references is included.
+
+For an interval \([s,t]\) define \(B_{s,t}(v)=2v((s+t)/2)-(v(s)+v(t))/2\). At \(c=(1-u)s+ut\), the exact quadratic interpolation weights on \(v(s),B_{s,t}(v),v(t)\) are \((1-u)^2,2u(1-u),u^2\). They are nonnegative and sum to one. Direct summation of \eqref{eq:11} gives
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1304}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1739}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Vector
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(L(-1)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(B_{-1,0}(L)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(L(0)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(B_{0,1}(L)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(L(1)\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(d\) & \(2\) & \(13/8\) & \(5/4\) & \(9/8\) & \(2\) \\
+\end{longtable}
+
+For an arithmetic check, in row order \(ab=++,+-,-+,--\) and the same column order for \(xy\), the two middle control matrices multiplied by 16 are \begin{equation*}
+ \begin{pmatrix}8&-3&-3&2\\-1&4&4&-3\\-1&4&4&-3\\-2&-1&-1&-8\end{pmatrix},
+ \qquad
+ \begin{pmatrix}8&-1&-1&6\\1&0&0&-5\\1&0&0&-5\\2&-3&-3&0\end{pmatrix}.
+\end{equation*} For an explicit sufficient spin, write each interior control of \(v\) as
+\(\sum_{k=1}^6 h^k V_k\). To reproduce the coefficients, write
+\(Z_a=r_a I+s_a n\cdot\sigma\), \(t_a=h\lambda{\bf1}_{a=+}\).
+The sum in \eqref{eq:10} is
+\[
+ c(r_a r_b-c s_a s_b)-(s_a t_b+t_a s_b)(1-c^2)-t_a t_b(1+c^2).
+\]
+Substitution at the three nodes of each half interval and collection of
+powers give the following rows of \(8d(V_k)\), in increasing order of \(k\):
+\[
+\begin{array}{c|rrrrrr}
+ B_{-1,0}&13&22&25&28&4&8\\
+ c=0&10&23&20&30&16&0\\
+ B_{0,1}&9&26&34&36&32&8
+\end{array}
+\]
+For \(0<h\le1/32\), each control thus has distance at most
+\(h(13/8+(9/2)/31)<2h\) by the geometric series. It remains to control the two endpoints beyond first order.
+
+At \(c=\pm1\), replace \(H_{a,i}\) by \(n_i\lambda M_a\) in \eqref{eq:10}. This gives the product of two independent single-use laws \(m_{ab}=[(1+ah)(1+bh)-ab\lambda^2 c]/4\). Their one-pair TV from ideal is \(h\) at \(+1\) and \(h-h^2\) at \(-1\). Independent maximal couplings bound the product TV by \(2h-h^2\).
+
+The mixed contractions vanish at both endpoints. For the longitudinal correction put \(U_a=\lambda M_a\). Then \(0\le Z_a\le U_a\) for \(h\le1/2\), since the down eigenvalues of \(M_+,M_-\) are \(h,\lambda\). Also \(\sum_a U_a=\lambda I\) and \(\sum_a(U_a-Z_a)=4h^2\lambda Q_n\). Using \begin{equation*}
+ U_a\otimes U_b-Z_a\otimes Z_b
+ \le (U_a-Z_a)\otimes U_b+U_a\otimes(U_b-Z_b)
+\end{equation*} and the maximally mixed one-qubit marginals, the sum over \(a,b\) of the nonnegative expectation differences is at most \(4h^2\lambda^2\). The factor \(1/4\) in \eqref{eq:10}, sum over \(x,y\), and TV factor \(1/2\) give cost at most \(2h^2\lambda^2\). The transverse contraction occurs only at \(a=b=+\) and has modulus \(h^2\lambda^2(1+c^2)\), giving TV cost at most \(h^2\lambda^2\). Therefore \begin{equation*}
+ d(v(\pm1))\le 2h-h^2+3h^2\lambda^2
+ \le 2h+2h^2 < \frac{2h}{1-h}=\frac1j .
+\end{equation*} Convexity on the two half intervals proves the stated upper bound in \eqref{eq:9}. At \(c=1\), \eqref{eq:11} gives \(d(v(1))=2h+O(h^2)\), proving the limit in \eqref{eq:9}.
+
+\textbf{Combined bounds.} The joint-return lower and upper bounds use
+coherent references and the full record. Section~\ref{record-floor} extends
+only the record threshold to independently prepared axial seeds, which may differ. It identifies an asymptotic constant, not an exact finite-spin
+optimal error.
+
+\section{Scope and comparison with earlier results}
+\paragraph{Keeping the record.}
+The distinction between joint and marginal return already appears for
+two equiprobable labels. For orthogonal unit vectors $r,s$, let the
+conditional states be the projectors onto
+\[
+ \phi_\pm=\sqrt{1-\eta}\,r\pm\sqrt{\eta}\,s,\qquad 0\le\eta\le1.
+\]
+Averaging gives $(1-\eta)P+\eta\ket s\bra s$ at trace distance $\eta$
+from $P$. Each conditional projector differs from $P$ by a traceless
+matrix with eigenvalues $\pm\sqrt\eta$ on their span. The joint distance
+to $P$ times the label law is therefore $\sqrt\eta$. The off-diagonal
+entries of the two unnormalized blocks have opposite signs and magnitude
+$\sqrt{\eta(1-\eta)}/2$. This example concerns the metrics alone.
+It shows why a marginal estimate cannot justify the linear coherence estimate (2).
+
+\paragraph{Finite directions and Bell tests.}
+Costa et al.~\cite{CHRB} derive the one-pair correlation for local total-spin measurements with coherent references. For equal spins their Eq.~(4) gives \(h^2-\lambda^2 c\), also obtained by summing \(ab\,m_{ab}\) above. A CHSH test uses selected correlations. Here a second pair probes the same references, and the accuracy criterion includes every joint label. Theorem~\ref{axial} identifies the optimal asymptotic constant over invariant joint readouts in this model.
+
+\paragraph{Directional reference degradation.}
+Bartlett, Rudolph, Spekkens and Turner~\cite{BRST} study how repeated
+measurements affect a reference's ability to perform a subsequent test.
+For their directional reference the number of uses up to a fixed error
+threshold scales quadratically with spin. The coherent return theorem concerns
+one two-pair experiment and tests the returned state jointly with its
+record. A lifetime in the subsequent-test criterion does not determine
+this distance.
+
+\paragraph{Asymmetry and approximate catalysis.}
+Marvian and Spekkens~\cite{MS} relate the asymmetry transferred to a
+second subsystem to the irreversibility of the first subsystem's state
+conversion, measured through optimal covariant recovery. Here the classical
+register carries the trivial representation. Its distribution encodes a
+relative angle even though the register itself has zero asymmetry.
+Moreover, the singlets are invariant under common rotations only.
+
+Van Luijk, Werner and Wilming~\cite{vLWW} analyze the role of correlations
+in covariant catalysis. Their Theorem~5 constructs an implementation with
+small marginal catalyst disturbance when the induced system channel is
+close to a unitary in diamond norm. Our accuracy hypothesis tests a
+classical distribution on a specific input family. It supplies no such
+channel approximation. The return result uses the coherent preparation. The record threshold
+also allows different, independently prepared axial seeds. Neither result
+changes the two shared singlets or the full record; in particular the axial
+extension does not cover correlated seeds, non-axisymmetric
+encoding, or extra shared quantum resources.
+
+\section*{Declarations}
+\noindent\textbf{Funding.} None. \quad \textbf{Conflicts of interest.} None.
+\par\noindent\textbf{Data availability.} All derivations are in the article. The supplement checks polynomial coefficients using exact arithmetic. No empirical data were used.
+\par\noindent\textbf{AI assistance.} The author formulated the research questions and directed the research. The AI assistant carried out the research and drafted most of the manuscript under the author's direction. The author personally checked and understood some, but not all, parts of the work. OpenAI ChatGPT (Codex) was used for mathematical reasoning, proof checking, literature comparison, drafting, LaTeX preparation and verification code.
+\begingroup
+\small
+\begin{thebibliography}{9}
+\bibitem{CHRB}
+F. Costa, N. Harrigan, T. Rudolph and \v C. Brukner,
+\href{https://arxiv.org/abs/0902.0935}{Entanglement detection with bounded reference frames}, arXiv:0902.0935 (2009).
+\bibitem{BRST}
+S.~D. Bartlett, T. Rudolph, R.~W. Spekkens and P.~S. Turner,
+Degradation of a quantum reference frame,
+\href{https://doi.org/10.1088/1367-2630/8/4/058}{\emph{New J. Phys.} \textbf{8}, 58 (2006)}.
+\bibitem{MS}
+I. Marvian and R.~W. Spekkens,
+No-broadcasting theorem for quantum asymmetry and coherence and a
+trade-off relation for approximate broadcasting,
+\href{https://doi.org/10.1103/PhysRevLett.123.020404}{\emph{Phys. Rev. Lett.} \textbf{123}, 020404 (2019)}.
+\bibitem{vLWW}
+L. van Luijk, R.~F. Werner and H. Wilming,
+Covariant catalysis requires correlations and good quantum reference
+frames degrade little,
+\href{https://doi.org/10.22331/q-2023-11-06-1166}{\emph{Quantum} \textbf{7}, 1166 (2023)}.
+\end{thebibliography}
+\endgroup
+\end{document}

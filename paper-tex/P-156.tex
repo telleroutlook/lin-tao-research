@@ -1,0 +1,1166 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Total-momentum resource frontiers for negative null energy},pdfauthor={Lin Tao}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Leb}{\operatorname{Leb}}
+\newcommand{\Om}{\Omega}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\Ql}{Q_h}
+\newcommand{\Qs}{Q_{h,\eta}}
+\newcommand{\Iab}{\mathcal I(A,B)}
+\newcommand{\ER}{\mathbf1_{[0,R]}(L)}
+\title{Total-momentum resource frontiers for negative null energy}
+\author{Lin Tao\\Independent Researcher, Shanghai, China\\
+\texttt{teller.lin@outlook.com}\\
+\href{https://orcid.org/0009-0004-1291-515X}{ORCID: 0009-0004-1291-515X}}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the four-dimensional free massless minimally coupled real scalar field,
+we determine which separate budgets on total invariant mass and total
+transverse momentum control compactly sampled energy on a true null line.
+With a hard cap on the actual total \(L=P\cdot k\), put
+\(X=P^2/m_*^2\) and \(T=|P_\perp|^2/t_*^2\). For arbitrary finite,
+continuous, nonnegative, nondecreasing gauges \(A,B\) vanishing at zero,
+the constraints \(\langle A(X)\rangle\le C_A\) and
+\(\langle B(T)\rangle\le C_B\), with positive budgets, give a uniform lower
+bound exactly when
+\(\int_0^\infty\int_0^\infty[1+A(x)+B(y)]^{-1}\,dx\,dy<\infty\).
+The result includes a sharp power/logarithm tradeoff and requires no doubling
+condition or mixed product moment. We give all-sector estimates and smooth
+vacuum--two-particle counterexamples, retaining the original positive
+number term. We also prove directly the transverse-moment threshold
+\(p>2\) under literal hard caps on \(L\) and \(P^2\).
+In a different resource class, a null-line counterexample preserves one
+exact joint law of \((L,P^2)\) and fixed sector weights. For a fixed
+transverse null sheet without opposite-null averaging, the soft budget
+\(\langle L^2(1+X)^\nu\rangle\le C\) gives a lower bound exactly for
+\(\nu>1\). The observables, resource classes, and cutoff quantifiers are
+kept separate throughout.
+\end{abstract}
+\noindent\textbf{Keywords.} null energy, total momentum, invariant mass, transverse smearing.
+
+\section{Model, observables, and resources}
+
+The field is the real massless minimally coupled free scalar in Minkowski
+space with signature \((+---)\), in its standard bosonic Fock
+representation. We set \(c=\hbar=1\), fix
+\(k=(1,0,0,1)\), and use vacuum normal ordering. Thus the null stress is
+\(:T_{kk}:=:(k\cdot\partial\phi)^2:\).
+Let \(g\in C_c^\infty(\mathbb R;\mathbb R)\) be nonzero and put \(h=g^2\).
+The true null-line observable is
+\begin{equation}
+ \Ql=\int_{\mathbb R}h(\lambda)
+ :(k\cdot\partial\phi)^2:(\lambda k)\,d\lambda .
+ \label{eq:line}
+\end{equation}
+Later we use a different observable, the fixed transverse null sheet
+\begin{equation}
+ \Qs=\int_{\mathbb R}\int_{\mathbb R^2}
+ h(\lambda)\eta(y)
+ :(k\cdot\partial\phi)^2:(\lambda k+y)\,d^2y\,d\lambda ,
+ \label{eq:sheet}
+\end{equation}
+where \(y=(0,y_1,y_2,0)\) and
+\(\eta\in C_c^\infty(\mathbb R^2)\) is nonnegative and nonzero.
+The profile \(\eta\) is fixed. Neither observable is averaged in the
+opposite null direction.
+
+All state classes consist of positive trace-one Fock-normal density
+matrices with Hadamard two-point functions. Expectations of
+\eqref{eq:line} and \eqref{eq:sheet} are defined by differentiating the
+smooth difference of the state and vacuum two-point functions and
+restricting that difference to the indicated sampling set.
+We do not pull the singular unsubtracted vacuum distribution back to a
+null line. Operator calculations below first use spatial mollification.
+
+Let \(P=d\Gamma(p)\) be the actual total translation generator and fix
+scales \(m_*,t_*>0\). The strongly commuting nonnegative resources are
+\begin{equation}
+ L=P\cdot k,\qquad X=\frac{P^2}{m_*^2},\qquad
+ T=\frac{|P_\perp|^2}{t_*^2}.
+ \label{eq:resources}
+\end{equation}
+Here \(P^2\) is the square of the total four-momentum, and
+\(|P_\perp|^2\) is the square of the transverse sum. They are not sums of
+one-particle squares. The transverse frame and \(k\) are fixed;
+in particular, the transverse resource is not invariant under the full
+Lorentz group. No laboratory-Hamiltonian or particle-number budget is
+assumed.
+
+The main theorem concerns two separate expectation budgets.
+Separate budgets assert neither statistical independence nor a prescribed
+joint probability law. The exact-law obstruction in
+Section~\ref{sec:law} is a separate theorem. Table~\ref{tab:classes}
+summarizes the classes so that neither the sampler nor the resource is
+silently changed.
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{.15\textwidth}X p{.26\textwidth}@{}}
+\toprule
+Sampler & Actual total-resource condition & Lower-bound criterion\\
+\midrule
+Null line & \(L\le R\), \(\langle A(X)\rangle\le C_A\),
+ \(\langle B(T)\rangle\le C_B\) & \(\Iab<\infty\)\\
+Null line & \(L\le R,\ X\le\Xi\), \(\langle T^{p/2}\rangle\le C_T\)
+ & \(p>2\), for \(p>0\)\\
+Null line & One fixed full law of \((L,X)\) and fixed vacuum/two-particle weights
+ & An unbounded sequence exists\\
+Fixed sheet & \(\langle L^2(1+X)^\nu\rangle\le C\), no hard cap
+ & \(\nu>1\), for \(\nu\ge0\)\\
+\bottomrule
+\end{tabularx}
+\caption{All budgets and hard-cap constants in the corresponding
+theorems are strictly positive. The exact-law row is existential in the
+common law, not a claim for every prescribed law.}
+\label{tab:classes}
+\end{table}
+
+\section{Exact kernels, geometry, and regulated forms}
+\label{sec:tools}
+
+\subsection{Raw pair functional and the positive number term}
+Use the invariant measure and field normalization
+\begin{equation}
+ d\mu(p)=\frac{d^3\mathbf p}{(2\pi)^3\,2|\mathbf p|},\qquad
+ \phi(x)=\int d\mu(p)
+ \bigl(a(p)e^{-ip\cdot x}+a^\dagger(p)e^{ip\cdot x}\bigr),
+ \label{eq:field}
+\end{equation}
+with the CCR delta function relative to \(d\mu\).
+A symmetric \(n\)-particle wavefunction has squared norm
+\(\int|\psi_n|^2d\mu^n\), and
+\(\widehat h(\omega)=\int h(\lambda)e^{-i\omega\lambda}\,d\lambda\).
+Writing \(r=p\cdot k,\ s=q\cdot k\), direct differentiation gives
+\begin{align}
+ \bb_0(p,q)&=-rs\,\widehat h(r+s),&
+ A_h(p,q)&=2rs\,\widehat h(s-r),\label{eq:line-kernels}\\
+ \Ql&=d\Gamma(A_h)+\mathcal C+\mathcal C^*,&
+ \mathcal C&=\int\bb_0(p,q)a(p)a(q)\,d\mu(p)d\mu(q).
+ \label{eq:normal-form}
+\end{align}
+In particular,
+\begin{equation}
+ \langle f,A_h f\rangle
+ =2\int h(\lambda)\left|
+ \int r e^{-ir\lambda}f(p)\,d\mu(p)\right|^2d\lambda\ge0.
+ \label{eq:number-gram}
+\end{equation}
+The raw vacuum-to-two-particle functional and the reduced upper-bound
+kernel are different:
+\begin{equation}
+ \ell(f)=\langle\Om,\Ql f\rangle
+ =\int\bb(p,q)f(p,q)\,d\mu(p)d\mu(q),\qquad
+ \bb=\sqrt2\,\bb_0,\qquad K=\frac{\bb_0}{\sqrt{rs}}.
+ \label{eq:raw}
+\end{equation}
+This fixes both the \(\sqrt2\) normalization and the complex phase of
+every counterexample below.
+
+\subsection{Pair geometry with the spectator retained}
+For \(p=(p^0,v,p^3)\), put \(r=p^0-p^3>0\) and \(v=p_\perp\).
+Then
+\begin{equation}
+ p^0=\frac12\left(r+\frac{|v|^2}{r}\right),\quad
+ p^3=\frac12\left(\frac{|v|^2}{r}-r\right),\quad
+ d\mu(p)=c_\mu\frac{dr\,d^2v}{r},\quad
+ c_\mu=\frac1{2(2\pi)^3}.
+ \label{eq:null-coords}
+\end{equation}
+The omitted \(r=0\) ray has zero mass-shell measure.
+For \(q=(s,w)\), introduce
+\begin{equation}
+ t=r+s,\quad u=v+w,\quad d=v/r-w/s,\quad
+ x=\frac{rs|d|^2}{m_*^2},\quad y=\frac{|u|^2}{t_*^2}.
+ \label{eq:pair-coords}
+\end{equation}
+The exact inverse and Jacobian are
+\begin{align}
+ v&=\frac r t u+\frac{rs}{t}d,&
+ w&=\frac s t u-\frac{rs}{t}d,\nonumber\\
+ (p+q)^2&=rs|d|^2,&
+ d^2v\,d^2w&=\left(\frac{rs}{t}\right)^2d^2u\,d^2d.
+ \label{eq:jac}
+\end{align}
+Consequently
+\begin{align}
+ |K|^2d\mu(p)d\mu(q)
+ &=c_\mu^2\frac{(rs)^2}{t^2}|\widehat h(t)|^2
+ dr\,ds\,d^2u\,d^2d,\label{eq:reduced-measure}\\
+ |\bb|^2d\mu(p)d\mu(q)
+ &=2c_\mu^2\frac{(rs)^3}{t^2}|\widehat h(t)|^2
+ dr\,ds\,d^2u\,d^2d.\label{eq:raw-measure}
+\end{align}
+After the two angular integrations, the last measure, when multiplied
+by a function of \(r,s,x,y\), becomes
+\begin{equation}
+ 2\pi^2 c_\mu^2m_*^2t_*^2
+ \frac{(rs)^2}{t^2}|\widehat h(t)|^2\,dr\,ds\,dx\,dy .
+ \label{eq:raw-angular}
+\end{equation}
+
+In a pair contraction let \(Q\) be the actual total four-momentum of
+the unchanged spectators. The higher sector has
+\begin{equation}
+ P_{\mathrm{hi}}=Q+p+q,\qquad
+ U=Q_\perp+u,\qquad x\le X_{\mathrm{hi}},\qquad t\le L_{\mathrm{hi}}.
+ \label{eq:spectator}
+\end{equation}
+The inequalities follow from the future cone:
+\((Q+p+q)^2-(p+q)^2=Q^2+2Q\cdot(p+q)\ge0\).
+They refer to original matrix elements, before any auxiliary truncation
+of one-particle modes.
+
+For a finite-sector vector the exact pair expectation is
+\begin{equation}
+ \mathcal P(\psi)=
+ \sum_{n\ge2}\sqrt{n(n-1)}
+ \int\overline{\psi_{n-2}(\boldsymbol\kappa)}
+ \bb_0(p,q)\psi_n(p,q,\boldsymbol\kappa)
+ \,d\mu(p)d\mu(q)d\mu^{n-2}(\boldsymbol\kappa).
+ \label{eq:sector}
+\end{equation}
+For any nonnegative function \(F\) of the total momentum, symmetry
+and the hard cap \(L\le R\) give
+\begin{equation}
+ \sum_{n\ge2}n(n-1)\int rs\,F(P_{\mathrm{hi}})|\psi_n|^2d\mu^n
+ =\left\langle F(P)\sum_{i\ne j}r_i r_j\right\rangle_\psi
+ \le R^2\langle F(P)\rangle_\psi .
+ \label{eq:ordered}
+\end{equation}
+Any branch indicator will be dropped in this nonnegative square
+before applying symmetry. The factor \(n(n-1)\) is therefore controlled
+without a particle-number moment.
+
+\subsection{One common limit argument}
+\label{sec:limits}
+Choose real, even, nonnegative \(j\in C_c^\infty(\mathbb R^3)\) with
+\(\int j=1\), and spatially convolve each differentiated field with
+\(j_\epsilon(z)=\epsilon^{-3}j(z/\epsilon)\) before vacuum subtraction.
+Its real multiplier \(m_\epsilon(\mathbf p)=\widehat j(\epsilon\mathbf p)\)
+satisfies \(|m_\epsilon|\le1\), is rapidly decreasing for fixed
+\(\epsilon>0\), and tends to one pointwise. At a sampled point the
+differentiated one-particle mode, up to a unit complex phase, is
+\(f_{\epsilon,\lambda,y}(p)=r m_\epsilon(\mathbf p)e^{ip\cdot(\lambda k+y)}\).
+Both
+\begin{equation}
+ f_{\epsilon,\lambda,y},\quad r^{-1/2}f_{\epsilon,\lambda,y}
+ \ \in L^2(d\mu)
+ \label{eq:modes}
+\end{equation}
+uniformly over sampled points. At the origin this follows from
+\(r\le2|\mathbf p|\) and \(d\mu\) proportional to
+\(|\mathbf p|\,d|\mathbf p|\,d\Omega\); at infinity it follows from
+the mollifier. The uncut mollified pair kernels are Hilbert--Schmidt,
+so finite-sector contractions are ordinary integrals.
+
+The weighted annihilator estimate and CCR imply
+\begin{align}
+ \|a(f)\psi\|&\le\|r^{-1/2}f\|\,\|L^{1/2}\psi\|,\nonumber\\
+ \|a^\dagger(f)\psi\|^2&=\|a(f)\psi\|^2+\|f\|^2\|\psi\|^2.
+ \label{eq:annihilator}
+\end{align}
+Thus, by polarization, the complete mollified normal-ordered form,
+on either sampling set, satisfies
+\begin{equation}
+ |Q_\epsilon(\psi,\varphi)|
+ \le C_\epsilon\|(1+L)^{1/2}\psi\|
+                    \|(1+L)^{1/2}\varphi\|.
+ \label{eq:graph}
+\end{equation}
+This controls the original number and anomalous terms together.
+
+Let \(E_N=\mathbf1_{\{\mathsf N\le N\}}\) be the global Fock-number cutoff.
+It commutes with \(L,X,T\) and all their nonnegative resource weights.
+Use unnormalized \(E_N\rho E_N\). The resource expectations can only
+decrease. If \(\langle L\rangle_\rho<\infty\), put
+\(G=1+L\) and \(Y=G^{1/2}\rho^{1/2}\). Then \(Y\) is
+Hilbert--Schmidt, \(E_NY\to Y\) in that norm, and
+\begin{equation}
+ \left\|G^{1/2}(\rho-E_N\rho E_N)G^{1/2}\right\|_1
+ =\|YY^*-E_NYY^*E_N\|_1\longrightarrow0.
+ \label{eq:weighted-trace}
+\end{equation}
+Equation~\eqref{eq:graph} justifies removing the number cutoff at fixed
+\(\epsilon\). On a hard \(L\)-cap the same fact follows from
+\(\|G^{1/2}(1-E_N)\psi\|\le\sqrt{1+R}\|(1-E_N)\psi\|\).
+For the sheet's soft moment, \(\langle L\rangle\le\sqrt C\), as shown
+below. No unregularized form is handled by plain trace-norm convergence.
+
+All upper estimates below hold uniformly in \(\epsilon\) because each
+pair multiplier has modulus at most one and each number form remains
+positive. Once the full original state is restored, remove \(\epsilon\).
+The original Hadamard two-point function minus the vacuum one is smooth,
+so differentiated convolution converges uniformly on the compact
+sampling neighborhoods. This identifies the limit with
+\eqref{eq:line} or \eqref{eq:sheet}. Truncated states need not be Hadamard.
+Mixed-state inequalities may be proved by purification with an inert
+auxiliary space, or by scalar Cauchy--Schwarz in a spectral decomposition;
+only the original density matrix needs the stated Hadamard property.
+
+\section{The exact additive-gauge criterion on the line}
+\label{sec:gauges}
+
+\begin{theorem}\label{thm:gauges}
+Fix \(R,C_A,C_B,m_*,t_*>0\). Let
+\(A,B:[0,\infty)\to[0,\infty)\) be finite, continuous, nondecreasing,
+with \(A(0)=B(0)=0\). Among the normal Hadamard states satisfying
+\begin{equation}
+ \rho=\ER\rho\ER,\qquad
+ \Tr\rho A(X)\le C_A,\qquad \Tr\rho B(T)\le C_B,
+ \label{eq:gauge-class}
+\end{equation}
+the infimum of \(\langle\Ql\rangle_\rho\) is finite exactly when
+\begin{equation}
+ \Iab:=\int_0^\infty\int_0^\infty
+       \frac{dx\,dy}{1+A(x)+B(y)}<\infty .
+ \label{eq:criterion}
+\end{equation}
+If the integral diverges, the infimum is \(-\infty\) for every
+strictly positive pair of budgets. Plateaus and bounded gauges are
+allowed; no differentiability, convexity, doubling, product-moment,
+or statistical-independence assumption is made.
+\end{theorem}
+
+\subsection{Sufficiency: the two actual sector momenta}
+Assume \(\Iab<\infty\), and write
+\begin{equation}
+ M_A=\int_0^\infty\frac{dx}{1+A(x)},\qquad
+ M_B=\int_0^\infty\frac{dy}{1+B(y)}.
+ \label{eq:marginals}
+\end{equation}
+Restricting the other variable to \([0,1]\) gives
+\(\Iab\ge M_A/(1+B(1))\) and
+\(\Iab\ge M_B/(1+A(1))\). Both marginals are finite.
+Monotonicity alone also gives
+\begin{equation}
+ \frac{y}{1+B(y)}
+ \le\int_0^y\frac{dz}{1+B(z)}\le M_B,
+ \qquad y\le M_B(1+B(y)).
+ \label{eq:linear}
+\end{equation}
+Define the finite constants
+\begin{equation}
+ H_R=\int_{\substack{r,s>0\\r+s\le R}}
+ \frac{rs}{(r+s)^2}|\widehat h(r+s)|^2\,dr\,ds
+ =\frac16\int_0^R t|\widehat h(t)|^2dt,\qquad
+ D_R=4\pi^2c_\mu^2m_*^2t_*^2H_R .
+ \label{eq:constants}
+\end{equation}
+
+For each exact spectator in \eqref{eq:sector}, partition the matrix
+element into
+\begin{equation}
+ \mathcal H_>=\{|U|\ge|Q_\perp|\},\qquad
+ \mathcal H_<=\{|U|<|Q_\perp|\}.
+ \label{eq:branches}
+\end{equation}
+This is not a projection of the state. On the respective branches,
+\begin{equation}
+ |u|\le2|U|\quad\hbox{and}\quad |u|\le2|Q_\perp|.
+ \label{eq:triangles}
+\end{equation}
+
+\paragraph{Higher-transverse branch.}
+Put \(W_{\mathrm{hi}}=1+A(X_{\mathrm{hi}})+B(T_{\mathrm{hi}})\).
+Future-cone monotonicity and \eqref{eq:triangles} give
+\begin{equation}
+ W_{\mathrm{hi}}\ge
+ 1+A(rs|d|^2/m_*^2)+B(|u|^2/(4t_*^2)).
+ \label{eq:high-weight}
+\end{equation}
+The argument of \(B\) stays divided by four. Combining
+\eqref{eq:reduced-measure} with
+\(d^2d=\pi m_*^2dx/(rs)\) and
+\(d^2u=4\pi t_*^2d\widetilde y\), where
+\(\widetilde y=|u|^2/(4t_*^2)=y/4\), after angular integration
+yields the conditional kernel bound
+\begin{equation}
+ \int_{\mathcal H_>,\,t\le R}
+ \frac{|K|^2}{W_{\mathrm{hi}}}\,d\mu(p)d\mu(q)
+ \le D_R\Iab .
+ \label{eq:high-kernel}
+\end{equation}
+The right side is independent of the spectator.
+Insert \(\sqrt{rsW_{\mathrm{hi}}}\) on the higher-sector vector in
+\eqref{eq:sector}. Cauchy--Schwarz over sectors, spectators, and the pair,
+and then \eqref{eq:ordered}, give
+\begin{equation}
+ |\mathcal P_>(\psi)|
+ \le R\sqrt{D_R\Iab}\,\|\psi\|\,
+ \langle1+A(X)+B(T)\rangle_\psi^{1/2}.
+ \label{eq:high-bound}
+\end{equation}
+The other square sums \(\|\psi_{n-2}\|^2\) once per sector.
+The factor four in \eqref{eq:high-kernel} is a measure Jacobian,
+not a comparison between \(B(4y)\) and \(B(y)\).
+
+\paragraph{Lower-transverse branch.}
+Insert \(\sqrt{rs(1+A(X_{\mathrm{hi}}))}\) on the higher sector.
+At fixed spectator, integrate \(d\) against the inverse \(A\)-weight
+and contain the \(u\)-domain in the disk of area \(4\pi|Q_\perp|^2\).
+This gives
+\begin{align}
+ \int_{\mathcal H_<,\,t\le R}
+ \frac{|K|^2}{1+A(X_{\mathrm{hi}})}\,d\mu(p)d\mu(q)
+ &\le D_R M_A T_Q\nonumber\\
+ &\le D_R M_AM_B[1+B(T_Q)],
+ \qquad T_Q=|Q_\perp|^2/t_*^2.
+ \label{eq:low-kernel}
+\end{align}
+The last inequality is exactly \eqref{eq:linear}.
+The two Cauchy--Schwarz squares are bounded by
+\(R^2\langle1+A(X)\rangle_\psi\) and
+\(D_RM_AM_B\langle1+B(T)\rangle_\psi\), respectively.
+The latter is the resource of the actual lower sector, whose total
+momentum is \(Q\). Therefore
+\begin{equation}
+ |\mathcal P_<(\psi)|
+ \le R\sqrt{D_RM_AM_B}\,
+ \langle1+A(X)\rangle_\psi^{1/2}
+ \langle1+B(T)\rangle_\psi^{1/2}.
+ \label{eq:low-bound}
+\end{equation}
+This product of scalar expectations is not an expectation of a product.
+
+Retain the original nonnegative number form \eqref{eq:number-gram}.
+For a normalized density matrix the bounds imply
+\begin{equation}
+ \boxed{\displaystyle
+ \langle\Ql\rangle_\rho\ge
+ -2R\sqrt{D_R}\left[
+ \sqrt{\Iab(1+C_A+C_B)}
+ +\sqrt{M_AM_B(1+C_A)(1+C_B)}
+ \right].}
+ \label{eq:gauge-bound}
+\end{equation}
+For mixed states the scalar Cauchy--Schwarz inequality sums the two
+expectation factors, or one uses auxiliary-valued wavefunctions in a
+purification. At fixed mollifier the argument applies first to global
+finite-number truncations. Section~\ref{sec:limits} removes them and then
+the mollifier with no additional resource premise. This proves
+sufficiency on the true line. The displayed constant is not optimized.
+
+\subsection{Necessity: smooth states with the original budgets}
+\label{sec:necessity}
+Suppose \(\Iab=\infty\). Since \(\widehat h(0)=\int h>0\), choose a
+fixed band \(I_0=(r_0,r_1)\Subset(0,\infty)\) such that
+\begin{equation}
+ 2r_1<R,\qquad
+ \inf_{r,s\in I_0}|\widehat h(r+s)|>0.
+ \label{eq:band}
+\end{equation}
+On this band the true two-particle cost is
+\begin{equation}
+ W(p,q)=1+A(x)+B(y).
+ \label{eq:true-W}
+\end{equation}
+Choose a nonzero \(\vartheta\in C_c^\infty(I_0)\),
+\(0\le\vartheta\le1\), and symmetric compact cutoffs
+\begin{equation}
+ \chi_n(p,q)=\vartheta(r)\vartheta(s)\alpha_n(x)\beta_n(y),
+ \qquad 0\le\chi_n\le1.
+ \label{eq:cutoff}
+\end{equation}
+The invariance of \(x,y\) under particle exchange ensures symmetry.
+Bounded \(x,y\), together with \(r,s\in I_0\), imply compact physical
+momentum support by \eqref{eq:jac}.
+
+\paragraph{Exhausting the divergent integral.}
+There are three exhaustive cases, with \(M_A,M_B\) defined by
+\eqref{eq:marginals}.
+\begin{enumerate}
+\item If \(M_A=\infty\), fix a nonzero smooth \(y\)-cutoff in
+ \(0<y_0<y<y_1<\infty\) and exhaust the \(x\)-tail.
+ On this support
+ \(W\le(1+B(y_1))(1+A(x))\).
+ This case also covers simultaneous divergence of both marginals.
+\item If \(M_A<\infty\) and \(M_B=\infty\), fix a nonzero smooth
+ \(x\)-cutoff in \(0<x_0<x<x_1<\infty\) and exhaust the \(y\)-tail.
+ Here \(W\le(1+A(x_1))(1+B(y))\).
+\item If both marginals are finite, the strips \(x\le1\) and
+ \(y\le1\) have finite integrals, bounded by \(M_B\) and \(M_A\).
+ Hence the quadrant \(x,y\ge1\) still has infinite integral; exhaust
+ that quadrant.
+\end{enumerate}
+Use smooth cutoffs equal to one on expanding inner compact sets.
+Equation~\eqref{eq:raw-angular}, whose longitudinal coefficient is
+positive on a fixed smaller band, proves in every case that
+\begin{equation}
+ J_n^2=\int\frac{\chi_n^2|\bb|^2}{W}\,d\mu(p)d\mu(q)
+ \longrightarrow\infty .
+ \label{eq:J}
+\end{equation}
+This uses the raw functional \(\bb\), not the reduced \(K\).
+
+\paragraph{Continuous gauges and exact normalization.}
+The formal reciprocal \(W^{-1}\) need not be smooth. On a compact
+neighborhood of \(\supp\chi_n\), it is continuous, positive, and bounded
+away from zero. Smooth uniform approximation, followed by averaging
+under particle exchange, supplies a real symmetric smooth \(q_n\) with
+\begin{equation}
+ \frac{3}{4W}\le q_n\le\frac{5}{4W}
+ \quad\hbox{on }\supp\chi_n .
+ \label{eq:smoothing}
+\end{equation}
+The approximation is local to each compact support; there is no global
+growth comparison or smoothing of the resource operator.
+Define
+\begin{equation}
+ Z_n^2=\int W\chi_n^2|\bb|^2q_n^2\,d\mu(p)d\mu(q),
+ \qquad
+ f_n=-\frac{\chi_n\overline{\bb}\,q_n}{Z_n}.
+ \label{eq:fn}
+\end{equation}
+These are genuine symmetric smooth compact two-particle wavefunctions,
+and, with the original continuous \(W\),
+\begin{equation}
+ \int W|f_n|^2d\mu^2=1,\qquad
+ \frac34J_n\le Z_n\le\frac54J_n,\qquad
+ -\ell(f_n)\ge\frac35J_n .
+ \label{eq:dual}
+\end{equation}
+For the last inequality the uncut observable contains
+\(\int\chi_n|\bb|^2q_n\), whereas the norm contains \(\chi_n^2\).
+The inequality \(\chi_n\ge\chi_n^2\) is the required comparison.
+The phase \(-\overline{\bb}\) makes \(\ell(f_n)\) real and negative even
+when \(\widehat h\) is complex.
+
+\subsection{The original positive number term of the counterexamples}
+\label{sec:number-counter}
+For a symmetric two-particle wavefunction \(f\), the exact number form is
+\begin{equation}
+ N_h(f):=\langle f,d\Gamma(A_h)f\rangle
+ =4\int h(\lambda)\,d\lambda\int d\mu(q)
+ \left|\int r e^{-ir\lambda}f(p,q)\,d\mu(p)\right|^2 .
+ \label{eq:two-number}
+\end{equation}
+Thus the genuine difference-frequency kernel has not been replaced.
+Fix the actual spectator \(q=(s,w)\), \(s\in I_0\), and let \(S_q\)
+be the active \(p\)-support. Weighted Cauchy--Schwarz gives
+\begin{align}
+ \left|\int r e^{-ir\lambda}f(p,q)\,d\mu(p)\right|^2
+ &\le D(q)\int W(p,q)|f(p,q)|^2\,d\mu(p),\nonumber\\
+ D(q)&=\int_{S_q}\frac{r^2}{W(p,q)}\,d\mu(p)
+ =c_\mu\int_{I_0}r\,dr
+   \int_{\mathrm{active}\ v}\frac{d^2v}{W(p,q)}.
+ \label{eq:Dq}
+\end{align}
+All three exhaustion cases give a bound \(D(q)\le D_*<\infty\)
+independent of \(n,s,w\):
+\begin{itemize}
+\item If \(M_A<\infty\), translate \(v\) by \((r/s)w\) to obtain
+ \(\int d^2v/(1+A(x))=\pi m_*^2(r/s)M_A\).
+ Hence \(D_*\) can be
+ \(c_\mu\pi m_*^2M_A r_0^{-1}\int_{I_0}r^2dr\).
+\item In the first exhaustion case, the fixed \(y\)-annulus restricts
+ \(v\) to \(|v+w|\le t_*\sqrt{y_1}\).
+ Since \(W\ge1\), one can take
+ \(D_*=c_\mu\pi t_*^2y_1\int_{I_0}r\,dr\).
+\item In the second exhaustion case, the fixed \(x\)-annulus restricts
+ \(|v-(r/s)w|^2\le m_*^2x_1r/s\).
+ One can therefore instead take
+ \(D_*=c_\mu\pi m_*^2x_1r_0^{-1}\int_{I_0}r^2dr\).
+\end{itemize}
+The disk centers may move arbitrarily far with \(w\); their areas
+remain bounded. These estimates cover the case in which both marginal
+inverse integrals diverge. Local reciprocal smoothing changes no
+support. Equations~\eqref{eq:dual}--\eqref{eq:Dq} imply
+\begin{equation}
+ 0\le N_h(f_n)\le4\|h\|_1D_*=:C_{\mathrm{num}}.
+ \label{eq:number-uniform}
+\end{equation}
+
+Choose one fixed
+\(0<\lambda\le\min\{1,\sqrt{C_A},\sqrt{C_B}\}\) and set
+\begin{equation}
+ \Psi_n=\frac{\Om+\lambda f_n}
+ {\sqrt{1+\lambda^2\|f_n\|^2}}.
+ \label{eq:normalized}
+\end{equation}
+Because \(W\ge1,A(x),B(y)\), the norm and the two unnormalized
+resource costs of \(f_n\) are at most one.
+The vacuum has zero resource cost, and the resource operators preserve
+particle number. Thus \(\langle A(X)\rangle_{\Psi_n}\le\lambda^2\le C_A\)
+and \(\langle B(T)\rangle_{\Psi_n}\le\lambda^2\le C_B\).
+The actual two-particle total \(L=r+s<2r_1<R\), so the hard cap is
+also exact. Finally
+\begin{align}
+ \langle\Ql\rangle_{\Psi_n}
+ &=\frac{2\lambda\operatorname{Re}\ell(f_n)
+          +\lambda^2N_h(f_n)}
+         {1+\lambda^2\|f_n\|^2}\nonumber\\
+ &\le-\frac{6\lambda}{5(1+\lambda^2)}J_n
+          +\lambda^2C_{\mathrm{num}}\longrightarrow-\infty .
+ \label{eq:failure}
+\end{align}
+Each finite \(n\) state is Fock-normal and Hadamard: compact smooth
+mass-shell wavefunctions make its two-point difference from the vacuum
+smooth, with all spacetime derivatives taken under compact integrals.
+No limiting state is needed. This completes the necessity proof of
+Theorem~\ref{thm:gauges}, including control of the positive number term.
+
+\section{Inverse gauges and the critical logarithmic tradeoff}
+\label{sec:logs}
+
+Define extended sublevel lengths
+\begin{equation}
+ F_A(s)=\Leb\{x\ge0:A(x)\le s\},\qquad
+ F_B(s)=\Leb\{y\ge0:B(y)\le s\}
+ \label{eq:sublevel}
+\end{equation}
+and the sublevel area \(V(s)=\Leb_2\{A(x)+B(y)\le s\}\).
+For \(s>0\) continuity at zero makes both lengths positive, although
+either may be infinite. At \(s=0\), products are interpreted as
+rectangle measures, without affecting the integral.
+Tonelli's theorem and the two containing rectangles give
+\begin{align}
+ \Iab&=\int_0^\infty\frac{V(s)}{(1+s)^2}\,ds,\nonumber\\
+ F_A(s/2)F_B(s/2)&\le V(s)\le F_A(s)F_B(s).
+ \label{eq:rectangles}
+\end{align}
+Indeed \(1/(1+w)=\int_w^\infty(1+s)^{-2}ds\).
+If
+\(\mathcal J=\int_0^\infty F_A(s)F_B(s)(1+s)^{-2}ds\),
+substitution \(s=2t\) in the lower bound yields
+\begin{equation}
+ \frac12\mathcal J\le\Iab\le\mathcal J ,
+ \label{eq:inverse}
+\end{equation}
+because \(2/(1+2t)^2\ge1/[2(1+t)^2]\).
+This exact integrability test includes plateaus and bounded gauges.
+It does not compare \(F_A(2s)\) with \(F_A(s)\).
+
+\begin{corollary}\label{cor:logs}
+Assume, only for this corollary, that at infinity
+\begin{equation}
+ A(x)\sim c_Ax^a(\log x)^\alpha,\qquad
+ B(y)\sim c_By^b(\log y)^\beta ,
+ \quad c_A,c_B,a,b>0,\quad \alpha,\beta\in\mathbb R.
+ \label{eq:powerlog}
+\end{equation}
+With continuous nondecreasing zero-at-zero extensions near the origin,
+the null-line class \eqref{eq:gauge-class} has a uniform lower bound
+if and only if
+\begin{equation}
+ \frac1a+\frac1b<1
+ \quad\hbox{or}\quad
+ \left(\frac1a+\frac1b=1\ \hbox{and}\
+       \frac{\alpha}{a}+\frac{\beta}{b}>1\right).
+ \label{eq:log-frontier}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Substitution in the asymptotic inverse, followed by the monotone
+squeeze, gives
+\[
+ F_A(s)\sim
+ (a^\alpha/c_A)^{1/a}s^{1/a}(\log s)^{-\alpha/a},
+\]
+and likewise for \(F_B\). Thus \eqref{eq:inverse} reduces the tail
+test to
+\[
+ \int^\infty s^{\kappa-2}(\log s)^{-\theta}ds,\qquad
+ \kappa=1/a+1/b,\quad\theta=\alpha/a+\beta/b.
+\]
+Its convergence is precisely \eqref{eq:log-frontier}, and
+Theorem~\ref{thm:gauges} supplies both state-space directions.
+\end{proof}
+
+Pure powers therefore require the strict inequality \(1/a+1/b<1\).
+At the critical power equality, the logarithmic equality
+\(\theta=1\) is still on the unbounded side: the inverse-gauge test
+diverges as \(\log\log S\) at its upper level cutoff \(S\).
+For \(\theta<1\) this test diverges as
+\((\log S)^{1-\theta}\).
+These are integral-exhaustion rates; no optimal rate for the negative
+energy is asserted. The normalized vacuum interference has magnitude at
+least a fixed multiple of the square root of a divergent squared dual norm.
+For example, \(a=b=2\) is bounded exactly when
+\(\alpha+\beta>2\); \(\alpha=\beta=1\) still fails.
+
+\section{A literal hard invariant-mass cap}
+\label{sec:hard-line}
+
+A hard cap is not a finite continuous gauge. The following result has
+a direct proof; no infinite-penalty limit is taken.
+
+\begin{proposition}\label{prop:hard-line}
+Fix \(R,\Xi,C_T>0\) and \(p>0\). On the true null line, impose actual
+joint total-spectrum support \(L\le R,\ X\le\Xi\) and the separate
+moment \(\langle T^{p/2}\rangle\le C_T\).
+The lower envelope is finite if and only if \(p>2\).
+\end{proposition}
+\begin{proof}
+Write \(q=p/2\). Future-cone monotonicity in the original sector matrix
+element gives \(t\le R,\ x\le\Xi\).
+Integrating the capped relative disk in \eqref{eq:reduced-measure} leaves
+\[
+ \pi c_\mu^2m_*^2\Xi
+ \frac{rs}{t^2}|\widehat h(t)|^2\,dr\,ds\,d^2u .
+\]
+For \(q>1\), let \(M_q=\int_0^\infty(1+y^q)^{-1}dy<\infty\).
+On the high branch \eqref{eq:branches}, use the actual weight
+\(1+T_{\mathrm{hi}}^q\ge1+(|u|^2/(4t_*^2))^q\).
+Its conditional squared kernel integral is at most
+\(D_R\Xi M_q\). The ordered-pair square is bounded by
+\(R^2\langle1+T^q\rangle\).
+On the low branch, integrate over
+\(|u|\le2|Q_\perp|\); the conditional squared kernel is at most
+\(D_R\Xi T_Q\), and the other square is at most \(R^2\).
+For a normalized state, Lyapunov's inequality gives
+\(\langle T\rangle\le C_T^{1/q}\).
+Keeping the number form positive, one obtains
+\begin{equation}
+ \langle\Ql\rangle\ge
+ -2R\sqrt{D_R\Xi}
+ \left[\sqrt{M_q(1+C_T)}+C_T^{1/(2q)}\right],
+ \qquad q>1 .
+ \label{eq:hard-bound}
+\end{equation}
+Section~\ref{sec:limits} applies, since both caps are preserved by
+global number truncation.
+
+For \(0<q\le1\), retain the longitudinal band \eqref{eq:band}, fix a
+nonzero smooth \(x\)-cutoff in
+\(0<x_0<x<x_1<\Xi\), and exhaust \(y\ge1\) by smooth cutoffs.
+Use the raw functional \(\bb\) and \(W_q=1+y^q\).
+Equation~\eqref{eq:raw-angular} gives
+\begin{equation}
+ J_S^2=\int\frac{\chi_S^2|\bb|^2}{W_q}d\mu^2
+ \asymp\int_1^S\frac{dy}{1+y^q}\longrightarrow\infty .
+ \label{eq:hard-dual}
+\end{equation}
+Take \(f_S=-\chi_S\overline{\bb}/(W_qJ_S)\), which is smooth
+on this annular support. Its exact \(W_q\)-cost is one, its norm and
+\(T^q\)-cost are at most one, and \(\ell(f_S)\le-J_S\).
+At fixed spectator the active disk satisfies
+\[
+ |v-(r/s)w|^2\le m_*^2x_1r/s .
+\]
+Equations~\eqref{eq:two-number}--\eqref{eq:Dq} with \(W_q\ge1\)
+give the uniform bound
+\[
+ N_h(f_S)\le
+ 4\|h\|_1c_\mu\pi m_*^2x_1r_0^{-1}\int_{I_0}r^2dr .
+\]
+The normalized states \eqref{eq:normalized} with
+\(0<\lambda\le\min(1,\sqrt{C_T})\) obey both strict caps and the
+moment budget, while their sampled energy tends to \(-\infty\).
+They are smooth finite-particle Hadamard states.
+At \(p=2\), \(J_S^2\asymp\log S\) and the negative interference has
+order \(-\sqrt{\log S}\). This proves the endpoint as well as the
+subcritical range directly.
+\end{proof}
+
+\section{A separate obstruction at one exact joint law}
+\label{sec:law}
+
+\begin{theorem}\label{thm:law}
+For every \(R,\Xi>0\), there exist a probability law \(\mu\) for
+\((L,X)\), fixed positive vacuum and two-particle weights, and normalized
+vacuum--two-particle Hadamard vectors \(\Psi_N\) such that every
+\(\Psi_N\) has exactly that law and those weights, its two-particle
+spectral support lies strictly inside \(0<L<R,\ 0\le X<\Xi\), and
+\(\langle\Ql\rangle_{\Psi_N}\to-\infty\).
+\end{theorem}
+\begin{proof}
+Use \(z=v/r\), so
+\begin{equation}
+ p^0=\frac r2(1+|z|^2),\qquad
+ p^3=\frac r2(|z|^2-1),\qquad
+ d\mu(p)=c_\mu r\,dr\,d^2z.
+ \label{eq:z-coords}
+\end{equation}
+For \(\mathbf a\in\mathbb R^2\) consider, on arbitrary four-momenta,
+\begin{equation}
+ r'=r,\qquad v'=v+\mathbf a r,\qquad
+ \ell'=\ell+2\mathbf a\cdot v+|\mathbf a|^2r,
+ \quad \ell=p^0+p^3 .
+ \label{eq:nullrotation}
+\end{equation}
+This linear map preserves \(r\ell-|v|^2\), has determinant one,
+and is connected to the identity. It is therefore a proper
+orthochronous Lorentz transformation. It fixes \(k\) and every point
+\(\lambda k\). On the mass shell it acts as \(z\mapsto z+\mathbf a\).
+The scalar Fock representation \(U(\mathbf a)\) preserves the measure,
+fixes \(\Om\), commutes with particle number, and by covariance obeys
+\begin{equation}
+ U(\mathbf a)\Ql U(\mathbf a)^*=\Ql
+ \label{eq:invariance}
+\end{equation}
+as a quadratic-form identity on the smooth finite-particle domain.
+For two particles with coordinates \((r,z),(s,z')\),
+\begin{equation}
+ L_2=r+s,\qquad X_2=\frac{rs|z-z'|^2}{m_*^2}.
+ \label{eq:law-pair}
+\end{equation}
+Both are preserved by a common null rotation.
+
+Choose a compact positive longitudinal band close enough to zero that
+\(\widehat h(r+s)\ne0\) and \(r+s<R\). Choose a small compact disk
+\(Z\subset\mathbb R^2\) so that
+\(rs|z-z'|^2/m_*^2<\Xi\) throughout the support.
+A smooth symmetric seed \(\zeta\), supported inside this product
+region, can be normalized to \(\|\zeta\|=1\) and phased so that
+\[
+ b=\langle\Om,\Ql\zeta\rangle<0
+\]
+is real; the raw pair functional is nonzero there.
+Select \(\mathbf a_j\) so that the disks \(Z+\mathbf a_j\) are
+pairwise disjoint, and put \(\zeta_j=U(\mathbf a_j)\zeta\).
+The \(\zeta_j\) are orthonormal and have the same vacuum matrix
+element \(b\).
+
+For any bounded Borel \(F\), its two-particle action is multiplication
+by \(F(r+s,rs|z-z'|^2/m_*^2)\).
+The common rotation leaves this multiplier invariant, and disjoint
+support kills cross matrix elements. Hence
+\[
+ \langle\zeta_i,F(L,X)\zeta_j\rangle
+ =\delta_{ij}\langle\zeta,F(L,X)\zeta\rangle .
+\]
+With fixed \(c>0\), define
+\begin{equation}
+ \Psi_N=\frac{\displaystyle\Om+
+          \frac c{\sqrt N}\sum_{j=1}^N\zeta_j}{\sqrt{1+c^2}}.
+ \label{eq:law-state}
+\end{equation}
+It follows exactly, for every bounded Borel \(F\), that
+\begin{equation}
+ \langle F(L,X)\rangle_{\Psi_N}
+ =\frac{F(0,0)+c^2\langle\zeta,F(L,X)\zeta\rangle}{1+c^2}.
+ \label{eq:law-exact}
+\end{equation}
+Thus the full joint law and the sector weights \(1/(1+c^2)\) and
+\(c^2/(1+c^2)\) are independent of \(N\).
+
+The original number kernel need not be diagonal or factorized.
+In \(\langle\zeta_i,(A_h\otimes I)\zeta_j\rangle\), the unchanged
+spectator would have to lie in both disjoint disks
+\(Z+\mathbf a_i\) and \(Z+\mathbf a_j\); this is impossible for
+\(i\ne j\). The same holds for \(I\otimes A_h\).
+All off-diagonal number terms therefore vanish exactly. The diagonal
+number expectation is the same finite \(n_0\ge0\) for every packet,
+by \eqref{eq:invariance} and particle-number preservation. Consequently
+\begin{equation}
+ \langle\Ql\rangle_{\Psi_N}
+ =\frac{2c\sqrt N\,b+c^2n_0}{1+c^2}\longrightarrow-\infty .
+ \label{eq:law-energy}
+\end{equation}
+For each finite \(N\), all rotated physical momentum supports are
+compact and smooth, so the state is Hadamard.
+The construction needs no limiting vector.
+\end{proof}
+
+One common null rotation by itself leaves the expectation unchanged.
+The divergence in \eqref{eq:law-energy} comes from coherent addition
+of distinct orthogonal packets and their common vacuum coupling.
+Theorem~\ref{thm:law} is existential in the common law and imposes no
+budget on \(T\). The gauge theorem, by contrast, imposes a transverse
+budget but fixes no joint law. Neither theorem substitutes for the other.
+
+\section{The sharp soft moment on a fixed transverse sheet}
+\label{sec:sheet}
+
+Now use \eqref{eq:sheet}, with its fixed nonzero transverse sampler.
+There is no hard cap on \(L\), \(X\), or particle number in this section.
+
+\begin{theorem}\label{thm:sheet}
+For every \(C>0\) and \(\nu\ge0\), impose only
+\begin{equation}
+ \mathcal M_\nu(\rho)=\Tr\rho L^2(1+X)^\nu\le C.
+ \label{eq:sheet-budget}
+\end{equation}
+Over the normal Hadamard class the lower envelope of
+\(\langle\Qs\rangle\) is finite if and only if \(\nu>1\).
+\end{theorem}
+
+\subsection{The actual sheet kernels and all-sector bound}
+Define \(\widehat\eta(u)=\int\eta(y)e^{-iu\cdot y}d^2y\).
+The conventions in \eqref{eq:field} and the embedding
+\(\lambda k+y\) give the exact kernels
+\begin{align}
+ \bb_{0,\eta}(p,q)
+ &=-rs\,\widehat h(r+s)\widehat\eta(-(v+w)),\nonumber\\
+ A_{h,\eta}(p,q)
+ &=2rs\,\widehat h(s-r)\widehat\eta(v-w),\qquad
+ \bb_\eta=\sqrt2\,\bb_{0,\eta}.
+ \label{eq:sheet-kernels}
+\end{align}
+The number form is the integral of the original squared annihilation
+amplitude against \(2h(\lambda)\eta(y)\ge0\).
+In particular it is positive. The sum in the pair channel and the
+difference in the number channel cannot be interchanged.
+
+For \(\nu>1\), put
+\begin{equation}
+ K_\nu(p,q)=\frac{\bb_{0,\eta}(p,q)}
+                  {\sqrt{rs}(1+x)^{\nu/2}}.
+ \label{eq:sheet-K}
+\end{equation}
+The exact relative integral and norm are
+\begin{align}
+ \int_{\mathbb R^2}
+ \frac{d^2d}{(1+rs|d|^2/m_*^2)^\nu}
+ &=\frac{\pi m_*^2}{(\nu-1)rs},\nonumber\\
+ \mathcal H_\nu^2:=\|K_\nu\|_2^2
+ &=\frac{c_\mu^2\pi m_*^2}{6(\nu-1)}
+ \|\widehat\eta\|_2^2
+ \int_0^\infty t|\widehat h(t)|^2dt<\infty .
+ \label{eq:sheet-HS}
+\end{align}
+Boundedness of \(\widehat h\) controls zero and its Schwartz decay
+controls infinity. There is no hidden longitudinal or transverse cap.
+
+On an \(n\)-particle configuration,
+\(x_{ij}=(p_i+p_j)^2/m_*^2\le X_n\) by the future cone. Thus
+\begin{equation}
+ \sum_{i\ne j}r_i r_j(1+x_{ij})^\nu
+ \le L_n^2(1+X_n)^\nu .
+ \label{eq:sheet-ordered}
+\end{equation}
+Let \(\mathcal C_\eta\) be the annihilation-pair term.
+At each fixed spectator, Cauchy--Schwarz with \(K_\nu\) yields
+\begin{align}
+ \|\mathcal C_\eta\psi_n\|^2
+ &\le \mathcal H_\nu^2 n(n-1)
+       \int rs(1+x)^\nu|\psi_n|^2d\mu^n\nonumber\\
+ &\le\mathcal H_\nu^2
+       \langle\psi_n,L^2(1+X)^\nu\psi_n\rangle .
+ \label{eq:sheet-sector}
+\end{align}
+The outputs from different input sectors are orthogonal.
+Summing and using the original positive number term proves, for
+normalized vectors and then density matrices,
+\begin{equation}
+ \langle\Qs\rangle_\rho
+ \ge-2\mathcal H_\nu\sqrt{\mathcal M_\nu(\rho)}
+ \ge-2\mathcal H_\nu\sqrt C .
+ \label{eq:sheet-bound}
+\end{equation}
+This controls all Fock sectors with the actual total moment.
+Since \(\mathcal M_\nu\ge\langle L^2\rangle\),
+\(\langle L\rangle\le\sqrt C\).
+The weighted trace convergence \eqref{eq:weighted-trace} therefore
+removes the global number cutoff at each fixed mollifier.
+Finally Section~\ref{sec:limits} identifies the true sheet expectation.
+
+\subsection{The endpoint and the original difference-frequency Schur bound}
+For \(0\le\nu\le1\), select a compact positive band \(r,s\in I_0\)
+on which \(\widehat h(r+s)\ne0\), and a small compact neighborhood of
+\(u=0\) on which \(\widehat\eta(-u)\ne0\).
+This is possible because both samplers have positive integral.
+Take one combined smooth symmetric cutoff
+\(0\le\chi_D(p,q)\le1\), including these fixed factors and a radial
+\(d\)-cutoff supported in \(1\le|d|\le D\), equal to one on a growing
+inner annulus and a smaller fixed \(r,s,u\) patch. Set
+\begin{equation}
+ W_2=t^2(1+x)^\nu,\qquad
+ J_D^2=\int\frac{\chi_D^2|\bb_\eta|^2}{W_2}d\mu^2,\qquad
+ f_D=-\frac{\chi_D\overline{\bb_\eta}}{W_2J_D}.
+ \label{eq:sheet-lower-state}
+\end{equation}
+The actual two-particle moment cost is exactly one,
+\(\int W_2|f_D|^2d\mu^2=1\), and
+\(\ell_\eta(f_D)\le-J_D\) by \(\chi_D\ge\chi_D^2\).
+The fixed radial and \(u\) supports, the Jacobian, and the raw measure
+give
+\begin{equation}
+ J_D^2\asymp\int_1^D
+          \frac{\varrho\,d\varrho}{(1+c_0\varrho^2)^\nu}
+ \asymp
+ \begin{cases}
+ D^{2-2\nu},&0\le\nu<1,\\
+ \log D,&\nu=1 .
+ \end{cases}
+ \label{eq:sheet-dual-growth}
+\end{equation}
+If \(I_0=(r_0,r_1)\), the simple lower bound \(W_2\ge(2r_0)^2\)
+also gives \(\|f_D\|^2\le c_f:=(2r_0)^{-2}\), uniformly in \(D\).
+
+The original number kernel in \eqref{eq:sheet-kernels}, compressed
+only for this estimate to the fixed radial band, obeys both Schur
+bounds
+\begin{equation}
+ \sup_{p:\,r\in I_0}
+ \int_{s\in I_0}|A_{h,\eta}(p,q)|\,d\mu(q)
+ \le S_{I_0}:=
+ 2c_\mu r_1|I_0|
+ \sup_{I_0-I_0}|\widehat h|\,\|\widehat\eta\|_1 .
+ \label{eq:schur}
+\end{equation}
+The column bound is identical by Hermiticity.
+The cancellation of \(s\) against \(d\mu(q)=c_\mu ds\,d^2w/s\)
+and integration of \(|\widehat\eta(v-w)|\) justify this bound.
+There is no transverse support dependence.
+Therefore
+\[
+ 0\le\langle f_D,d\Gamma(A_{h,\eta})f_D\rangle
+ \le2S_{I_0}\|f_D\|^2\le2S_{I_0}c_f .
+\]
+For fixed \(0<\lambda\) with \(\lambda^2\le C\), the states
+\[
+ \Psi_D=\frac{\Om+\lambda f_D}{\sqrt{1+\lambda^2\|f_D\|^2}}
+\]
+have \(\mathcal M_\nu(\Psi_D)\le\lambda^2\le C\), and
+\begin{equation}
+ \langle\Qs\rangle_{\Psi_D}
+ \le-\frac{2\lambda}{1+\lambda^2c_f}J_D
+          +2\lambda^2S_{I_0}c_f\longrightarrow-\infty .
+ \label{eq:sheet-failure}
+\end{equation}
+Each is smooth with compact physical momentum support and is Hadamard.
+At the endpoint the squared dual norm is logarithmic and the negative
+interference grows on the square-root logarithmic scale.
+This proves Theorem~\ref{thm:sheet}.
+
+\begin{corollary}\label{cor:hard-sheet}
+For the fixed sheet, actual joint support \(L\le R,\ X\le\Xi\) gives
+a finite lower bound without a transverse-momentum budget.
+\end{corollary}
+\begin{proof}
+For any fixed \(\nu>1\),
+\(\mathcal M_\nu\le R^2(1+\Xi)^\nu\). Apply
+\eqref{eq:sheet-bound} to obtain
+\(\langle\Qs\rangle\ge-2\mathcal H_\nu R(1+\Xi)^{\nu/2}\).
+\end{proof}
+This is a corollary for a different sampler, not a hard-gauge limit
+of Theorem~\ref{thm:gauges}.
+
+\section{Primary comparisons, cutoff quantifiers, and scope}
+\label{sec:literature}
+
+Fewster and Roman prove the unrestricted null-line obstruction for this
+free scalar field \cite{FR}; their erratum preserves that conclusion
+\cite{FRerr}. The unboundedness mechanism without the present resource
+constraints is therefore prior work. Fliss and Freivogel analyze
+transverse light-sheet smearing and squeezed states with compensating
+transverse momenta in Sections~2.1--2.2 of \cite{FF}.
+The double-null bounds of \cite{DSNEC} add a second null averaging
+direction. Neither this mechanism nor the change of sampler is claimed
+as new here. Our proofs concern the specific total-resource classes
+in Table~\ref{tab:classes}.
+
+Freivogel, Kontou, and Krommydas \cite[Sec.~2.3]{FKK} apply an
+individual transverse cutoff in Eqs.~(22)--(28) and describe a
+pair center-of-mass cutoff in Eqs.~(29)--(31), testing the
+Fewster--Roman one-parameter family. That section also states that
+a proof of SNEC with its coefficients remains to be supplied there.
+In the normalization of their Eq.~(29),
+\begin{equation}
+ E_{\mathrm{cm,FKK}}^2=p\cdot q,\qquad
+ (p+q)^2=2p\cdot q .
+ \label{eq:fkk}
+\end{equation}
+We do not treat that pair invariant as new, nor identify the separate
+global budgets with an individual-mode UV regulator.
+
+The following distinctions follow directly from our construction.
+On a \emph{simultaneously occupied two-particle configuration}, a
+pair-invariant cap is the total \(P^2\) cap, up to the factor in
+\eqref{eq:fkk}. But a condition on \emph{every pair of modes in the
+union of one-particle supports} is stronger. For momenta drawn from
+two different orbit packets,
+\begin{equation}
+ 2p_i\cdot q_j=rs\,|z-z'+\mathbf a_i-\mathbf a_j|^2 .
+ \label{eq:cross-support}
+\end{equation}
+This can grow without bound. Those cross-packet configurations have
+zero two-particle wavefunction amplitude in \eqref{eq:law-state};
+they are nevertheless included in the stronger support-union rule.
+Thus Theorem~\ref{thm:law} satisfies a total spectral cap and the
+configuration-wise pair cap, but is not a counterexample to a regulator
+that additionally imposes the support-union rule. It also eventually
+violates an individual transverse cutoff, since
+\(v\mapsto v+\mathbf a r\) in the fixed transverse frame.
+The family called a boost in the cited calculation is not identified
+with our common null-rotation orbit or its coherent superposition.
+
+For general particle number,
+\(P^2=2\sum_{i<j}p_i\cdot p_j\).
+A total invariant cap bounds every occupied pair by future-cone
+positivity, while pair caps alone need not bound this sum uniformly as
+particle number grows. The statement of a cutoff must therefore specify
+its configurations, supports, and particle-number quantifiers.
+The exact-law proof uses these quantifiers as stated, and the
+additive-gauge proof retains the spectator in every sector.
+
+The mathematical conclusions are restricted to the stated free,
+massless, minimally coupled scalar, fixed samplers, and normal
+Hadamard state classes in four-dimensional Minkowski spacetime.
+A companion paper imposes total laboratory energy moments instead. Its state classes differ from the momentum constraints here. There is no laboratory-energy threshold or beam-width scaling theorem
+in this article. No optimal constants, interacting-QFT extension,
+curved-space result, or general priority claim is made.
+The literature check is targeted. Compact affine sampling is not
+complete ANEC, and neither these results nor an exchange of sampling
+limits here proves or disproves ANEC. The total-resource statements
+also do not assert the validity or failure of SNEC as a
+semiclassical-gravity condition.
+
+\section*{Reproducibility}
+The proofs are analytic and require no numerical data.
+The accompanying supplementary archive includes an exact symbolic check of
+the Lorentz transformation, pair invariant, Jacobian, radial factor,
+and raw/reduced measure coefficients. Those checks audit algebra only;
+the sector inequalities, conditional number bounds, and limit
+arguments are proved in the text.
+
+\section*{Declarations}
+\noindent Funding. No external funding was received.\\
+Conflicts of interest. The author declares no conflicts of interest.\\
+Data availability. All arguments are analytical. No datasets were generated.\\
+AI assistance. The author formulated the research questions and directed the research. The AI assistant carried out the research and drafted most of the manuscript under the author's direction. The author personally checked and understood some, but not all, parts of the work.
+\begin{thebibliography}{9}
+\bibitem{FR}
+C.~J. Fewster and T.~A. Roman,
+\emph{Null energy conditions in quantum field theory},
+Phys. Rev. D \textbf{67}, 044003 (2003),
+\href{https://arxiv.org/abs/gr-qc/0209036}{arXiv:gr-qc/0209036},
+\href{https://doi.org/10.1103/PhysRevD.67.044003}{doi:10.1103/PhysRevD.67.044003}.
+
+\bibitem{FRerr}
+C.~J. Fewster and T.~A. Roman,
+\emph{Erratum: Null energy conditions in quantum field theory},
+Phys. Rev. D \textbf{80}, 069903(E) (2009),
+\href{https://doi.org/10.1103/PhysRevD.80.069903}{doi:10.1103/PhysRevD.80.069903}.
+
+\bibitem{FKK}
+B. Freivogel, E.-A. Kontou, and D. Krommydas,
+\emph{The Return of the Singularities: Applications of the Smeared Null
+Energy Condition},
+SciPost Phys. \textbf{13}, 001 (2022),
+\href{https://arxiv.org/abs/2012.11569}{arXiv:2012.11569};
+comparison uses v2, Sec.~2.3, Eqs.~(22)--(31),
+\href{https://doi.org/10.21468/SciPostPhys.13.1.001}{doi:10.21468/SciPostPhys.13.1.001}.
+
+\bibitem{FF}
+J.~R. Fliss and B. Freivogel,
+\emph{Semi-local bounds on null energy in QFT},
+SciPost Phys. \textbf{12}, 084 (2022),
+\href{https://arxiv.org/abs/2108.06068}{arXiv:2108.06068},
+\href{https://doi.org/10.21468/SciPostPhys.12.3.084}{doi:10.21468/SciPostPhys.12.3.084}.
+
+\bibitem{DSNEC}
+J.~R. Fliss, B. Freivogel, and E.-A. Kontou,
+\emph{The double smeared null energy condition},
+SciPost Phys. \textbf{14}, 024 (2023),
+\href{https://arxiv.org/abs/2111.05772}{arXiv:2111.05772},
+\href{https://doi.org/10.21468/SciPostPhys.14.2.024}{doi:10.21468/SciPostPhys.14.2.024}.
+\end{thebibliography}
+\end{document}

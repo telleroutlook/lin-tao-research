@@ -1,0 +1,325 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=0.82in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Eminus}{\mathcal E_-}
+\newcommand{\Fock}{\mathcal F}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\title{Sharp Critical Null-Energy Bounds at Fixed Total Energy Moment:\\ Single and Joint Shrinking Widths}
+\author{Lin Tao\\Independent Researcher, Shanghai, China\\\texttt{teller.lin@outlook.com}\\ORCID 0009-0004-1291-515X}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the free massless minimally coupled real scalar field in four-dimensional Minkowski spacetime, we determine the sharp negative null-energy magnitude under the fixed raw moment constraint $\Tr(\rho H^2)\le M^2$ on the actual total laboratory Hamiltonian. We consider a compact longitudinal sample and a normalized transverse profile of width $\sigma$, first on a true null hyperplane and then with a second normalized profile of width $\tau$ in the opposite null coordinate. For arbitrary joint shrinking paths, the optimal negative magnitude divided by $\sqrt{\log\min(\sigma_0/\sigma,\sqrt{\tau_0/\tau})}$ tends to the same exact coefficient as on the hyperplane, namely $M(2\pi^2)^{-1}[\tfrac{32}{15}\int_0^\infty\nu^5|\widehat{g^2}(\nu)|^2\dd\nu]^{1/2}$, in the coordinate and Fourier conventions specified below. Two complete weighted marginal integrals control transverse cancellation and the positive opposite-null sum frequency. A sum-energy-weighted estimate includes every Fock sector and the stimulated-occupation factor. Same-budget vacuum-plus-two-particle Hadamard states exhaust the full transverse angular measure with the positive number contribution controlled. The result is for compact smooth profiles and a fixed laboratory-frame resource, not an unrestricted quantum energy inequality.
+\par\smallskip\noindent\textbf{Keywords:} null energy; quantum energy inequalities; Fock space; Hadamard states; energy moments\end{abstract}
+
+\section{Problem and statement}
+Null-worldline averages of the minimally coupled free scalar stress tensor are not bounded below uniformly on unrestricted Hadamard states in four-dimensional Minkowski spacetime \cite{FR,FRerr}. Transverse smearing on a light sheet alone does not remove the ultraviolet obstruction \cite{FF}. Averaging in both null directions leads to a different class of inequalities \cite{FFK}. We instead fix the actual total laboratory energy moment, not the spectral support, and study the sharp coefficient as the physical sampling widths shrink. Throughout we use the standard vacuum Fock representation of the four-dimensional free massless minimally coupled real scalar, with $\hbar=c=1$.
+
+Write $\ell=t+z$, $\xi=t-z$, $y=(x^1,x^2)$ and $k=\partial_t+\partial_z$. Fix real $0\ne g\in C_c^\infty(\mathbb R)$, $h=g^2$, and nonnegative $\eta\in C_c^\infty(\mathbb R^2)$ and $\zeta\in C_c^\infty(\mathbb R)$, each of integral one. Let $\eta_\sigma(y)=\sigma^{-2}\eta(y/\sigma)$ for $\sigma>0$. For $\tau>0$, put $\zeta_\tau(\xi)=\tau^{-1}\zeta(\xi/\tau)$ and $\dd\lambda_\tau(\xi)=\zeta_\tau(\xi)\dd\xi$; for $\tau=0$, let $\lambda_0$ be the unit point mass at zero. No evenness or radial symmetry is assumed. For a globally Fock-normal Hadamard density matrix $\rho$, define
+\begin{equation}\label{eq:q}
+\begin{split}
+ q_{\sigma,\tau}(\rho)={}&\int h(\ell)\eta_\sigma(y)
+ \left\langle :(k\cdot\partial\phi)^2:\left(\frac{\ell+\xi}{2},y,\frac{\ell-\xi}{2}\right)\right\rangle_\rho\\
+ &\hspace{2em}\times\dd\ell\dd^2y\,\dd\lambda_\tau(\xi).
+\end{split}
+\end{equation}
+This is a coordinate sampling measure, not the spacetime volume measure with an additional Jacobian. At $\tau=0$ this is exactly a true null-hyperplane sample, without opposite-null smearing; at positive $\tau$ it is a genuine spacetime average. Vacuum subtraction and Hadamard smoothness make both compactly sampled expectations well defined. We do not presume an unregularized operator on a common domain for all states.
+
+The resource is the raw moment of the actual total laboratory Hamiltonian,
+\begin{equation}\label{eq:budget}
+ H=d\Gamma(E),\qquad E=|\mathbf p|,\qquad \Tr(\rho H^2)\le M^2,\qquad M>0.
+\end{equation}
+On every sector $H^2$ is the square of the sum of physical energies. There is no state spectral cap, particle-number bound, or Gaussian restriction. Set $\Eminus(\sigma,\tau)=\sup_\rho[-q_{\sigma,\tau}(\rho)]$ over precisely this class. The vacuum is admissible. For fixed positive reference lengths $\sigma_0,\tau_0$ define
+\begin{equation}\label{eq:scale}
+ \delta=\max\{\sigma/\sigma_0,\sqrt{\tau/\tau_0}\},\qquad L=\log(1/\delta),
+ \qquad L_\sigma=\log(\sigma_0/\sigma).
+\end{equation}
+In particular $L=L_\sigma$ for $\tau=0$. The square root in the scale comparison is applied to a dimensionless ratio. All estimates below are in fixed numerical units, with fixed reference factors absorbed into constants (so we write $\delta=\max(\sigma,\sqrt{\tau})$ in those units). Other choices of the two fixed reference scales change $L$ by at most a bounded amount. The Fourier convention is $\widehat f(a)=\int e^{-ia\cdot x} f(x)\dd x$.
+
+\begin{theorem}\label{thm:main}
+Under these assumptions the exact hyperplane limit and the joint shrinking limit are
+\begin{align}
+ \lim_{\sigma\downarrow0}\frac{\Eminus(\sigma,0)}{\sqrt{L_\sigma}}
+ &=\lim_{\substack{\sigma\downarrow0\\\tau\downarrow0}}\frac{\Eminus(\sigma,\tau)}{\sqrt L}=C_{g,M},\label{eq:result}\\
+ C_{g,M}&=\frac{M}{2\pi^2}\left(\frac{32}{15}\int_0^\infty\nu^5|\widehat h(\nu)|^2\dd\nu\right)^{1/2}.\label{eq:result2}
+\end{align}
+The joint limit is over all positive relative paths, without a condition on $\tau/\sigma^2$ in fixed units. The common coefficient is finite, strictly positive, and independent of the normalized profile shapes and the fixed reference lengths.
+\end{theorem}
+For example, if $\tau/\tau_0=(\sigma/\sigma_0)^\alpha$ with fixed $\alpha>0$, the coefficient relative to $\sqrt{L_\sigma}$ is $C_{g,M}\sqrt{\min(1,\alpha/2)}$. This includes the crossover $\alpha=2$. A power law for moments of order $1<p<2$ cannot yield this logarithm by substitution. Also, bounding the second moment of total spatial momentum would allow cancellation between opposite momenta. In the two-particle sector used below, the energy cost remains $(E+F)^2$ even at zero total spatial momentum.
+
+The proof also works for sequences with $\tau\ge0$ and $\delta\to0$, so it does not require an interchange of the two shrinking limits. The theorem makes no claim about an optimal state, a bounded remainder in the optimized magnitude, a varying budget, other moment orders or noncompact profiles.
+
+\section{Exact kernels and the joint weighted pair integral}
+Use the invariant one-particle measure $d\mu(p)=d^3\mathbf p/[(2\pi)^3 2E]$ and $[a(p),a^\dagger(q)]=\delta_\mu(p,q)$. Thus the field is the integral of $a(p)e^{-iEt+i\mathbf p\cdot\mathbf x}$ and its adjoint against $d\mu(p)$. For $r=E-p_z>0$, $v=p_\perp$, and $c_\mu=[2(2\pi)^3]^{-1}$,
+\begin{equation}\label{eq:measure}
+ E=\frac{r^2+|v|^2}{2r},\quad p_z=E-r,\quad
+ d\mu(p)=c_\mu\frac{\dd r\dd^2v}{r}=c_\mu\dd r\dd E\dd\theta,\quad E\ge r/2.
+\end{equation}
+The Jacobian follows from $|\partial p_z/\partial r|_v=E/r$ and $|v|\dd|v|=r\dd E$. The excluded ray is measure zero. Write $q=(s,w)$ and $F=E(s,w)$. These energies remain large even for cancelling transverse momenta.
+
+For $p=(r,v)$, write $j(p)=E-r/2=|v|^2/(2r)\ge0$. At the point in \eqref{eq:q} the differentiated field has annihilation coefficient
+\[
+ b_x(p)=-ir\exp[-ir\ell/2-ij(p)\xi+iv\cdot y].
+\]
+The derivative is $k\cdot\partial=2\partial_\ell$, not $\partial_\ell$. Suppress the pair of width subscripts on kernels and let $b=r+s$, $u=v+w$. Normal ordering gives the symmetric annihilation-pair and number kernels (creation index first in $K$):
+\begin{align}
+ B(p,q)&=-rs\widehat h(b/2)\widehat\eta(-\sigma u)
+              \widehat\zeta(\tau[j(p)+j(q)]),\label{eq:B}\\
+ K(p,q)&=2rs\widehat h((s-r)/2)\widehat\eta(\sigma(v-w))
+              \widehat\zeta(\tau[j(q)-j(p)]).\label{eq:K}
+\end{align}
+The last factors equal one at $\tau=0$. The normalized nonnegative samplers imply both Fourier moduli are at most one. With $A(B)=\iint B(p,q)a(p)a(q)\dd\mu(p)\dd\mu(q)$, the sampled expectation is that of $d\Gamma(K)+A(B)+A(B)^\dagger$ at field regularization. The number kernel is the positive Gram of the full sampled field,
+\[
+ K(p,q)=2\int h(\ell)\eta_\sigma(y)\overline{b_x(p)}b_x(q)\dd\ell\dd^2y\,\dd\lambda_\tau(\xi).
+\]
+No factorization of the number difference phases is used. The opposite-null frequencies add in $B$, even when the transverse sum vanishes. With standard symmetric Fock sector norms the annihilator product on a two-particle wavefunction is $a(p)a(q)z=\sqrt2\,z(p,q)\Omega$. The vacuum-to-pair functional is $\sqrt2\iint Bz\dd\mu^2$; the real interference contains a further factor two.
+
+\subsection{Complete marginals and the upper coefficient}
+Define the exact sum-weighted squared norm
+\begin{equation}\label{eq:I}
+ I_{\sigma,\tau}=\iint\frac{|B(p,q)|^2}{(E+F)^2}\dd\mu(p)\dd\mu(q).
+\end{equation}
+Let $I_{\sigma,0}$ and $I_{0,\tau}$ be the integrals with the corresponding opposite-null or transverse Fourier factor set equal to one. The second is an auxiliary integral, not a claim about a limiting state space. For positive widths the modulus bounds give $I_{\sigma,\tau}\le\min(I_{\sigma,0},I_{0,\tau})$.
+
+For the transverse marginal, let $z_\perp=v-(r/b)u$. The joint change of variables has unit absolute Jacobian and
+\begin{equation}\label{eq:sumE}
+ E+F=\frac b2+\frac{|u|^2}{2b}+\frac b{2rs}|z_\perp|^2,
+ \qquad\int_{\mathbb R^2}\frac{\dd^2z_\perp}{(E+F)^2}=\frac{4\pi rs}{b^2+|u|^2}.
+\end{equation}
+Thus all relative momenta, including arbitrarily large ones at fixed transverse sum, are integrated. With $U=\sigma u$ this gives
+\begin{equation}\label{eq:Imarg}
+ I_{\sigma,0}=4\pi c_\mu^2\int_0^\infty\!\int_0^\infty r^2s^2|\widehat h(b/2)|^2
+ J(\sigma b)\dd r\dd s,\qquad
+ J(a)=\int_{\mathbb R^2}\frac{|\widehat\eta(U)|^2}{a^2+|U|^2}\dd^2U.
+\end{equation}
+Uniformly in $a>0$, $J(a)=2\pi\log_+(1/a)+O(1)$. On the unit disk the numerator differs from one by $O(|U|)$, with uniformly bounded error integral; the constant disk integral is $\pi\log(1+a^{-2})$. Outside the disk use Schwartz decay. Here $\log_+x=\max(\log x,0)$. For $\sigma\le1$ the difference of $\log_+(1/(\sigma b))$ and $\log(1/\sigma)$ has magnitude at most $|\log b|$. This weight is integrable longitudinally: the $r$-integral at fixed $b$ is $b^5/30$, and $\widehat h$ is Schwartz. Consequently
+\begin{align}
+ I_{\sigma,0}&=D_h\log(1/\sigma)+O(1),\label{eq:D}\\
+ D_h&=8\pi^2c_\mu^2\int_0^\infty\!\int_0^\infty r^2s^2|\widehat h((r+s)/2)|^2\dd r\dd s.\nonumber
+\end{align}
+This is finite and positive because $\widehat h(0)=\int g^2>0$.
+
+For the opposite-null marginal use $x=E-r/2$, $y'=F-s/2$ in \eqref{eq:measure}. Both are nonnegative; at fixed $t'=x+y'$ the simplex has length $t'$ in the integral $\dd x\dd y'$. The two transverse circle angles give $4\pi^2$. Thus
+\begin{equation}\label{eq:opp}
+ I_{0,\tau}=4\pi^2c_\mu^2\int_0^\infty\!\int_0^\infty r^2s^2|\widehat h(b/2)|^2
+ \int_0^\infty\frac{t'|\widehat\zeta(\tau t')|^2}{(b/2+t')^2}\dd t'\,\dd r\dd s.
+\end{equation}
+There is no cancellation of the positive sum $t'$. Rescale $X=\tau t'$ and $a=\tau b/2$. The inner integral becomes
+\[
+ F(a)=\int_0^\infty\frac{X|\widehat\zeta(X)|^2}{(a+X)^2}\dd X=\log_+(1/a)+O(1).
+\]
+The error is uniform in $a>0$: on $[0,1]$ the numerator modulus squared differs from one by $O(X)$, and the constant term integrates to $\log((1+a)/a)+a/(1+a)-1$; the tail is bounded by $\int_1^\infty|\widehat\zeta(X)|^2\dd X/X$. The same longitudinal log integrability now gives
+\[
+ I_{0,\tau}=\tfrac12 D_h\log(1/\tau)+O(1).
+\]
+Combining the two complete marginal estimates, including \eqref{eq:D} when $\tau=0$, yields
+\begin{equation}\label{eq:jointupper}
+ I_{\sigma,\tau}\le D_h L+C
+\end{equation}
+for all sufficiently small $\delta$, with one fixed constant independent of the relative path. This is not a radial truncation of the original kernel.
+
+\subsection{Full angular mass}
+For use in the trial construction, introduce the full four-dimensional polar coordinates $R=(|v|^2+|w|^2)^{1/2}$, $(v,w)=R(\omega_v,\omega_w)$, $\omega\in S^3$. Then
+\begin{equation}\label{eq:polar}
+ \dd^2v\dd^2w=R^3\dd R\dd\Omega_3,\qquad E+F=b/2+R^2d_{r,s}(\omega),
+ \quad d_{r,s}=\frac{|\omega_v|^2}{2r}+\frac{|\omega_w|^2}{2s}.
+\end{equation}
+With $t=|\omega_v|^2$, integration of functions of $t$ against $\dd\Omega_3$ is $2\pi^2\int_0^1\dd t$. Indeed the product of the two circle measures and the polar angle gives $4\pi^2\cos\vartheta\sin\vartheta\dd\vartheta$ for $t=\cos^2\vartheta$. In particular
+\begin{equation}\label{eq:angle}
+ \int_{S^3}d_{r,s}^{-2}\dd\Omega_3
+ =2\pi^2\int_0^1\frac{\dd t}{[t/(2r)+(1-t)/(2s)]^2}=8\pi^2rs.
+\end{equation}
+The elementary integral is valid also at $r=s$. The coefficient $D_h$ in \eqref{eq:D} thus equals the full angular integral times $c_\mu^2rs|\widehat h(b/2)|^2$, integrated over $r,s$. The exact marginal \eqref{eq:Imarg}, rather than an individual-leg cutoff, controls the potentially large relative-momentum tail in the upper estimate.
+
+For an additional angular check, rotate the two transverse planes orthogonally to sum and difference variables $(\omega_v+\omega_w)/\sqrt2$ and $(\omega_v-\omega_w)/\sqrt2$. The squared length of the first is uniform on $[0,1]$ under normalized surface measure. Hence the set $|\omega_v+\omega_w|<\varepsilon$ has surface measure $O(\varepsilon^2)$. Also $d_{r,s}^{-2}\le4\max(r,s)^2$; multiplied by $rs|\widehat h(b/2)|^2$ this is longitudinally integrable. There is therefore uniform integrability of the angular weight near cancellation, also after the longitudinal integration. Indeed, Schwartz decay gives
+\[
+ \int_{S^3}|\widehat\eta(\sigma R(\omega_v+\omega_w))|^2\dd\Omega_3
+ \le C\min\{1,(\sigma R)^{-2}\},
+\]
+by integrating $C(1+\sigma R\sqrt t)^{-N}$ for $0\le t\le1$, $N>2$. Together with the bound on $d_{r,s}^{-2}$ this makes the full $R>1/\sigma$ contribution uniformly bounded. This check agrees with the exact marginal and does not restrict the upper integration domain.
+
+\section{All-sector upper bound with the exact coefficient}
+\subsection{Positive number form and a uniform low-leg estimate}
+Purify a normal density matrix into a normalized vector $\Psi$ in Fock space tensored with an auxiliary Hilbert space: one may take the direct sum of its weighted eigenvectors. The operators act trivially on the auxiliary space. The original constraint gives $\|H\Psi\|\le M$ and $\langle H\rangle\le M$. The exact annihilation-sector identities are
+\begin{equation}\label{eq:transfer}
+ \int E\|a(p)\Psi\|^2\dd\mu(p)=\langle H\rangle,
+ \qquad \int E^2\|a(p)\Psi\|^2\dd\mu(p)\le M^2,
+\end{equation}
+where the inequality follows from $\sum E_i^2\le(\sum E_i)^2$ on each sector. All expressions may first be evaluated on finite particle sectors and with bounded energy bands in the fields, as detailed in Section~\ref{sec:domains}. For any regularized sampled coefficient $f_x=\overline{b_x^{\rm reg}}$, the full number expectation is $2\int h\eta_\sigma\|a(f_x)\Psi\|^2\dd\ell\dd^2y\,\dd\lambda_\tau(\xi)\ge0$. Here $a(f)=\int\overline f(p)a(p)\dd\mu(p)$, and inner products are conjugate-linear in the first argument. If one instead centers the real field covariance, the squared mean and any positive classical real covariance part give nonnegative sampled contributions. No such decomposition or replacement by a pure Gaussian covariance is needed: the uncentered expectation retains the actual number Gram and the entire anomalous expectation. Occupation enhancement in the latter will be bounded explicitly.
+
+Fix a hard laboratory threshold $T>0$. Split the symmetric pair kernel into $B^{hh}=1_{E,F\ge T}B$ and $B^{lo}=1_{\min(E,F)<T}B$. The number kernel is not changed. The pair estimates below apply also to symmetric regulated kernels multiplied on each leg by factors of modulus at most one. In the low part, order by $E>F$ and double; the equality set is product-measure zero and annihilators commute. Put $f_p(q)=\overline{1_{E>F}B^{lo}(p,q)}$. Then the ordered expectation is $\int\langle a^\dagger(f_p)\Psi,a(p)\Psi\rangle\dd\mu(p)$. The weighted annihilation estimate and the CCR are
+\begin{align}
+ \|a(f)\Psi\|&\le\|E^{-1/2}f\|\|H^{1/2}\Psi\|,\label{eq:ann}\\
+ \|a^\dagger(f)\Psi\|^2&=\|a(f)\Psi\|^2+\|f\|^2\|\Psi\|^2.\label{eq:cre}
+\end{align}
+The first follows by weighted Cauchy--Schwarz and the first identity in \eqref{eq:transfer}. Applying Cauchy--Schwarz over $p$ with weights $E$ and $E^{-1}$, and then \eqref{eq:transfer}--\eqref{eq:cre}, gives
+\begin{align}
+ |\langle A(B^{lo})\rangle|&\le2M\sqrt{I_{lo}+M J_{lo}},\label{eq:lo}\\
+ I_{lo}&=\iint_{E>F,\,F<T}|B|^2 E^{-2}\dd\mu^2,\nonumber\\
+ J_{lo}&=\iint_{E>F,\,F<T}|B|^2 E^{-2}F^{-1}\dd\mu^2.\nonumber
+\end{align}
+In the variables \eqref{eq:measure}, using both profile moduli at most one, the first integral is bounded by the integral of $C r^2s^2|\widehat h((r+s)/2)|^2$ against $\dd r\dd s$ times the energy integral (taken as zero for $s/2\ge T$)
+\[
+ \int_{s/2}^{T}\dd F\int_{\max(F,r/2)}^\infty E^{-2}\dd E
+ \le\log_+(2T/s).
+\]
+For the second the energy integral is bounded even without $F<T$:
+\[
+ \int_{s/2}^\infty F^{-1}\dd F\int_F^\infty E^{-2}\dd E=2/s.
+\]
+Both majorants are integrable in $r,s$ against the stated weight, including either soft axis, and uniform in both widths. Hence $|\langle A(B^{lo})\rangle|\le C_{g,M,T}$. This includes one arbitrarily hard leg paired with a soft leg; no transverse restriction is imposed.
+
+\subsection{Double-hard pair bound: symmetry and stimulation}
+Factor the Fock space exactly according to the one-particle spectral projection $E\ge T$, with complement $E<T$. Denote the hard number and hard energy by $N_h$ and $H_h$, respectively. The hard-$n$ component $\Psi_n$ is a symmetric wavefunction of $n$ hard momenta valued in the soft Fock space tensored with the purifying space. As commuting multiplication operators, $H=H_h+H_l$ and $H_h\ge T N_h$ with $H_l\ge0$. Thus
+\begin{equation}\label{eq:hardbud}
+ \sum_n\|H_h\Psi_n\|^2\le M^2,\qquad \langle N_h\rangle\le\frac{M^2}{T^2}.
+\end{equation}
+For the second inequality use $N_h\le N_h^2\le H^2/T^2$ (integer number). There need not be a finite expectation of the total soft number.
+
+Let $B$ be a symmetric hard-hard kernel and $V=\|B/(E+F)\|_{L^2(d\mu^2)}$. Acting with two annihilators lowers the hard particle number by two, leaving the soft and auxiliary spaces untouched. With $P$ denoting the other $n-2$ hard momenta, the exact sector contribution is
+\begin{multline}\label{eq:an}
+ a_n=\sqrt{n(n-1)}\int B(p,q)
+ \langle\Psi_{n-2}(P),\Psi_n(p,q,P)\rangle_{\rm soft,aux}\\
+ \times\dd\mu(p)\dd\mu(q)\dd\mu^{n-2}(P),\qquad n\ge2.
+\end{multline}
+This formula follows from two successive annihilations on normalized symmetric Fock sectors, first with factor $\sqrt n$ and then $\sqrt{n-1}$. It counts ordered hard pairs: no additional factor of two is inserted into \eqref{eq:an}. By pointwise Cauchy--Schwarz in the soft and auxiliary space and then in the integrated momenta with weight $E+F$,
+\begin{equation}\label{eq:anC}
+ |a_n|\le V\|\Psi_{n-2}\|\left(n(n-1)\int (E+F)^2
+ \|\Psi_n(p,q,P)\|^2\dd\mu^n\right)^{1/2}.
+\end{equation}
+By symmetry the bracket is the expectation of the sum over all $i\ne j$ of $(E_i+E_j)^2$. The exact identity for unordered pairs is
+\begin{equation}\label{eq:comb}
+ \sum_{i<j}(E_i+E_j)^2=(n-2)\sum_i E_i^2+\left(\sum_i E_i\right)^2
+ \le(n-1)\left(\sum_i E_i\right)^2.
+\end{equation}
+The ordered sum is twice this sum; equality in the bound holds for $n=2$. Consequently $|a_n|\le\sqrt{2(n-1)}V\|\Psi_{n-2}\|\|H_h\Psi_n\|$. Summing and applying Cauchy--Schwarz to the scalar series, including every hard sector, gives
+\begin{align}
+ |\langle A(B)\rangle|
+ &\le \sqrt2 V\left(\sum_{n\ge2}(n-1)\|\Psi_{n-2}\|^2\right)^{1/2}
+ \left(\sum_{n\ge2}\|H_h\Psi_n\|^2\right)^{1/2}\nonumber\\
+ &\le\sqrt2 VM\sqrt{1+\langle N_h\rangle}.\label{eq:sharpHard}
+\end{align}
+Indeed the shifted sum is $\sum_{m\ge0}(m+1)\|\Psi_m\|^2=1+\langle N_h\rangle$. This is an explicit stimulated-occupation allowance, not a vacuum assumption. The pair weight is the true $E+F$, not the maximum of the energies. The low part uses a different, coarser estimate only because its contribution is uniformly bounded at fixed $T$.
+
+For $B^{hh}$, the norm $V$ is bounded by $\sqrt{I_{\sigma,\tau}}$, also with the regulators. Keeping the positive number contribution nonnegative gives the uniform estimate
+\begin{equation}\label{eq:prelim}
+ -q_{\sigma,\tau}(\rho)\le 2\sqrt2 M\sqrt{1+M^2/T^2}\sqrt{I_{\sigma,\tau}}+2C_{g,M,T}.
+\end{equation}
+Section~\ref{sec:domains} justifies it for the actual observable. At fixed $T$ take the supremum, divide by $\sqrt{L}$, and send $\delta\downarrow0$. Then send $T\to\infty$, using \eqref{eq:jointupper}. This proves
+\begin{equation}\label{eq:limsup}
+ \limsup_{\delta\downarrow0}\frac{\Eminus(\sigma,\tau)}{\sqrt{L}}
+ \le2\sqrt2 M\sqrt{D_h}.
+\end{equation}
+No uniformity of the low-leg constant in $T$ is required. At a finite hard threshold the stimulated factor in \eqref{eq:sharpHard} has not been discarded.
+
+\section{Removal of regulators and return to point splitting}\label{sec:domains}
+We give the domain argument at fixed widths $\sigma>0$, $\tau\ge0$ and threshold $T>0$. Let $\kappa\in C_c^\infty(\mathbb R^3)$ be real, even, nonnegative and of integral one. Mollify the differentiated field spatially at fixed laboratory time with scale $\epsilon>0$ and initially impose a field energy band $1/U\le E\le U$ in fixed units, $U>1$. Its annihilation coefficient is
+\[
+ b_x^{\rm reg}(p)=b_x(p)\widehat\kappa(\epsilon\mathbf p)1_{[1/U,U]}(E).
+\]
+The leg factors have modulus at most one. The number kernel remains the positive Gram of the full regulated field. These operations regulate the field, not the state; no admissible-state energy cap or additional permanent smearing has been introduced.
+
+First truncate the purifying vector at total particle number $m$ without normalizing. The truncation commutes with $H,H_h,N_h$ and preserves the upper bounds on its norm and its $H$ norm. The sector integrals \eqref{eq:an} and the distributional CCR computations of \eqref{eq:lo} follow at fixed band from finite-sector $L^2$ formulas (or simple tensor approximation there). In \eqref{eq:sharpHard} the shifted sum is now $\|\Psi\|^2+\langle N_h\rangle\le1+M^2/T^2$, so \eqref{eq:prelim} holds unchanged for the truncated quadratic form. There is no projection onto finitely many modes claimed to preserve the true energy law.
+
+Next remove the total particle truncation at fixed $\epsilon,U$. Since the original vector lies in $D(H)$ and the projections commute with $H$, convergence holds in the $H^{1/2}$ graph norm as well. For $f,E^{-1/2}f\in L^2(d\mu)$, \eqref{eq:ann}--\eqref{eq:cre} give continuity of both $a(f)$ and $a^\dagger(f)$ on this graph domain. At a regulated point the number and pair quadratic forms are exactly $2\|a(f_x)\Psi\|^2$ and $2\operatorname{Re}\langle a^\dagger(f_x)\Psi,a(f_x)\Psi\rangle$. The graph-norm bounds are uniform over the compact sampled set; they justify integration of the convergent forms.
+
+Remove the field band $U\to\infty$ at fixed $\epsilon$. The coefficients and their $E^{-1/2}$ multiples converge in $L^2(d\mu)$, uniformly in the sampled point since the phase has modulus one. Indeed $r\le2E$, $d\mu$ is proportional to $E\dd E\dd\Omega$ in ordinary spherical coordinates, and the spatial Fourier factor is Schwartz at large energy and bounded at zero. The same graph estimates show convergence of the full spatially mollified, vacuum-subtracted expectation. At all cutoffs the bounds were majorized by the unregulated integrals in \eqref{eq:I} and \eqref{eq:lo}.
+
+Finally send $\epsilon\downarrow0$ with $\sigma,\tau,T$ fixed. The original state's vacuum-subtracted two-point function is smooth by the Hadamard condition. The regulated expectation after band removal is its differentiated two-slot spatial mollification evaluated at the diagonal; the vacuum subtraction is exactly that of the same mollified field. Spatial approximate identities converge uniformly on the compact sampled set for this smooth difference. Thus the limit is \eqref{eq:q}, proving \eqref{eq:prelim}. Neither a projected state nor a compressed covariance was required to be Hadamard. We do not assert separate unregularized number and pair operator expectations for every state. The sequential order is particle truncation removal, energy-band removal, mollifier removal at fixed widths, the joint width limit (including the hyperplane branch), and then the hard-threshold limit. Positivity of the full number Gram is used at each intermediate regularization before the actual smooth observable is restored.
+
+\section{Same-budget Hadamard trials and the matching coefficient}
+\subsection{Full-angle radial exhaustion}
+Fix $a\in C_c^\infty((0,\infty))$, $0\le a\le1$, with support in a compact interval $K_0\Subset(0,\infty)$. Choose smooth radial cutoffs $0\le\theta,\psi\le1$, with $\theta$ zero below a fixed $R_0>0$ and one above $2R_0$, and $\psi$ compactly supported on the half-line and one near zero. In the full polar coordinates \eqref{eq:polar}, set
+\begin{equation}\label{eq:chi}
+ \chi_{\sigma,\tau}(p,q)=a(r)a(s)\theta(R)\psi(\delta R).
+\end{equation}
+No angular cutoff is imposed: the individual zero-transverse-momentum axes and transverse cancellation are included. The cutoff is symmetric and smooth in physical momentum coordinates, vanishing near $R=0$; its support is compact at every fixed $\delta>0$ because $r,s$ lie in $K_0$ and $R$ is bounded. On $K_0^2$, $d_{r,s}$ has positive uniform lower and upper bounds on the entire sphere.
+
+For $j=1,2$, put
+\begin{align}
+ I_{j,\sigma,\tau}&=\iint\frac{\chi_{\sigma,\tau}^j|B|^2}{(E+F)^2}\dd\mu^2,\label{eq:Ij}\\
+ D_j&=c_\mu^2\int_0^\infty\!\int_0^\infty rs|\widehat h((r+s)/2)|^2[a(r)a(s)]^j
+ \left(\int_{S^3}d_{r,s}^{-2}\dd\Omega_3\right)\dd r\dd s.\label{eq:Dj}
+\end{align}
+At fixed cutoffs $I_{j,\sigma,\tau}=D_j L+O(1)$, uniformly over both widths. Indeed, on $R\ge R_0$ the radial factor is $R^3/(b/2+R^2d_{r,s})^2=d_{r,s}^{-2}/R+O(R^{-3})$. The exact opposite-null sum is $j(p)+j(q)=R^2d_{r,s}$. By compactness of the profiles and continuity with bounded first derivative of their Fourier transforms, the product of their squared moduli differs from one by at most $C(\sigma R+\tau R^2)$, including for the full angular range. On the support $R\le C'/\delta$, its error in the logarithmic integral is bounded by
+\[
+ C\int_{R_0}^{C'/\delta}(\sigma+\tau R)\dd R
+ \le C''(\sigma/\delta+\tau/\delta^2)\le 2C''.
+\]
+The bound is in the fixed units of \eqref{eq:scale}. Both radial transitions have bounded logarithmic length, so
+\[
+ \int_0^\infty \theta(R)^j\psi(\delta R)^j\frac{\dd R}{R}=L+O(1).
+\]
+This distinguishes the linear and squared cutoffs and proves the claim. Choose $a$ with $D_2>0$; this is possible since $\widehat h$ is nonzero near zero. Exhaust $(0,\infty)$ by fixed $a$ bounded by one. By \eqref{eq:angle} and longitudinal integrability, $D_1,D_2\to D_h$. This exhaustion occurs only after the width limit; there is no assertion of error uniformity over changing longitudinal support. In particular $I_{1,\sigma,\tau}\le I_{\sigma,\tau}$ and \eqref{eq:jointupper} imply the exact weighted integral limit $I_{\sigma,\tau}/L\to D_h$, without assuming an angular or single-leg cap.
+
+\subsection{Exact moment, interference, and full number expectation}
+For each sufficiently small $\delta>0$, define the symmetric two-particle wavefunction and vector
+\begin{equation}\label{eq:trial}
+ z_{\sigma,\tau}(p,q)=-\frac{M}{\sqrt{I_{2,\sigma,\tau}}}
+ \frac{\chi_{\sigma,\tau}(p,q)\overline{B(p,q)}}{(E+F)^2},\qquad
+ \Phi_{\sigma,\tau}=\frac{\Omega+z_{\sigma,\tau}}{\sqrt{1+\|z_{\sigma,\tau}\|^2}}.
+\end{equation}
+The conjugate fixes the exact interference phase without assuming even samplers. This is a compact, smooth physical-momentum wavefunction; each fixed-width vector is globally Fock-normal Hadamard, since the vacuum-subtracted two-point function consists of finite-sector Fourier integrals and their contractions with compact momentum support, smooth after any spacetime differentiation. On this sector the actual total $H$ multiplies by $E+F$, so
+\begin{equation}\label{eq:cap}
+ \|Hz_{\sigma,\tau}\|^2=M^2,\qquad
+ \langle H^2\rangle_{\Phi_{\sigma,\tau}}=\frac{M^2}{1+\|z_{\sigma,\tau}\|^2}\le M^2.
+\end{equation}
+This is the original raw constraint, not a sum of one-particle moments. The unnormalized vacuum-pair interference equals exactly $-2\sqrt2 M I_{1,\sigma,\tau}/\sqrt{I_{2,\sigma,\tau}}$ by the Fock normalization and \eqref{eq:trial}. Pair terms have zero diagonal in the two-particle sector, and the vacuum diagonal is zero.
+
+Let $K_0\Subset(0,\infty)$ contain the support of $a$. On $r,s\in K_0$, $B$ is uniformly bounded, and $E+F\ge c_{K_0}(1+|v|^2+|w|^2)$ in fixed energy units. Therefore
+\begin{equation}\label{eq:zmajor}
+ |z_{\sigma,\tau}((r,v),(s,w))|\le \frac{CM}{\sqrt{I_{2,\sigma,\tau}}}
+ \frac{1_{K_0}(r)1_{K_0}(s)}{(1+|v|^2+|w|^2)^2}.
+\end{equation}
+Its square is integrable against $\dd\mu(p)\dd\mu(q)$, and $\|z_{\sigma,\tau}\|^2=O(M^2/I_{2,\sigma,\tau})$. The complete two-particle number expectation, with the actual common spectator $q$, is
+\begin{equation}\label{eq:number}
+ N_{\sigma,\tau}=2\iiint\overline{z_{\sigma,\tau}(p,q)}K(p,p')z_{\sigma,\tau}(p',q)
+ \dd\mu(p)\dd\mu(p')\dd\mu(q)\ge0.
+\end{equation}
+The factor two counts the two symmetric active legs. On the active longitudinal support the kernel $K(p,p')$ is bounded uniformly in all transverse variables by \eqref{eq:K}. From \eqref{eq:zmajor}, the elementary integral $\int_{\mathbb R^2}(1+|v|^2+|w|^2)^{-2}\dd^2v=\pi/(1+|w|^2)$ gives
+\[
+ \int |z_{\sigma,\tau}(p,q)|\dd\mu(p)\le\frac{CM}{\sqrt{I_{2,\sigma,\tau}}}
+ \frac{1_{K_0}(s)}{1+|w|^2}.
+\]
+Squaring and integrating the true spectator measure gives a finite bound, since $\int_{\mathbb R^2}(1+|w|^2)^{-2}\dd^2w=\pi$. Thus
+\begin{equation}\label{eq:Nb}
+ 0\le N_{\sigma,\tau}\le CM^2/I_{2,\sigma,\tau}=O(L^{-1}).
+\end{equation}
+This does not assume a uniform unweighted transverse convolution norm and does not replace the difference-frequency kernel. Constants here may depend on fixed cutoffs. Both the number contribution and the normalization correction vanish at fixed cutoffs. The true normalized expectation is
+\[
+ q_{\sigma,\tau}(\Phi_{\sigma,\tau})=\frac{-2\sqrt2 M I_{1,\sigma,\tau}/\sqrt{I_{2,\sigma,\tau}}+N_{\sigma,\tau}}{1+\|z_{\sigma,\tau}\|^2}.
+\]
+By admissibility \eqref{eq:cap}, taking $\delta\downarrow0$ for each fixed cutoff family gives
+\[
+ \liminf_{\delta\downarrow0}\frac{\Eminus(\sigma,\tau)}{\sqrt{L}}\ge 2\sqrt2 M\frac{D_1}{\sqrt{D_2}}.
+\]
+Now exhaust the null-frequency cutoffs; both $D_j$ converge to $D_h$. There is no need for uniform number estimates over that exhaustion, since the optimized supremum bounds each fixed-cutoff family. This yields the lower coefficient $2\sqrt2 M\sqrt{D_h}$, matching \eqref{eq:limsup}. Finally $2\sqrt2\sqrt{8\pi^2c_\mu^2}=1/(2\pi^2)$. With $b=r+s$, $\int_0^b r^2(b-r)^2\dd r=b^5/30$, and $b=2\nu$, the double longitudinal integral in $D_h$ equals $(32/15)\int_0^\infty\nu^5|\widehat h(\nu)|^2\dd\nu$. This completes the proof of Theorem~\ref{thm:main}.
+
+\section{Scope and relation to null-energy inequalities}
+Fewster and Roman's null-worldline nonexistence theorem \cite[Sec.~II.1]{FR} concerns unrestricted Hadamard states and uses a vacuum-plus-two-particle construction. It provides a structural precedent, not the present constrained coefficient. Their erratum \cite{FRerr} accompanies the published result. Fliss and Freivogel \cite[Secs.~2.1--2.2]{FF} identify the residual large relative momentum in transverse light-sheet averages through light-sheet quantization and squeezed states. Their ultraviolet resource is not the raw total laboratory $H^2$ moment. Our complete transverse marginal integrates this entire region, and the all-sector estimate does not assume squeezed states. The rigorous double-null inequalities of Fliss, Freivogel and Kontou \cite[Secs.~III.2, IV.3, V.1]{FFK} concern averaging in both null directions without our fixed total-energy moment restriction, including transverse localization and boost optimization. Their bounds are not the sharp optimization over the present fixed-frame state class as both physical widths shrink. The more recent semi-local QNEC-based inequalities of Fliss and Rolph \cite{FRolph} also use a different formulation. These comparisons are targeted, not an exhaustive priority determination.
+
+The critical logarithm arises in the full four-dimensional transverse momentum integral with the true sum-energy weight. Transverse smearing suppresses the sum of the two transverse momenta, whereas the opposite-null sample suppresses a nonnegative sum of two opposite-null frequencies. The leading coefficient is common because the full angular integral below the shorter logarithmic range is unchanged. The square root comes from vacuum-pair interference under the second-moment budget; the exact upper bound retains stimulation from all occupied sectors until the hard-threshold limit. This does not identify the optimizer with a two-particle state.
+
+The two limits are presented as one endpoint result. We do not count fixed-width thresholds, other energy moments, fixed transverse width with only opposite-null shrinkage, timelike or accelerated samples, or mass transitions as contributions here. In particular the compact-profile theorem does not assert any generalization to arbitrary smooth integrable noncompact samplers; their Fourier tails and integration domains require separate hypotheses. No extension to interacting QFT, nonminimal coupling or curved spacetime is made.
+
+\clearpage\paragraph{Reproducibility.} The supplementary Python script checks the rational coefficient and sample sector identities. The estimates and limits above are analytic.
+\section*{Declarations}
+\noindent\textbf{Funding.} None.\quad \textbf{Conflicts of interest.} None.\par
+\noindent\textbf{Data availability.} All derivations are in the article. No datasets were generated or analyzed.\par
+\noindent\textbf{AI assistance.} The author formulated the research questions and directed the research. The AI assistant carried out the research and drafted most of the manuscript under the author's direction. The author personally checked and understood some, but not all, parts of the work. OpenAI ChatGPT (Codex) contributed to literature comparison, verification code and LaTeX preparation.
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\bibitem{FR} C. J. Fewster and T. A. Roman, Null energy conditions in quantum field theory, \emph{Phys. Rev. D} \textbf{67}, 044003 (2003), \href{https://doi.org/10.1103/PhysRevD.67.044003}{doi:10.1103/PhysRevD.67.044003}; \href{https://arxiv.org/abs/gr-qc/0209036}{arXiv:gr-qc/0209036}.
+\bibitem{FRerr} C. J. Fewster and T. A. Roman, Erratum: Null energy conditions in quantum field theory, \emph{Phys. Rev. D} \textbf{80}, 069903 (2009), \href{https://doi.org/10.1103/PhysRevD.80.069903}{doi:10.1103/PhysRevD.80.069903}.
+\bibitem{FF} J. R. Fliss and B. Freivogel, Semi-local bounds on null energy in QFT, \emph{SciPost Phys.} \textbf{12}, 084 (2022), \href{https://doi.org/10.21468/SciPostPhys.12.3.084}{doi:10.21468/SciPostPhys.12.3.084}; \href{https://arxiv.org/abs/2108.06068}{arXiv:2108.06068}.
+\bibitem{FFK} J. R. Fliss, B. Freivogel and E.-A. Kontou, The double smeared null energy condition, \emph{SciPost Phys.} \textbf{14}, 024 (2023), \href{https://doi.org/10.21468/SciPostPhys.14.2.024}{doi:10.21468/SciPostPhys.14.2.024}; \href{https://arxiv.org/abs/2111.05772}{arXiv:2111.05772}.
+\bibitem{FRolph} J. R. Fliss and A. Rolph, Curious QNEIs from QNEC: New bounds on null energy in quantum field theory, \href{https://arxiv.org/abs/2510.26247}{arXiv:2510.26247}.
+\end{thebibliography}
+\end{document}
