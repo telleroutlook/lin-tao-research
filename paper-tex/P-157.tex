@@ -1,0 +1,626 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype,hyperref}
+\hypersetup{hidelinks,pdftitle={The Total-Energy Budget Crossover for Accelerated Negative Energy in the Massive Transition Regime},pdfauthor={Lin Tao}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Fock}{\mathcal F_s}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Pcal}{\mathcal P}
+\newcommand{\E}{\mathcal E}
+\title{The Total-Energy Budget Crossover for Accelerated Negative Energy in the Massive Transition Regime}
+\author{Lin Tao\\Independent Researcher, Shanghai, China\\\texttt{teller.lin@outlook.com}\\ORCID: 0009-0004-1291-515X}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We optimize the vacuum-subtracted energy density of a free minimally coupled scalar field along a uniformly accelerated worldline in four-dimensional Minkowski spacetime. We bound the raw $p$th moment of total laboratory energy by $M^p$, with $p>2$. For inverse boost factor $w$ and mass squared $m^2=\lambda w$ with fixed $\lambda>0$, the negative magnitude divided by $w$ converges at fixed budget to a variational problem retaining the full number Gram and complex pair kernel. Compatible radial-band states allow recovery without a global particle-number bound. We obtain a sharp coefficient at joint small budget and small $w$. At large budget we prove that the negative magnitude divided by $wM$ converges to a finite positive massless interior-core value whenever $M\to\infty$ and $wM\to0$. A causal radial contraction transfers the leading square while preserving the moment bound, and an ordered covariance estimate controls the negative contribution of all remaining squares. These joint limits admit any normalized real smooth compactly supported sampling amplitude. For a comparable single bump we also derive a dilation formula and the endpoints of the fixed-budget curve.
+\end{abstract}
+\noindent\textbf{Keywords.} negative energy, uniform acceleration, total energy moments, variational limits.
+
+\section{Physical setting and statements}\label{sec:setup}
+Fix acceleration $a>0$ and real $g\in C_c^\infty(\mathbb R)$ with $\int g^2\dd\tau=1$. In the translated comoving frame use the orbit $X(\tau)=a^{-1}(\sinh a\tau,\cosh a\tau,0,0)$ and its boosted orthonormal tetrad. The laboratory orbit is obtained by a longitudinal boost of rapidity $\eta$ (a translation is immaterial); write $w=e^{-\eta}$. The sampled observable $Q_w$ is the complete minimally coupled energy density integrated against $g^2$, normal ordered in the actual mass-$m$ Minkowski vacuum. In the comoving coordinates let
+\begin{gather*}
+r=(\omega-k_\parallel)/2>0,\quad k_\perp=\sqrt w\,\mathbf q,\quad
+ e=(\lambda+|\mathbf q|^2)/(4r),\qquad m^2=\lambda w,\\
+\omega=r+we,\quad k_\parallel=we-r,\quad
+h_w=\cosh\eta\,\omega+\sinh\eta\,k_\parallel=e+wr.
+\end{gather*}
+The on-shell measure is $\dd\mu_m=w\dd\nu$, where, with $\kappa=(2\pi)^{-3}$,
+\[
+\dd\nu=\kappa\frac{\dd r\dd^2\mathbf q}{2r}=\kappa\dd r\dd e\dd\theta,
+\quad \Omega_\lambda=\{r,e>0,\ 4re\ge\lambda,\ \theta\in S^1\}.
+\]
+The polar boundary has measure zero. The exact unitary to $\mathcal H_\lambda=L^2(\Omega_\lambda,\dd\nu)$ multiplies the one-particle wavefunction in these coordinates by $\sqrt w$; its $n$-sector multiplier is $w^{n/2}$. All states at positive $w$ are identified by its Fock lift. Put $H_w=d\Gamma(h_w)$ and $H_0=d\Gamma(e)$; these are total energies, and $H_w^p$ multiplies by $(\sum_i(e_i+wr_i))^p$. Define
+\[
+V_{\lambda,w}(M)=-\inf\{\langle Q_w\rangle_\rho/w:\rho\text{ global Fock-normal Hadamard},\ \Tr\rho H_w^p\le M^p\}.
+\]
+States are normalized density operators; the physical Hadamard condition precedes the coordinate change. We use negative magnitude throughout. Inner products are conjugate-linear in their first entry. Finite-particle smooth compact trials mean vectors with only finitely many nonzero sectors, each smooth and compactly supported in Cartesian on-shell coordinates, and finite convex mixtures of their normalized density operators.
+
+Put $x=e^{a\tau}/a$, $g_*(x)=\sqrt{ax}g(\log(ax)/a)$ for $x>0$ (zero elsewhere), and
+\[
+F(t)=\int g^2(\tau)e^{2a\tau}e^{it e^{a\tau}/a}\dd\tau
+=\int g_*^2(x)e^{itx}\dd x .
+\]
+Thus $F$ is Schwartz. The effective amplitude is signed, and the only fixed-budget sampling hypothesis is
+\begin{equation}\label{eq:sampler}
+g_*\in C_c^\infty((0,\infty);\mathbb R).
+\end{equation}
+It follows automatically from the assumed real smooth compact $g$. Conversely any nonzero such $g_*$ defines a real proper-time amplitude by the inverse change of variables, with normalization imposed by constant rescaling. Without normalization the equality scales by the same squared constant on both sides; the zero amplitude is trivial. No absolute value is substituted for the signed smooth amplitude. For the iterated endpoint and scaling assertions of Theorem~\ref{thm:endpoints} only, retain the original narrower class: for an interval $I=[x_0-\ell,x_0+\ell]\Subset(0,\infty)$ and $b\in C_c^\infty$ supported on $I$, positive inside, symmetric and nonincreasing in $|x-x_0|$,
+\begin{equation}\label{eq:bump}
+0<c_b\le C_b<\infty,\qquad c_b b\le |g_*|\le C_b b.
+\end{equation}
+Here $g$ has constant sign on the interior, so this is exactly the previous comparable-bump class.
+For $k=(r,e,\theta)$, $l=(s,f,\theta')$, set
+\begin{gather*}
+D_\lambda u(x)=\sqrt2\,g_*(x)\int r e^{-irx}u(k)\dd\nu(k),\quad
+K(k,l)=2rsF(r-s),\\
+A_0(k,l)=-\sqrt2\,rsF(r+s),\qquad B_0(k,l)=\sqrt2 A_0(k,l)=-2rsF(r+s).
+\end{gather*}
+The first map is interpreted distributionally on the energy graph; the independent joint theorem uses only compact-trial limiting kernels and the actual finite-$w$ Gram. The full Gram is $\G[\Psi]=\sum_n\sum_{i=1}^n\|D_{\lambda,i}\Psi_n\|^2$ with all spectator variables retained; the domain is maximal where the Hilbert norm, $H_0^{p/2}$ norm and Gram are finite. On density operators use its positive expectation. The pair is $\Pcal_C=\Tr(C^*\alpha)$, $\alpha(k,l)=\langle a(k)a(l)\rangle$, extended by the two weighted ideals proved below. In a real orthonormal mode basis, $\gamma_{ij}=\langle a_j^\dagger a_i\rangle$, $\alpha_{ij}=\langle a_i a_j\rangle$; the quadratic expression is $\G+\operatorname{Re}\Pcal_{B_0}$. The convention for creation is $\tfrac12 a^\dagger B_0 a^\dagger$, which sends vacuum to $A_0$ because $a^\dagger(u)^2\Omega=\sqrt2\,u\otimes_s u$. Define $V_\lambda(M)$ as the negative infimum of this expression over normal density operators on $\Fock(\mathcal H_\lambda)$ with $\Tr\rho H_0^p\le M^p$ and finite Gram. No total particle-number bound is imposed. The finite-Gram restriction is harmless since the pair is finite on this moment class. For $\mu=0$, define $V_0^{\rm core}(1)$ using the same kernels and measure on $\Omega_0$, but only finite mixtures of smooth compact finite-particle vectors supported strictly inside $r,e>0$, at budget one, with vacuum allowed.
+
+\begin{theorem}[Joint small-budget limit]\label{thm:joint}
+For $\lambda>0,p>2$ and any real normalized $g\in C_c^\infty$,
+\[
+\lim_{(w,M)\to(0,0)}\frac{V_{\lambda,w}(M)}{M^{p/2}}=c_\lambda,
+\qquad c_\lambda=2\|(e+f)^{-p/2}A_0\|_{L^2(\dd\nu\dd\nu')}>0.
+\]
+In particular,
+\begin{equation}\label{eq:coeff}
+\frac{c_\lambda^2}{4}=\frac{4^{p-2}\lambda^{2-p}}{8\pi^4(p-1)(p-2)}
+\int_0^\infty\!\!\int_0^\infty\frac{r^ps^p}{(r+s)^{p-2}}|F(r+s)|^2\dd r\dd s.
+\end{equation}
+\end{theorem}
+\begin{theorem}[Fixed-budget variational limit]\label{thm:fixed}
+For any real normalized $g\in C_c^\infty(\mathbb R)$, fix $p>2$, $\lambda>0$, and $M>0$. Then
+\[
+\lim_{w\downarrow0}V_{\lambda,w}(M)=V_\lambda(M)\in\mathbb R.
+\]
+The negative infimum on the right is over the normalized normal states with the actual total moment cap, and includes the full number Gram and complex pair.
+\end{theorem}
+\begin{theorem}[Endpoints and scaling in the original sampler class]\label{thm:endpoints}
+Assume \eqref{eq:bump}, with $p>2$ and $\lambda>0$. Then
+\begin{gather*}
+\lim_{M\downarrow0}\frac{V_\lambda(M)}{M^{p/2}}=c_\lambda,\qquad
+V_\lambda(M)=M V_{\lambda/M}(1)\quad(M>0),\\
+\lim_{M\to\infty}\frac{V_\lambda(M)}{M}=V_0^{\rm core}(1)\in(0,\infty).
+\end{gather*}
+The large-budget assertion is made only after the fixed-budget limit and does not identify an unrestricted massless normal-state problem. We retain the original scope for all the assertions of this theorem.
+\end{theorem}
+
+\begin{theorem}[Simultaneous large-budget limit]\label{thm:jointlarge}
+For every fixed real normalized $g\in C_c^\infty(\mathbb R)$, $a>0$, $\lambda>0$ and $p>2$,
+\[
+\lim_{\substack{M\to\infty,\ w\to0^+\\ wM\to0}}
+\frac{V_{\lambda,w}(M)}{M}=V_0^{\rm core}(1)\in(0,\infty).
+\]
+Here the left side uses the actual positive physical mass squared $\lambda w$, the complete sampled observable and the raw total laboratory $p$-moment cap. The right side is the compact massless interior-core value for the same sampler; no single-bump hypothesis is imposed for this joint theorem. This does not enlarge the separate assertions of Theorem~\ref{thm:endpoints}.
+\end{theorem}
+
+\section{Physical kernels, weighted pair and point splitting}\label{sec:kernels}
+Write $\Phi_w=(re^{a\tau}-we e^{-a\tau})/a$. The tetrad momentum components are $\kappa_0=re^{a\tau}+we e^{-a\tau}$, $\kappa_1=re^{a\tau}-we e^{-a\tau}$, $\kappa_\perp=-\sqrt w\,\mathbf q$. Let $d_{w,A}=-i\kappa_A$ for $A=0,1,2,3$ and $d_{w,4}=\sqrt{\lambda w}$. The minimally coupled energy is one half of the sum of the four derivative squares and the mass square (cf. \cite[Eq.~(3.2)]{Fewster}). In the common variables define
+\[
+(D_w u)_A(\tau)=g(\tau)\int d_{w,A}(k,\tau)e^{-i\Phi_w(k,\tau)}u(k)\dd\nu(k).
+\]
+The two cross terms of each normal-ordered square cancel its factor $1/2$ in the number part. The normalized number and creation kernels are therefore
+\begin{align*}
+K_w(k,l)&=\int g^2(2rs e^{2a\tau}+2w^2ef e^{-2a\tau}
++w\mathbf q\cdot\mathbf q'+\lambda w)e^{i(\Phi_w(k)-\Phi_w(l))}\dd\tau,\\
+B_w(k,l)&=\int g^2(-2rs e^{2a\tau}-2w^2ef e^{-2a\tau}
+-w\mathbf q\cdot\mathbf q'+\lambda w)e^{i(\Phi_w(k)+\Phi_w(l))}\dd\tau.
+\end{align*}
+These are $D_w^*D_w$ and the symmetric pair kernel, respectively, on compact trials. The factor $w$ removed from $Q_w$ is the measure/unitary factor on the two kernel legs. The limit of the two surviving longitudinal components of $D_w$ is unitarily equivalent (on its output range) to $D_\lambda$ by the change to $x$, retaining the signed $g$. In fact $d_{0,0}=d_{0,1}=-iarx$, $\dd\tau=\dd x/(ax)$, and the two equal components give the factor $\sqrt2$. In particular the complete number term is nonnegative, and $B_w\to B_0$ pointwise.
+
+For symmetric $C$ write
+\begin{equation}\label{eq:ideals}
+\|C\|_{\max,p}^2=\iint\frac{|C|^2}{\max(e,f)^p}\dd\nu\dd\nu',\qquad
+\|C\|_{\times,p}^2=\iint\frac{|C|^2}{e^p f^p}\dd\nu\dd\nu'.
+\end{equation}
+Every fixed time derivative of the pair amplitude is bounded on the sampler support by a constant times $(r+we)(s+wf)$: use $\sqrt w|\mathbf q|\le2\sqrt{wre}\le r+we$ and $(r+we)(s+wf)\ge4w\sqrt{rsef}\ge\lambda w$. The sum phase derivative is positive and bounded below by $c[r+s+w(e+f)]$, and higher derivatives are bounded above by constants times this scale. Direct estimation at scale at most one and repeated integration by parts above one give, for every $N$,
+\begin{equation}\label{eq:decay}
+|B_w(k,l)|\le C_N(1+r+s+w(e+f))^{-N}\le C_N(1+r+s)^{-N}.
+\end{equation}
+The constants are uniform for sufficiently small $w$. The exact transverse integrals are
+\begin{align}\label{eq:integrals}
+\int_{\lambda/(4r)}^\infty e^{-p}\dd e&=\frac{(4r/\lambda)^{p-1}}{p-1},\notag\\
+\int_{\lambda/(4r)}^\infty\int_{\lambda/(4s)}^\infty(e+f)^{-p}\dd e\dd f
+&=\frac{[\lambda(1/r+1/s)/4]^{2-p}}{(p-1)(p-2)}.
+\end{align}
+For the max weight use $\max(e,f)^{-p}\le2^p(e+f)^{-p}$. The second integral is bounded by a constant times $(r+s)^{p-2}$, integrable at the origin with the radial area factor; the first leaves the factors $r^{p-1}s^{p-1}$. Rapid radial decay controls infinity. Consequently $B_w\to B_0$ in both ideals, including every one-leg or two-leg tail. Also $A_w=B_w/\sqrt2$ converges in the squared weight $(e+f)^{-p}$, and
+\begin{equation}\label{eq:sumconv}
+\|(h_w(k)+h_w(l))^{-p/2}A_w\|_2\longrightarrow c_\lambda/2
+\end{equation}
+by dominated convergence. An actual soft leg $h_w(k)<\varepsilon$ has $e<\varepsilon$ and $r>\lambda/(4\varepsilon)$; hence the two ideals of the pair restricted to at least one soft leg tend uniformly to zero as $\varepsilon\downarrow0$. Formula \eqref{eq:coeff} follows by integrating both angles (each $2\pi\kappa=1/(4\pi^2)$) and using \eqref{eq:integrals}; finiteness follows from the same estimates and positivity from $F(0)>0$.
+
+\paragraph{Ordered CCR estimate.} Write $W=e^{p/2}$. For any state with total moment at most $M^p$, at finite $w$ or in the limit,
+\[
+\Tr(W\gamma W)=\langle d\Gamma(e^p)\rangle\le \langle H_w^p\rangle\le M^p.
+\]
+The same holds for a compatible family of normalized radial-band states satisfying the corresponding local total cap. Work on the bounded spectral region $r\le S,e\le L$ (where $e\ge\lambda/(4S)$). The positive uncentered CCR block $\left(\begin{smallmatrix}I+\gamma&\alpha\\\alpha^*&\bar\gamma\end{smallmatrix}\right)$ gives by Cauchy--Schwarz on the ranges of its diagonal square roots a contraction $J$ with
+\[
+\alpha=(I+\gamma)^{1/2}J\bar\gamma^{1/2}=(I+R)J\bar\gamma^{1/2},\quad R^2\le\gamma.
+\]
+Here $R=(I+\gamma)^{1/2}-I$, bar is conjugation, and $\alpha^T=\alpha$. For a subnormalized positive state of trace $t$ replace $I$ by $tI$, the first $I$ in the expansion by $\sqrt t I$, and $R$ by $(tI+\gamma)^{1/2}-\sqrt t I$, still with $R^2\le\gamma$. Split $C=C_>+C_>^T$ before compression, putting the larger weight on the second leg ($f>e$; half on ties). Symmetry gives $\Pcal_C=2\Tr(C_>^*\alpha)$. For the normalized case the ordered traces are
+\begin{align*}
+\Tr(C_>^*J\bar\gamma^{1/2})&=\Tr[(W^{-1}C_>^*J)(\bar\gamma^{1/2}W)],\\
+\Tr(C_>^*RJ\bar\gamma^{1/2})&=\Tr[(W^{-1}C_>^*W^{-1})(WR)J(\bar\gamma^{1/2}W)].
+\end{align*}
+These use cyclicity, not commutation with covariances or $J$. The squared HS norms of $WR$ and $\bar\gamma^{1/2}W$ are bounded by the one-body moment. Also $\|W^{-1}C_>^*\|_{\HS}=\|C_>W^{-1}\|_{\HS}$. Thus for a positive state of trace $t$ and total moment at most $m_p$,
+\begin{equation}\label{eq:pairbound}
+|\Pcal_C|\le 2\big(\sqrt{t m_p}\|C\|_{\max,p}+m_p\|C\|_{\times,p}\big).
+\end{equation}
+This uses the larger-leg weight in the first term and both weights in the second. On the bounded region the covariance is trace class (bounded mean local number) and $\alpha$ is HS, so all traces exist. Two-leg spectral cutoffs exhaust the kernel in the two ideals, and the difference is controlled by \eqref{eq:pairbound}, also for mixed tails. This gives a unique complex pair for normal states and compatible local families. The argument works without assuming mode projections preserve energy or total spectral caps. For finite $w$ with any $g$ the same estimate holds. It also applies with $h_w$ instead of $e$ in the two weights by the same ordering argument, since $\Tr d\Gamma(h_w^p)\le\Tr H_w^p$.
+
+\paragraph{True observable at fixed parameters.} We justify the equality with the physical Hadamard observable, not just with formal kernels. At fixed $w>0$ one has $h_w\ge\sqrt{\lambda w}$, hence $\langle N\rangle\le M/\sqrt{\lambda w}$. Purify the state to a vector $\Psi$ in Fock space times an auxiliary Hilbert space. Its annihilation and creation field parts $U(y)=\phi_-(y)\Psi$, $V(y)=\phi_+(y)\Psi$ are Hilbert-valued tempered distributions by the standard bounds $\|a(u)\Psi\|\le\sqrt{\langle N\rangle}\|u\|$, $\|a^\dagger(u)\Psi\|\le\sqrt{1+\langle N\rangle}\|u\|$. For a real compact smooth spacetime cutoff $\chi$, the Fourier transforms of $\chi U$ and $\chi V$ decrease rapidly in Hilbert norm in any closed cone separated from their respective opposite on-shell frequency cones. Indeed the coefficients are restrictions of $\widehat\chi(\xi\pm k)$ to the mass shell; separation gives $|\xi\pm k|\ge c(|\xi|+|k|)$, and the shell measure has polynomial growth.
+
+Let $Z=U+V$. The difference
+\[
+\|\widehat{\chi Z}(\xi)\|^2-\|\widehat{\chi\phi\Omega_m}(\xi)\|^2
+\]
+is the Fourier transform of the cutoff Hadamard-minus-vacuum two-point function at opposite frequencies, with consistent Fourier signs. It is rapidly decreasing since this difference is smooth (see \cite[Sec.~2]{Fewster}). Outside the creation cone the vacuum term decreases rapidly, so positivity implies the same for $\widehat{\chi Z}$ and, after subtracting $\widehat{\chi V}$, for $\widehat{\chi U}$. Independently $\widehat{\chi U}$ decreases rapidly outside the annihilation cone. The cones have disjoint directions; a finite conic covering gives rapid decrease everywhere. Fourier inversion makes $U$ norm-smooth locally, including all derivatives needed in the energy.
+
+Convolve each field spatially in fixed inertial coordinates with an even real nonnegative compact smooth unit-integral approximate identity; keep tetrad coefficients at the sampling time. The multiplier $\eta_\epsilon(\mathbf k)$ is real, $|\eta_\epsilon|\le1$, tends to one and is independent of sampling time. For fixed $w,\epsilon>0$ ordinary Fock coefficients (and finite mean $N$) justify normal ordering and cutoff removal, giving the sum of the complete mollified positive number Gram and $\operatorname{Re}\Pcal_{B_w(\eta_\epsilon\otimes\eta_\epsilon)}$. The Hadamard difference is smooth, so the spatially split physical expectation tends to the original sample. Dominated convergence in \eqref{eq:ideals} and \eqref{eq:pairbound} remove the mollifier from the complex pair. The norm-smoothness of $U$ gives uniform convergence of its mollified derivatives on the compact orbit support, and hence convergence of their integrated squared Hilbert norms. We obtain exactly
+\begin{equation}\label{eq:physical}
+\langle Q_w\rangle/w=\G_w(\rho)+\operatorname{Re}\Pcal_{B_w}(\rho),\qquad \G_w\ge0.
+\end{equation}
+Here $\G_w$ is the full five-component output Gram. In particular for every finite smooth orthonormal output family $(\varphi_j)$ in $L^2(\dd\tau;\mathbb C^5)$, Bessel's inequality gives $\G_w\ge\sum_j\gamma(D_w^*\varphi_j,D_w^*\varphi_j)$. All regularization limits here are taken at fixed $w$, without uniform Hadamard regularity across states.
+
+For later use, for each such test put $u_{w,\varphi}=W^{-1}D_w^*\varphi$. The single-momentum phase derivative is comparable to $r+we$ on the fixed support; amplitude derivatives are $O(r+we)$, including the mass term. Integration by parts as above gives $|D_w^*\varphi(k)|\le C_{N,\varphi}(1+r+we)^{-N}$. Pointwise convergence and the first integral in \eqref{eq:integrals} prove $u_{w,\varphi}\to u_{0,\varphi}$ in $\mathcal H_\lambda$. The limiting adjoint need not be in unweighted $\mathcal H_\lambda$. This is why weighted finite tests are used.
+
+\section{Independent proof of the joint small-budget limit}\label{sec:small}
+Use the genuine spectral split $h_w\ge\varepsilon$ (hard) and $h_w<\varepsilon$ (soft), with $\varepsilon>0$ fixed. The probability $t$ that the hard Fock factor is not vacuum is at most $(M/\varepsilon)^p$ by the total cap; the hard reduced state $\rho_h$ inherits the cap since the kept and discarded energies strongly commute and are positive. Only vacuum--two-particle coherences and the nonvacuum block contribute to its anomalous expectation. If $\zeta=P_2\rho_h\Omega$, then, by factoring $\rho_h=\rho_h^{1/2}\rho_h^{1/2}$, commuting $P_2$ with the hard total energy and using $\|\rho_h^{1/2}\Omega\|\le1$,
+\[
+\|H_h^{p/2}\zeta\|\le\|H_h^{p/2}P_2\rho_h^{1/2}\|_{\HS}\le M^{p/2}.
+\]
+The hard vacuum coherence therefore has absolute real contribution bounded by $2 M^{p/2}\|(h_w(k)+h_w(l))^{-p/2}A_{w,hh}\|_2$. The subnormalized nonvacuum hard block $P_{\rm exc}\rho_h P_{\rm exc}$ has trace $t$ and moment at most $M^p$. Equation \eqref{eq:pairbound} applied to $B_{w,hh}$ gives an error $O_\varepsilon(M^p)$, since both kernel ideals are uniformly bounded and $\sqrt t\le (M/\varepsilon)^{p/2}$. The pair with at least one soft leg has magnitude at most $M^{p/2}o_\varepsilon(1)+O(M^p)$ by the uniform weighted tails after \eqref{eq:sumconv}. This includes hard--soft coherences. Discard only the full nonnegative number term in \eqref{eq:physical}. First send $(w,M)\to(0,0)$ with $\varepsilon$ fixed, using \eqref{eq:sumconv} and the full rather than restricted norm as an upper bound, then send $\varepsilon\downarrow0$. This proves $\limsup V_{\lambda,w}(M)/M^{p/2}\le c_\lambda$ for the joint limit, not just an iterated limit.
+
+For the opposite bound take a symmetric compact smooth two-particle vector $\xi$ in Cartesian common coordinates $(r,\mathbf q;s,\mathbf q')$ with $\operatorname{Re}\langle A_0,\xi\rangle<0$. For each $w>0$, the inverse Fock rescaling of
+\[
+\Psi_{w,M}=\frac{\Omega+t\xi}{\sqrt{1+t^2\|\xi\|^2}},\qquad
+t=\frac{M^{p/2}}{\|H_w^{p/2}\xi\|}
+\]
+is a genuine normal Hadamard vector (compact smooth physical momenta and finitely many sectors), with total moment at most $M^p$. On its fixed support the energy and both kernels converge uniformly as $w\downarrow0$. The expectation divided by $w$ is $(2t\operatorname{Re}\langle A_w,\xi\rangle+t^2\G_w[\xi])/(1+t^2\|\xi\|^2)$, with uniformly bounded Gram for this trial. The quadratic term and normalization correction are $o(M^{p/2})$ jointly. The limiting negative coefficient from the trial is $-2\operatorname{Re}\langle A_0,\xi\rangle/\|(e+f)^{p/2}\xi\|$. Smooth compact symmetric vectors are dense in this weighted space: truncate to compact momentum sets, then mollify in Cartesian variables on compact sets where the weight is bounded above and below. Its dual norm is finite by \eqref{eq:integrals}. Taking the supremum proves Theorem~\ref{thm:joint}. This argument is independent of the fixed-budget proof and does not need \eqref{eq:bump}.
+
+\section{Logarithmic fibre control and a slow Fourier cutoff}\label{sec:convolution}
+From now through the fixed-budget proof we assume only \eqref{eq:sampler}. We retain the signed smooth physical amplitude, and abbreviate $h=g_*$ (distinct from the laboratory one-particle energy $h_w$). Set
+\[
+Lu(r)=r\int_{\lambda/(4r)}^\infty\int_{S^1}u(r,e,\theta)\dd\theta\dd e,
+\quad \mathcal B u(x)=\sqrt2\kappa\int_0^\infty e^{-irx}Lu(r)\dd r,
+\quad D_\lambda=h\mathcal B.
+\]
+The auxiliary weight $W_g=(e+e^p)^{1/2}$ will be used for the Gram, whereas $W=e^{p/2}$ remains the pair weight. The original total cap implies both one-body bounds:
+\begin{equation}\label{eq:twotraces}
+\Tr\rho d\Gamma(e)\le (\Tr\rho H_0^p)^{1/p}\le M,
+\qquad \Tr\rho d\Gamma(e^p)\le M^p.
+\end{equation}
+These follow from the probability spectral measure of total energy and the sector inequality $\sum_i e_i^p\le(\sum_i e_i)^p$. They hold on each local band with its own total energy, and for finite $w$ since $e\le h_w$ pointwise. They are consequences, not additional constraints.
+
+At fixed $r$, the squared norm (with measure $\dd e\dd\theta$) of the fibre functional $z\mapsto L(W_g^{-1}z)(r)$ is
+\begin{equation}\label{eq:fibre}
+a_g(r)=2\pi r^2\int_{\lambda/(4r)}^\infty\frac{\dd e}{e+e^p}.
+\end{equation}
+For $r\le c=\lambda/4$ the integral is at most $(c/r)^{1-p}/(p-1)$. For $r\ge c$, split it at one and use $e^{-1}$ below one and $e^{-p}$ above one; the bound is $\log(r/c)+1/(p-1)$. Thus $a_g(r)=O(r^{p+1})$ at zero and $O(r^2(1+\log r))$ at infinity. Put $\langle\eta\rangle=(1+\eta^2)^{1/2}$ and
+\[
+v(\eta)=\langle\eta\rangle\sqrt{\log(2+\langle\eta\rangle)}.
+\]
+The explicit bounds just obtained give $a_g(r)\le C v(r)^2$ on the whole half-line. For a Hilbert space $\mathcal K$, define $X_v(\mathcal K)$ by the norm $\|V\|_{X_v}=\|\widehat V/v\|_{L^2(\mathbb R;\mathcal K)}$, using the unitary Fourier transform with negative sign in the exponent. Its elements are tempered distributions since $v$ is polynomially bounded. Fibre Cauchy--Schwarz and Plancherel give
+\begin{equation}\label{eq:sobolev}
+\begin{split}
+\mathcal BW_g^{-1}&:\mathcal H_\lambda\longrightarrow X_v(\mathbb C),\\
+\|\mathcal B t W_g^{-1}\|_{\mathcal H_\lambda\to L^2}^2&\le C\sup_{r>0}a_g(r)|t(r)|^2.
+\end{split}
+\end{equation}
+The second estimate is for any radial multiplier $t$ with finite right-hand side. The first map is defined directly by its weighted fibre functional, even if $W_g^{-1}z$ is not in the unweighted Hilbert space. The Fourier support of $\mathcal B$ is at negative frequencies; the weights and cutoffs below are even.
+
+\begin{lemma}[Slow cutoff commutator]\label{lem:convolution}
+Let $h\in C_c^\infty(\mathbb R)$, $V\in X_v(\mathcal K)$ and $hV\in L^2$ distributionally. Choose a fixed smooth $0\le\vartheta\le1$ equal to one for arguments at most one and zero for arguments at least two. For $R\ge4$ set
+\[
+m_R(\eta)=\vartheta\big(\log\langle\eta\rangle/\log R\big).
+\]
+Then $m_R$ is real, even, between zero and one, vanishes for $\langle\eta\rangle\ge R^2$, and converges pointwise to one. With $m_R(D)$ the Fourier multiplier,
+\begin{equation}\label{eq:convolution}
+\|[h,m_R(D)]V\|_2\le\delta_R\|V\|_{X_v},\quad \delta_R\to0,
+\qquad h m_R(D)V\longrightarrow hV\text{ in }L^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For Schwartz input put $Z=\widehat V/v$. Up to the unitary Fourier constant, the transform of the commutator at $\xi$ is the integral of $\widehat h(d)[m_R(\eta)-m_R(\xi)]v(\eta)Z(\eta)$ over $\eta$, where $d=\xi-\eta$. The derivative satisfies
+\[
+|m_R'(u)|\le \frac{C}{\langle u\rangle\log R}\mathbf1_{\{R\le\langle u\rangle\le R^2\}}.
+\]
+For $|d|\le\langle\eta\rangle/2$, the bracket on the segment from $\eta$ to $\xi$ lies between $\langle\eta\rangle/2$ and $3\langle\eta\rangle/2$, since it is 1-Lipschitz. If the multiplier difference is nonzero the segment meets the derivative support, so $\langle\eta\rangle\le2R^2$. The mean value estimate then gives
+\[
+|m_R(\eta)-m_R(\xi)|v(\eta)\le C|d|/\sqrt{\log R}.
+\]
+For $|d|>\langle\eta\rangle/2$, both brackets are bounded by $3|d|$, and a nonzero difference requires at least one bracket greater than $R$. The multiplier difference is at most one, hence
+\[
+|m_R(\eta)-m_R(\xi)|v(\eta)\le C v(d)\mathbf1_{\{|d|>R/3\}}.
+\]
+The two regions give a scalar convolution majorant
+\[
+J_R(d)=C|\widehat h(d)|\left(\frac{|d|}{\sqrt{\log R}}+v(d)\mathbf1_{\{|d|>R/3\}}\right).
+\]
+Its $L^1$ norm tends to zero by Schwartz decay. Taking Hilbert norms inside the integral and using Young's inequality on the scalar norm of $Z$ proves the commutator estimate independently of the dimension of $\mathcal K$.
+
+Approximate $Z$ in $L^2$ by smooth compact frequency functions with finite-dimensional range; multiplying by $v$ on compact sets makes their inverse transforms Schwartz. The resulting inputs converge in $X_v$ and distributionally. At each fixed $R$, multiplication by $h$ and $m_R(D)$ are continuous on tempered distributions, since their test transposes preserve Schwartz space. The commutator estimate therefore identifies the $L^2$ limit with the distributional commutator. Also $m_R(D)V\in L^2$ because $v m_R$ is bounded at fixed $R$. Finally
+\[
+h m_R(D)V-hV=[h,m_R(D)]V+(m_R(D)-1)(hV).
+\]
+The first term tends to zero by the estimate and the second by Plancherel and dominated convergence on the actual $L^2$ output. This proves the lemma. No positivity, division by $h$, or restriction on its zero set is involved.
+\end{proof}
+
+The multiplier acts on the original radial variable $r$ without changing any transverse fibre, frequency sign, or low-frequency band. Its real-space convolution kernel need not be positive; only $0\le m_R\le1$ is used for physical attenuation below.
+
+\section{A joint form core at positive transition mass}\label{sec:core}
+Write $\mathcal E_1=L^2((1+e^p)\dd\nu)$ and use the maximal joint domain $\{u\in\mathcal E_1:h\mathcal Bu\in L^2\}$ with
+\[
+k[u]=\|u\|_{\mathcal E_1}^2+\|D_\lambda u\|_2^2.
+\]
+\begin{lemma}\label{lem:core}
+Under \eqref{eq:sampler}, smooth compact Cartesian one-particle vectors form a core for $k$, and their symmetric smooth compact finite-particle counterparts are a core for $\|\Psi\|^2+\|H_0^{p/2}\Psi\|^2+\G[\Psi]$.
+\end{lemma}
+\begin{proof}
+Since $e\le1+e^p$, $\|W_g u\|^2\le2\|u\|_{\mathcal E_1}^2$. By \eqref{eq:sobolev}, $\mathcal B:\mathcal E_1\to X_v(\mathbb C)$ is bounded. If $u_j$ is Cauchy in $k$, its energy-space limit and its $L^2$ output limit agree distributionally after application of $h\mathcal B$. Thus the joint form is closed, not necessarily the bare Gram in the unweighted Hilbert norm. It is dense because compact smooth vectors belong to the domain.
+
+For $u$ in that domain let $u_R=m_R u$. Dominated convergence gives $u_R\to u$ in $\mathcal E_1$, and Lemma~\ref{lem:convolution} gives $h\mathcal B u_R\to h\mathcal B u$ in $L^2$. For fixed $R$, \eqref{eq:sobolev} shows that $\mathcal B m_R$ is bounded from $\mathcal E_1$ to $L^2$. Approximate the original $u$ in $\mathcal E_1$ by $z_j\in C_c^\infty((0,\infty)\times\mathbb R^2)$: exhaust by $1/j\le r\le j$, $|\mathbf q|\le j$, then use smooth approximation in Cartesian $(r,\mathbf q)$ on slightly larger compacts, on which the measure density and energy weight are bounded above and below by positive constants. This approximates the entire vector, not just the image of its fibre functional. The compact smooth vectors $m_R z_j$ converge to $u_R$ in $\mathcal E_1$ and in the Gram by the fixed-multiplier bound. First take $j\to\infty$ at fixed $R$, then $R\to\infty$ in a diagonal. This proves the one-body core including all fibre-kernel directions, with no deletion of the target's low frequencies.
+
+For clarity, the passage to Fock space uses the sum form, not separate closability of the number map. The positive closed form $k$ is represented by a positive self-adjoint $A_1\ge1$ (e.g. if $J_1$ is inclusion of the joint form Hilbert space, $A_1=(J_1J_1^*)^{-1}$ by spectral calculus). Expanding a spectator Hilbert space in an orthonormal basis and using Parseval identifies the amplified form of $A_1$ with the full one-leg Hilbert norm, energy and output Gram; distributional equality follows from the weighted test continuity. On sector $n\ge1$ the commuting-leg sum form $\sum_i A_{1,i}$ has value $n\|\Psi_n\|^2+\sum_i\|e_i^{p/2}\Psi_n\|^2+\G_n[\Psi_n]$. This is equivalent for each fixed $n$ to the original sector joint norm by
+\[
+\sum_i e_i^p\le(\sum_i e_i)^p\le n^{p-1}\sum_i e_i^p.
+\]
+Use the tensor power of the spectral projection $\mathbf1_{[1,R]}(A_1)$ to converge in the sum form by joint spectral dominated convergence. On its range the sum form is bounded by $nR$ times the Hilbert norm, so finite simple tensors approximate in that form. Each factor can then be approximated in $k$ by compact smooth vectors: on a simple tensor the sum form is $\sum_i k[u_i]\prod_{j\ne i}\|u_j\|^2$, which controls telescoping differences of factors. Symmetrization is contractive for both symmetric sum norms. Finally truncate the actual Fock sector sum first, before using any $n$-dependent constants. Its tail in the original total moment, Gram and Hilbert norm tends to zero by summability. This proves the claimed joint core on the actual Fock domain without a total number bound.
+\end{proof}
+
+\paragraph{Mixed normal recovery and vacuum slack.} For a vector $\Psi$ let $E=\|H_0^{p/2}\Psi\|^2$. By \eqref{eq:pairbound}, $|\Pcal_{B_0}[\Psi]|\le2a_B\|\Psi\|\sqrt E+2b_B E$, where $a_B,b_B$ denote the two ideal norms. The complex pair is continuous in the energy graph: on compact vectors the bound on its diagonal extends by complex polarization to a bounded sesquilinear form in that graph norm, and compact finite-particle vectors are dense in the energy graph alone by sector truncation, compact momentum cutoff and smoothing. The same estimate for differences of cut kernels gives uniform convergence of the kernel cutoffs on bounded graph sets; hence the extension is the actual complex pair, not just a real form. For a spectral mixture $\rho=\sum t_j|\Psi_j\rangle\langle\Psi_j|$ with finite total moment and finite Gram, positivity and Parseval give the sums of both forms over its spectral vectors. Its pair is absolutely summable: the discarded positive tail of trace $t$ and moment $E_{\rm tail}$ has bound $2a_B\sqrt{t E_{\rm tail}}+2b_BE_{\rm tail}$, tending to zero. Replace discarded trace by vacuum. Approximate each retained normalized vector in the joint graph by Lemma~\ref{lem:core}, normalizing (the norms converge to one). For exact cap at fixed $M>0$, if the new mixture has moment $m'>M^p$, retain fraction $M^p/m'$ and fill with vacuum. This fraction tends to one for the approximations of each truncated state. Alternatively, first mix with a fixed small positive vacuum fraction, then approximate sufficiently accurately to retain strictly positive moment slack. Thus the value of the limiting problem equals its compact finite-particle mixture value, and it is approximable by fixed trials with strict slack. On such trials the polar boundary may also be avoided: multiply each leg by a symmetric product of smooth cutoffs vanishing at $|\mathbf q|\le\epsilon$ and equal to one for $|\mathbf q|\ge2\epsilon$. On the original compact box $X$ the norm of $D_{\lambda,i}$ is bounded by $\sqrt2\|g_*\|_2(\int_X r^2\dd\nu)^{1/2}$ with all spectators retained. Dominated convergence thus gives joint graph convergence, and the pair is continuous as just proved. The polar coordinate map is smooth away from this boundary, so strict interior compact trials give the same value with the same budget.
+
+\section{Compatible radial-band states and soft-cloud recovery}\label{sec:cloud}
+Let $P_S=\mathbf1_{r\le S}$, with $S$ a positive integer or a real radius, and $\mathcal H_S=P_S\mathcal H_\lambda$. Suppose a family of normalized normal states $\sigma_S$ on $\Fock(\mathcal H_S)$ is compatible under partial trace and obeys $\Tr\sigma_S[d\Gamma(e|_{\mathcal H_S})]^p\le M^p$ for every $S$. Since $e\ge\delta_S=\lambda/(4S)$ on this space, each has finite mean local particle number. We do not assume a global normal state or uniformly bounded particle number.
+
+For the two weights define the positive local covariances by their HS factors,
+\[
+T_S=(W\gamma_S^{1/2})(W\gamma_S^{1/2})^*,\qquad
+T_{g,S}=(W_g\gamma_S^{1/2})(W_g\gamma_S^{1/2})^*.
+\]
+These are the forms $W\gamma_SW$ and $W_g\gamma_SW_g$. By \eqref{eq:twotraces} the traces are bounded by $M^p$ and $C_M=M+M^p$, respectively. Compatibility tested first with bounded energy cutoffs gives consistent compressions $P_ST_RP_S=T_S$ and likewise for the Gram weight. On the dense union of bands these positive forms define bounded positive operators $T,T_g$: the local norms are bounded by the trace bounds, and the diagonal sums on every finite orthonormal family in the union have the same bounds. Approximation of any finite orthonormal family by families in that union and the positive trace characterization give
+\begin{equation}\label{eq:T}
+T,T_g\ge0,\qquad \Tr T\le M^p,\quad\Tr T_g\le C_M,
+\quad P_STP_S=T_S,\quad P_ST_gP_S=T_{g,S}.
+\end{equation}
+With $A=W/W_g\le1$, the local identities extend to $T=AT_gA$. These operators encode covariance, not a global normal state or a bounded unweighted covariance.
+
+For a Schwartz output test $\varphi$, the vector $W^{-1}\mathcal B^*\varphi=\sqrt2 e^{-p/2}r\int e^{irx}\varphi(x)\dd x$ belongs to $\mathcal H_\lambda$; its norm is bounded by a Schwartz seminorm by the first integral in \eqref{eq:integrals}. Let $b_\varphi=W_g^{-1}\mathcal B^*\varphi$. It too belongs to $\mathcal H_\lambda$, and $A W^{-1}\mathcal B^*\varphi=b_\varphi$. Hence the $T$-weighted test value is exactly the $T_g$-weighted one. The full Gram of the family is defined by the supremum over finite orthonormal smooth output families $(\varphi_i)$ of $\sum_i\|T_g^{1/2}b_{h\varphi_i}\|^2$. Each term is the limit of the band test using its compatible compression. This is the same test definition as with $T$ and $W$.
+
+For an orthonormal basis $(u_j)$ of $\mathcal H_\lambda$, consider the Hilbert-valued distribution $\mathbf F$ with components $\mathcal BW_g^{-1}T_g^{1/2}u_j$. The estimate \eqref{eq:sobolev} summed over $j$ gives
+\[
+\|\mathbf F\|_{X_v(\overline{\mathcal H_\lambda})}^2
+\le C\|T_g^{1/2}\|_{\HS}^2\le CC_M.
+\]
+In the conjugate Hilbert space the linear distributional test is $\varphi\mapsto J T_g^{1/2}b_{\bar\varphi}$, with $J$ the canonical antiunitary. This fixes the negative-frequency convention without conjugating the physical phase. If the full Gram $\G_*$ is finite, its test operator extends boundedly to $L^2$ (use singleton tests) and is HS by orthonormalizing a countable dense smooth test list. The HS kernel agrees distributionally with $h\mathbf F$; conversely Parseval recovers the supremum. Thus
+\begin{equation}\label{eq:fullGram}
+h\mathbf F\in L^2(\dd x;\overline{\mathcal H_\lambda}),\qquad \G_*=\|h\mathbf F\|_2^2.
+\end{equation}
+For a normal moment state the test definition agrees with the sector Gram including infinite values: expand the one-leg distribution in an orthonormal spectator basis, apply the same Hilbert--Schmidt test criterion or Parseval in the output, then sum positive terms over sectors and spectral vectors by Tonelli. Each test is continuous in the energy graph by the above fibre estimates. Thus the maximal domain in Lemma~\ref{lem:core} is precisely the domain used in the normal infimum. The complex pair $\Pcal_*$ of the family is the unique two-ideal extension from its local band and bounded-energy restrictions by \eqref{eq:pairbound}; this includes all single-leg tails.
+
+\begin{lemma}[Same-cap simultaneous recovery]\label{lem:cloud}
+Under these hypotheses, if the full Gram of the compatible family is finite, there are normalized global normal states $\widetilde\rho_j$ with $\Tr\widetilde\rho_jH_0^p\le M^p$ at every index and $\G(\widetilde\rho_j)\to\G_*$, $\Pcal_{B_0}(\widetilde\rho_j)\to\Pcal_*$ as complex numbers.
+\end{lemma}
+\begin{proof}
+For $R\ge4$ choose an integer $S_R\ge R^2$ and use $\sigma_{S_R}$ as the input. On $\mathcal H_{S_R}$ the one-particle map
+\[
+z\longmapsto m_R z\oplus\sqrt{1-m_R^2}\,z
+\]
+is an isometry. Lift to symmetric Fock space, factor the two output spaces, trace out the second, and append the vacuum outside $\mathcal H_{S_R}$ to obtain a normalized global normal state $\widetilde\rho_R$. This is geometric localization (cf. \cite[Prop.~3.1]{Lewin}). Both multipliers commute with $e$; on every sector the lift intertwines the input total energy with the sum of the commuting positive output energies, and hence does so under spectral calculus on the direct sum. The scalar inequality $H_{\rm kept}^p\le(H_{\rm kept}+H_{\rm env})^p$ on their joint spectrum proves $\Tr\widetilde\rho_R H_0^p\le M^p$ exactly. There is no conditioning or renormalization by a cutoff probability.
+
+The kept uncentered normal and anomalous covariances are $\gamma'=m_R\gamma_{S_R}m_R^*$ and $\alpha'=m_R\alpha_{S_R}m_R^T$. These follow on finite-number vectors by the isometric lift of the creation and annihilation maps and environment vacuum, and extend by the finite local mean number. No normally ordered vacuum term is added. The multiplier's entire support lies in the input band, so the compressed covariance identity and the finite-test characterization give the full Gram of the recovered state as $\|h m_R(D)\mathbf F\|_2^2$. At each fixed $R$ the unsampled output is in $L^2$ by \eqref{eq:sobolev}, since $\sup_r a_g(r)m_R(r)^2<\infty$ and $T_g^{1/2}$ is HS. All low frequencies are included. Lemma~\ref{lem:convolution} applied to \eqref{eq:fullGram} gives $\G(\widetilde\rho_R)\to\G_*$, without any further radial-tail limit or global number bound.
+
+For the independent complex pair of exactly these states the pullback kernel is
+\[
+C_R(k,l)=\overline{m_R(r)m_R(s)}B_0(k,l).
+\]
+The conjugates follow from the transpose in $\alpha'$ and the adjoint in $\Tr(B_0^*\alpha')$ (here the multiplier is real). Both weighted squared ideal integrands for $C_R-B_0$ are dominated by four times those for $B_0$, integrable by Section~\ref{sec:kernels}. This uses smooth $h^2$, not the sign of $h$. Pointwise $m_R\to1$ and dominated convergence in both ideals, followed by \eqref{eq:pairbound}, give $\Pcal_{B_0}(\widetilde\rho_R)\to\Pcal_*$ as a complex number, including either-leg tails. Taking integer $R\to\infty$ gives one normal sequence at the exact original cap with both convergences. We make no claim that the compatible family itself is globally normal or that the recovered states are Hadamard.
+\end{proof}
+
+\section{Fixed-budget variational convergence}\label{sec:fixedproof}
+The vacuum gives $V_{\lambda,w}(M)\ge0$, while \eqref{eq:pairbound} and \eqref{eq:physical} give a uniform finite upper bound as $w\downarrow0$. The same bounds hold in the limiting problem. Choose any sequence $w_n\downarrow0$ realizing the upper limit of $V_{\lambda,w}(M)$, and actual admissible almost minimizers $\rho_n$ for the signed expectation, with error tending to zero. Their full Gram is uniformly bounded by \eqref{eq:physical}, the bound on the pair, and their objective bound. We next obtain compatible local states along one subsequence, without global particle-number compactness.
+
+On a fixed band $r\le S$, $h_{w_n}\ge\delta_S$ gives $\Tr\rho_n N_S^p\le(M/\delta_S)^p$ for $N_S=d\Gamma(P_S)$, by commuting retained and complementary energies. For integer $k\ge1$, the finite step functions
+\[
+e_k=2^{-k}\lfloor2^k\min(e,k)\rfloor
+\]
+increase to $e$ and have refining finite partitions. Choose nested finite-dimensional real (conjugation-invariant) subspaces $V_j$ with dense union and bounded radial support, whose projections $Q_j$ commute with $P_S$ and $e_k$ for all positive integers $S,k\le j$. Construct them recursively from the previous spanning vectors and the next vectors in a countable dense compact smooth list by splitting into all cells of these finite radial and energy partitions, including conjugates. The sum of the pieces retains the previous span. No commutation with true $e$ is required. At each fixed $j$ the local Fock reduction to $V_j$ has a uniform $N^p$ bound from its radial band. The finite-dimensional $N\le L$ truncation misses probability at most $C_j L^{-p}$; the trace-norm difference from that compression is at most twice the square root of the missed probability (factor the density matrix by its square root and use the HS product bound). Thus the reduced states are trace-norm precompact. A diagonal extraction gives normalized limiting marginals $\sigma_j$ on every $V_j$, exactly compatible by continuity of partial trace.
+
+For a fixed integer $S$ use $V_{j,S}=P_S V_j$ for $j\ge S$ and embed the reductions $\sigma_{j,S}$ into $\Fock(\mathcal H_S)$ with vacuum in the complement. Let $m_j$ be their mean retained particle number. It is increasing by compatibility and bounded by $M/\delta_S$ (pass bounded spectral truncations of number to the marginal limits). For $k>j$, the probability of nonvacuum in the additional modes $V_{k,S}\ominus V_{j,S}$ is at most $m_k-m_j$. Compress onto the vacuum in this additional factor. Its retained subnormalized marginal is dominated by $\sigma_{j,S}$, with trace difference equal to that probability. The gentle trace bound and this difference give
+\[
+\|\sigma_{k,S}-\sigma_{j,S}\otimes|\Omega\rangle\langle\Omega|\|_1
+\le 2\sqrt{m_k-m_j}+m_k-m_j.
+\]
+Thus the embedded \emph{limiting} marginals converge in trace norm to a normal state $\sigma_S$ of trace one on the full band. Compatibility between bands follows by taking partial traces of these consistent limits; noninteger bands are obtained by reduction of a larger integer band. The original band reductions need not themselves converge in trace norm (a particle in escaping orthogonal modes is a basic obstruction).
+
+For the true total moment, fix $S,k$ and use $Q_{j,S}=P_SQ_j$ for $j\ge\max(S,k)$. The two comparisons
+\[
+[d\Gamma(e_k Q_{j,S})]^p\le[d\Gamma(e_kP_S)]^p\le H_{w_n}^p
+\]
+are both between commuting retained/complement or multiplication energies. The first uses commutation of $Q_{j,S}$ with the step energy and the second pointwise $e_kP_S\le h_{w_n}$. Pass bounded spectral truncations of the left-hand observable to the finite-mode limits and remove the truncations. At fixed $k,S$ the nested commuting mode projections increase to $P_S$, so by compatibility and monotone convergence of their sector powers the bound survives on $\sigma_S$. Then send $k\to\infty$ in the actual multiplication representation, again by monotone convergence. We obtain
+\begin{equation}\label{eq:caplocal}
+\Tr\sigma_S[d\Gamma(e|_{\mathcal H_S})]^p\le M^p.
+\end{equation}
+This is the true total moment, not merely a one-body moment.
+
+On a fixed finite-mode subspace expectations of $A=a^\dagger(u)a(v)$ or $a(u)a(v)$ converge: $A^*A\le C(N+1)^2$, and with $\Pi_L=\mathbf1_{N\le L}$ one has $A\Pi_L=\Pi_L A\Pi_L$. By state Cauchy--Schwarz the discarded expectation is at most $C[\langle (N+1)^2\mathbf1_{N>L}\rangle]^{1/2}=O(L^{-(p-2)/2})$ uniformly from the local $p$th number bound. This applies to limiting finite-mode states too; compressed expectations converge in trace norm. Approximate any fixed band modes by the dense finite-mode collection, using uniform local bounds $|\gamma(u,v)|\le C_S\|u\|\|v\|$ and $|\alpha(u,v)|\le\sqrt{C_S(C_S+1)}\|u\|\|v\|$ from the local first moment and CCR. Hence along the same subsequence all fixed band covariance entries converge to those of $\sigma_S$, including anomalous phases.
+
+The complex pair of $\rho_n$ with $B_{w_n}$ differs from that with $B_0$ by $o(1)$ uniformly under the cap by \eqref{eq:pairbound} and the kernel convergence. Cut both legs of $B_0$ to $r\le S,e\le L$. Both weighted tails vanish as $S,L\to\infty$ including single-leg tails, so the error is uniformly small for $\rho_n$ and the family. On the compact cut region, approximate the kernel by finite symmetric sums of band mode tensors in ordinary HS norm. Local $\alpha$ has uniformly bounded HS norm by the CCR factorization, $\|\alpha\|_{\HS}^2\le(1+\Tr\gamma)\Tr\gamma$. Thus the approximation is uniform, and covariance-entry convergence gives the complex pair convergence for the cut kernel. Taking limits in this order gives
+\[
+\Pcal_{B_{w_n}}(\rho_n)\longrightarrow\Pcal_*.
+\]
+
+For the full Gram use the weighted tests of Section~\ref{sec:kernels}. The weighted covariances of $\rho_n$ and the local family have trace at most $M^p$, the latter globally in the weighted sense of \eqref{eq:T}. For a smooth finite-$w$ output test $\varphi$, $W^{-1}D_{w_n}^*\varphi\to W^{-1}D_0^*\varphi$ in one-particle norm. The difference of quadratic covariance tests is controlled by $M^p\|u-v\|(\|u\|+\|v\|)$ for the corresponding weighted vectors. Approximate the limiting test by cutting its weighted vector to a fixed radial and energy box, with the same uniform error estimate; then the unweighted test lies in a local band and its covariance converges. This proves convergence of each fixed finite test to its $T$ quadratic form. Bessel's inequality for the full positive finite-$w$ Gram implies a liminf inequality for every finite smooth orthonormal test family. Taking the supremum and using \eqref{eq:fullGram} (the two longitudinal output directions reduce unitarily to the one time output) yields
+\[
+\G_*\le\liminf_n\G_{w_n}(\rho_n)<\infty.
+\]
+For the test-space identification use the original signed smooth $g$, not $|g|$. The fixed isometry from the limiting scalar output on $L^2((0,\infty),\dd x)$ to the two equal longitudinal components is
+\[
+(J_0\psi)(\tau)= -i\sqrt{ax}\,\psi(x)(1,1,0,0,0)/\sqrt2,
+\qquad x=e^{a\tau}/a.
+\]
+Indeed $J_0D_\lambda=D_0$ by the explicit coefficients in Section~\ref{sec:kernels} and $\dd\tau=\dd x/(ax)$. Every smooth compact test supported at positive $x$ is sent to a smooth compact proper-time test. Tests on a fixed positive open neighbourhood of the compact support of $h$ suffice for the full distributional Gram (all other output vanishes). Conversely all smooth compact five-component tests reduce by the adjoint of this isometry to smooth scalar tests on positive $x$. This identifies the full supremum, not merely the outputs on separate support components.
+
+By \eqref{eq:caplocal} the normalized compatible family satisfies every hypothesis of Lemma~\ref{lem:cloud}. Its recovered normal states at exactly the same budget show that $-V_\lambda(M)\le\G_*+\operatorname{Re}\Pcal_*$. Combining the true pair convergence and Gram liminf with \eqref{eq:physical} gives $\limsup_{w\downarrow0}V_{\lambda,w}(M)\le V_\lambda(M)$.
+
+Conversely, choose any normal limiting state with finite Gram at budget $M$. The mixed-state joint recovery of Section~\ref{sec:core} supplies a finite mixture of smooth compact finite-particle trials with objective arbitrarily close and strictly smaller total moment than $M^p$: mix with a small fixed vacuum fraction before approximation. Fix such a trial. On its common compact momentum support and finitely many sectors $(\sum_i(e_i+wr_i))^p$ converges uniformly to $(\sum_i e_i)^p$; hence the trial meets the actual finite-$w$ budget for all sufficiently small $w$. The actual finite-$w$ kernels converge uniformly there (the number output maps on the box also converge in HS norm), giving convergence of the full objective. The inverse physical scaling yields smooth compact momentum wavefunctions at each fixed positive $w$; their finite-particle two-point differences are smooth, so these states are normal Hadamard. No assumption of Hadamard regularity was made about arbitrary recovered global normal states. Taking $w\downarrow0$ with this trial fixed, then removing its slack and approximation errors, yields $\liminf_{w\downarrow0}V_{\lambda,w}(M)\ge V_\lambda(M)$. This proves the fixed-budget equality.
+
+For the original endpoint class \eqref{eq:bump}, take any sequence $M_j\downarrow0$ and choose $w_j\downarrow0$ sufficiently small individually that $|V_{\lambda,w_j}(M_j)-V_\lambda(M_j)|\le M_j^{p/2}/j$. The independent joint theorem applies to this diagonal. It gives $V_\lambda(M_j)/M_j^{p/2}\to c_\lambda$, proving the small-$M$ endpoint of the fixed-budget curve. The argument is one-way; fixed-budget convergence and this endpoint alone would not prove the joint theorem.
+
+\section{Scaling and the large-budget endpoint}\label{sec:large}
+Throughout this section we retain the original assumption \eqref{eq:bump}; no endpoint scope extension is asserted.
+For a positive parameter $\mu$, use $\Omega_\mu$ in place of $\Omega_\lambda$ throughout the limiting problem. The real unitary from $\mathcal H_\lambda$ onto $\mathcal H_{\lambda/M}$ given by $(U_Mu)(r,v,\theta)=\sqrt M\,u(r,Mv,\theta)$ has $n$-sector multiplier $M^{n/2}$. For $\widehat\rho=\Gamma(U_M)\rho\Gamma(U_M)^*$ the genuine total moment becomes $M^{-p}\Tr\rho H_0^p$. The acted-on energy fibre integral in each number leg scales by $M^{-1/2}$ under $U_M$, with unitary action on spectators; thus the new Gram is $M^{-1}$ times the old Gram. The equality holds distributionally, in both directions on the maximal joint domain. The pair has the same scaling, since both creation legs are independent of $e,f$ and their two-leg unitary transform supplies precisely $M$ on the new space. More explicitly, on $r,s\le R$, $e,f\le L$, $(U_M\otimes U_M) B_0=M B_0$ on the corresponding region $v,v'\le L/M$; remove cutoffs in the two ideals at the fixed positive masses. The complex pair of the old state is $M$ times that of the new state. The resulting bijection of admissible normal states proves $V_\lambda(M)=M V_{\lambda/M}(1)$ exactly.
+
+\subsection{A uniform bound through the massless interior}
+A direct two-weight estimate need not remain finite at $\mu=0$. We instead prove a mass-uniform estimate using the real-square observable and only an ordered single weight for a symmetric vacuum anomalous part. Fix an exponent $2<q\le p$ and write $W_q(u)^2=u+u^q$. Here $q$ is an exponent, not a transverse momentum. At budget one, for $j=1,q$ the actual total moment gives
+\[
+\Tr\rho d\Gamma(e^j)\le\Tr\rho H_0^j\le(\Tr\rho H_0^p)^{j/p}\le1,
+\]
+by the sector scalar inequality and the spectral probability measure of $H_0$. Work first with a finite mixture of compact finite-particle trials supported in one common bounded momentum box $X$ away from $r=0,e=0$, also allowing $\mu=0$. The real-square identity on this box is
+\begin{equation}\label{eq:real-square}
+Q_X=\frac12\int g_*^2(x):[a^\dagger(z_x)+a(z_x)]^2:\dd x,\qquad
+z_x(k)=i\sqrt2\,r e^{irx}\mathbf1_X(k).
+\end{equation}
+The number kernel from the two cross terms is precisely $K|_{X^2}$, and the creation kernel is $B_0|_{X^2}$ since $i^2=-1$. This preserves the entire positive number Gram and complex pair together.
+
+Use step energies $h(e)=2^j$ on $2^j\le e<2^{j+1}$, with the integer $j$ now the bin index. Only finitely many bins meet $X$. Exhaust $L^2(X)$ by real finite-rank mode projections $P$ preserving each bin. On their ranges let $D=W_q(h)$; $P$ commutes with the step weights and $h\le e$, so the actual projected number matrix $\gamma_P$ has $\Tr(D^2\gamma_P)\le2$. This follows from the one-body bounds of the original state and does not require $P$ to preserve its true total moment.
+
+Let $V$ be the uncentered real symmetrized quadrature second-moment matrix on these finitely many modes, $J_s$ the canonical symplectic matrix, with $V+iJ_s/2\ge0$. Uncentered means add a positive real outer product to the centered covariance. Finite Williamson reduction \cite{Williamson} writes $V=S\Delta S^T$ with $S$ symplectic and $\Delta$ consisting of repeated entries $\nu_i\ge1/2$. To see this directly, put $V^{1/2}J_sV^{1/2}$ into orthogonal skew blocks $O^TV^{1/2}J_sV^{1/2}O=\Delta J_s$ with $\nu_i>0$ (positive definiteness follows from uncertainty and nondegeneracy of $J_s$). Then $S=V^{1/2}O\Delta^{-1/2}$ is symplectic, and the transformed uncertainty inequality gives $\nu_i\ge1/2$. Set $V_0=SS^T/2\le V$. The coefficient matrix of \eqref{eq:real-square} with $z_x$ replaced by $Pz_x$ is the integral of positive real outer products, and the vacuum subtraction is the same for both covariances. Its contraction thus gives $Q_P(V)\ge Q_P(V_0)$. Also $\gamma_0\le\gamma_P$, since the increment of the complex number matrix for a positive real covariance increment is its positive complex compression in the $(Q_i+iP_i)/\sqrt2$ coordinates. In particular $\Tr(D^2\gamma_0)\le2$. We have not claimed that the comparison pure covariance has the original total-energy moment or that its state is variationally admissible.
+
+The purity relation $V_0 J_s V_0=J_s/4$ gives in complex coordinates $\alpha_0\alpha_0^*=\gamma_0(I+\gamma_0)$ and $\gamma_0\alpha_0=\alpha_0\overline{\gamma_0}$. Diagonalize $\gamma_0$; on each positive equal-occupation block the normalized symmetric anomalous matrix is symmetric unitary. Its product with conjugation is a conjugation, so a real orthonormal fixed basis provides the Takagi diagonalization on each block (the zero block has zero anomalous part). Thus for a unitary $U$,
+\[
+\gamma_0=U\operatorname{diag}(n_i)U^*,\qquad
+\alpha_0=U\operatorname{diag}(\sqrt{n_i(1+n_i)})U^T.
+\]
+Separate the symmetric vacuum part $\alpha_v=U\operatorname{diag}(\sqrt{n_i})U^T=K_v\bar\gamma_0^{1/2}$, $K_v=UU^T$. The residual anomalous entries are $d_i=\sqrt{n_i(1+n_i)}-\sqrt{n_i}$, satisfying $0\le d_i\le n_i$. The \emph{entire} number matrix and this residual anomalous part together constitute a classical positive real covariance: in each Takagi mode its real eigenvalues are $n_i\pm d_i$. Hence their contraction with the actual positive real-square coefficient is nonnegative. No mixed number contribution is dropped independently of this residual pair. Only the symmetric vacuum part can contribute a negative remainder to the lower estimate.
+
+Before compression, split $B_0|_{X^2}=B_>+B_>^T$ by the larger step energy on the second leg, half of each equal-bin block in both orientations. Real bin-preserving $P$ gives the same transpose split after projection. With $G=\bar\gamma_0^{1/2}$ and $\|GD\|_{\HS}^2\le2$, symmetry and cyclicity give
+\begin{align*}
+\Tr[(PB_0P)^*\alpha_v]
+ &=2\Tr[(PB_>P)^*K_vG]\\
+ &=2\Tr[(D^{-1}(PB_>P)^*K_v)(GD)],\\
+|\Tr[(PB_0P)^*\alpha_v]|&\le 2\sqrt2\|B_>W_q(h)^{-1}\|_{\HS}.
+\end{align*}
+The final estimate uses projection contraction and commutation with the step weight only. On the support of $B_>$ the actual $\max(e,f)\le2h(f)$, including ties. Consequently the squared norm on the right without the prefactor is bounded by
+\begin{multline*}
+2^q(2\pi\kappa)^2\left(4\int_0^\infty\int_0^\infty r^2s^2|F(r+s)|^2\dd r\dd s\right)\\
+\times\int_0^\infty\int_0^\infty\frac{\dd u\dd v}{\max(u,v)+\max(u,v)^q}.
+\end{multline*}
+We enlarged the energy region to the whole positive quadrant, independent of mass and box. The radial factor is finite by Schwartz decay, and the quadrant factor equals $2\int_0^\infty(1+v^{q-1})^{-1}\dd v<\infty$ for $q>2$ (explicitly $2\pi\csc(\pi/(q-1))/(q-1)$; at $q=3$ it is $\pi$). Thus there is a uniform finite lower bound for the compressed original observable. Remove the projections on the fixed box: $Pz_x\to z_x$ in norm for each $x$, $\|Pz_x\|\le\|z_x\|$, and finite particle sectors of the actual trial bound its square expectation and vacuum subtraction by a constant times $\|z_x\|^2$, bounded on the sample support. Dominated convergence gives the same lower bound for the full trial. By strict-core density at each $\mu>0$, this bounds all positive-mass variational values; at $\mu=0$ it bounds the defined core value. No divergent massless double weight or pure-state moment transfer was used.
+
+\subsection{Positivity and cofinality of interior cores}
+As $F(0)>0$, choose a nonzero nonnegative smooth compact cutoff $\chi$ with radial support sufficiently close to, but bounded away from, zero so that $F(r+s)\ne0$ on the product support, and energy support strictly inside $4re>\mu$ (also possible for $\mu=0$). The two-particle vector $\xi=-\chi(k)\chi(l)A_0(k,l)$ has $\operatorname{Re}\langle A_0,\xi\rangle<0$. The normalized state $(\Omega+t\xi)/\sqrt{1+t^2\|\xi\|^2}$ has objective $(2t\operatorname{Re}\langle A_0,\xi\rangle+t^2\G[\xi])/(1+t^2\|\xi\|^2)$, because the pair changes particle number by two. Its moment is $t^2\|(e+f)^{p/2}\xi\|^2/(1+t^2\|\xi\|^2)$. For small $t>0$ the moment is at most one and the objective strictly negative. This proves strict positivity of the core value, finite by the uniform bound.
+
+For $0<\mu'<\mu$ the one-particle spaces embed by zero extension in the same flat measure and the Fock lift appends vacuum on the additional modes. The actual sector energies agree; the full Gram agrees by the unchanged fibre integral and spectator norms; the complex pair agrees since both anomalous legs remain supported in the embedded space. In particular the strict compact cores have consistent values under these embeddings, also into the massless interior. Each massless compact interior trial, or finite mixture thereof, has a compact union of occupied one-leg supports with strictly positive minimum of $4re$. For sufficiently small positive $\mu$, it is already a strict-core trial on $\Omega_\mu$, in smooth Cartesian coordinates via the polar map away from $\mathbf q=0$. Conversely each positive-mass strict core embeds into the massless interior. Hence these budget-one cores increase to a cofinal family as $\mu\downarrow0$. The established positive-mass exact-cap recovery gives
+\[
+\lim_{\mu\downarrow0}V_\mu(1)=\sup_{\mu>0}V_\mu(1)=V_0^{\rm core}(1)\in(0,\infty).
+\]
+If one allows countable core mixtures with integrable moment and objective, vacuum-filled finite truncations converge in both averages and preserve the cap; thus they give the same infimum. The same is true for integrable probability mixtures: approximate their two scalar averages by finite convex combinations of component values, then restore the cap by the vacuum correction of Section~\ref{sec:core}. The scaling identity with $\mu=\lambda/M$ proves the large-budget endpoint of Theorem~\ref{thm:endpoints}. All limits concerning $\mu\downarrow0$ in this section refer to the limiting variational problem only.
+
+\section{Simultaneous large-budget and acceleration limit}\label{sec:jointlarge}
+We now prove Theorem~\ref{thm:jointlarge}, independently of the sampler restriction \eqref{eq:bump} and of the iterated endpoint in Theorem~\ref{thm:endpoints}. The fixed-positive-mass form core of Section~\ref{sec:core} will be used at each positive parameter, not as a massless density assertion.
+
+\subsection{Exact rescaling and the full real-square observable}
+Use the same real unitary $U_M$ as in Section~\ref{sec:large}, now applied to the actual positive-$w$ theory. Put
+\begin{gather}\label{eq:jointparams}
+e=Mv,\qquad \mu=\lambda/M,\qquad \epsilon=wM,\qquad \delta=w/M,\notag\\
+\Omega_\mu=\{(r,v,\theta):r,v>0,\ 4rv\ge\mu,\ \theta\in S^1\},
+\qquad \dd\nu=\kappa\dd r\dd v\dd\theta .
+\end{gather}
+The new state (still denoted by $\rho$) has the exact total cap
+\begin{equation}\label{eq:jointcap}
+\Tr\rho H_{\mu,\delta}^p\le1,\qquad H_{\mu,\delta}=d\Gamma(v+\delta r).
+\end{equation}
+Indeed $U_M h_w U_M^*=M(v+\delta r)$ and the $n$-sector multiplier is $M^{n/2}$. The unitary transform of each two-leg kernel supplies the factor $M$; the rescaled objective is $\langle Q_w\rangle/(wM)$. The phase and the physical transverse momentum and mass are
+\[
+\Phi=r x-\epsilon v/(a^2x),\quad \mathbf q_\mu=\sqrt{4rv-\mu}(\cos\theta,\sin\theta),\quad
+k_\perp=\sqrt\epsilon\,\mathbf q_\mu,\quad m=\sqrt{\epsilon\mu}.
+\]
+Rotating the two real longitudinal derivatives by an orthogonal matrix, the five annihilation coefficients, before the common factor $g(\tau)e^{-i\Phi}$, are
+\begin{equation}\label{eq:jointsquares}
+-i\sqrt2\,r e^{a\tau},\quad -i\sqrt2\,\epsilon v e^{-a\tau},\quad
+ i\sqrt\epsilon q_{\mu,1},\quad i\sqrt\epsilon q_{\mu,2},\quad \sqrt{\epsilon\mu}.
+\end{equation}
+The rotation cancels the mixed longitudinal terms exactly; it does not delete any square. Write $L_{\epsilon,\mu}$ for the first real normally ordered square, and $R_{\epsilon,\mu}$ for the sum of the remaining four, including the factor $1/2$ in each real square. With $h=g_*$, the first annihilation map, in $x$ output measure, is
+\begin{equation}\label{eq:jointD}
+ D_\epsilon^L u(x)=-i\sqrt2\,h(x)\int r e^{-irx} e^{i\epsilon v/(a^2x)}u(r,v,\theta)\dd\nu .
+\end{equation}
+At $\epsilon=0$ its Gram is that of $D_\mu$ in Section~\ref{sec:setup}, while the factor $-i$ gives the correct creation kernel $B_0=-2rs F(r+s)$. For a coefficient $d$ including sampling and phase, the number and creation kernels are $\int \bar d(k)d(l)$ and $\int\bar d(k)\bar d(l)$, respectively. We use throughout the complex pair convention of Section~\ref{sec:kernels}.
+
+The actual cap implies
+\begin{equation}\label{eq:jointtraces}
+\Tr\rho[d\Gamma(v)]^p\le1,\qquad \Tr\gamma_\rho v\le1,\qquad \Tr\gamma_\rho v^p\le1.
+\end{equation}
+The first comparison is sectorwise between commuting energies, the other two follow by the scalar sum inequality and the spectral probability measure of total energy. We use $W=v^{p/2}$ for the two pair ideals \eqref{eq:ideals}, and $D=(v+v^p)^{1/2}$ for the residual real-square estimate. These trace bounds do not replace the total cap. At fixed positive $w,M$, $v+\delta r\ge\sqrt{\delta\mu}$ on the actual support, so the physical state has finite mean number, without a bound uniform in the joint limit.
+
+For later cutoff removal, the estimates in Section~\ref{sec:kernels} apply separately to the five squares in \eqref{eq:jointsquares}, with $\lambda,e,w$ replaced in those kernel estimates by $\mu,v,\epsilon$. In particular each sum-phase kernel has arbitrary radial decay and belongs, at fixed $\mu>0$, to both ideals:
+\begin{equation}\label{eq:jointideals}
+a(C)^2=\iint\frac{|C(k,l)|^2}{\max(v,z)^p}\dd\nu_k\dd\nu_l,\qquad
+b(C)^2=\iint\frac{|C(k,l)|^2}{v^p z^p}\dd\nu_k\dd\nu_l,
+\end{equation}
+where $l=(s,z,\theta')$. Indeed $\partial_\tau\Phi$ is positive and comparable on the sample support to $r+\epsilon v$, amplitude derivatives have polynomial bounds of degree one in this scale, and the energy integrations are precisely \eqref{eq:integrals} with $\mu$ in place of $\lambda$. The ordered CCR estimate \eqref{eq:pairbound} therefore applies to either-leg as well as joint cutoffs, with $a,b$ in place of the two norms and the true total $v$-moment in place of $m_p$.
+
+The physical point-splitting proof of \eqref{eq:physical} applies to each rotated square, at fixed positive parameters. In detail, the purified annihilation distribution is locally norm-smooth by the separated creation and annihilation frequency cones and the smooth Hadamard difference, as proved in Section~\ref{sec:kernels}. Spatial convolution at fixed inertial time gives a real multiplier $\eta$ on physical momentum, independent of sampling time, $|\eta|\le1$, tending to one. At fixed mollifier, ordinary one-particle norms and finite mean number justify the complete normal-ordered square and mode-box exhaustion. The Hadamard difference returns the physical point-split expectation, local norm-smoothness returns each positive number Gram, and \eqref{eq:jointideals} and \eqref{eq:pairbound} independently return each complex pair. Thus, with all regularization limits at fixed positive parameters,
+\begin{equation}\label{eq:jointsplit}
+\frac{\langle Q_w\rangle_\rho}{wM}=L_{\epsilon,\mu}(\rho)+R_{\epsilon,\mu}(\rho).
+\end{equation}
+Both terms include their actual number and pair parts. There is no requirement of uniform Hadamard regularity across the physical states.
+
+\subsection{Causal radial contraction and comparison of total moments}
+Directly perturbing the two leading kernels separately is insufficient: low-energy fibres can grow as $\mu\downarrow0$, and the two-weight estimates are not uniform in $\mu$. Instead we absorb the exact phase in \eqref{eq:jointD}. For $c\ge0$ let $E_c(x)=\exp(ic/x)$ for $x\ne0$ and let $\mathcal F_-$ be the unitary negative-exponent Fourier transform of a radial half-line function extended by zero. There is an isometry $S_c$ into $L^2(\mathbb R_+,\dd r)$ such that
+\begin{equation}\label{eq:jointHardy}
+ \mathcal F_- S_c f=E_c\,\mathcal F_- f,
+\end{equation}
+and it preserves every subspace supported in $[b,\infty)$, $b\ge0$. To prove this with the physical sign, take $y>0$. The lower-half-plane multiplier $E_{c,y}(x)=\exp(ic/(x-iy))$ obeys
+\[
+ |E_{c,y}(x)|=\exp[-cy/(x^2+y^2)]\le1,\qquad
+ (x-iy)^{-1}=i\int_0^\infty e^{-yt}e^{-itx}\dd t .
+\]
+Multiplication by each power of $(x-iy)^{-1}$ corresponds to convolution by a kernel supported on nonnegative shifts of $r$. For fixed $y$ the exponential series converges uniformly, so it preserves each of the closed support subspaces. The strong boundary limit follows by dominated convergence in Fourier space. The boundary multiplier has unit modulus almost everywhere, yielding the isometry and causality in \eqref{eq:jointHardy}; surjectivity is neither asserted nor needed. The opposite phase sign would not give this argument.
+
+Let $J_r$ multiply by $r$ and on its dense domain define $T_c=J_r^{-1}S_cJ_r$. For $P_b=\mathbf1_{(0,b)}$ the causal support property implies $P_b S_c=P_b S_c P_b$. Hence Tonelli and $r^{-2}=\int_r^\infty2b^{-3}\dd b$ give
+\begin{align}\label{eq:jointcontract}
+\|J_r^{-1}S_cJ_r u\|^2
+ &=\int_0^\infty 2b^{-3}\|P_b S_cJ_r u\|^2\dd b\notag\\
+ &\le\int_0^\infty 2b^{-3}\|P_bJ_r u\|^2\dd b=\|u\|^2.
+\end{align}
+Thus $T_c$ extends to a contraction on the whole half-line and retains the lower support bound. On the domain of $J_r$, $J_rT_cu=S_cJ_ru$. The family is strongly measurable: $S_c$ is strongly continuous by dominated convergence in Fourier space, and for $T_c$ one truncates the inverse multiplier near zero on the dense domain and extends using the common contraction bound.
+
+On $\mathcal H_\mu$, take the decomposable contraction $T$ acting at fixed $(v,\theta)$ by $T_{\epsilon v/a^2}$ after zero extension below $\mu/(4v)$. Causality preserves precisely that lower radial threshold; \eqref{eq:jointcontract} applies with the actual flat radial measure. The map does not mix $v$ or $\theta$, and $T,T^*$ commute with every spectral projection of $v$. For compact inputs with bounded $v$-support away from zero, $rTu$ belongs to $L^2$ with the same $v$-support; integration of \eqref{eq:jointHardy} over $v,\theta$ is then justified by Cauchy--Schwarz and Fubini in $L^2(\dd x)$. Multiplication by the signed smooth $h$ gives the exact identity
+\begin{equation}\label{eq:jointintertwine}
+D_0^L Tu=D_\epsilon^L u.
+\end{equation}
+There is no radial upper support requirement on the output. No division by the sampler or replacement by its absolute value occurs.
+
+Use the one-body isometry $u\mapsto Tu\oplus(I-T^*T)^{1/2}u$, lift it to Fock space, use the canonical Fock factorization, and trace out the second factor. This is the geometric localization construction (cf. \cite[Sec.~3.1.1]{Lewin}), here with a generally non-self-adjoint $T$. Denote the normalized comparison state by $\sigma$. Both components intertwine multiplication by the spectral measure of $v$. On each sector the lift intertwines the total input $v$ with the sum of the commuting retained and environment total $v$ energies; this holds also for every distribution of particles between factors. The joint spectral measure, followed by monotone convergence of the positive powers, gives
+\begin{equation}\label{eq:jointtargetcap}
+\Tr\sigma[d\Gamma(v)]^p\le\Tr\rho[d\Gamma(v)]^p
+\le\Tr\rho[d\Gamma(v+\delta r)]^p\le1.
+\end{equation}
+This is a bound on the actual total moment of the comparison state, not merely on its one-body energy traces. The channel is not asserted to preserve the physical energy $v+\delta r$; the original state already obeys \eqref{eq:jointcap}, and the target energy is $v$. The normally ordered covariances transform as
+\begin{equation}\label{eq:jointcov}
+ \gamma_\sigma=T\gamma_\rho T^*,\qquad \alpha_\sigma=T\alpha_\rho T^T.
+\end{equation}
+Indeed the input annihilation operator is pulled back by $T^*$ from the retained factor, as follows from the one-body isometry on finite sectors and the canonical creation and annihilation maps; the two-point relations extend by finite mean number. The retained mean number is at most the input mean number. None of these steps needs a uniform number bound.
+
+\subsection{Exact full Gram and complex pair transfer}
+For every compact smooth output test $\varphi$, the weighted adjoints $W^{-1}(D_0^L)^*\varphi$ and $W^{-1}(D_\epsilon^L)^*\varphi$ belong to $\mathcal H_\mu$. For $D_0^L$ this follows from Schwartz radial decay of the test times $h$ and the first integral in \eqref{eq:integrals}; for $D_\epsilon^L$ integrate by parts in proper time using the positive phase derivative comparable to $r+\epsilon v$. Compact one-particle vectors are dense in the weighted space with norm $\|Wu\|$. Thus \eqref{eq:jointintertwine} extends to the tested distributions by duality, since $T$ commutes with $W$ and is contractive in that norm. For any finite orthonormal family of smooth output tests, \eqref{eq:jointcov} proves equality of the positive Gram sums; the weighted tests are justified by approximation in the inverse-weight norm using \eqref{eq:jointtraces}. Taking the supremum gives
+\begin{equation}\label{eq:jointGram}
+\G_\mu(\sigma)=\G_\epsilon^L(\rho).
+\end{equation}
+This supremum is the entire sector Gram: expand in spectator and purification orthonormal bases and use Parseval on the sampled output distribution, then sum the nonnegative terms. It characterizes an $L^2$ output even if an a priori form value is infinite. The physical right-hand side is finite by the point-splitting return above, so the target has finite full Gram.
+
+The complex pair requires its own justification. Let $B_\epsilon^L$ be the creation kernel of \eqref{eq:jointD}. At fixed $\mu>0$, $B_0$ and $B_\epsilon^L$ belong to both norms \eqref{eq:jointideals}. For a normalized state with total $v$-moment at most one, \eqref{eq:pairbound} gives $|\Pcal_C|\le2[a(C)+b(C)]$. For a subnormalized positive state of trace $t$ and moment $m_p$ the bound is $2[\sqrt{t m_p}a(C)+m_pb(C)]$. The first term is the ordered larger-leg estimate, the second has both leg weights; no covariance or Douglas contraction is commuted with these weights. Because $T^*$ is decomposable in $v$, its two-leg tensor power acts contractively in both weighted spaces (including the joint weight $\max(v,z)^{-p}$). Its action is defined by completion of bounded-box kernels in these norms.
+
+Using \eqref{eq:jointintertwine} in the product of two conjugated annihilation maps proves
+\begin{equation}\label{eq:jointkernel}
+(T^*\otimes T^*)B_0=B_\epsilon^L,
+\qquad\text{or in matrix notation}\quad T^*B_0\bar T=B_\epsilon^L.
+\end{equation}
+For precision, test against products of two compact inputs. Their images under $T$ have bounded $v$-support and $rTu\in L^2$, so bounded radial and energy cuts of the images converge in the radial-weighted $L^2$ norm. The integrated Fourier outputs converge in $L^2(\dd x)$ by the same bounded-fibre estimate used in \eqref{eq:jointintertwine}. Cauchy--Schwarz identifies the tested kernel with the bilinear product of outputs. Compact tensor tests determine the distribution, hence identify the two weighted limits. For bounded-box kernels the complex trace relation follows from \eqref{eq:jointcov}, in particular
+\[
+\Tr(B^*T\alpha_\rho T^T)=\Tr[(T^*B\bar T)^*\alpha_\rho].
+\]
+Removing the two-leg cutoffs in both weighted norms and using the CCR bounds proves
+\begin{equation}\label{eq:jointpair}
+\Pcal_{B_0}(\sigma)=\Pcal_{B_\epsilon^L}(\rho)
+\end{equation}
+as complex numbers. The estimates can deteriorate as $\mu\downarrow0$; the identity is obtained first at each positive $\mu$. Thus \eqref{eq:jointGram} and \eqref{eq:jointpair} retain the complete first square, including all mixed soft-hard terms of the same uncut input state.
+
+\subsection{Uniform lower estimate for the residual real squares}
+We need a lower bound on the full residual expectation, not convergence of each positive number term or of the absolute residual expectation. The finite real-covariance argument of Section~\ref{sec:large} yields the following single-weight inequality for any sum of real squares. We state and check it for the general coefficients needed here, without a sampler-shape assumption.
+
+\begin{lemma}[Ordered single-weight real-square estimate]\label{lem:jointresidual}
+On a common bounded spectral box away from $r=0,v=0$, let $Q_C$ be a sum of normally ordered real squares with complex symmetric creation kernel $C$, and let $\Tr\gamma v,\Tr\gamma v^p\le1$. Assume the sampled coefficient vectors are square integrable in one-particle norm. Put $d(t)=t+t^p$ and
+\[
+ I(C)^2=\iint\frac{|C(k,l)|^2}{d(\max(v,z))}\dd\nu_k\dd\nu_l.
+\]
+Then $Q_C\ge -C_p I(C)$ in expectation, where $C_p=2\sqrt2\,2^{p/2}$.
+\end{lemma}
+\begin{proof}
+Use the dyadic step $j(v)=2^m$ for $2^m\le v<2^{m+1}$ and real finite-rank projections $P$ preserving the finitely many step bins on the box. On their ranges $D_j=\sqrt{d(j(v))}$ commutes with the projection and $\Tr D_j^2\gamma_P\le2$. The real coefficient matrix of the entire normally ordered sum (prior to the fixed vacuum subtraction) is an integral of positive outer products, regardless of the complex coefficient phases. For its uncentered real quadrature covariance $V$ with $V+iJ_s/2\ge0$, the finite Williamson argument in Section~\ref{sec:large} gives $V=S\Delta S^T$, with symplectic $S$ and $\Delta\ge I/2$. Therefore $V_0=SS^T/2\le V$ can only lower the complete expectation, and its number covariance $\gamma_0\le\gamma_P$ by positive complex compression. In particular $\Tr D_j^2\gamma_0\le2$. These are covariance comparisons, not a total-moment bound for an auxiliary pure state.
+
+The purity identity $V_0J_sV_0=J_s/4$ gives $\alpha_0\alpha_0^*=\gamma_0(I+\gamma_0)$ and $\gamma_0\alpha_0=\alpha_0\bar\gamma_0$. The equal-occupation Takagi reduction proved in Section~\ref{sec:large} then gives $\gamma_0=U\operatorname{diag}(n_i)U^*$ and $\alpha_0=U\operatorname{diag}(\sqrt{n_i(1+n_i)})U^T$. Write $\alpha_{\rm vac}=K_v\bar\gamma_0^{1/2}$ with $K_v=UU^T$, and let the remaining anomalous entries be $d_i=\sqrt{n_i(1+n_i)}-\sqrt{n_i}\in[0,n_i]$. The whole number part together with those remaining entries is a positive classical real covariance (real eigenvalues $n_i\pm d_i$). Its contraction with the entire positive real coefficient matrix is nonnegative. Only the symmetric vacuum piece needs a negative estimate.
+
+Split $C=C_>+C_>^T$ before compression, placing the larger step on the second leg and half on ties. With $G=\bar\gamma_0^{1/2}$, symmetry, cyclicity, and $\|GD_j\|_{\HS}^2\le2$ give
+\begin{align*}
+|\Tr[(PCP)^*\alpha_{\rm vac}]|
+ &=2|\Tr[(D_j^{-1}(PC_>P)^*K_v)(GD_j)]|\\
+ &\le2\sqrt2\|C_>D_j^{-1}\|_{\HS}\le C_p I(C).
+\end{align*}
+Here projection contraction uses only the step commutation. On the ordered support $\max(v,z)\le2j(z)$, so $d(\max(v,z))\le2^p d(j(z))$. No positive number part has been removed independently of its classical anomalous part. Finally remove the finite-rank projections on the box. Their coefficient vectors converge in one-particle norm and are dominated by the original norms; finite mean local number gives convergence of the square expectations and vacuum subtractions by dominated convergence. This proves the estimate for the full box, without requiring that the finite-rank projections preserve total energy moments.
+\end{proof}
+
+For the residual in \eqref{eq:jointsplit}, the exact creation kernel is
+\begin{align}\label{eq:jointC}
+ C_{\epsilon,\mu}(k,l)&=\int g^2(\tau)
+ \big[-2\epsilon^2 vz e^{-2a\tau}-\epsilon\mathbf q_\mu\cdot\mathbf q'_\mu+\epsilon\mu\big]
+ \notag\\[-1mm]
+ &\hspace{25mm}\times e^{i(\Phi_k+\Phi_l)}\dd\tau.
+\end{align}
+On the actual support, $\sqrt\epsilon|\mathbf q_\mu|\le r+\epsilon v$ and $(r+\epsilon v)(s+\epsilon z)\ge4\epsilon\sqrt{rvsz}\ge\epsilon\mu$. Thus every fixed time derivative of the amplitude is bounded by a constant times $(r+\epsilon v)(s+\epsilon z)$. The sum-phase derivative is comparable to $r+s+\epsilon(v+z)>0$ on the fixed sampler support, and its higher derivatives have upper bounds of that scale. Direct estimation below scale one and repeated integration by parts above it yield, for each $N$,
+\begin{equation}\label{eq:jointdecay}
+|C_{\epsilon,\mu}|\le C_N(1+r+s+\epsilon(v+z))^{-N}\le C_N(1+r+s)^{-N},
+\end{equation}
+with constants independent of the path. Extend the kernels by zero off the actual support. The radial Schwartz bound times the energy weight has integrable square majorant since
+\begin{equation}\label{eq:jointenergyint}
+\int_0^\infty\!\int_0^\infty\frac{\dd v\dd z}{d(\max(v,z))}
+=2\int_0^\infty\frac{\dd t}{1+t^{p-1}}<\infty .
+\end{equation}
+Explicitly the either-leg window $\min(v,z)<b<1$ contributes at most $O(b(1+|\log b|))$ to the squared majorant integral: for the soft leg $v<b$ split the other integration at $v,1$, then integrate $1+\log(1/v)$ over $(0,b)$. The either-leg hard window $\max(v,z)>L>1$ contributes at most $O(L^{2-p})$. Both include mixed windows. Radial low and high tails vanish uniformly by \eqref{eq:jointdecay} with $N>2$; the angles have finite measure. On every fixed positive point the residual coefficients in \eqref{eq:jointC} vanish as $\epsilon,\mu\to0$. Dominated convergence gives
+\begin{equation}\label{eq:jointI}
+ I(C_{\epsilon,\mu})=o(1),
+\end{equation}
+with no condition on the ratio of $\epsilon$ and $\mu$.
+
+For the actual physical state first keep its spatial mollifier fixed and exhaust the support by common bounded mode boxes. The reduced states inherit \eqref{eq:jointtraces} because these boxes commute with $v$. Lemma~\ref{lem:jointresidual} applies to the entire residual square sum on each box, with mollified kernel $(\eta\otimes\eta)C_{\epsilon,\mu}$ and ordered norm no larger than $I(C_{\epsilon,\mu})$. Removing the boxes at fixed mollifier returns the uncut coefficients in one-particle norm, with finite mean number controlling the full expectation including mixed terms. Removing the mollifier at fixed positive parameters is justified by the point-splitting return for \eqref{eq:jointsplit}. Thus for every admissible original state,
+\begin{equation}\label{eq:jointR}
+ R_{\epsilon,\mu}(\rho)\ge -C_p I(C_{\epsilon,\mu}).
+\end{equation}
+The lower error is state-uniform; a large positive residual expectation is allowed. No admissibility of a pure comparison covariance is asserted.
+
+\subsection{Sharp interior-core comparison and the reverse inequality}
+For the fixed arbitrary real smooth compact sampler the massless interior-core value is finite: apply Lemma~\ref{lem:jointresidual} to the one limiting real square with $B_0=-2rs F(r+s)$ on each common compact box of a core trial. Its single-weight norm is uniformly bounded by the radial Schwartz bound and \eqref{eq:jointenergyint}. Strict positivity follows by the compact vacuum--two-particle trial in Section~\ref{sec:large}: the construction uses only $F(0)=\int h^2>0$ and smooth compact supports. It is therefore valid for the present sampler. No equality with a full massless normal-state problem is needed.
+
+The state $\sigma$ from the channel has finite full Gram by \eqref{eq:jointGram} and total $v$-moment at most one by \eqref{eq:jointtargetcap}. At this fixed positive $\mu$ apply Lemma~\ref{lem:core} with $\lambda$ replaced by $\mu$ and $e$ by $v$. Its fibre bound \eqref{eq:fibre} is $O_\mu(r^{p+1})$ at zero and $O_\mu(r^2(1+\log r))$ at infinity. The signed slow-cutoff lemma uses exactly these bounds, without positivity or restrictions on zeros of $h$. The graph includes the entire fibre and all spectators, with sector truncation before the fixed-sector norm equivalences. The two pair ideals \eqref{eq:jointideals} are finite at this mass, and the subnormalized CCR estimate gives continuity of the complex pair in the energy graph and controls discarded mixture tails. The mixed normal recovery of Section~\ref{sec:core} thus approximates this same $\sigma$ in objective and true total moment by finite mixtures of smooth compact finite-particle trials, avoiding the polar boundary by the final compact-box cutoff, and restoring the cap by vacuum mixing. Every such positive-mass strict interior trial embeds by zero extension in the massless interior core, with identical total $v$-moment, full Gram and complex pair. Consequently
+\begin{align}\label{eq:jointlimsup}
+\frac{\langle Q_w\rangle_\rho}{wM}
+ &=\G_\mu(\sigma)+\operatorname{Re}\Pcal_{B_0}(\sigma)+R_{\epsilon,\mu}(\rho)\notag\\
+ &\ge -V_0^{\rm core}(1)-C_p I(C_{\epsilon,\mu}).
+\end{align}
+The negative infimum of \eqref{eq:jointlimsup} gives the sharp limsup in Theorem~\ref{thm:jointlarge}, by \eqref{eq:jointI}. All positive-mass graph approximations and weighted-pair limits were at fixed parameters. The leading transfer is exact, so no uniformity of those graph or double-weight constants is used.
+
+Conversely fix any massless budget-one interior-core trial or finite mixture, and first add a fixed arbitrarily small vacuum fraction for strict moment slack. Its common compact occupied one-leg support has positive minimum of $4rv$, hence lies in the strict interior of $\Omega_\mu$ for all small $\mu$. With finitely many occupied sectors the true sector powers $(\sum_i(v_i+\delta r_i))^p$ converge uniformly there to $(\sum_i v_i)^p$ as $\delta\to0$. Thus the trial satisfies the actual cap \eqref{eq:jointcap} for all sufficiently small parameters. Undoing both real one-body unitaries and their sector multipliers gives actual finite-particle compact smooth on-shell wavefunctions at each positive $w,M$; their two-point differences from the vacuum are smooth, so they are Hadamard. On these fixed compacts \eqref{eq:jointsquares} and the phases converge uniformly to the limiting longitudinal coefficients, and the other four squares vanish. Spectator integrals remain on the same supports, so the entire physical expectation divided by $wM$ converges to the chosen interior trial value. Approximating the core negative infimum and removing the fixed vacuum fraction proves the matching liminf. Since $M\to\infty$, $w\to0^+$ and $wM\to0$ give $\mu,\epsilon,\delta\to0$, this completes the proof of Theorem~\ref{thm:jointlarge}.
+
+For example, at $M=w^{-\beta}$ with $0<\beta<1$, the three parameters are $\lambda w^\beta$, $w^{1-\beta}$ and $w^{1+\beta}$. At $\beta=1$ the second parameter stays equal to one. The transverse coefficients in \eqref{eq:jointsquares} then need not vanish even on an interior compact set, so the recovery argument above gives no such conclusion there.
+
+\section{Literature and scope}
+The general worldline QEI of Fewster \cite{Fewster} treats real linear scalar fields, smooth timelike curves, compact smooth sampling and Hadamard states with Hadamard reference subtraction. Fewster and Thompson \cite[Sec.~5.2]{FT} calculate bounds for the massless minimally coupled field along stationary Minkowski worldlines including uniform linear acceleration. Eveson and Fewster \cite{EF} study mass dependence of QEI bounds along inertial curves and resulting geometric restrictions. Fewster and Ford \cite{FFtwist} further study massless stationary-worldline inequalities with rotating tetrads. These bounds are not an optimization with a prescribed raw total laboratory energy moment. Vacuum--multimode two-particle superpositions producing negative energy have earlier examples, in particular \cite{FHR}. Geometric localization in many-body Fock space is a standard tool; \cite[Sec.~3]{Lewin} attributes the bosonic construction to Derezi\'nski and G\'erard. Its finite-cutoff formulation is distinct from the compatible local-state recovery with no global number bound here. Smoothing to identify weak and strong extensions is classical (\cite[Introduction and Sec.~1]{Friedrichs}); the particular logarithmically weighted commutator is proved directly here, not invoked as a theorem from that work. The finite Williamson algebra is classical \cite{Williamson}; it provides a lower estimate, not an admissible Gaussian optimizer.
+
+The contributions proved here are a fixed positive transition-mass and fixed total-moment variational limit, the independent joint small-budget coefficient, the original iterated large-budget endpoint, and the sharp simultaneous large-budget limit when $wM\to0$. The fixed-budget proof permits every real smooth compact amplitude, including simple sign-changing zeros, touching supports and arbitrary zero sets. The scale law and limiting endpoint statements retain the original comparable single-bump scope. The independent joint small-budget result permits general real normalized smooth compact sampling. The simultaneous large-budget theorem also permits general real normalized smooth compact sampling: its direct causal phase transfer and lower estimate for the residual full real squares are distinct from an iterated-limit or diagonal argument. No nonsmooth sampler is needed or covered; no claim is made about $p=2$, a large-budget path with $wM\not\to0$, mass zero at finite $w$, a full massless normal-state class, a sharp convergence rate, or existence/structure of optimal states. The uniform bound does not compute the massless interior-core extremum. No general priority claim is needed for these assertions.
+
+\section*{Declarations}
+\noindent Funding. No external funding was received.\\
+Conflicts of interest. The author declares no conflicts of interest.\\
+Data availability. All arguments are analytical. No datasets were generated.\\
+AI assistance. The author formulated the research questions and directed the research. The AI assistant carried out the research and drafted most of the manuscript under the author's direction. The author personally checked and understood some, but not all, parts of the work.
+\begin{thebibliography}{9}
+\bibitem{Fewster} C. J. Fewster, A general worldline quantum inequality, \emph{Class. Quantum Grav.} \textbf{17} (2000), 1897--1911, \href{https://arxiv.org/abs/gr-qc/9910060}{arXiv:gr-qc/9910060}.
+\bibitem{FT} C. J. Fewster and J. Thompson, Quantum energy inequalities along stationary worldlines, \emph{Class. Quantum Grav.} \textbf{40} (2023), 175008, \href{https://arxiv.org/abs/2301.01698}{arXiv:2301.01698}.
+\bibitem{FFtwist} C. J. Fewster and D. L. Ford, Quantum energy inequalities with a twist: rotating frames along stationary worldlines, preprint (2026), \href{https://arxiv.org/abs/2610.14927}{arXiv:2610.14927}.\par
+\bibitem{EF} S. P. Eveson and C. J. Fewster, Mass dependence of quantum energy inequality bounds, \emph{J. Math. Phys.} \textbf{48} (2007), 093506, \href{https://arxiv.org/abs/math-ph/0702074}{arXiv:math-ph/0702074}.
+\bibitem{FHR} L. H. Ford, A. D. Helfer and T. A. Roman, Spatially averaged quantum inequalities do not exist in four-dimensional spacetime, \emph{Phys. Rev. D} \textbf{66} (2002), 124012, \href{https://arxiv.org/abs/gr-qc/0208045}{arXiv:gr-qc/0208045}.
+\bibitem{Lewin} M. Lewin, Geometric methods for nonlinear many-body quantum systems, \emph{J. Funct. Anal.} \textbf{260} (2011), 3535--3595, \href{https://arxiv.org/abs/1009.2836}{arXiv:1009.2836}.
+\bibitem{Friedrichs} K. O. Friedrichs, The identity of weak and strong extensions of differential operators, \emph{Trans. Amer. Math. Soc.} \textbf{55} (1944), 132--151, \href{https://doi.org/10.1090/S0002-9947-1944-0009701-0}{doi:10.1090/S0002-9947-1944-0009701-0}.
+\bibitem{Williamson} J. Williamson, On the algebraic problem concerning the normal forms of linear dynamical systems, \emph{Amer. J. Math.} \textbf{58} (1936), 141--163, \href{https://doi.org/10.2307/2371062}{doi:10.2307/2371062}.
+\end{thebibliography}
+\end{document}

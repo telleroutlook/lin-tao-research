@@ -1,0 +1,352 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\PhiN}{\Phi}
+\newcommand{\cconst}{c_{\rm const}}
+\newcommand{\Fmin}{F_-}
+\title{The Square-Root State Threshold for Second-Order Adaptive Stein Gain}
+\author{Lin Tao\\Independent Researcher, Shanghai, China\\\texttt{teller.lin@outlook.com}\\ORCID: 0009-0004-1291-515X}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How much memory does a feedback controller need to improve a fixed-level Stein test? We study two finite classical channels with full support. The controller uses only actions of maximum relative entropy, with distinct extreme likelihood variances. Its kernels are homogeneous in time and the detector sees the full record. Below square-root order in the sample size, every subsequential score limit is a centered Gaussian scale mixture, so the best constant action is optimal at second order. A relative perturbation bound for directed trees gives this conclusion even for rare transitions. Conversely, a rounded score counter with one overflow state approaches the predictable feedback optimum to any fixed accuracy using at most a constant times the square root of the sample size. A discrete comparison bounds both the rounding cost and the testing error. The optimal coefficient at a prescribed critical prefactor remains open.
+\end{abstract}
+\noindent\textbf{Keywords:} adaptive hypothesis testing, finite memory, channel discrimination, martingales, stochastic rounding
+
+\section{Model and statement}
+Let $\mathcal X$ and $\mathcal Y$ be finite. For every input $x\in\mathcal X$, let $P_x$ and $Q_x$ be probability distributions on $\mathcal Y$ with common full support. Under hypothesis $P$ (respectively $Q$), conditional on input $x$, the output has law $P_x$ (respectively $Q_x$). Define
+\[
+ Z_x(y)=\log\frac{P_x(y)}{Q_x(y)},\qquad
+ D_x=\E_{P_x}Z_x(Y),\qquad
+ v_x=\operatorname{Var}_{P_x}(Z_x(Y)).
+\]
+Set
+\[
+ D_* =\max_{x\in\mathcal X}D_x>0,\qquad
+ M=\{x:D_x=D_*\},\qquad
+ 0<v_-:=\min_{x\in M}v_x<v_+:=\max_{x\in M}v_x.
+\]
+All logarithms are natural. Finiteness and full support imply a uniform bound $|Z_x-D_*|\le B$ for some $B<\infty$. Also $v_->0$: a positive-divergence full-support input cannot have constant log-likelihood ratio.
+
+At horizon $n$, a controller has $K_n$ persistent states $S_i\in\{1,\ldots,K_n\}$. Its initial law, state-dependent action kernel, and state-update kernel may depend on $n$, but are homogeneous in the step index. The update may depend on the current state, action, output, and fresh independent randomization. The policy is the same under $P$ and $Q$. There is no external clock and no hidden persistent seed outside the stated state. Only action selection is state-limited: the terminal test can read the full transcript, including all actions, outputs, states, and recorded randomization. Throughout this paper, the action selector is restricted to $M$.
+
+Write
+\[
+ \xi_i=Z_{X_i}(Y_i)-D_*,\qquad M_n=\sum_{i=1}^n\xi_i,\qquad L_n=nD_*+M_n.
+\]
+For a possibly randomized test $T_n\in[0,1]$ accepting $P$, impose the fixed type-I constraint $\E_P(1-T_n)\le\alpha$ and set $\beta_n=\E_QT_n$, where $0<\alpha<1$. The common policy factors cancel from the full-transcript likelihood ratio, so $dQ/dP=e^{-L_n}$.
+
+Define $\sigma_\pm=\sqrt{v_\pm}$ and
+\[
+ \Fmin(z)=
+ \begin{cases}
+ \dfrac{2\sigma_-}{\sigma_-+\sigma_+}\PhiN(z/\sigma_-),&z\le0,\\[4pt]
+ 1-\dfrac{2\sigma_+}{\sigma_-+\sigma_+}\PhiN(-z/\sigma_+),&z\ge0.
+ \end{cases}
+\]
+Let $q_\alpha$ be the unique solution of $\Fmin(q_\alpha)=\alpha$. The best constant maximum-divergence input coefficient is
+\[
+ \cconst(\alpha)=
+ \begin{cases}
+ \sigma_-\PhiN^{-1}(\alpha),&\alpha<1/2,\\
+ 0,&\alpha=1/2,\\
+ \sigma_+\PhiN^{-1}(\alpha),&\alpha>1/2.
+ \end{cases}
+\]
+Here $\Phi$ denotes the standard normal distribution function. The two branches show that $F_-(z)$ is strictly below $\Phi(z/\sigma_-)$ for $z\le0$ and $\Phi(z/\sigma_+)$ for $z\ge0$. Thus $g=q_\alpha-\cconst(\alpha)>0$. We prove optimality of $q_\alpha$ for predictable selectors supported on $M$ in Section~3.
+
+\begin{theorem}[Square-root state threshold]\label{thm:main}
+Under the model above, for every fixed $\alpha\in(0,1)$:
+\begin{enumerate}
+\item For every sequence of homogeneous randomized controllers with $K_n=o(\sqrt n)$ states and arbitrary full-transcript terminal tests,
+\[
+ \limsup_{n\to\infty}\frac{-\log\beta_n-nD_*}{\sqrt n}\le \cconst(\alpha).
+\]
+A constant maximum-divergence input attains equality. Thus the optimal second-order coefficient in the subcritical state regime is exactly $\cconst(\alpha)$.
+\item For every fixed $\varepsilon>0$, there is a finite constant $C_\varepsilon$ and a sequence of homogeneous randomized controllers with
+\[
+ K_n\le C_\varepsilon\sqrt n+O(1)
+\]
+states such that a full-record likelihood-ratio test obeys the type-I constraint and
+\[
+ \liminf_{n\to\infty}\frac{-\log\beta_n-nD_*}{\sqrt n}\ge q_\alpha-\varepsilon.
+\]
+\end{enumerate}
+For each $0<\varepsilon<g$, achieving a limiting lower coefficient at least $q_\alpha-\varepsilon$ requires $\Omega(\sqrt n)$ states and is possible with $O(\sqrt n)$ states. For $\varepsilon\ge g$ one state suffices. If the available budget divided by $\sqrt n$ tends to infinity, $q_\alpha$ is attainable.
+\end{theorem}
+\paragraph{Fixed memory.} Part 1 includes any fixed number of states, in particular one bit (two states), even with horizon-dependent transition probabilities. The necessity assertion follows by applying the converse along any subsequence on which the budget ratio tends to zero, extending by constant policies elsewhere.
+\section{Subcritical converse}
+\subsection{Marked exponential tilt}
+Under $P$, conditional on the current state $S_i=s$, the action is supported on $M$. Hence
+\[
+ \E_P(\xi_i\mid S_i=s)=0,\qquad
+ v_{s,n}:=\E_P(\xi_i^2\mid S_i=s)\in[v_-,v_+],\qquad |\xi_i|\le B.
+\]
+Let $P_n=(p_{sj,n})$ be the state transition matrix after averaging over the state-local action, output, and update randomization. The increment and next state may be correlated. For fixed $t\in\R$, set
+\[
+ T_n(t)_{sj}=\E_P\!\left[e^{t\xi_i/\sqrt n}\1_{\{S_{i+1}=j\}}\mid S_i=s\right],\quad
+ d_{s,n}=\sum_jT_n(t)_{sj},\quad
+ Q_n(t)=\operatorname{diag}(d_{s,n})^{-1}T_n(t).
+\]
+Taylor expansion, uniformly in state and controller, gives
+\begin{equation}\label{eq:row}
+ d_{s,n}=1+\frac{t^2v_{s,n}}{2n}+O_t(n^{-3/2}).
+\end{equation}
+For each existing off-diagonal edge, boundedness also gives
+\begin{equation}\label{eq:edge}
+ \frac{Q_n(t)_{sj}}{P_{n,sj}}=1+O_t(n^{-1/2}),\qquad P_{n,sj}>0,
+\end{equation}
+with a constant independent of the edge, including arbitrarily rare edges. The off-diagonal supports agree. This is a relative edge estimate; an absolute matrix norm estimate would not control small positive edges.
+
+Path factorization yields
+\begin{align}
+ \E_Pe^{tM_n/\sqrt n}
+ &=\E_{Q_n(t)}\prod_{i=1}^n d_{S_i,n}\notag\\
+ &=\E_{Q_n(t)}\exp\!\left\{\frac{t^2}{2n}\sum_{i=1}^n v_{S_i,n}\right\}+O_t(n^{-1/2}).\label{eq:mgf-tilt}
+\end{align}
+The accumulated logarithmic error in the product is $O_t(n^{-1/2})$; it is not multiplied by the number of states.
+
+\subsection{Growing-dimension killed/reset tree comparison}
+\begin{lemma}[Relative stability]
+Let $P,Q$ be stochastic matrices on $K$ states with identical off-diagonal support and positive off-diagonal ratios $Q_{ij}/P_{ij}\in[1-\rho,1+\rho]$, $0\le\rho<1$. Use a common initial distribution $\mu$, acceleration $n>0$ and diagonal killing matrix $H\ge dI$, $d>0$. For $R=P,Q$ write $\tau_R=\mu(H-n(R-I))^{-1}\mathbf1$. Then
+\[
+ |\tau_Q-\tau_P|\le (1+d^{-1})K\log((1+\rho)/(1-\rho)).
+\]
+\end{lemma}
+\noindent We give the proof together with its application. The inverse integrates the killed semigroup, whose row sums are bounded by $e^{-dt}$ at time $t$. Thus $\tau_R$ is mean survival time. In the application $H$ has the following diagonal entries.
+Fix $u=t^2/2$ and $\zeta>uv_+$. Put $\kappa_{s,n}=\zeta-u v_{s,n}\ge\kappa_0:=\zeta-u v_+>0$. For $R_n=P_n$ or $Q_n(t)$, form a continuous-time chain on the live states and a cemetery state $\partial$: live transitions have rates $nR_{n,sj}$ for $j\ne s$, each live state is killed to $\partial$ at rate $\kappa_{s,n}$, and $\partial$ resets to the common initial law $\mu_n$ at rate one. Restrict live states to those reachable from $\operatorname{supp}\mu_n$. The augmented chain is irreducible on this reduced state set, even if the live chain is reducible or periodic.
+
+Let $\tau_R$ be the mean live excursion duration from $\mu_n$. Renewal-reward gives
+\begin{equation}\label{eq:cem}
+ \pi_R(\partial)=\frac{1}{1+\tau_R},\qquad 0\le\tau_R\le\kappa_0^{-1},\qquad
+ \pi_R(\partial)\ge\frac{\kappa_0}{1+\kappa_0}.
+\end{equation}
+Stationary mass is proportional to the sum of products of edge rates over directed trees oriented toward the specified root. Indeed, adding an outgoing edge at a root $i$ forms a unique cycle through $i$. Deleting the edge entering $i$ instead gives a tree rooted at its predecessor with that entering edge marked. This weight-preserving bijection proves global balance. In an arborescence rooted at any state, each nonroot vertex has one outgoing edge and the root has none. Thus at most $m\le K_n$ factors are live off-diagonal edges; killing and cemetery-reset factors are unchanged between the two chains. By \eqref{eq:edge}, for sufficiently large $n$ each tree monomial changes by a factor between
+\[
+ (1-C_tn^{-1/2})^{K_n}\quad\hbox{and}\quad(1+C_tn^{-1/2})^{K_n}.
+\]
+The same bounds apply termwise to each positive tree sum, including both the cemetery-root numerator and the all-roots denominator in the stationary-mass formula. Consequently, after adjusting the constant,
+\begin{equation}\label{eq:tree}
+ \left|\log\frac{\pi_{Q_n(t)}(\partial)}{\pi_{P_n}(\partial)}\right|
+ \le C_t\frac{K_n}{\sqrt n}
+\end{equation}
+for sufficiently large $n$. In general the absolute log ratio is at most $K\log((1+\rho)/(1-\rho))$ by the same positive sums. As a function of log mass the mean duration has derivative of magnitude at most $1+1/d$ by \eqref{eq:cem}, proving the lemma. In particular for $K_n=o(\sqrt n)$,
+\begin{equation}\label{eq:tau}
+ |\tau_{Q_n(t)}-\tau_{P_n}|\le C_{t,\zeta}\frac{K_n}{\sqrt n}=o(1).
+\end{equation}
+No lower bound on a positive transition probability, mixing rate, spectral gap, or uniform irreducibility is used. The constants depend on fixed $t,\zeta,B,v_\pm$, not on the graph, initial law, or smallest positive edge.
+
+By Feynman--Kac, \eqref{eq:tau} is the resolvent comparison
+\begin{equation}\label{eq:res}
+ \mu_n\bigl(\zeta I-n(P_n-I)-uV_n\bigr)^{-1}\mathbf1
+ -\mu_n\bigl(\zeta I-n(Q_n(t)-I)-uV_n\bigr)^{-1}\mathbf1=o(1),
+\end{equation}
+where $V_n=\operatorname{diag}(v_{s,n})$.
+
+\subsection{Laplace identification and de-Poissonization}
+For $R=P,Q(t)$, let
+\[
+ f_n^R(r)=\E_{R_n}\exp\!\left(u\int_0^r v_{S_s,n}\,ds\right),
+\]
+where the generator is $n(R_n-I)$. The resolvent identity gives
+\[
+ \int_0^\infty e^{-\zeta r}f_n^{P}(r)\,dr-
+ \int_0^\infty e^{-\zeta r}f_n^{Q(t)}(r)\,dr=o(1)
+ \quad(\zeta>uv_+).
+\]
+On each compact interval, $e^{uv_-r}\le f_n^R(r)\le e^{uv_+r}$ and the functions are equicontinuous, with constants independent of dimension. From any subsequence extract a further subsequence converging locally uniformly to $f,g$. Dominated convergence in the Laplace integrals gives equality of their transforms for every $\zeta>uv_+$. Uniqueness of the Laplace transform implies $f=g$, hence $f_n^P(1)-f_n^{Q(t)}(1)\to0$. This subsequence argument proves the required uniform conclusion: a violating controller sequence would itself have a locally uniform sublimit contradicting transform uniqueness.
+
+Uniformization at rate $n$ includes self-transitions. Construct it from an embedded chain $(S_j)_{j\ge0}$ with transition matrix $R_n$ and independent holding times $E_j\sim\mathrm{Exp}(n)$. Let $\tau_n=\sum_{j=1}^nE_j$, so $E\tau_n=1$ and $\operatorname{Var}(\tau_n)=1/n$. The occupation integral up to $\tau_n$ is exactly $I_n(\tau_n)=\sum_{j=0}^{n-1}v_{S_j,n}E_{j+1}$. Since the potential is bounded by $v_+$,
+\[
+ E|I_n(1)-I_n(\tau_n)|\le v_+E|1-\tau_n|\le v_+n^{-1/2}.
+\]
+Conditioning on the entire embedded chain path, the centered holding-time sum has variance
+\[
+ E\left[\left.\left(\sum_{j=0}^{n-1}v_{S_j,n}(E_{j+1}-1/n)\right)^2\right|(S_j)_{j\ge0}\right]
+ =\frac1{n^2}\sum_{j=0}^{n-1}v_{S_j,n}^2\le\frac{v_+^2}{n}.
+\]
+Consequently,
+\[
+ E\left|I_n(\tau_n)-\frac1n\sum_{j=0}^{n-1}v_{S_j,n}\right|\le v_+n^{-1/2}.
+\]
+More generally, for $m=\lfloor nr\rfloor$, replacing $n$ summands by $m$ and comparing $\tau_m$ to $r$ gives
+\[
+ \E\left|I_n(r)-n^{-1}\sum_{j=0}^{m-1}v_{S_j,n}\right|
+ \le v_+(2\sqrt m+1)/n .
+\]
+Indeed the two standard deviations each contribute at most $v_+\sqrt m/n$ and the time discrepancy adds at most $v_+/n$. This is uniform on compact time intervals. At time one both final occupations are bounded by $v_+$, so Lipschitz continuity of the exponential there and \eqref{eq:mgf-tilt} give
+\begin{equation}\label{eq:mgf-occ}
+ \E_Pe^{tM_n/\sqrt n}-
+ \E_P\exp\!\left(\frac{t^2}{2n}\sum_{i=1}^n v_{S_i,n}\right)\longrightarrow0
+\end{equation}
+for each fixed $t$, uniformly over $K_n\le k_n$ for each prescribed sequence of positive integers $k_n=o(\sqrt n)$.
+
+Set $V_n=n^{-1}\sum_{i=1}^n v_{S_i,n}\in[v_-,v_+]$. Along every controller sequence, some subsequence satisfies $V_n\Rightarrow V$ for a random variable supported on $[v_-,v_+]$. Equation \eqref{eq:mgf-occ} and bounded-increment exponential estimates imply
+\[
+ \E_Pe^{tM_n/\sqrt n}\longrightarrow\E e^{t^2V/2}\quad(t\in\R),
+\]
+with uniform integrability of the moment generating functions on compact $t$-sets. Hence
+\begin{equation}\label{eq:mix}
+ M_n/\sqrt n\Rightarrow\sqrt V\,G,\qquad G\sim N(0,1),\quad G\perp V.
+\end{equation}
+For each $z$, the CDF of this mixture is bounded below by
+\[
+ G_{\rm const}(z)=
+ \begin{cases}
+ \PhiN(z/\sqrt{v_-}),&z\le0,\\
+ \PhiN(z/\sqrt{v_+}),&z\ge0.
+ \end{cases}
+\]
+Indeed, for $z<0$ the Gaussian CDF is increasing in the variance and its minimum is at $v_-$; for $z>0$ it is decreasing and its minimum is at $v_+$. A subsequence contradiction gives a uniform statement for every prescribed state-budget sequence $k_n=o(\sqrt n)$. Indeed, if the bound failed, choose a violating controller along a subsequence of blocklengths and use a one-state constant-input controller at the other blocklengths; this would contradict \eqref{eq:mix}. Thus, for every fixed $z$ and every such budget sequence,
+\begin{equation}\label{eq:uniform-cdf}
+ \liminf_{n\to\infty}\inf_{\pi:\,K(\pi)\le k_n} P_{\pi}\{L_n\le nD_*+z\sqrt n\}\ge G_{\rm const}(z).
+\end{equation}
+
+\subsection{Full-record likelihood converse}
+Fix such a budget sequence. Choose $r>\cconst(\alpha)$ so close to $\cconst(\alpha)$ that $G_{\rm const}(r)>\alpha$. By \eqref{eq:uniform-cdf}, there is $\gamma>0$ such that, uniformly over the controllers and for all sufficiently large $n$,
+\[
+ P\{L_n\le nD_*+r\sqrt n\}\ge\alpha+\gamma.
+\]
+For any full-record test with $E_P(1-T_n)\le\alpha$,
+\[
+ E_P[T_n\1_{\{L_n\le nD_*+r\sqrt n\}}]\ge\gamma.
+\]
+Using $dQ/dP=e^{-L_n}$ gives
+\[
+ \beta_n=E_P(e^{-L_n}T_n)\ge
+ \gamma e^{-nD_*-r\sqrt n}.
+\]
+Letting $r\downarrow\cconst(\alpha)$ proves the converse. Conversely, choosing a constant input in $M$ with variance $v_-$ for $\alpha<1/2$, or $v_+$ for $\alpha>1/2$, and applying the ordinary i.i.d. likelihood-ratio CLT with a strict threshold attains $\cconst(\alpha)$. At $\alpha=1/2$, either endpoint gives coefficient zero. This proves part 1 of Theorem~\ref{thm:main}. More precisely use thresholds $\cconst(\alpha)-1/j$ on successively longer blocks of horizons starting after the corresponding CLT error guarantees hold, accepting $P$ always for any initial exceptions.
+
+\section{Critical-order achievability}
+Fix $\varepsilon>0$ and put $z=q_\alpha-\varepsilon$. Choose $r>0$ so that
+\[
+ b:=z+r<q_\alpha,
+ \qquad \Delta:=\alpha-F_-(b)>0.
+\]
+The point $z$ is the actual likelihood-test threshold; $b$ is a separate control interface. Choose $s$ with $0<s<r$. Then $z+s<b$.
+
+\subsection{Unbiased stochastic rounding}
+Fix a mesh $h>0$. Given the observed centered score $\xi_i$, round it independently to the two neighboring points of $h\mathbb Z$, with probabilities chosen so that the rounded value $R_i$ is conditionally unbiased. Then
+\begin{equation}\label{eq:round}
+ E(R_i\mid\xi_i)=\xi_i,\qquad
+ E((R_i-\xi_i)^2\mid\xi_i)\le h^2/4.
+\end{equation}
+The rounding coin is fresh and independent at every step. The controller stores only the integer counter
+\[
+ N_0=0,\quad  N_i=N_{i-1}+R_i/h,\qquad A_i=hN_i/\sqrt n,
+\]
+which is integer-valued before scaling. Since $E_P(\xi_i\mid\mathcal F_{i-1})=0$ and the rounding coin is fresh, both $R_i$ and $R_i-\xi_i$ are martingale differences. Therefore
+\begin{equation}\label{eq:round-error}
+ E_P|A_n-M_n/\sqrt n|^2\le h^2/4,
+ \qquad P(|A_n-M_n/\sqrt n|>s)\le\frac{h^2}{4s^2}.
+\end{equation}
+For a fixed endpoint action $x_\pm$ with variance $v_\pm$, the rounded increment has variance $v_\pm+d_\pm(h)$, where
+\[
+ d_\pm(h)=E_P\operatorname{Var}(R_i\mid\xi_i,X_i=x_\pm),
+ \qquad 0\le d_\pm(h)\le h^2/4.
+\]
+
+\subsection{A discrete comparison}
+For a real interface $b$ and remaining time $u>0$ set
+\[
+ U(u,x)=F_-((b-x)/\sqrt u).
+\]
+The first derivatives of the two branches of $F_-$ agree at zero and both second derivatives vanish there. Away from zero $F_-''(y)=-yF_-'(y)/\sigma_\pm^2$ on the corresponding half-line. Hence
+\[
+ U_u=\tfrac12\min_{v\in[v_-,v_+]} v U_{xx}.
+\]
+The minimizing variance is $v_+$ for $x<b$ and $v_-$ for $x\ge b$. This choice needs no clock.
+
+Fix $0<\delta<1$ and put $u_i=1+\delta-i/n$. On this strip $U_{xx}$ is bounded and Lipschitz in space, and $U_{uu},U_{ux}$ are bounded, by the Gaussian formulas on the two sides and continuity at the join. For a scaled martingale $W$ starting at zero with jumps bounded by $(B+1)/\sqrt n$ and conditional jump variance $w_i/n$, Taylor expansion in space followed by time gives
+\[
+ \E_{i-1}[U(u_i,W_i)]-U(u_{i-1},W_{i-1})
+ = n^{-1}(\tfrac12 w_i U_{xx}-U_u)(u_{i-1},W_{i-1})
+ +O_\delta(n^{-3/2}).
+\]
+Here $\E_{i-1}$ conditions on the previous history. The mixed remainder is bounded by a constant times the jump size divided by $n$.
+
+First take any predictable maximizing policy and $W_i=M_i/\sqrt n$. Then $w_i\in[v_-,v_+]$, so the displayed main term is nonnegative. For any $a>b$,
+\[
+ P(W_n\le a)\ge F_-(b/\sqrt{1+\delta})-O_\delta(n^{-1/2})
+ -F_-((b-a)/\sqrt\delta),
+\]
+since on $W_n>a$ the terminal function is at most the last term. Let $n$ tend to infinity, then $\delta$ to zero and $b$ up to $a$. This gives the lower CDF bound $F_-(a)$. Section~2.4 with $a>q_\alpha$ gives the predictable converse.
+
+Now restore $z,s,b$ from the start of Section~3. Use $W_i=A_i$ with $0<h\le1$ and choose $x_+$ below $b$, $x_-$ elsewhere, according to $A_{i-1}$. The excess variance is at most $h^2/4$. Summing the comparison yields
+\[
+ P(A_n\le z+s)\le
+ \frac{F_-(b/\sqrt{1+\delta})+h^2\|U_{xx}\|_\infty/8+O_\delta(n^{-1/2})}
+ {F_-((b-z-s)/\sqrt\delta)} .
+\]
+The norm is on the fixed strip. The denominator tends to one as $\delta\downarrow0$. Choose $\delta$ so the ratio with only its first numerator term is below $\alpha-3\Delta/4$, then $h$ small and $n$ large so the full bound is below $\alpha-\Delta/2$ and $h^2/(4s^2)<\Delta/4$. By \eqref{eq:round-error},
+\begin{equation}\label{eq:true-cdf}
+ P(M_n/\sqrt n<z)\le\alpha-\Delta/4.
+\end{equation}
+
+\subsection{Finite truncation and the true likelihood test}
+Fix $L>0$. Retain the integer states satisfying $|hN|\le L\sqrt n$. Any transition leaving this range goes to one additional absorbing overflow state, in which the controller selects a fixed maximizing-divergence input forever. The overflow state is included in the state count. Couple this finite controller to the unbounded counter up to its first exit. Under $P$, the unbounded scaled counter is a martingale with one-step conditional variance at most $(v_++h^2/4)/n$. Doob's $L^2$ inequality gives
+\begin{equation}\label{eq:doob}
+ P\left(\max_{k\le n}|A_k|\ge L\right)
+ \le\frac{4(v_++h^2/4)}{L^2}.
+\end{equation}
+Choose $L$ so that the right side is below $\Delta/8$. The number of states is
+\[
+ K_n\le 2\left\lfloor\frac{L\sqrt n}{h}\right\rfloor+O(1)
+ =C_\varepsilon\sqrt n+O(1),
+ \qquad C_\varepsilon=2L/h,
+\]
+where $L,h,r,s$ are fixed once $\alpha,\varepsilon$ and the channel pair are fixed. Combining \eqref{eq:true-cdf} and \eqref{eq:doob}, for all sufficiently large $n$,
+\[
+ P\{L_n<nD_*+z\sqrt n\}<\alpha.
+\]
+The actual test is
+\[
+ T_n=\1_{\{L_n\ge nD_*+z\sqrt n\}},
+\]
+which uses the true full-record likelihood ratio, not the rounded counter. It satisfies the type-I constraint strictly. Since the same controller is used under both hypotheses,
+\[
+ \beta_n=E_P(e^{-L_n}T_n)\le e^{-nD_*-z\sqrt n}.
+\]
+This proves part 2 of Theorem~\ref{thm:main}.
+For accuracy $1/j$ choose increasing starting horizons beyond which both the test guarantee and, for a supercritical budget, the state bound fit. Use construction $j$ until the next starting horizon. This gives the asserted diagonal limit by the predictable converse.
+\section{Scope, limitations, and related work}
+The theorem is an order result, not a critical-prefactor theorem. It proves that $o(\sqrt n)$ states cannot improve the constant-input second-order coefficient, and that $C_\varepsilon\sqrt n+O(1)$ states suffice for every fixed precision $\varepsilon$. It does not identify the optimal coefficient for $K_n\sim C\sqrt n$, the smallest possible $C_\varepsilon$, or a finite-$n$ crossover curve. It also relies on finite alphabets, common full support, a common policy, fixed type-I level, maximum-divergence actions, and homogeneous state kernels. The full terminal record is intentionally unrestricted.
+
+The controlled variance tail comes from Peng and Zhou \cite{PengZhou}. Relative Markov perturbations have a long history \cite{SolanVieille}. In our setting the perturbation controls a killed occupation transform. The fixed-time comparison requires a separate compactness argument.
+
+Berg et al.\ \cite{Berg} restrict the memory of the decision rule itself. Here the detector sees the full record. The memory restriction applies to the choice of experiments. The predictable benchmark also appears in the companion study \cite{Tao}, which permits nonmaximizing actions. Our contribution is the memory threshold for homogeneous maximizing selectors.
+
+\section*{Declarations}
+\noindent Funding: None. Conflicts of interest: None.\\
+Data availability: This theoretical study used no external datasets.\\
+AI assistance: The author formulated the research questions and directed the research. The AI assistant carried out the research and drafted most of the manuscript under the author's direction. The author personally checked and understood some, but not all, parts of the work.
+
+\begin{thebibliography}{99}
+\bibitem{PengZhou} S. Peng and Q. Zhou, A hypothesis-testing perspective on the G-normal distribution theory, arXiv:1909.03530 (2019).
+
+\bibitem{SolanVieille} E. Solan and N. Vieille, ``Perturbed Markov chains,'' \emph{Journal of Applied Probability} 40 (2003), 107--122. arXiv:math/0306248. \url{https://arxiv.org/abs/math/0306248}.
+
+\bibitem{Berg} T. Berg, O. Shayevitz, and O. Ordentlich, ``Binary hypothesis testing with deterministic finite-memory decision rules,'' arXiv:2005.07445 (2020). \url{https://arxiv.org/abs/2005.07445}.
+\bibitem{Tao} L. Tao, The Optimal Second-Order Stein Law for Finite Adaptive Classical Channels, manuscript (2026).
+
+\end{thebibliography}
+
+\end{document}

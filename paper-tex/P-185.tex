@@ -1,0 +1,381 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Optimal discrimination of near-coplanar spin triads without a shared frame},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Optimal discrimination of near-coplanar spin triads without a shared frame}
+\ifdefined\AnonymousReview
+  \author{Anonymous}
+  \hypersetup{pdfauthor={}}
+\else
+  \author{Lin Tao\\[2pt]\small Independent Researcher, Shanghai, China\\
+    \small\href{mailto:teller.lin@outlook.com}{teller.lin@outlook.com}\enspace
+    \href{https://orcid.org/0009-0004-1291-515X}{ORCID: 0009-0004-1291-515X}}
+  \hypersetup{pdfauthor={Lin Tao}}
+\fi
+\date{}
+
+\allowdisplaybreaks[2]
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare optimal rotationally invariant binary discrimination under equal priors with measurement of scalar spin chirality for an ordered product of three spin-$j$ coherent states. The hypotheses differ only by the sign of a tilt $h/\sqrt{j}$ out of the plane defined by the first two spins. For fixed $h>0$, the full Haar-twirled Helstrom error converges to that for a single pair of oppositely displaced thermal oscillator states. The scalar triple product, even with arbitrary processing of its entire finite-spin spectrum, has limiting error $\Phi(-h)$, strictly larger than the optimal limit. A weak-operator converse covers all invariant measurements, while exact finite-spin scalar operators implement the oscillator lower bound. A two-dimensional rotation of the momentum test gives an explicit positive lower bound on the limiting error gap. These hypotheses concern labelled spin directions, not spatial parity.
+\end{abstract}
+\noindent\textbf{Keywords:} quantum reference frames, spin coherent states, binary discrimination, scalar spin chirality, quantum Gaussian states
+
+\section*{Experiment and main
+result}\label{experiment-and-main-result}
+
+A receiver is given one ordered triad with equal prior probabilities for the two signs. The first two spins supply a plane, but each pair taken separately has identical Gram data under the two hypotheses and hence identical twirled states. Can the signed volume extract all the information accessible to a joint measurement?
+
+Set \(\hbar=1\), \(s=\pm1\), \(b=1/\sqrt2\), \(u=(b,b,0)\),
+\(z=(0,0,1)\). The input \(\psi_{j,s}\) is the product of highest-weight
+coherent states along \(x,y,u\cos(h/\sqrt j)+s z\sin(h/\sqrt j)\), with
+\(x,y\) the first two Cartesian unit vectors. Write \(\rho_{j,s}\) for
+its normalized common Haar twirl. The double cover makes no difference
+on density operators. All limits take \(2j\) through positive integers
+with \(h\) fixed.
+
+Define \[
+c=\frac{2+\sqrt2}{\sqrt{12}},\qquad
+r=\frac{1-c}{1+c},\qquad a=\frac{h}{2\sqrt c},\qquad
+\tau=(1-r)\sum_{n\ge0}r^n|n\rangle\langle n|.
+\] For an oscillator with \([Q,P]=i\) and
+\(D(\alpha)=\exp(\alpha d^\dagger-\bar\alpha d)\), \(d=(Q+iP)/\sqrt2\),
+put \(\sigma_s=D(isa)\tau D(isa)^\dagger\). Then \[
+\boxed{\lim_j P_{\rm opt}(j)=\frac12-\frac14\|\sigma_+-\sigma_-\|_1
+<\Phi(-h)=\lim_j P_{\rm triple}(j).}
+\] Here \(\Phi\) is the standard normal CDF. Section 5 gives a
+convergent finite-matrix formula with a tail bound. The slight thermal
+mixing is essential to the formula. The surviving position and momentum
+involve different unit vectors in the three input modes.
+
+\section{Exact variational problem and local
+embedding}\label{exact-variational-problem-and-local-embedding}
+
+Let \(D_j=\|\rho_{j,+}-\rho_{j,-}\|_1/2\). By the positive spectral
+projection of the difference, \[
+D_j=\max_{0\le E_j\le I,\ [E_j,U_j(g)]=0}
+\big(\langle E_j\rangle_{\psi_{j,+}}-\langle E_j\rangle_{\psi_{j,-}}\big),
+\qquad P_{\rm opt}(j)=(1-D_j)/2 .
+\] Indeed the difference is invariant and invariant effects have
+unchanged expectations under twirling. \(U_j\) denotes the collective
+representation. This equality allows a proof using the original vectors
+throughout.
+
+In fact total spin alone gives error $1/2$ for every $j$. Time reversal followed by a half-turn around $z$ maps each spin direction to its reflection through the base plane. This antiunitary interchanges the inputs up to phase and fixes each spectral projection of total angular momentum squared. Real projection probabilities are therefore unchanged.
+
+For the three \textbf{base} axes \(n_i=x,y,u\), choose right-handed
+local frames \((t_i,z,n_i)\) with \(t_i=z\times n_i\). Embed each
+magnetic level \(m=j-k\) into oscillator number \(k\), \(0\le k\le 2j\),
+with the usual positive ladder coefficients. Extend operators by zero
+outside the product cutoff. On the common finite-number span, \[
+J_{i,n_i}=j-N_i,\qquad
+J_{i,t_i}/\sqrt j\longrightarrow q_i,\qquad J_{i,z}/\sqrt j\longrightarrow p_i ,
+\] where \([q_i,p_l]=i\delta_{il}\) and vacuum variances are \(1/2\).
+The longitudinal identity holds inside the cutoff. The raising
+coefficient divided by \(\sqrt{2j}\) is \(\sqrt{k(1-(k-1)/(2j))}\),
+proving the limits and convergence of any fixed product of these scaled
+transverse components and number operators on this span.
+
+For clarity, whenever self-adjoint \(A_j\) converge there to a real
+linear field \(A\), the span is a core by the analytic-vector criterion
+(iterating a field grows at most as \(C^m\sqrt{(k+m)!/k!}\) on a fixed
+level \(k\)). The resolvent identity on vectors \((A\pm i)f\) from the
+core and the unit resolvent bound give strong resolvent convergence.
+Thus \(e^{itA_j}\to e^{itA}\) strongly for each fixed \(t\) by
+self-adjoint functional calculus. Outside the cutoff exponentials act as
+the identity. In particular rotating the third base spin by
+\(-s h/\sqrt j\) around \(t_3\) gives, up to phase, \[
+\psi_{j,s}\to \psi_s=e^{ishq_3}|000\rangle
+\] in norm. The momentum shift is \(s h\). No unknown orientation is
+estimated.
+
+\section{Converse for every invariant
+test}\label{converse-for-every-invariant-test}
+
+Take a subsequence attaining the upper limit of \(D_j\) and a further
+weak-operator convergent subsequence of maximizing effects, with limit
+\(0\le E\le I\) (bounded ball on a separable space). Norm convergence of
+the two vectors gives convergence of the objective. For any fixed real
+vector \(w\), the generator \[
+A_j(w)=w\cdot\sum_i(\mathbf J_i-j n_i)/\sqrt j
+\] inside the cutoff generates a common rotation up to phase. Its
+limiting field is \(\sum_i(w\cdot t_i)q_i+w_z\sum_i p_i\). Since both
+unitaries and adjoints converge strongly, commutation passes to \(E\) by
+testing matrix elements. Taking \(w=u, z\times u,z\) shows that \(E\)
+commutes with all exponentials of \[
+q_f,\quad q_g,\quad p_l,\qquad
+f=(b,-b,0),\quad g=(b,b,1),\quad l=(1,1,1),
+\] where subscripts denote real linear combinations in mode space.
+
+Split off the orthogonal mode \(f\). Both states are vacuum on it, since
+\(f_3=0\). Compress \(E\) in that vacuum. This leaves an effect with the
+same objective on the two symmetric modes, commuting with the Weyl
+groups of \(q_g,p_l\). In this plane set \[
+v=(-1,-1,2)/\sqrt6,\qquad w_0=(-b,-b,1)/\sqrt2 .
+\] Then \(v\cdot l=w_0\cdot g=0\), \(v\cdot w_0=c\),
+\(g\cdot l=1+\sqrt2\). The two canonical pairs \[
+(q_g,p_l/(g\cdot l)),\qquad (Q,P)=(q_v,p_{w_0})/\sqrt c
+\] commute across pairs. For example, take the position change with rows
+\(g,v/\sqrt c\) in orthonormal plane coordinates and the inverse
+transpose on momenta. The Jacobian-corrected change of variables
+realizes it unitarily. By irreducibility of translations and
+multiplications on the first coordinate the compressed effect is
+\(I\otimes F\) for an arbitrary allowed effect \(F\) on the second.
+
+On this second coordinate the input characteristic function is \[
+\langle e^{i(tQ+kP)}\rangle_s
+=\exp\left[-(t^2+k^2)/(4c)+i k s h/\sqrt{2c}\right].
+\] It follows directly from vacuum Weyl expectations. This is
+\(\sigma_s\) above, since \((1+r)/(1-r)=1/c\) (equivalently sum the
+number-state characteristic functions using the Laguerre generating
+function). Hence \(\limsup D_j\le\|\sigma_+-\sigma_-\|_1/2\). The
+compression disposes of possible side information from the commuting
+mode even for tests varying with \(j\).
+
+\section{Attainment with exact spin
+invariants}\label{attainment-with-exact-spin-invariants}
+
+Consider the two self-adjoint scalars \[
+B_j=\frac{\mathbf J_2\cdot\mathbf J_3-\mathbf J_1\cdot\mathbf J_3}{\sqrt{3c}\,j^{3/2}},
+\quad
+T_j=\frac{\mathbf J_1\cdot(\mathbf J_2\times\mathbf J_3)}{j^{5/2}},
+\qquad C_j=T_j/\sqrt{2c}.
+\] The dot difference has first variation \(b(-q_1-q_2+2q_3)\) after
+division by \(j^{3/2}\). The determinant has zero base value and only
+out-of-plane first variation \(-b p_1-b p_2+p_3\) after division by
+\(j^{5/2}\). All other terms on a fixed finite-number vector are
+\(O(j^{-1/2})\) by the ladder estimates. Thus \(B_j,C_j\) converge on
+the core to \(Q,P\) respectively, and their exponential groups converge
+strongly. These scalars use only labels and contractions.
+
+Here is the step from fields to effects. In the limiting representation
+the unitaries of \(Q,P\) generate the full bounded-operator algebra of
+the second coordinate tensored with identities. For any target effect
+\(F\) there, Kaplansky density applied to \(2F-I\) gives self-adjoint
+contractions from the generated unital C*-algebra approximating it
+strongly. Approximate one such contraction in norm by a self-adjoint
+finite sum of words in the unitaries. Replace each letter by its
+finite-spin counterpart. For each fixed word sum the result \(H_j\)
+converges strongly to the chosen sum \(H\) and is uniformly bounded by
+the absolute coefficient sum. Apply the continuous function \[
+L(x)=\max(0,\min(1,(x+1)/2)).
+\] Polynomial approximation on that bounded interval gives
+\(L(H_j)\to L(H)\) strongly. Restrict to the spin cutoff, which reduces
+every word. These are genuine invariant effects. The two limiting
+expectations approximate those of \(F\) arbitrarily closely by first
+choosing the strong approximation on the two vectors and then the norm
+approximation (continuous functional calculus). Hold those choices fixed
+while taking \(j\to\infty\), then let the tolerance vanish. Taking the
+Helstrom effect gives the matching lower limit for \(D_j\).
+
+This proves convergence of the actual trace distances without asserting
+norm convergence of the individually twirled states in the local
+embedding. Products of unitaries specify a single joint effect, with no
+extra preparations or simultaneous sharp measurement of incompatible
+fields.
+
+\section{Triple product and strict
+gap}\label{triple-product-and-strict-gap}
+
+\(T_j\) converges in distribution under each hypothesis to
+\(\sqrt{2c}P\sim N(s h,1)\) by the strong exponential limit. Threshold
+zero with any tie rule therefore has error tending to \(\Phi(-h)\). As a
+normalization check, the exact mean is \(s\sqrt j\sin(h/\sqrt j)\).
+
+Weak convergence alone would leave open a finer test on the discrete
+spectrum. For any effect obtained by classical processing of that
+spectrum, the effect also commutes with \(e^{it C_j}\) for every \(t\).
+Repeat the subsequence argument of Section 2. Compression preserves this
+additional commutation because \(P\) acts only in the symmetric plane.
+Thus \(F\) commutes with the momentum group and is a multiplication
+effect in momentum space, whose spectrum has multiplicity one on the
+retained mode. The two normal densities have their unique crossing at
+zero. Their best classical error is \(\Phi(-h)\), proving the full
+spectral claim. The same converse even allows invariant effects
+commuting with \(T_j\).
+
+For precision, maximize over invariant effects commuting with $T_j$ at each $j$. Every subsequential upper limit of their bias is bounded by the momentum optimum above, and the threshold belongs even to the smaller spectral class. This sandwiches the two optimal errors, including arbitrary randomization within the spectral decision rule.
+
+To prove strictness let \(\Delta=\sigma_+-\sigma_-\), \(m=h/\sqrt{2c}\)
+and let \(S\) project onto positive momentum. The momentum kernels, by
+Fourier inversion of the displayed characteristic function, are \[
+\sigma_s(p,p')=\sqrt{c/\pi}\,
+\exp\left[-c((p+p')/2-sm)^2-(p-p')^2/(4c)\right].
+\] On \(p>0>p'\) the difference is nonzero except on \(p+p'=0\). Hence
+\(S\Delta(I-S)\ne0\). Every maximizing effect for
+\(\mathrm{Tr}(F\Delta)\) acts as identity on the positive support and
+zero on the negative support, by equality in the positive/negative part
+bound. It must commute with \(\Delta\). Thus the optimal momentum rule
+\(S\) is strictly suboptimal among all effects for each \(h>0\). At
+\(h=0\) both errors are \(1/2\). No uniform positive gap as \(h\) varies
+is claimed.
+
+A quantitative witness uses only two wave packets. Take normalized indicators $e_+,e_-$ of $[2,3]$ and $[-1,0]$ in momentum space. Write $A,D$ for their diagonal entries of $\Delta$ and $B$ for the cross entry. The kernel above gives $B>0$ since the sum of the momenta is positive throughout the rectangle. Replace the projection onto $e_+$ in $S$ by the top eigenprojection of the two-dimensional compression, leaving the orthogonal complement of this plane unchanged. The gain in bias is the top eigenvalue minus $A$, giving
+\[
+ \Phi(-h)-P_{\rm opt}(\infty)\ \ge\
+ \frac{\sqrt{(A-D)^2+4B^2}-(A-D)}4>0\qquad(h>0).
+\]
+All entries are integrals over fixed unit rectangles. This witness need not be the optimal effect.
+
+\section{Numerical evaluation of the limiting
+formula}\label{independent-evaluation-of-the-limiting-formula}
+
+Rotate the oscillator phase so the displacements are real \(\pm a\). Let
+\(M\) denote the plus state in that convention. Its number entries are
+\[
+M_{kl}=(1-r)e^{-(1-r)a^2}\sqrt{k!l!}
+\sum_{t=0}^{\min(k,l)}
+\frac{r^t[(1-r)a]^{k+l-2t}}{t!(k-t)!(l-t)!}.
+\] Indeed the generating kernel \(\sum M_{kl}x^ky^l/\sqrt{k!l!}\) is
+\((1-r)\exp[-(1-r)a^2+(1-r)a(x+y)+rxy]\), obtained by applying the
+normal-ordered displacement to the kernel \((1-r)e^{rxy}\). The minus
+state has the factor \((-1)^{k+l}\). Let \(K_N\) be the even-row,
+odd-column block of \(M\) for indices below \(N\). The compressed
+difference has off-diagonal blocks \(2K_N,2K_N^\dagger\), so with the
+trace norm (sum of singular values) \[
+p_N=\tfrac12-\|K_N\|_1,\qquad
+0\le p_N-P_{\rm opt}(\infty)\le \sqrt{\epsilon_N},
+\quad \epsilon_N=1-\sum_{k<N}M_{kk}.
+\] Compression contracts trace norm. For each state the discarded
+difference has trace norm at most \(2\sqrt{\epsilon_N}\) by projecting a
+purification and using the triangle inequality on the two rank-one
+terms. The tails coincide by parity and vanish by normalization. This
+bound uses exact entries. For a cancellation-free tail estimate use
+\(\epsilon_N\le t^{-N}(1-r)/(1-rt)\exp[(1-r)a^2(t-1)/(1-rt)]\) for
+\(1<t<1/r\), by summing the diagonal generating series and using
+Markov's inequality.
+
+The table uses $N=24$ and $t=10$ in the tail estimate. The supplement evaluates the upper bound directly to avoid subtraction near one. Floating-point roundoff is outside this truncation estimate.
+
+\begin{longtable}[]{@{}rrr@{}}
+\toprule\noalign{}
+\(h\) & Optimal limit, approximate & Triple-product limit,
+approximate \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0.5 & 0.266397 & 0.308538 \\
+1 & 0.104503 & 0.158655 \\
+2 & 0.005183 & 0.022750 \\
+\end{longtable}
+
+\section{Related work and scope}\label{related-work-and-scope}
+
+\begin{itemize}
+\item
+  M. Gu\c{t}\u{a} and J. Kahn, \href{https://arxiv.org/abs/quant-ph/0512075}{\emph{Local asymptotic normality for qubit states}}, connect local qubit models to oscillator shifts. Our issue is which effects survive a common rotation constraint and which remain after imposing commutation with the exact finite-spin volume. We derive both restrictions directly.
+\item
+  \href{https://arxiv.org/pdf/quant-ph/0610030}{Bartlett, Rudolph and
+  Spekkens, \emph{Reference frames, superselection rules, and quantum
+  information}}, Sec. II.C and Eq. (3.22), give the collective twirl and
+  the survival of multiplicity spaces. Here the finite invariant
+  optimization retains those spaces. Keeping total spin alone would
+  discard available measurements.
+\item
+  \href{https://doi.org/10.1103/PhysRevA.72.022304}{Collins et al.,
+  \emph{Quantum gloves}, Phys. Rev.~A \textbf{72}, 022304 (2005)},
+  especially Sec. II and the orbital constructions, address spatial
+  handedness with parity-sensitive resources. Spin is axial. Under an
+  improper orthogonal transformation \(R\), all spins transform by the
+  proper matrix \((\det R)R\). Their ordered scalar triple product is
+  parity even. Whenever the sine of the tilt is nonzero (eventually for fixed positive $h$), the two signs label distinct proper-rotation orbits
+  of spin configurations and do not communicate spatial parity.
+\item
+  \href{https://arxiv.org/abs/quant-ph/0310009}{Bartlett, Rudolph and
+  Spekkens, \emph{Optimal measurements for relative quantum
+  information}} study relative parameters of a pair of spins. All three
+  pairwise direction cosines here agree between the hypotheses. The
+  noncommuting joint algebra still matters.
+\item
+  \href{https://arxiv.org/abs/2306.14804}{\emph{Quantum circuits to
+  measure scalar spin chirality}} concerns measurement of the scalar
+  observable. Estimation of its expectation and optimal binary
+  discrimination of this twirled pair are different objectives.
+\item
+  \href{https://doi.org/10.1103/PhysRevA.84.012306}{David Jennings,
+  \emph{Optimal primitive reference frames}, Phys. Rev.~A \textbf{84},
+  012306 (2011)}, Appendix C, describes access to a protected virtual
+  qubit of three spin-1/2 systems via rotationally invariant
+  observables. That work motivates examining the algebra rather than a
+  single contraction; its task is preservation of quantum information,
+  not optimal discrimination in the near-coplanar large-spin limit
+  studied here.
+\end{itemize}
+
+The limits hold for each fixed finite \(h>0\). They do not establish
+rates at finite \(j\), uniformity as \(h\) varies, or a practical
+detector implementation. The matrix evaluations illustrate the limiting
+formula; the strict comparison and asymptotic optimality use no
+numerical assumptions. The direction labels do not constitute a shared
+reference frame.
+
+\section*{Declarations}
+Funding: None. Conflicts of interest: None.
+
+Data availability: No experimental data were used. The supplementary Python program reproduces the numerical table.
+
+AI assistance: The author formulated the research questions and directed the research. The AI assistant carried out the research and drafted most of the manuscript under the author's direction. The author personally checked and understood some, but not all, parts of the work. OpenAI Codex assisted with proof checking, drafting the quantitative bound, revising the text and preparing the numerical checks.
+\end{document}

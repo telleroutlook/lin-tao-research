@@ -1,0 +1,294 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dd}{\mathrm d}
+\newtheorem{theorem}{Theorem}
+\hypersetup{pdftitle={Same-cap coherent simulations of two local Maxwell records and their joint failure}}
+\hypersetup{pdfauthor={Lin Tao}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Same-cap coherent simulations of two local Maxwell records and their joint failure\par}
+\vspace{6pt}
+\centering Lin Tao\par
+{\small Independent Researcher, Shanghai, China\par
+\href{mailto:teller.lin@outlook.com}{teller.lin@outlook.com}\quad
+ORCID: \href{https://orcid.org/0009-0004-1291-515X}{0009-0004-1291-515X}\par}
+\end{center}
+\begin{abstract}
+Can a single photon produce two records that coherent states can simulate separately under the photon's energy budget but cannot simulate together? We construct two spacelike separated binary probes of the free Maxwell field using smooth compact electric-field couplings. Changing only the final qubit readout selects one of two joint distributions. Each distribution admits an exact simulation by a finite mixture of coherent states whose individual incoming field energies lie strictly below the photon energy. No single mixture reproduces both distributions, even with unlimited energy. We compute the minimum possible maximum total variation error across settings and attain it with two coherent states under the original budget. The optimal error exceeds 0.011 throughout the constructed range of probe strengths. We also determine how the optimal error in the second setting changes when the simulator must reproduce either both first-setting marginals or the entire first distribution. The construction assumes calibrated controlled sources and bounds only the incident field energy.
+\end{abstract}
+\noindent\textbf{Keywords:} Maxwell field; coherent states; optical nonclassicality; total variation distance; single photons
+
+\section{Question and main statement}
+The convex simulation of incomplete optical records by coherent states is a well-developed problem. In particular, Kovtoniuk \emph{et al.}~\cite{Kov22} distinguish the feasibility of local marginal records from the feasibility of the joint record; their subsequent convex framework~\cite{Kov24} describes linear tests against coherent-state response probabilities. Kovtoniuk, Bohmann and Semenov~\cite{Kov26} show how varying the setting of an on--off photocounter can reveal nonclassicality even when an isolated setting admits coherent-state reproduction. These general ideas are not claimed here. We ask a narrower question: can each of two \emph{complete} local binary records be simulated under the same physical incoming energy cap as a single photon, although their combination cannot? We use real compact spacetime field-strength couplings instead of positive-frequency counting observables. Section~\ref{sec:relation} spells out the difference from the closest counting example.
+
+In units $c=\hbar=1$, take the transverse vacuum Fock representation on $3+1$ dimensional Minkowski space, with one-particle space
+\begin{equation}
+ \cH_1=L^2(\mathbb R^3,\dd^3k;\mathbb C^3_\perp),\qquad H=\dd\Gamma(\omega),\quad \omega(\mathbf k)=|\mathbf k| .\label{eq:H}
+\end{equation}
+The vacuum energy is zero. If a different inertial energy generator is prescribed, use that generator throughout (see Section~2). The energy cap is on the incident field in a fixed inertial frame, not the energy of a selected optical mode or the power supply of the probe. Let the two laboratories be compact spacetime regions with nonempty interiors, strictly spacelike to one another, including the preparation and readout of the local probes. Our construction chooses a smearing in each given region and a global smooth photon state. It is existential in these choices, not a claim for arbitrary prescribed photon profiles or fixed detector shapes.
+
+Let $\ket{\alpha}$ be the normalized coherent vector for $\alpha\in\cH_1$. For $E>0$ define the null class
+\begin{equation}
+ \mathcal C_E=\left\{\rho_P=\int\ket{\alpha}\!\langle\alpha|\,\dd P(\alpha):\ P\geq0,\ P(\cH_1)=1,\ 
+ \int\norm{\omega^{1/2}\alpha}^2\dd P(\alpha)\leq E\right\}.\label{eq:class}
+\end{equation}
+Here $P$ is a Borel probability measure on $\cH_1$, including atoms.
+The squared energy form is taken to be $+\infty$ outside
+$\operatorname{Dom}(\omega^{1/2})$ and is Borel by monotone spectral truncation.
+The coherent-state integral is in trace class. This is the diagonal positive
+Glauber--Sudarshan representation, not a doubled phase-space representation. The two instruments start with independent ancillas and a fresh field copy per trial. Their phase setting $R\in\{XX,YY\}$ is independent of field preparation; all outcomes are retained. Write $p_R^\rho$ for the joint distribution of the two signs, and $p^\gamma_R$ for that of the constructed photon $\gamma=\ket{1_h}\!\langle1_h|$.
+
+\begin{theorem}\label{thm:main}
+For the laboratories specified above there exist two fixed smooth compact field-strength couplings, a normalized smooth one-photon state $\gamma$ with $E=\Tr(\gamma H)<\infty$, and two binary phase settings $XX,YY$ of the same couplings, such that:
+\begin{enumerate}
+\item There are $\rho_X,\rho_Y\in\mathcal C_E$ with $p_{XX}^{\rho_X}=p_{XX}^\gamma$ and $p_{YY}^{\rho_Y}=p_{YY}^\gamma$. Moreover, $\rho_X$ reproduces both $Y$ marginals. Each coherent component of these mixtures has energy strictly below $E$.
+\item No common positive diagonal coherent mixture, even without the energy cap, reproduces both complete laws. Write $A=e^{-s/2}$, $B=A^2$, $\mu=3/4$. Over all such mixtures the minimum
+\begin{equation}
+ \min_P\max_{R\in\{XX,YY\}}\TV(p_R^\gamma,p_R^{\rho_P})
+ = d_* = 1+A\mu-\sqrt{(1+A\mu)^2-B/16}
+ \label{eq:mainTV}
+\end{equation}
+is attained already in $\mathcal C_E$, with $1/2\le s\le5/9$.
+\item Among $\mathcal C_E$ matching both $X$ marginals, the infimum of $\TV(p_{YY}^\gamma,p_{YY}^{\rho_P})$ is $e^{-s}/32$, attained also with both $Y$ marginals matched. Among $\mathcal C_E$ matching the \emph{full} $XX$ law, that infimum is $e^{-s}/4$, likewise attained. Both lower bounds hold without the cap; the stated attainments meet the cap.
+\end{enumerate}
+Here $s$ is fixed by the smearings and photon preparation. We use
+\[\TV(p,q)=\tfrac12\sum_{a,b=\pm1}|p(a,b)-q(a,b)|.\]
+\end{theorem}
+In part 1 the $YY$-only simulation drops the omitted $XX$ marginals as well as the omitted correlation. If those marginals are independently prescribed, part 3, rather than part 1, applies. The following sections construct the experiment and prove the theorem.
+
+\section{Compact Maxwell smearings and the photon}
+\label{sec:construction}
+Use the inner product linear in its second slot, $\Phi(v)=a(v)+a^\dagger(v)$ and $W(v)=e^{i\Phi(v)}$. The exact Weyl relations are
+\begin{equation}
+ W(v)W(z)=e^{-i\operatorname{Im}\ip{v}{z}}W(v+z),\qquad
+ \langle\Omega,W(v)\Omega\rangle=e^{-\norm{v}^2/2} .\label{eq:W}
+\end{equation}
+For a real compact smooth tensor test $f$, the gauge-invariant field strength $F(f)$ has the form $\Phi(v_f)$; the one-particle label is used for calculations, not as a nonlocal measured observable.
+
+Choose one interior event in each laboratory. In a frame where these events are simultaneous, translate and rotate their spatial centers to $0,L\mathbf e_1$. Choose $\ell>0$ sufficiently small that the pulse cylinders and local preparations and later readouts fit in their respective interiors, with $L>4\ell$. Define the real bumps
+\begin{equation}
+ b(z)=\begin{cases}e^{-1/(1-z^2)},& |z|<1,\\0,&|z|\geq1,\end{cases}\qquad
+ \chi(t)=b(t/\ell),\qquad g(\mathbf x)=b(|\mathbf x|/\ell).
+\end{equation}
+The radial bump is smooth also at the origin. Use
+\begin{align}
+ Q_A&=\int\chi(t)g(\mathbf x)F_{02}(t,\mathbf x)\,\dd t\,\dd^3x,\notag\\
+ Q_B&=\int\chi(t)g(\mathbf x-L\mathbf e_1)F_{03}(t,\mathbf x)\,\dd t\,\dd^3x .\label{eq:smears}
+\end{align}
+The pulses are strictly spacelike separated: $|\Delta t|\leq2\ell<L-2\ell\leq|\Delta\mathbf x|$. Each is a real smooth antisymmetric polarization-tensor coupling to $F_{\mu\nu}$. Equivalently, integration by parts gives a conserved external current $J^\nu=-2\partial_\mu f^{\mu\nu}$ (with the conventional factor absorbed into $f$). The field-strength commutator consists of derivatives of the massless Pauli--Jordan distribution and has causal support. Thus all cross-station smearings commute, including at the level of Weyl groups; no statement about a gauge-dependent potential commutator is needed.
+
+Use $\widehat\chi(r)=\int e^{irt}\chi(t)\,\dd t$ and
+$\widehat g(\mathbf k)=\int e^{-i\mathbf k\cdot\mathbf x}g(\mathbf x)\,\dd^3x$.
+For $r=|\mathbf k|$ and $\Pi=I-\mathbf k\mathbf k^T/r^2$, the transverse electric-field expansion gives the one-particle labels of \eqref{eq:smears}, with common normalization and phase, as
+\begin{align}
+ \widetilde u_A(\mathbf k)&=Ci\sqrt r\,\widehat\chi(r)\widehat g(\mathbf k)\Pi(\mathbf k)\mathbf e_2,\notag\\
+ \widetilde u_B(\mathbf k)&=Ci\sqrt r\,\widehat\chi(r)\widehat g(\mathbf k)e^{-ik_1L}\Pi(\mathbf k)\mathbf e_3.\label{eq:labels}
+\end{align}
+The squared common scalar factor is radial, $O(r)$ at zero and rapidly decreasing at infinity. The cross-polarization contraction is $-k_2k_3/r^2$. Reflection of $k_2$ or $k_3$ therefore proves complex orthogonality, including with any radial integrable weight in the inner product. The equal diagonal norms are nonzero, since the Fourier factors are nonzero near zero and the transverse projections are nonzero on open angular subsets. Normalizing by their common norm yields
+\begin{equation}
+ \ip{u_i}{u_j}=\delta_{ij},\qquad \ip{u_i}{\omega u_j}=w\delta_{ij},\qquad 0<w<\infty .\label{eq:ortho}
+\end{equation}
+The diagonal equality uses interchange of axes 2 and 3. The first equality is stronger than mere spacelike commutation, and the second concerns the full energy form. Neither involves mixing test functions across laboratories. If the cap is prescribed in a different inertial frame, its multiplier in these coordinates is $\omega(\mathbf k)=U^0r-\mathbf U\cdot\mathbf k$ for a future unit timelike $U$. The diagonal linear-momentum terms vanish by inversion; every cross term retains oddness in at least one transverse variable. Thus \eqref{eq:ortho} and its radial-cutoff versions hold for that same prescribed generator as well.
+
+To make the photon smooth in momentum even at the infrared endpoint, choose a smooth step $S(x)$ equal to zero for $x\leq0$, one for $x\geq1$, and $e^{-1/x}/(e^{-1/x}+e^{-1/(1-x)})$ between. For $n\geq2$ put
+\begin{equation}
+ c_n(r)=S(2n\ell r-1)S(2-r\ell/n),\qquad d_n=\norm{c_nu_A}=\norm{c_nu_B}.
+\end{equation}
+Define (for $d_n>0$)
+\begin{equation}
+ k_n=\frac{\ip{u_A}{c_nu_A}}{d_n},\quad
+ h_n=\frac{c_n(u_A+u_B)}{\sqrt2\,d_n},\quad
+ E_n=\frac{\ip{c_nu_A}{\omega c_nu_A}}{d_n^2} .\label{eq:photon}
+\end{equation}
+Weighted orthogonality gives $\norm{h_n}=1$, $\ip{h_n}{u_j}=k_n/\sqrt2$ and $\ip{h_n}{\omega h_n}=E_n$. Dominated convergence gives $d_n,k_n\to1$, $E_n\to w$, while Cauchy--Schwarz gives $0<k_n\leq1$ for sufficiently large $n$. Choose the first $n\geq2$ with $d_n>0$, $k_n^2\geq9/10$ and $E_n\geq4w/5$. This is a finite prescription. Set $h=h_n$, $\ket{1_h}=a^\dagger(h)\ket{\Omega}$ and $E=E_n$. The transverse momentum packet is smooth and compactly supported away from zero; its positive-energy Maxwell wave is smooth in spacetime and has finite energy. We do not claim compact spatial support of the photon. The cutoff changes only the preparation, not either measured field-strength observable.
+
+Finally scale the real local smears so their one-particle labels are
+\begin{equation}
+ v_j=\frac{u_j}{\sqrt2 k_n},\qquad s=\norm{v_j}^2=\frac1{2k_n^2}\in[1/2,5/9],\qquad \ip{h}{v_j}=\tfrac12 .\label{eq:strength}
+\end{equation}
+In particular $\ip{v_A}{v_B}=0$ and $\ip{v_i}{\omega v_j}=sw\delta_{ij}$. All pulse parameters, the state and the common cap have now been fixed before the setting choice.
+
+\section{Finite-duration binary instruments}
+Each station uses a fresh degenerate qubit in $\ket{+}=(\ket0+\ket1)/\sqrt2$. In the interaction picture the prescribed source Hamiltonian is $-P_1\otimes\Phi(v_j(t))$, where $P_1=\ket1\!\langle1|$. To write the time-dependent label, let
+$\mathbf x_A=0$, $\mathbf x_B=L\mathbf e_1$, $\mathbf e_A=\mathbf e_2$ and
+$\mathbf e_B=\mathbf e_3$. Then
+\[
+ v_j(t)(\mathbf k)=
+ \frac{Ci\sqrt r\,\chi(t)e^{irt}\widehat g(\mathbf k)
+ e^{-i\mathbf k\cdot\mathbf x_j}\Pi(\mathbf k)\mathbf e_j}
+ {\sqrt2 k_n\norm{\widetilde u_j}} .
+\]
+Thus $\int v_j(t)\,\dd t=v_j$ in \eqref{eq:strength}. The rapid spatial
+Fourier decay and the factor $\sqrt r$ allow differentiation in time in
+both the one-particle and energy-form norms. The source is compact in time.
+Set $V_j(t)=\int_{-\infty}^t v_j(u)\,\dd u$ and set
+$\gamma_j(t)=-\int_{-\infty}^t\operatorname{Im}\ip{v_j(u)}{V_j(u)}\,\dd u$.
+On the dense span of coherent vectors the Weyl product rule implies that the
+difference over a step $\delta$ is given to first order by left
+multiplication with $W(\delta v_j(t))$. Indeed the extra phase of
+$W(\delta v_j(t))W(V_j(t))$ is exactly
+$-\delta\operatorname{Im}\ip{v_j(t)}{V_j(t)}$.
+Weyl operators preserve that span, whose vectors lie in the field-operator
+domain, so differentiation gives the interaction-picture equation with
+generator $-\Phi(v_j(t))$ on branch 1. Equivalently the time-sliced Weyl
+products converge strongly by continuity in the summed label and ordinary
+Riemann convergence of the scalar phase. The final unitary is
+\begin{equation}
+ U_j=P_0\otimes I+P_1\otimes e^{i\gamma_j}W(v_j),\quad
+ \gamma_j=-\int_{t>t'}\operatorname{Im}\ip{v_j(t)}{v_j(t')}\,\dd t\,\dd t'.\label{eq:U}
+\end{equation}
+Compensate the known phase $\gamma_j$ by a local qubit rotation. All cross-station pulse commutators vanish by the causal support established above and independent controls. The instruments are therefore local and commute between stations. The model is a prescribed smooth controlled source with an internal commuting branch control and a subsequent local readout; it is not an autonomous microscopic detector model. Ancilla-assisted characteristic-function measurement is established in other platforms~\cite{Fluhmann}.
+
+A Pauli $X$ or $Y$ readout of the qubit after the phase correction implements the following exact binary effects, for signs $a=\pm1$:
+\begin{align}
+ M_{j,a}^{X}&=\tfrac12(I+a C_j), & C_j&=\tfrac12(W(v_j)+W(-v_j)),\notag\\
+ M_{j,a}^{Y}&=\tfrac12(I+a S_j), & S_j&=\tfrac1{2i}(W(v_j)-W(-v_j)).\label{eq:effects}
+\end{align}
+Indeed the Kraus operators are $(I+aW(v_j))/2$ and $(I-iaW(v_j))/2$ respectively, giving positive effects summing to $I$. The $X$ and $Y$ labels change only the final readout phase. In each trial exactly one of $XX,YY$ is selected; no sequential measurement of the same copy, additional settings, or postselection is used. Cross-station commutation implies that for either setting the full joint law is
+\begin{equation}
+ p_R(a,b)=\tfrac14(1+a m_{A,R}+b m_{B,R}+ab r_R),\label{eq:law}
+\end{equation}
+where $m$ denotes a signed mean and $r$ a signed-product mean. Hence matching these three means matches all four probabilities.
+
+The active source need not conserve incoming field energy. If outcomes are ignored, the field channel is the equal mixture of Weyl conjugations with labels $0,v_A,v_B,v_A+v_B$. In the energy quadratic form, the annihilation amplitude under $W(v)$
+is shifted by $iv$ times the input vector. Triangle inequality for its
+$\omega$-weighted $L^2$ norm bounds the outgoing mean energy by
+$(\sqrt E+\norm{\omega^{1/2}v})^2$ (also for mixed states by purification).
+The largest branch norm is $\sqrt{2sw}$ by \eqref{eq:ortho}--\eqref{eq:strength},
+so the entire nonselected channel is bounded by $(\sqrt E+\sqrt{2sw})^2$. This is finite and common to the hypotheses. The cap in \eqref{eq:class} remains an \emph{incoming} field cap, not a bound on the external control apparatus.
+
+\section{Complete records and same-cap simulations}
+\label{sec:records}
+Set $A=e^{-s/2}$, $B=e^{-s}=A^2$, $\mu=3/4$. Normal ordering \eqref{eq:W} gives
+\begin{align}
+ \langle\alpha|W(v)|\alpha\rangle&=e^{-\norm{v}^2/2}e^{2i\operatorname{Re}\ip{v}{\alpha}},\notag\\
+ \langle1_h|W(v)|1_h\rangle&=e^{-\norm{v}^2/2}(1-|\ip{h}{v}|^2).\label{eq:char}
+\end{align}
+Indeed $W(v)=e^{-\norm{v}^2/2}e^{ia^\dagger(v)}e^{ia(v)}$; in its one-particle expectation only the identity and the single creation--annihilation term survive. Both formulae describe the measured real field smears, not photon counting. Using \eqref{eq:strength}, the vacuum factor for $v_A\pm v_B$ is $B$ and the normalized photon factors are 0 for the sum and 1 for the difference. From the cosine and sine product identities, the photon law and the coherent-mixture laws obey Table~\ref{tab:means}. The two real phases $x=2\operatorname{Re}\ip{v_A}{\alpha}$ and $y=2\operatorname{Re}\ip{v_B}{\alpha}$ in that table are jointly distributed according to the same $P$ in both settings. No independence or sign constraint is imposed on them. In particular, the factors $A,B$ retain the exact vacuum noise in the raw probabilities.
+\begin{table}[ht]
+\centering
+\caption{Signed means determining the complete binary laws by \eqref{eq:law}.}\label{tab:means}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Input & Setting & $m_A$ & $m_B$ & $r$\\
+\midrule
+Photon & $XX$ & $\mu A$ & $\mu A$ & $B/2$\\
+ & $YY$ & $0$ & $0$ & $B/2$\\[2pt]
+Coherent mixture & $XX$ & $A\E\cos x$ & $A\E\cos y$ & $B\E(\cos x\cos y)$\\
+ & $YY$ & $A\E\sin x$ & $A\E\sin y$ & $B\E(\sin x\sin y)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For any desired real phases $(x,y)$, take the full transverse Maxwell coherent amplitude
+\begin{equation}
+ \alpha(x,y)=\frac{x u_A+y u_B}{2\sqrt{s}},\qquad
+ \langle\alpha(x,y)|H|\alpha(x,y)\rangle=\frac{w}{4s}(x^2+y^2).\label{eq:energy}
+\end{equation}
+The phase formula follows from \eqref{eq:ortho} and \eqref{eq:strength}; the energy identity uses the second, independent orthogonality in \eqref{eq:ortho}. These are genuine Fock coherent states, with smooth classical fields and finite energy, not just adjustable phase variables. The following finite mixtures of them prove the simulation and sharpness assertions.
+
+\paragraph{Complete $XX$ simulation.} Take equal weights on $(\pm\pi/3,0)$ and $(0,\pm\pi/3)$. Each cosine mean is $3/4$, the cosine product mean is $1/2$, both sine means vanish and the sine product mean is zero. Table~\ref{tab:means} and \eqref{eq:law} prove exact reproduction of the full $XX$ law and both $Y$ marginals. Each component costs $\pi^2w/(36s)\leq\pi^2w/18<4w/5\leq E$.
+
+\paragraph{Complete $YY$ simulation with $XX$ omitted.} Take equal weights on $(\pi/4,\pi/4)$ and $(-\pi/4,-\pi/4)$. Both sine means vanish and their product mean is $1/2$, giving the entire $YY$ law. Each component costs $\pi^2w/(32s)\leq\pi^2w/16<4w/5\leq E$. The cosine means of this mixture are $1/\sqrt2$, not $3/4$: the omitted $X$ marginal data must not be imposed on this simulation.
+
+\paragraph{Marginal-matching extremizer.} Put $\theta=\arccos(3/4)$ and take equal weights on $(\theta,\theta)$ and $(-\theta,-\theta)$. All four one-station marginals are reproduced. The sine product is $7/16$. Since $0<\theta<\pi/4$, the energy $\theta^2w/(2s)$ of each component is again below $\pi^2w/16<E$. The cosine product does not reproduce the full $XX$ law. This third mixture attains the marginal-only bound derived below.
+
+\section{Exclusion, sharp conditional bounds and raw error}
+For every real $x,y$ one has the exact identity
+\begin{align}
+ 1+\mu^2-\sin x\sin y-\mu(\cos x+\cos y)
+ &=\tfrac12\big[(\cos x-\mu)^2+(\cos y-\mu)^2\notag\\
+ &\hspace{2.1em}+(\sin x-\sin y)^2\big]\geq0 .\label{eq:sos}
+\end{align}
+Averaging with respect to any probability measure $P$ and inserting the actual signed means gives the bounded-record linear witness
+\begin{equation}
+ \mathcal W=\frac{r_{YY}}{B}+\frac{\mu}{A}(m_{A,XX}+m_{B,XX})-(1+\mu^2)\leq0 .\label{eq:witness}
+\end{equation}
+For the photon it is $\mathcal W=1/2+2\mu^2-(1+\mu^2)=1/16$. This does not require exact matching of any classical marginal, and the upper bound does not use the cap. Thus no single coherent mixture reproduces the two laws; independent mixtures for separate settings, as in Section~\ref{sec:records}, cannot evade the common-state constraint.
+
+If both $X$ marginals are matched, \eqref{eq:witness} yields $r_{YY}\leq B(1-\mu^2)=7B/16$, attained by the third mixture above with both $Y$ marginals matched as well. The raw deficit from the photon is $B/16$. For any bounded signed-product variable the difference of its two expectations is at most twice the total variation distance. Therefore the conditional $YY$ distance is at least $B/32$; for the extremizing mixture the four probability differences have equal magnitude $(B/16)/4$, attaining the bound.
+
+If instead the entire $XX$ law is matched, Table~\ref{tab:means} gives the stronger identity
+\begin{equation}
+ \E[(1-\cos x)(1-\cos y)]=1-2\mu+1/2=0 .\label{eq:zero}
+\end{equation}
+The integrand is nonnegative. Almost surely one cosine equals 1 and hence at least one sine is zero. Thus $r_{YY}=0$ for every exact $XX$ imitation. The $YY$ distance is at least $B/4$; the first mixture attains it, with both sine marginals zero. This is a different conditional optimization from matching only the margins.
+
+For an arbitrary common $P$, write $D=\max_R\TV(p_R^\gamma,p_R^{\rho_P})$ and $K=B^{-1}+2\mu A^{-1}=e^s+\tfrac32 e^{s/2}$. Each of the three signed means in \eqref{eq:witness} changes by at most $2D$ between the two hypotheses. The witness difference is at least $1/16$ and at most $2KD$, giving the preliminary lower bound $1/(32K)>0.0083$.
+
+\paragraph{Exact minimax error.}
+Let $z$ be the unique solution in $(1/\sqrt2,\mu)$ of
+\[
+ A(\mu-z)=\tfrac B2(z^2-1/2)=d_* .
+\]
+The two sides vary in opposite directions and cross by their endpoint
+values. Substitution of $z=\mu-d_*/A$ gives the smaller quadratic root
+in \eqref{eq:mainTV}. Rationalizing gives
+$d_*>B/[32(1+A\mu)]>0.011$, using $B>0.57$ and $A<0.78$.
+
+Set $q_*=z^2$, $t_*=1-q_*$. For a coherent mixture put
+$c=\E[(\cos x+\cos y)/2]$, $q=\E[\cos x\cos y]$ and
+$t=\E[\sin x\sin y]$. If $D<d_*$, the two signed products give
+$q<q_*$ and $t>t_*$. The single $XX$ event $(-1,-1)$ gives
+\[
+ 2A(\mu-c)+B(q-1/2)<4d_*,
+ \qquad c>z+\tfrac A2(q-q_*).
+\]
+On the other hand, set $u=\cos((x+y)/2)$, $v=\cos((x-y)/2)$.
+Then $c=\E[uv]$, $2\E[u^2]=1+q-t$, $2\E[v^2]=1+q+t$.
+Averaging $(u-zv)^2\ge0$ yields
+\[
+ c\le\frac{(1+z^2)(1+q)-(1-z^2)t}{4z}
+ < z+\frac{1+z^2}{4z}(q-q_*) .
+\]
+Since $(1+z^2)/(4z)\ge1/2>A/2$ and $q-q_*<0$, this is impossible.
+
+For equality take equal weights on $(\varphi,\varphi)$ and
+$(-\varphi,-\varphi)$ with $\varphi=\arccos z<\pi/4$. Each costs
+$w\varphi^2/(2s)<\pi^2w/16<E$. The $XX$ means each change by
+$-d_*$ and the product by $2d_*$. In sign order $++,+-,-+,--$ the
+probability changes are $(0,-d_*/2,-d_*/2,d_*)$. The $YY$ means stay
+zero and its product changes by $-2d_*$. Both distances equal $d_*$.
+This completes the proof of Theorem~\ref{thm:main}.
+
+\paragraph{Finite records and calibration.} If each of the three raw means has absolute error at most $\epsilon$, the witness error is at most $K\epsilon$. With known calibrated effects the midpoint threshold $1/32$ is sufficient for total witness error strictly below $1/32$. For independent copies, using $N$ trials per setting, the union bound and the bounded-variable tail estimate give probability at most $6\exp(-N\epsilon^2/2)$ of exceeding $\epsilon$ in any of the three empirical means. Indeed the second derivative of the log moment generating function of a sign is its variance under exponential tilting, at most one. Centering and integrating twice bounds the log moment generating function by $\lambda^2/2$. Applying Markov's inequality to the independent sum at $\lambda=\pm\epsilon$ gives the two tails. Taking $\epsilon=1/(64K)$, $N\geq2(64K)^2\log(6/\eta)$ suffices for error probability at most $\eta$ under each hypothesis if systematic witness error is strictly below $1/64$. The union bound does not require the two $X$ means from the same $XX$ trials to be independent. This conservative sufficient bound is not an optimized trial count. Known coefficient errors in \eqref{eq:witness} may be bounded by the sum of their magnitudes since raw means are bounded by one. Exact reduced-record simulation has been proved for the specified parity-symmetric, calibrated pulses; it does not follow for arbitrary imperfect pulses. Unknown or unbounded readout gains and phase errors are not included.
+
+\section{Relation to existing criteria and scope}\label{sec:relation}
+The linear witness \eqref{eq:witness} is an elementary instance of the coherent-response convex separation method of Refs.~\cite{Kov22,Kov24}, not a general criterion beyond it. The bipartite framework of Ref.~\cite{Kov22} already allows locally classically reproducible data and joint correlations without a common positive phase-space simulation. Related latent nonclassicality of conditional optical preparations is studied
+in Ref.~\cite{Kov25}; no conditional preparation is used here.
+Characteristic-function tests of optical nonclassicality also have established
+antecedents~\cite{Ryl}. The two-setting table alone does not witness Bell
+nonlocality: a classical hidden variable can preassign two independent
+pairs sampled from the $XX$ and $YY$ laws and output the requested pair. In the present construction the nonexistence argument is particularly simple because the actual field smears have both real and imaginary cross covariance zero. The energy constraint is instead essential to the \emph{feasibility certificates}: a formal distribution of phases alone would not show that its coherent amplitudes have acceptable full field energy.
+
+The closest setting-switching example, Ref.~\cite{Kov26}, uses a single-mode on--off counter with tunable efficiency $\eta$. Its coherent no-click response is $e^{-\eta|\alpha|^2}$, so an isolated efficiency can be imitated by a coherent state when the no-click probability is strictly between zero and one. Combining efficiencies imposes a common-mixture condition. The same-one-photon-energy cap does not follow from this isolated-setting argument: for a single photon the no-click probability is $1-\eta$; for $0<\eta<1$ the coherent intensity required to reproduce it is $-\log(1-\eta)/\eta>1$. More generally, Jensen's inequality gives $\E_P e^{-\eta|\alpha|^2}\geq e^{-\eta}>1-\eta$ for $\E_P|\alpha|^2\leq1$. This comparison uses the single-mode energy proportional to number, and is not a statement about all possible counting models. It explains why the unrestricted coherent simulation in that example does not give the same-cap conclusion proved here for the different, compact Maxwell instruments.
+
+The scope is accordingly limited to the specified source and phase menu. Only the two full joint distributions, their projections, and the specified positive coherent-mixture class are at issue. In particular the cap is a bound rather than an equality requirement on classical energy; it is chosen equal to the prepared photon's incoming energy. The strict energy slack, exact simulation of both individual laws under that bound, explicit boundary for retained marginals, and uniform gap on the combined record form the specific result. No claim is made of priority for this general strategy, of a new nonclassicality criterion, or of an implementation with independently characterized microscopic hardware.
+
+\section*{Declarations}
+\noindent\textbf{Funding.} None. \textbf{Conflicts of interest.} None.\\
+\textbf{Data availability.} All constructions and proofs are in the article. No external dataset was used.\\
+\textbf{AI assistance.} The author formulated the research questions and directed the research. The AI assistant carried out the research and drafted most of the manuscript under the author's direction. The author personally checked and understood some, but not all, parts of the work. OpenAI ChatGPT was used for mathematical derivations including the minimax proof, literature comparison, proof checks, drafting and editing.
+
+\begin{thebibliography}{9}
+\bibitem{Kov22} V. S. Kovtoniuk, I. S. Yeremenko, S. Ryl, W. Vogel, and A. A. Semenov, Nonclassical correlations of radiation in relation to Bell nonlocality, Phys. Rev. A \textbf{105}, 063722 (2022), \href{https://doi.org/10.1103/PhysRevA.105.063722}{doi:10.1103/PhysRevA.105.063722}; \href{https://arxiv.org/abs/2112.07021}{arXiv:2112.07021}.
+\bibitem{Kov24} V. S. Kovtoniuk, E. V. Stolyarov, O. V. Kliushnichenko, and A. A. Semenov, Tight inequalities for nonclassicality of measurement statistics, Phys. Rev. A \textbf{109}, 053710 (2024), \href{https://doi.org/10.1103/PhysRevA.109.053710}{doi:10.1103/PhysRevA.109.053710}; \href{https://arxiv.org/abs/2310.14263}{arXiv:2310.14263}.
+\bibitem{Kov25} V. S. Kovtoniuk, A. B. Klimov, and A. A. Semenov, Latent optical nonclassicality of conditionally prepared states, Phys. Rev. A \textbf{111}, 053701 (2025), \href{https://doi.org/10.1103/PhysRevA.111.053701}{doi:10.1103/PhysRevA.111.053701}.
+\bibitem{Kov26} V. S. Kovtoniuk, M. Bohmann, and A. A. Semenov, Nonclassical photocounting statistics with a single on-off detector, Phys. Rev. A \textbf{113}, 063726 (2026), \href{https://doi.org/10.1103/pknl-24xd}{doi:10.1103/pknl-24xd}; \href{https://arxiv.org/abs/2601.13869}{arXiv:2601.13869}.
+\bibitem{Fluhmann} C. Fl\"uhmann and J. P. Home, Direct characteristic-function tomography of quantum states of the trapped-ion motional oscillator, Phys. Rev. Lett. \textbf{125}, 043602 (2020), \href{https://doi.org/10.1103/PhysRevLett.125.043602}{doi:10.1103/PhysRevLett.125.043602}.
+\bibitem{Ryl} S. Ryl, J. Sperling, E. Agudelo, M. Mraz, S. K\"ohnke, B. Hage, and W. Vogel, Unified nonclassicality criteria, Phys. Rev. A \textbf{92}, 011801(R) (2015), \href{https://doi.org/10.1103/PhysRevA.92.011801}{doi:10.1103/PhysRevA.92.011801}.
+\end{thebibliography}
+\end{document}

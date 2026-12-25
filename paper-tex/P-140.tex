@@ -1,0 +1,1090 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{enumitem}
+\hypersetup{pdftitle={Bernstein Profiles for Near-Endpoint Recovery from Noisy Raw Moments},pdfauthor={Lin Tao}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+
+
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\D}{\mathbb D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\coeff}{\operatorname{coeff}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Eone}{\mathcal E_1}
+\title{Bernstein Profiles for Near-Endpoint Recovery from Noisy Raw Moments}
+\author{Lin Tao\\Independent Researcher, Shanghai, China\\\texttt{teller.lin@outlook.com}\\ORCID: 0009-0004-1291-515X}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study discrimination from noisy raw moments, with independent positive
+backgrounds on $[0,b]$ and independent absolute errors including at degree zero.
+The profiles lie at $b+u/L^2$, where $L$ is the logarithm of the inverse noise.
+For every $N\ge\lfloor K_bL\rfloor$, the worst-case absolute error in the support ratio
+relative to the limiting Bernstein functional over probability profiles on any fixed interval $[0,U]$ with $U>0$ is of order $\log L/L$. The lower bound uses finite atomic
+backgrounds obtained by interpolating in the slit annulus coordinate and
+controlling every raw-power residual by an oscillatory integral. It also gives
+identical records for a two-point pair at the limiting threshold, and for
+nearby pairs whose limiting functional exceeds one. On fixed compact
+intervals between the degree-only and upper thresholds, the profile law
+has bandwidth given by the right-tip coefficient of a global subharmonic
+envelope, with uniform $O(\log L/L)$ error. The separate moving-budget
+upper bound relative to the critical functional is
+$O((K_b-N/L)_++\log L/L)$ for $N/L\ge K_b/2$.
+\end{abstract}
+\noindent\textbf{Keywords.} inverse problems, raw moments, spectral resolution, optimal recovery.
+
+\section{Model and main results}
+Fix $0<b<1$, $0<w<1$, and write $B=1-w$. Let $\delta\downarrow0$, $L=\log(1/\delta)$, and let $N=N(\delta)$ be a nonnegative integer. Put
+\[
+T_\delta(u)=b+\frac{u}{L^2},\qquad u\in[0,U],\quad U<\infty.
+\]
+Under hypothesis $i\in\{0,1\}$, the unknown positive measure is
+\[
+\mu_{i,\delta}=\nu_{i,\delta}+w(T_\delta)_\#\pi_i,
+\qquad \supp\nu_{i,\delta}\subset[0,b],\quad \nu_{i,\delta}([0,b])\leq B,
+\]
+where $\pi_0,\pi_1$ are arbitrary probability measures on the same fixed interval $[0,U]$. The two backgrounds are independent and otherwise unrestricted. The observations are
+\[
+y_k=\int x^k\,d\mu_{i,\delta}(x)+e_k,
+\qquad |e_k|\leq\delta,\qquad k=0,\ldots,N.
+\]
+Thus the zeroth raw moment is included and has the same independent deterministic error allowance.
+
+Let $\Omega=\mathbb D\setminus[0,b]$. Let $H$ be harmonic measure of the outer unit-circle boundary relative to the complete slit boundary component (both banks), so $H=0$ on both slit banks and $H=1$ on $|z|=1$. Set
+\[
+c_b=\lim_{s\downarrow0}\frac{H(b+s)}{\sqrt{s}}>0,
+\qquad K_b=\max_{|z|=1}\partial_rH(z).
+\]
+Use the conjugation-symmetric annulus coordinate normalized by mapping the gap to the positive radius,
+\[
+\phi:\Omega\to\{\rho<|\zeta|<1\},\quad \ell=\log(1/\rho),\quad t=\log(\phi/\rho),
+\]
+so $H(z)=\Re t(z)/\ell$ on the right-hand gap. At the left slit endpoint $0$, choose $u=\sqrt z$ with $0<\arg u<\pi$, so the slit complement is locally an upper half-disc. Choose the local logarithm branch with $t(0)=i\pi$. Then $T_-(u)=t(u^2)-i\pi$ has purely imaginary boundary values for real $u$ near zero. Schwarz reflection gives the continuation $T_{-,\rm ext}(u)=-\overline{T_- (\overline u)}$. Under physical conjugation, the chosen square-root branch obeys $\sqrt{\overline z}=-\overline{\sqrt z}$, so the conjugation symmetry of $\phi$ gives $T_-(-\overline u)=\overline{T_-(u)}$. Combining the two identities makes the continuation odd. Hopf's lemma gives $T_-'(0)\ne0$, and hence its inverse is odd. Thus
+\[
+z(t)=a_-(t-i\pi)^2+O((t-i\pi)^4),\qquad a_-\ne0.
+\]
+At the right endpoint $b$, the same reflection in the coordinate $\sqrt{z-b}$ gives the corresponding chart $z(t)=b+a_+t^2+O(t^4)$ with $a_+\ne0$. Thus both tips are square-root branch points, and periodic holomorphic even functions bounded near the tips in the annulus coordinate descend holomorphically through both endpoints. The reflection on the two banks is the Schwarz identity $F_{\rm ext}(t)=\overline{F(-\overline t)}$; together with real symmetry it gives $F(-t)=F(t)$ on the full inner collar. Periodicity then gives $F(i\pi+s)=F(i\pi-s)$ at the second tip.
+
+The endpoint chart gives
+\begin{equation}\label{eq:tip-expansion}
+t(b+s)=\ell c_b\sqrt{s}+O(s^{3/2}).
+\end{equation}
+
+Define the real-even Bernstein unit ball
+\[
+\mathcal E_1=\{Q:\ Q\text{ entire},\ Q(-z)=Q(z),\ Q(\mathbb R)\subset\mathbb R,
+|Q(x+iy)|\leq e^{|x|}\ \forall x,y\in\mathbb R\},
+\]
+and
+\[
+\mathfrak D(\pi_1,\pi_0)=\sup_{Q\in\mathcal E_1}
+\left|\int_{[0,U]}Q(c_b\sqrt u)\,d(\pi_1-\pi_0)(u)\right|,
+\qquad S_*=\frac{w}{2B}\mathfrak D(\pi_1,\pi_0).
+\]
+For a real polynomial $p(x)=\sum_{k=0}^N a_kx^k$, put
+\begin{align}
+R_0(p)&=\max\{0,\max_{[0,b]}p\}-\min\{0,\min_{[0,b]}p\},\label{eq:R0}\\
+D_\delta(p)&=BR_0(p)+2\delta\sum_{k=0}^N|a_k|.\label{eq:Ddelta}
+\end{align}
+\[
+S_\delta=\sup_{\substack{p\ne0\\\deg p\leq N}}
+\frac{w\left|\int p(T_\delta(u))\,d(\pi_1-\pi_0)(u)\right|}{D_\delta(p)}.
+\]
+
+\begin{theorem}[Critical-window quantitative recovery]\label{thm:critical}
+There exist $d_0>0$, $C<\infty$, and $L_0$, depending only on the fixed geometry and model parameters $b,w,U$, such that for all $L\geq L_0$, all integers $N$, and all probability profiles $\pi_0,\pi_1$ on $[0,U]$, if
+\[
+\frac{N}{L}\geq K_b\quad\text{or}\quad 0\leq K_b-\frac{N}{L}\leq d_0,
+\]
+then
+\begin{equation}\label{eq:critical-estimate}
+|S_\delta-S_*|\leq C\left[(K_b-N/L)_++\left(\frac{\log L}{L}\right)^{2/3}\right].
+\end{equation}
+This moving-window bound includes the exact critical floor. At that floor the
+stronger estimate below applies. This bound alone does not decide equality
+at $S_*=1$ and does not obstruct every subcritical profile pair.
+\end{theorem}
+
+\subsection{The intermediate law and the exact floor}
+
+For any $d\ge0$ write
+\[
+ \mathfrak D_d(\pi_1,\pi_0)
+ =\sup_{Q\in\Eone}\left|\int_{[0,U]}Q(d\sqrt u)\,d(\pi_1-\pi_0)(u)\right|,
+ \qquad \mathfrak D_{c_b}=\mathfrak D .
+\]
+Put $I=[0,b]$ and $C=\{|z|=1\}$. Let $g$ be the Green function of
+$\widehat{\C}\setminus I$ with pole at infinity,
+extended by zero on $I$, and put
+$\kappa_d=(\max_C g)^{-1}=[\operatorname{arcosh}(1+2/b)]^{-1}$.
+Let $V_\kappa$ be the upper-semicontinuous regularization of the supremum
+of subharmonic $v$ on $\C$ with $v|_I\leq 0$, $v|_C\leq 1$ and
+$v(z)\leq\kappa\log|z|+O(1)$ at infinity. Define
+$d_\kappa=\lim_{s\downarrow0}V_\kappa(b+s)/\sqrt{s}$.
+The constraint at infinity is a logarithmic growth cap, not a bound on
+the radial derivative at each point of $C$.
+
+\begin{theorem}[Compact-interior Bernstein profile]\label{thm:intermediate-profile}
+For each compact interval $J\Subset(\kappa_d,K_b)$, at
+$N=\lfloor\kappa L\rfloor$ with $\kappa\in J$,
+\[
+ S_\delta=\frac{w}{2B}\mathfrak D_{d_\kappa}(\pi_1,\pi_0)
+                 +O_{b,w,U,J}\!\left(\frac{\log L}{L}\right).
+\]
+The estimate holds uniformly over the two probability profiles on $[0,U]$.
+It does not assert a uniform rate as $J$ approaches either threshold.
+\end{theorem}
+
+\begin{corollary}[Exact critical floor]\label{cor:sharp-critical}
+If $N=\lfloor K_b L\rfloor$, then
+\[
+ S_\delta=S_*+O_{b,w,U}(\log L/L),\qquad
+ S_*=\frac{w}{2B}\mathfrak D_{c_b}(\pi_1,\pi_0),
+\]
+uniformly over all probability profiles on $[0,U]$.
+\end{corollary}
+
+Let $S_\delta^{(u)}$ and $S_*^{(u)}$ denote the values for
+$\pi_0=\delta_0,\ \pi_1=\delta_u$. The $\delta_v$ in a profile denotes
+a Dirac mass at $v$. Set $\varepsilon_L=\log L/L$.
+
+\begin{theorem}[Optimal order at and above the critical floor]\label{thm:floor-converse}
+Fix $b,w$ as above and $0<U<\infty$. Uniformly for $N\ge\lfloor K_bL\rfloor$,
+\begin{equation}\label{eq:floor-sharp}
+\sup_{\pi_0,\pi_1\in\mathcal P([0,U])}|S_\delta-S_*|
+   =\Theta_{b,w,U}(\varepsilon_L).
+\end{equation}
+For every fixed $u\in(0,U]$, a one-sided coefficient is
+\begin{equation}\label{eq:fixed-pair-coefficient}
+\liminf_{L\to\infty}
+\frac{S_*^{(u)}-S_\delta^{(u)}}{\varepsilon_L}
+ \ \ge\ \frac{w}{6B}c_b\sqrt u\,\sinh(c_b\sqrt u)>0 .
+\end{equation}
+Define $\gamma_*=\operatorname{arcosh}(1+2B/w)$ and
+$u_*=\gamma_*^2/c_b^2$. If $U\ge u_*$, the pair $(\delta_0,\delta_{u_*})$
+has $S_*^{(u_*)}=1$ and intersecting observation sets for all
+sufficiently large $L$. If $U>u_*$, the pairs
+$(\delta_0,\delta_{u_L})$, with $u_L=u_*(1+\varepsilon_L/3)$,
+are also indistinguishable for all sufficiently large $L$, even though
+\begin{equation}\label{eq:moving-pair-sharp}
+ S_*^{(u_L)}
+ =1+\frac{w\gamma_*\sinh\gamma_*}{12B}\varepsilon_L+O(L^{-1})>1.
+\end{equation}
+The observation-set assertions refer to the original independent noise and
+backgrounds. Equality remains open for general profiles. For fixed profiles with
+$S_*>1$, uniform convergence gives eventual separation in this regime.
+\end{theorem}
+
+The compact-interior theorem and the exact-floor upper bound are proved in
+Section~\ref{sec:intermediate-profile}; the converse and the identical
+records are proved in Section~\ref{sec:floor-atomic}. The optimal order
+in \eqref{eq:floor-sharp} is for the worst-case absolute error at and above the floor. We do not assert optimality for general moving deficits or compact interior budgets.
+Corollary~\ref{cor:scale} gives the separate moving-budget bound
+$O((K_b-N/L)_++\log L/L)$ relative to $S_*$ for $N/L\ge K_b/2$.
+
+\section{The two-point necessary obstruction}
+For the point profiles $\pi_0=\delta_0$ and $\pi_1=\delta_u$, $u>0$, write
+\[
+S^{(u)}_\delta=\sup_{p\ne0,\,\deg p\le N}
+\frac{w|p(b+u/L^2)-p(b)|}{D_\delta(p)}.
+\]
+The high-budget limit (by the critical theorem and the derivative bound below, attained by $\cosh$), valid when $N/L\to\kappa_H>1/\log(1/b)$, is
+\[
+S^{(u)}_\delta\longrightarrow
+\frac{w}{2B}\bigl(\cosh(c_b\sqrt u)-1\bigr).
+\]
+
+\begin{theorem}[Strict two-point obstruction below $K_b$]\label{thm:necessary}
+Fix $b,u,w$ and suppose $N/L\to\kappa<K_b$, where
+\[
+K_b=\max_{|z|=1}\partial_rH(z).
+\]
+Then there is a constant $c'=c'(b,\kappa)$ with $0<c'<c_b$ such that
+\[
+\limsup_{\delta\downarrow0}S^{(u)}_\delta
+\leq\frac{w}{2B}\bigl(\cosh(c'\sqrt u)-1\bigr)
+<\frac{w}{2B}\bigl(\cosh(c_b\sqrt u)-1\bigr).
+\]
+This is a necessary obstruction for this fixed two-point profile pair. It does not assert that every subcritical profile pair loses separation; the critical-window sufficiency is proved in Theorem~\ref{thm:critical}.
+\end{theorem}
+
+\begin{proof}
+Normalize a near-maximizing polynomial by $D_\delta(p)=1$, let $s$ be the midpoint of its range on $[0,b]$, and set $q=2B(p-s)$. Then
+\[
+\sup_{[0,b]}|q|\leq1,\qquad
+\|\operatorname{coeff}(q)\|_1\leq C_Be^L,
+\]
+so, using its actual degree at most $N$,
+\begin{equation}\label{eq:raw-exterior-growth}
+\log|q(z)|\leq L+N\log|z|+O(1),\qquad |z|\geq1.
+\end{equation}
+
+Since $H=1$ on the unit circle, harmonic reflection gives in an exterior collar
+\[
+H_{\rm ref}(z)=2-H(1/\overline z).
+\]
+Choose $\epsilon>0$ and a conjugation-symmetric open arc on which $\partial_rH>\kappa+2\epsilon$. A small smooth outward perturbation $\Gamma_\eta$ of the unit circle, supported on that arc, satisfies
+\[
+H_{\rm ref}(z)-1-(\kappa+\epsilon)\log|z|>0
+\]
+on the moved portion, with equality on the unmoved portion. Choose smooth nonnegative nonzero boundary data strictly below this slack and supported on the moved portion. Let $v$ be the harmonic solution in the perturbed slit domain, zero on both banks of $[0,b]$ and equal to those data on the outer boundary. The reflection and the boundary matching are understood in the slit domain; the outer boundary remains inside the reflection collar. Then $v>0$ in the domain. By scaling its boundary data, its right-tip square-root coefficient $d$ can be chosen with $0<d<c_b$. Thus, with $c'=c_b-d$,\[
+(H_{\rm ref}-v)(b+s)=c'\sqrt{s}+O(s^{3/2}).
+\]
+
+For sufficiently small $\delta$, $N/L\leq\kappa+\epsilon/2$. On the perturbed outer boundary, \eqref{eq:raw-exterior-growth} and the boundary slack imply
+\[
+\log|q(z)|\leq L(H_{\rm ref}(z)-v(z))+O(1),
+\]
+with a uniform additive constant. On the slit, the same inequality follows directly from $|q|\leq1$ and $H_{\rm ref}-v=0$; no claim that $1+(\kappa+\epsilon)\log|z|$ vanishes along the slit is needed. The subharmonic maximum principle extends the estimate throughout the perturbed domain.
+
+More precisely, put $h=H_{\rm ref}-v$. It equals zero on the slit and is bounded below by one on the outer boundary. Hence the additive constant on the latter can be absorbed by using $(L+C)h$ as majorant on both boundaries and then throughout the domain. In the straightened chart $h(b+\xi^2)=c'\Re\xi+O(|\xi|^3)$ for $\Re\xi\ge0$ by odd reflection and conjugation symmetry. This removes the constant from the limiting exponent.
+
+Set $F_\delta(\zeta)=q(b+\zeta^2/L^2)$. On compact subsets, the endpoint expansion gives
+\[
+|F_\delta(\zeta)|\leq\exp(c'|\operatorname{Re}\zeta|+o(1)).
+\]
+For fixed imaginary $\zeta=iy$, the argument lies in $[0,b]$ for sufficiently large $L$, so $|F_\delta(iy)|\leq1$. Montel compactness yields an entire even real limit $F$ with these bounds. The classical Bernstein inequality applied after a quarter-turn gives $|F(\sqrt u)-F(0)|\leq\cosh(c'\sqrt u)-1$. Since
+\[
+p(b+u/L^2)-p(b)=\frac{q(b+u/L^2)-q(b)}{2B},
+\]
+this proves the asserted limsup bound for every subsequential near-maximizing limit, hence the theorem.
+\end{proof}
+
+\subsection{The strict Hopf comparison and its global sign}
+The geometric interval used to calibrate the obstruction is nonempty:
+\begin{equation}\label{eq:Kb-interval}
+\frac{c_b\sqrt b}{2}<K_b<\frac1{\log(1/b)}.
+\end{equation}
+The upper inequality follows by comparison on $b<|z|<1$ with
+\[
+h_b(z)=\frac{\log(|z|/b)}{\log(1/b)}.
+\]
+The strong maximum principle gives $H>h_b$ in the annulus, and Hopf's lemma on the smooth outer circle gives $\partial_rH<1/\log(1/b)$ pointwise. Compactness makes this strict uniformly.
+
+For the lower inequality, let $g_{[0,b]}$ be the Green function of $\widehat{\mathbb C}\setminus[0,b]$ with pole at infinity and logarithmic coefficient one. Its endpoint expansion is
+\[
+g_{[0,b]}(b+s)=2\sqrt{s/b}+O(s^{3/2}),
+\]
+and at infinity $g_{[0,b]}(z)=\log|z|-\log(b/4)+o(1)$. Define
+\[
+\widetilde H(z)=\begin{cases}
+H(z),&|z|\leq1,\\
+1+K_b\log|z|,&|z|\geq1.
+\end{cases}
+\]
+This continuous piecewise harmonic function is subharmonic across the unit circle. In the distributional sense its circle contribution to the Laplacian is the nonnegative measure with density
+\[
+K_b-\partial_rH(e^{i\theta})\geq0.
+\]
+Consequently $\widetilde H-K_bg_{[0,b]}$ is subharmonic off the slit, vanishes on both slit banks, and is bounded near infinity because the logarithmic terms cancel:
+\[
+\widetilde H-K_bg_{[0,b]}
+=1+K_b\log(b/4)+o(1).
+\]
+The bounded-above subharmonic singularity at infinity is removable. The maximum principle on the sphere with the slit removed therefore gives
+\[
+\widetilde H-K_bg_{[0,b]}\leq0.
+\]
+The inequality is strict in the domain: otherwise the difference would be identically zero and its distributional circle Laplacian would vanish, forcing $\partial_rH\equiv K_b$. Constant Cauchy data $H=1$, $\partial_rH=K_b$ on the unit circle would then, by harmonic Cauchy uniqueness and unique continuation, force $H=1+K_b\log|z|$ throughout the connected slit domain, contradicting $H=0$ on the slit. Thus $K_bg_{[0,b]}-\widetilde H>0$ in the domain. Near $b$, square-root straightening and Hopf's lemma imply a strictly positive leading square-root coefficient:
+\[
+\frac{2K_b}{\sqrt b}-c_b>0,
+\]
+which is the lower inequality in \eqref{eq:Kb-interval}.
+
+\begin{corollary}[A fixed-weight observation-set reversal]\label{cor:reversal}
+Choose any $u>0$ and any $\kappa$ with $c_b\sqrt b/2<\kappa<K_b$. Let $c'<c_b$ be supplied by Theorem~\ref{thm:necessary}, and put
+\[
+A_+=\cosh(c_b\sqrt u)-1,\qquad A_-=\cosh(c'\sqrt u)-1.
+\]
+Then $0<A_-<A_+$. Any fixed weight satisfying
+\[
+\frac{2}{2+A_+}<w<\frac{2}{2+A_-}
+\]
+obeys $S^{(u)}_\delta<1$ eventually when $N/L\to\kappa$, so the actual noisy observation sets intersect. For the same $b,u,w$ and the same observation model, if instead $N/L\to\kappa_H>1/\log(1/b)$, this limit gives $S^{(u)}_\delta>1$ eventually, so the observation sets are disjoint. The weight is chosen once between the two strict bounds; this is an existence statement, not a claim for every $w$.
+\end{corollary}
+
+\section{Exact finite-dimensional reduction}
+Let $v_N(x)=(1,x,\ldots,x^N)$ and
+\[
+\mathcal M_B=\left\{\int_{[0,b]}v_N(x)\,d\nu(x):\nu\geq0,\ \nu([0,b])\leq B\right\}.
+\]
+The positive-measure ball of mass at most $B$ is weak-* compact on $[0,b]$, and the moment map is continuous. Thus $\mathcal M_B$ is compact and convex. The complete noisy observation set under hypothesis $i$ is
+\[
+C_{i,\delta}=w\int v_N(T_\delta(u))\,d\pi_i(u)
++\mathcal M_B+[-\delta,\delta]^{N+1}.
+\]
+For a coefficient vector corresponding to $p$, the support function of $\mathcal M_B$ is $B\max(0,\max_{[0,b]}p)$ and its infimum is $B\min(0,\min_{[0,b]}p)$. The support cost of one noise cube is $\delta\|\coeff(p)\|_1$. Since the two backgrounds and the two noise vectors are independent, strict separation of the two compact convex sets gives the exact identity
+\begin{equation}\label{eq:separation}
+C_{0,\delta}\cap C_{1,\delta}=\varnothing
+\quad\Longleftrightarrow\quad S_\delta>1.
+\end{equation}
+The factor $2\delta$ in \eqref{eq:Ddelta} is therefore essential. The zeroth coordinate is included. This is a deterministic observation-set statement, not a stochastic minimax-risk formulation.
+
+\section{Quantitative upper bound}\label{sec:upper}
+\subsection{Normalization and reflected annulus function}
+Take any polynomial $p$ with $D_\delta(p)=1$. Let $m$ and $M$ be its minimum and maximum on $[0,b]$, let $s=(M+m)/2$, and define
+\[
+q(z)=2B(p(z)-s).
+\]
+Then
+\begin{equation}\label{eq:q-bounds}
+\sup_{[0,b]}|q|\leq1,
+\qquad \|\coeff(p)\|_1\leq(2\delta)^{-1},
+\qquad \sup_{|z|=1}|q(z)|\leq C_Be^L.
+\end{equation}
+The last estimate includes the centering constant, since $|s|\leq R_0(p)\leq B^{-1}$.
+
+Set $F(t)=q(z(t))$ in the annulus coordinate. On the inner boundary $t=i\theta$, the two slit-bank values are real and bounded in modulus by one. Schwarz reflection across the straightened inner boundary therefore extends $F$ to a full collar on the other side and gives
+\[
+F(-t)=F(t),\qquad F(\overline t)=\overline{F(t)}.
+\]
+These identities hold around the entire inner boundary. At the two slit endpoints, $t=0$ and $t=i\pi$ modulo $2\pi i$, square-root straightening gives respectively $z(t)=b+a_+t^2+O(t^4)$ and $z(t)=a_-(t-i\pi)^2+O((t-i\pi)^4)$ with nonzero real constants $a_+,a_-$. Thus $F=q\circ z$ is even and holomorphic in the local annulus coordinate at each endpoint; boundedness removes the endpoint singularities. Thus the reflected extension is holomorphic on a two-sided collar of the full inner boundary, is $2\pi i$-periodic, and is even. This is the global bank-reflection fact needed for the Laurent coefficient symmetry; local evenness at only the right endpoint would not suffice.
+
+Consequently, on the strip annulus,
+\begin{equation}\label{eq:Laurent}
+F(t)=\sum_{j\in\mathbb Z}c_je^{jt},\qquad c_{-j}=c_j,\qquad c_j\in\R.
+\end{equation}
+The outer boundary estimate in \eqref{eq:q-bounds} gives, for $j\geq0$,
+\[
+|c_j|\leq C_Be^{L-j\ell}.
+\]
+Indeed, compute the $j$th Laurent coefficient on the outer circle $\Re t=\ell$. The same estimate for negative indices follows from $c_{-j}=c_j$. The inner boundary also gives $|c_j|\leq1$ for $j\geq0$, but the outer estimate is the one used for the high-index tail.
+
+\subsection{Laurent truncation and the Bernstein class}
+Fix $A>4$ and set
+\[
+K_L=L+A\log L,\qquad J_L=\left\lfloor\frac{K_L}{\ell}\right\rfloor,
+\qquad F_J(t)=\sum_{|j|\leq J_L}c_je^{jt}.
+\]
+For any fixed $C_U$, summing the coefficient bound gives
+\begin{equation}\label{eq:Laurent-tail}
+\sup_{|\Re t|\leq C_U/L}|F(t)-F_J(t)|
+\leq C L^{-A}.
+\end{equation}
+The constant absorbs the bounded factor $\exp(O(J_L/L))$ on the collar. In particular, on the imaginary axis,
+\[
+\sup_{y\in\R}|F_J(iy)|\leq1+CL^{-A},
+\]
+since $F(iy)$ is a slit-boundary value of modulus at most one.
+
+Define
+\begin{equation}\label{eq:Q-upper}
+Q_L(z)=\frac{F_J(\ell z/K_L)}{1+CL^{-A}},
+\end{equation}
+where the constant in the denominator is chosen to dominate the preceding tail. This is an even real entire exponential polynomial of type at most one, and it is bounded by one on the imaginary axis. The Bernstein-space growth theorem (equivalently, the Phragm\'en--Lindel\"of form of the Bernstein inequality, applied after a quarter-turn) gives
+\[
+|Q_L(x+iy)|\leq e^{|x|};
+\]
+hence $Q_L\in\Eone$. On every fixed compact real interval, Cauchy estimates applied to the defining bound of $\Eone$ give a uniform derivative bound for $Q_L$.
+
+For $u\in[0,U]$, \eqref{eq:tip-expansion} gives
+\[
+\frac{K_L}{\ell}t(T_\delta(u))
+=c_b\sqrt u+O\!\left(\frac{\log L}{L}\right)
+\]
+uniformly, including $u=0$. Using \eqref{eq:Laurent-tail}, \eqref{eq:Q-upper}, and the derivative bound,
+\[
+F(t(T_\delta(u)))
+=Q_L(c_b\sqrt u)+O\!\left(\frac{\log L}{L}\right)
+\]
+uniformly over $u\in[0,U]$ and over all normalized polynomials. Since $\pi_1-\pi_0$ has total variation at most two and the common centering constant cancels,
+\[
+\frac{w\left|\int p(T_\delta(u))\,d(\pi_1-\pi_0)(u)\right|}{1}
+\leq \frac{w}{2B}\mathfrak D(\pi_1,\pi_0)
++C\frac{\log L}{L}.
+\]
+Taking the supremum over $p$ proves
+\begin{equation}\label{eq:upper}
+S_\delta\leq\frac{w}{2B}\mathfrak D(\pi_1,\pi_0)+C\frac{\log L}{L}.
+\end{equation}
+The argument is uniform over the full finite-dimensional supremum; it does not use a Montel subsequence or a profile-dependent convergent subsequence.
+
+\section{Critical lower construction by a moving Riesz potential}
+
+Set
+\[
+d_L=(K_b-N/L)_+,
+\qquad e_L=(\log L/L)^{2/3},
+\qquad v_L=C_0(d_L+e_L),
+\]
+where $C_0$ is a sufficiently large fixed constant chosen below. Restrict the subcritical side to $d_L\leq d_0$, with $d_0$ small enough that $v_L\leq v_0$ for all sufficiently large $L$. Put
+\[
+\beta_L=1-v_L,
+\qquad \kappa_L=K_b(1-v_L/2).
+\]
+Choose $C_0\geq2/K_b$. Then
+\[
+\kappa_L\leq N/L-c e_L
+\]
+for all sufficiently large $L$ in the stated range, with a positive margin that in fact diverges after multiplication by $L$. The available degree margin is
+\[
+N-\kappa_LL=L\left(\frac{K_bv_L}{2}-d_L\right)
+\]
+on the subcritical side, and is at least $LK_bv_L/2$ on the supercritical side. Since $v_L\geq C_0e_L$ and $Le_L\to\infty$, this margin diverges. Choose integer component node counts by downward rounding, with total $m_L=\kappa_LL+O(1)$ and $m_L\leq N$.
+
+\subsection{The glued subharmonic potential}
+Define
+\[
+U_L(z)=\begin{cases}
+\beta_LH(z),&|z|\leq1,\ z\notin[0,b],\\
+0,&z\in[0,b],\\
+\beta_L+\kappa_L\log|z|,&|z|\geq1.
+\end{cases}
+\]
+Across $|z|=1$, the distributional Laplacian has density
+\[
+\kappa_L-\beta_L\partial_rH(e^{i\theta})
+\geq\kappa_L-\beta_LK_b=K_bv_L/2>0.
+\]
+Along the open slit, the two zero-trace banks contribute the sum of the inward normal derivatives, with nonnegative sign. At either endpoint, square-root straightening gives $H=O(|z-z_*|^{1/2})$ and $|\nabla H|=O(|z-z_*|^{-1/2})$; the flux through a circle of radius $\varepsilon$ is $O(\varepsilon^{1/2})$, so no endpoint atom occurs. Thus
+\[
+\mu_L=\frac{1}{2\pi}\Delta U_L
+\]
+is a positive, conjugation-invariant, atomless measure supported on $[0,b]\cup\{|z|=1\}$. Its total mass is $\kappa_L$, by the logarithmic coefficient at infinity. The exact potential representation, including the additive constant, is
+\begin{equation}\label{eq:critical-potential}
+U_L(z)=\beta_L+\int\log|z-t|\,d\mu_L(t).
+\end{equation}
+Indeed, both sides have the same distributional Laplacian, and their difference is entire harmonic; comparison at infinity fixes the constant to $\beta_L$.
+
+The outer-circle density of $\mu_L$ is uniformly bounded. On the slit, its density is bounded by a fixed multiple of
+\[
+1+x^{-1/2}+(b-x)^{-1/2}.
+\]
+Consequently, uniformly in $L$, bounded $z$, and $0<t<1$,
+\begin{equation}\label{eq:ball-mass}
+\mu_L(B(z,t))\leq C\sqrt t.
+\end{equation}
+
+\subsection{Quantile nodes and logarithmic-potential discrepancy}
+Split $\mu_L$ into its slit and circle restrictions. On each component choose equal-mass quantile cells for $L\mu_L$ and place one node in each cell. On the circle choose the nodes in conjugate pairs; the integer counts are rounded downward and adjusted by only $O(1)$ nodes. Let the resulting distinct conjugation-symmetric nodes be $t_{j,L}$, and set
+\[
+\Omega_L(z)=\prod_{j=1}^{m_L}(z-t_{j,L}).
+\]
+For the slit, take $m_{\rm slit}=\lfloor L\mu_L([0,b])\rfloor$ equal-mass cells and one interior node per cell. For the circle, take an even count $m_{\rm circ}$ differing from $L\mu_L(\{|z|=1\})$ by at most two; partition the upper semicircle into $m_{\rm circ}/2$ equal-mass cells and add the conjugate of each chosen node on the lower semicircle. The density is strictly positive on the circle because $\kappa_L-\beta_L\partial_rH\geq K_bv_L/2$, so these nodes are distinct; the slit density is positive in its open interior by Hopf's lemma. Downward integer adjustments affect only $O(1)$ nodes. For either component, the cumulative counting discrepancy $D_L(x)$ has $\|D_L\|_\infty\leq C$ on every interval or arc; an arbitrary circle arc is split at the angular origin if necessary. For a bounded-variation kernel $f$, Stieltjes integration by parts gives
+\[
+\left|\sum_j f(t_{j,L})-L\int f\,d\mu_L\right|
+\leq C\bigl(\|f\|_\infty+\operatorname{Var}(f)\bigr),
+\]
+with the component endpoint terms included in the constant. This is the discrepancy estimate used below.
+
+For $|z|\leq1$, truncate the logarithmic kernel below at $L^{-2}$:
+\[
+\ell_L(z,t)=\max\{\log|z-t|,-2\log L\}.
+\]
+As a function of the slit coordinate or circle angle, its total variation is $O(\log L)$ uniformly in $z$. Integration by parts against the $O(1)$ cumulative discrepancy gives
+\[
+\sum_j\ell_L(z,t_{j,L})-L\int\ell_L(z,t)\,d\mu_L(t)=O(\log L)
+\]
+uniformly on the closed disk. By the layer-cake identity and \eqref{eq:ball-mass},
+\[
+L\int(\ell_L-\log|z-t|)\,d\mu_L(t)
+\leq CL\int_0^\infty\mu_L(B(z,L^{-2}e^{-s}))\,ds=O(1).
+\]
+Since the untruncated discrete logarithm is no larger than its truncation, this proves the one-sided disk estimate
+\begin{equation}\label{eq:disk-node}
+\log|\Omega_L(z)|\leq L(U_L(z)-\beta_L)+C\log L,
+\qquad |z|\leq1.
+\end{equation}
+No two-sided estimate through the interpolation nodes is claimed.
+
+Let $s_L=a\sqrt{v_L}$ and $r_L=e^{s_L}$, with $a>0$ fixed and small. On $|z|=r_L$, the distance to the circle-node support is bounded below by a constant times $s_L$, and the distance to the slit is bounded below by a fixed positive constant. The untruncated logarithmic kernel has total variation $O(\log(1/s_L))=O(\log L)$ on each component. The same discrepancy argument therefore gives a two-sided estimate
+\begin{equation}\label{eq:outer-node}
+\log|\Omega_L(z)|=L\kappa_Ls_L+O(\log L),
+\qquad |z|=r_L,
+\end{equation}
+uniformly on the moving circle.
+
+\subsection{Cubic reflected-contour slack}
+The Schwarz reflection of $H$ across the unit circle is
+\[
+H_{\rm ref}(z)=2-H(1/\overline z).
+\]
+In logarithmic polar coordinates $z=e^{s+i\theta}$, the reflected extension satisfies
+\[
+H_{\rm ref}(e^{s+i\theta})-1
+=a(\theta)s+c(\theta)s^3+O(s^5),
+\]
+uniformly in $\theta$ in a fixed collar. The absence of even powers follows from the odd reflection identity, not from an assumption about a maximizing angle. Since $\max_\theta a(\theta)=K_b$,
+\[
+\max_\theta H_{\rm ref}(e^{s+i\theta})
+\leq1+K_bs+Cs^3.
+\]
+For $s_L=a\sqrt{v_L}$, choose $a$ sufficiently small to obtain
+\begin{equation}\label{eq:cubic-slack}
+\kappa_Ls_L-\beta_L\left(\max_{|z|=r_L}H_{\rm ref}(z)-1\right)
+\geq c v_L^{3/2}.
+\end{equation}
+Because $v_L\geq C_0(\log L/L)^{2/3}$, we have $Lv_L^{3/2}\geq C_0^{3/2}\log L$. Increase $C_0$ so this exponent absorbs all fixed powers of $L$ in the subsequent contour estimate.
+
+\subsection{Single-squared-sinc periodization at reduced type}
+For each $Q\in\mathcal E_1$, put
+\[
+P_L=\frac{2\pi L}{\ell},\qquad
+\sigma_L=\beta_L-D\frac{\log L}{L}-\frac{\ell}{L},
+\]
+where $D>4$ is fixed and may be increased. Define exactly one squared-sinc factor
+\[
+f_{L,Q}(z)=Q(i\sigma_Lz)
+\left(\frac{\sin(\pi z/P_L)}{\pi z/P_L}\right)^2,
+\qquad
+g_{L,Q}(z)=\sum_{k\in\mathbb Z}f_{L,Q}(z+kP_L).
+\]
+For real $x$, $|Q(i\sigma_Lx)|\leq1$, and the exact cardinal identity
+\[
+\sum_{k\in\mathbb Z}
+\left(\frac{\sin\pi(x/P_L+k)}{\pi(x/P_L+k)}\right)^2=1
+\]
+gives $|g_{L,Q}(x)|\leq1$. The periodization converges normally on compact sets. Its exponential type is at most
+\[
+\sigma_L+\frac{2\pi}{P_L}=\beta_L-D\frac{\log L}{L}<\beta_L.
+\]
+Write \[F_{L,Q}(z)=g_{L,Q}(-iLt(z)/\ell).\] Unfolding gives Fourier coefficients $P_L^{-1}\widehat f_{L,Q}(j\ell/L)$ in angular frequency. Apply Paley--Wiener to the integrable, square-integrable unperiodized function, whose type is bounded as above. Therefore the periodization has exact finite Fourier support with $O(L)$ modes and Fourier coefficient $\ell^1$ sum $O(L)$. Evenness, reality, and $2\pi i$ periodicity after annulus pullback are retained. Both slit banks glue, and both endpoints are removable: at $t=0$, evenness gives $F(s)=F(-s)$; at $t=i\pi$, evenness and $2\pi i$ periodicity give
+\[
+F(i\pi+s)=F(-i\pi-s)=F(i\pi-s).
+\]
+The square-root charts at both tips then remove the local branch singularities. Morera's theorem across the open slit gives a holomorphic function $F_{L,Q}$ on the disk.
+
+For clarity, the continuation used here is the reflected annulus continuation, not an assumed analytic continuation of the original polynomial composition. For $1<|z|<1/b$, define
+\[
+\phi_{\rm ext}(z)=\frac{1}{\overline{\phi(1/\overline z)}}.
+\]
+Since $1/\overline z$ lies in $b<|w|<1$, this is holomorphic and nonzero; it agrees with $\phi$ on $|z|=1$. Morera's theorem glues the two definitions. The finite symmetric Laurent polynomial in $\phi/\rho$ therefore continues to $1<|z|<1/b$, which contains $r_L=e^{s_L}$ for all sufficiently large $L$.
+
+On the moving exterior circle, the reflected finite Laurent representation and its $O(L)$ coefficient sum give
+\begin{equation}\label{eq:F-exterior}
+\log\sup_{|z|=r_L}|F_{L,Q}(z)|
+\leq L\beta_L\max_{|z|=r_L}H_{\rm ref}(z)+O(\log L),
+\end{equation}
+uniformly in $Q$. At the transported points, the central image and \eqref{eq:tip-expansion} give
+\[
+F_{L,Q}(b+u/L^2)=Q(\beta_Lc_b\sqrt u)
++O(\log L/L),
+\]
+uniformly for $u\in[0,U]$ and $Q\in\mathcal E_1$. The single hyperbolic squared-sinc factor is $1+O(L^{-2})$, and the noncentral images are $O(L^{-2})$. Uniform Cauchy estimates on the compact profile-argument interval then yield
+\begin{equation}\label{eq:profile-eval}
+F_{L,Q}(b+u/L^2)=Q(c_b\sqrt u)+O(v_L+\log L/L).
+\end{equation}
+On the slit, $|F_{L,Q}|\leq1$ by exact cardinal positivity.
+
+\subsection{Hermite interpolation on the moving contour}
+Apply the classical Hermite contour formula on $|\zeta|=r_L$:
+\[
+P_{L,Q}(z)=\frac{1}{2\pi i}\int_{|\zeta|=r_L}
+F_{L,Q}(\zeta)
+\frac{\Omega_L(\zeta)-\Omega_L(z)}{\Omega_L(\zeta)(\zeta-z)}\,d\zeta.
+\]
+This is a real polynomial of degree at most $m_L-1\leq N$. Its exact error formula is
+\[
+F_{L,Q}(z)-P_{L,Q}(z)=\frac{\Omega_L(z)}{2\pi i}
+\int_{|\zeta|=r_L}\frac{F_{L,Q}(\zeta)}{\Omega_L(\zeta)(\zeta-z)}\,d\zeta.
+\]
+For $|z|\leq1$, combine \eqref{eq:disk-node}, \eqref{eq:outer-node}, \eqref{eq:F-exterior}, and \eqref{eq:cubic-slack}. Since $r_L-1\asymp s_L$, the logarithm of the error is bounded by
+\[
+ L(U_L(z)-\beta_L)+L\beta_L\max H_{\rm ref}-L\kappa_Ls_L+C\log L
+ \le L U_L(z)-cLv_L^{3/2}+C\log L ,
+\]
+where the maximum is on the moving circle. Fix $M>D+3$, increase $C_0$ and then decrease $d_0$ as needed. This gives the weighted estimate
+\begin{equation}\label{eq:hermite-uniform}
+ |F_{L,Q}(z)-P_{L,Q}(z)|\le L^{-M}e^{L U_L(z)},\qquad |z|\le1.
+\end{equation}
+The weight equals one on the slit and stays bounded on the transported interval by \eqref{eq:tip-expansion}. On the unit circle the weight is $e^{L\beta_L}$ and must be retained.
+
+\subsection{The original coefficient-noise budget and conclusion}
+On the unit circle, the actual periodization satisfies
+\[
+\sup_{|z|=1}|F_{L,Q}(z)|\leq CL e^{\beta_LL}L^{-D}.
+\]
+By \eqref{eq:hermite-uniform} and Cauchy's coefficient estimate on the original unit circle, every coefficient of $P_{L,Q}$ is bounded by
+\[
+CL e^{\beta_LL}L^{-D}+e^{L\beta_L}L^{-M}.
+\]
+There are $O(L)$ coefficients, so the original raw-coordinate noise charge, including the zeroth coefficient, obeys
+\[
+2\delta\|\operatorname{coeff}(P_{L,Q})\|_1
+\leq CL^{2-D}e^{-v_LL}+O(L^{1-M}e^{-v_LL})=o(v_L).
+\]
+The slit bound and \eqref{eq:hermite-uniform} give
+\[
+R_0(P_{L,Q})\leq2+O(L^{-M}),
+\qquad D_\delta(P_{L,Q})\leq2B+o(v_L).
+\]
+Using \eqref{eq:profile-eval}, taking the supremum over $Q\in\mathcal E_1$, and using the uniform total-variation bound $\|\pi_1-\pi_0\|_{\rm TV}\leq2$, we obtain
+\[
+S_\delta\geq S_*-C(v_L+\log L/L).
+\]
+
+For the reverse inequality use \eqref{eq:upper}, valid for every degree, to obtain
+\[
+S_\delta\leq S_*+C\log L/L.
+\]
+Since $v_L=C_0(d_L+e_L)$ and $\log L/L\leq e_L$ for large $L$, the two bounds prove \eqref{eq:critical-estimate}. The constant is uniform over all probability profiles on the fixed common compact interval.
+
+
+\section{Fixed excess and a Taylor alternative}
+For any fixed $\kappa>K_b$ and $N\ge\kappa L$, one has
+$|S_\delta-S_*|\le C_\kappa\log L/L$. Indeed repeat Section 5 with
+$\beta_L=1$ and $\kappa_L=(K_b+\kappa)/2$. The degree margin and the circle density now have fixed positive margins after normalization. Choose a fixed sufficiently small $s>0$ so that
+$\kappa_Ls-(\max H_{\rm ref}-1)\ge(\kappa-K_b)s/4$ on $|z|=e^s$ by the cubic estimate. All discrepancy bounds persist, and the weighted error is at most $e^{LU_L(z)-cL}$. The profile error is $O(\log L/L)$, and after multiplication by $\delta$ the coefficient sum costs $O(L^{2-D}+Le^{-cL})$. Apply \eqref{eq:upper}. Thus $S_*>1+C_\kappa\log L/L$ implies disjointness and $S_*<1-C_\kappa\log L/L$ implies intersection.
+
+An elementary alternative avoids interpolation for
+\[
+ \kappa>\kappa_{\rm ref}:=\inf_{1<r<1/b}\frac{A(r)}{\log(r/b)},
+ \qquad A(r)=2-\min_{|z|=1/r}H(z).
+\]
+Choose $r$ and $\kappa'<\kappa$ with $\kappa'\log(r/b)>A(r)$. Use the same periodization with $\beta_L=1$ and take the Taylor polynomial through $\lfloor\kappa'L\rfloor$. Cauchy's estimate on the unit circle gives the same $O(L^{2-D})$ noise cost. On the exterior circle the bound is $CL\exp((L-D\log L)A(r))$, hence on $[0,b+U/L^2]$ the tail is at most
+$\exp(L[A(r)-\kappa'\log(r/b)]+O(\log L))$ by geometric summation. This proves the same window there. Since $A(e^s)=1+K_bs+O(s^3)$, the quotient has negative right derivative at zero by \eqref{eq:Kb-interval}, so $0<1/\log(1/b^2)\le\kappa_{\rm ref}<1/\log(1/b)$.
+
+\section{Proofs of the intermediate law and exact-floor estimate}
+\label{sec:intermediate-profile}
+Write $\Delta\pi=\pi_1-\pi_0$.
+Let $Q$ always have the unit normalization in $\Eone$.
+\subsection{Envelope facts and a uniform collar}
+
+\begin{lemma}[Envelope bounds]\label{lem:companion-contact}
+For $\kappa\in J$ the envelope is continuous, conjugation symmetric,
+zero on $I$ and harmonic off $I\cup C$. Its Riesz measure
+$(2\pi)^{-1}\Delta V_\kappa=\mu_I+\nu_C$ has mass $\kappa$,
+with $\nu_C$ of uniformly bounded angular density.
+\end{lemma}
+\begin{proof}
+The maximum principle bounds every candidate by $\kappa g$ and by
+$1+\kappa\log^+|z|$, using removability of bounded-above subharmonic
+singularities after subtraction of the logarithmic growth at infinity.
+Both bounds survive upper regularization, so the locally bounded
+supremum after regularization is subharmonic and admissible.
+Zero and $\kappa g-M$ are minorants for sufficiently large $M$.
+Symmetry follows by invariance. Translation by $h$ costs at most
+$O(\sqrt{|h|})$ on $I$ by the explicit Green function and $O(|h|)$
+on $C$ by the second bound. Subtracting the larger loss produces
+another candidate, proving continuity by translation in both directions.
+Harmonic replacement on small disks away from $I$ preserves admissibility
+where the circle constraint is slack (use a disk with supremum below one
+if it meets $C$). Thus circle mass is supported where $V_\kappa=1$.
+The growth $\kappa\log|z|+O(1)$ gives total mass $\kappa$ by Jensen's
+formula. Subtracting the log potential of this compactly supported
+measure leaves an entire harmonic function bounded at infinity, hence
+a constant $c_\kappa$.
+
+At any contact point $x$, Jensen's formula on $B(x,2r)$ bounds
+$\nu_C(B(x,r))\log 2$ by the circular mean of $V_\kappa-1$,
+at most $\kappa\log(1+2r)$. Centering at a support point in any
+arc of length $r$ gives the density bound by interval domination.
+If $\nu_C=0$, then $V_\kappa-\kappa g$ would be harmonic off $I$,
+bounded at infinity and zero on $I$, forcing equality and violating
+the constraint at $-1$. This proves positivity of the circle mass.
+\end{proof}
+
+The geometry of this contact set is studied in \cite[Theorem~1.1
+and Corollary~1.2]{contactarc}. The mass estimate above avoids any
+assumption about the arc endpoints or density monotonicity.
+Flatten the slit by the inverse Joukowsky coordinate
+$v=(2z/b-1+\sqrt{(2z/b-1)^2-1})^{-1}$, with the branch at infinity.
+The image of $C$ lies in a fixed compact subdisk. The bound by $\kappa g=-\kappa\log|v|$
+and zero-trace reflection give uniform harmonic
+derivative bounds in a two-sided collar of $|v|=1$. In physical
+coordinates the bank density is bounded by
+$C[x^{-1/2}+(b-x)^{-1/2}]$ and the tip flux through a circle of
+radius $r$ is $O(\sqrt r)$. In particular there are no slit-tip atoms
+and $(\mu_I+\nu_C)(B(z,r))\le C\sqrt r$ for $0<r\le1$.
+Here and below constants in the intermediate argument can depend on $J$.
+
+For either the upper or lower construction, let $W$ be a complex
+potential with real part $V_\kappa$ on the universal cover of the slit
+disk, real on the right gap and zero at $b$. Its imaginary period has
+magnitude $P=2\pi\mu_I(I)$. The comparison $V_\kappa\ge\kappa_d g$
+follows by admissibility, so the inward radial derivative in the
+$v$-collar is at least $\kappa_d$ on $|v|=1$. In particular $P$ is bounded
+away from zero, and $V_\kappa$ is bounded below by a positive constant
+near $C$. Reflection and symmetry at the two tips give odd expansions
+of $W$ after subtraction of the respective tip values, in the local
+square-root coordinates. The tip values are $0$ and $iP/2$ modulo
+$iP$, since the two bank periods have equal magnitude. In particular
+\begin{equation}\label{eq:intermediate-tip}
+ L W(T_\delta(u))=d_\kappa\sqrt u+O(L^{-2}),\qquad 0\le u\le U ,
+\end{equation}
+with $d_\kappa>0$. The derivative and error constants are uniform.
+
+The map $v\mapsto\exp(2\pi W/P)$ on $|v|=1$ is a circle
+diffeomorphism: its argument is strictly monotone by the radial
+derivative bound and changes by one turn, in absolute value.
+It is holomorphic on the reflected collar with nonzero derivative
+on the circle. Its inverse is defined on a uniform annulus about
+the unit circle. To see uniformity, budget scaling gives
+$(\kappa_1/\kappa_2)V_{\kappa_2}\le V_{\kappa_1}\le
+V_{\kappa_2}$ for $\kappa_1\le\kappa_2$; reflection and interior
+estimates then give continuous dependence in the smaller collar,
+including the period and the primitive normalized at $b$. A sequence
+of colliding pairs in shrinking collars for budgets converging in $J$
+would limit to a single boundary point by the injective boundary
+map, contradicting uniform local injectivity near that point.
+The same local inverse estimates and compactness give a fixed
+annulus contained in the image. Thus $z=z(W)$ is defined on a
+full cylinder $|\Re W|<a_0$ of period $iP$, with uniform $a_0>0$.
+Schwarz reflection of the real slit trace and physical conjugation
+give $z(-W)=z(W)$ and $z(\overline W)=\overline{z(W)}$. This is a
+full-period collar statement, not global univalence in the slit disk.
+
+\subsection{Upper comparison at intermediate budgets}
+
+Normalize $D_\delta(p)=1$ and set $q=2B(p-s_p)$, with $s_p$ the
+midpoint of the slit range. Then $\|q\|_I\le1$ and
+$\|\coeff(q)\|_1\le C_B e^L$, including its centered constant.
+For fixed $C_0\ge\max(1,C_B)$ the function
+$L^{-1}(\log|q|-\log C_0)$ is admissible for $V_\kappa$, since
+$\deg q\le N\le\kappa L$. Consequently
+$\log|q|\le LV_\kappa+\log C_0$.
+
+In the collar $G(W)=q(z(W))$ is even, real-symmetric and periodic.
+On the imaginary axis $|G|\le1$, and on $\Re W=a$ for fixed
+$0<a<a_0$ it is at most $C_0 e^{La}$. Shifting the coefficient
+integrals gives $|c_j|\le C_0e^{a(L-2\pi|j|/P)}$ at frequency
+$2\pi j/P$; evenness gives the negative frequencies. Retain
+frequencies of magnitude at most $R=L+A\log L$. The discarded
+sum is $O(L^{-3})$ on $|\Re W|\le C_U/L$ when $A$ is large, by
+geometric summation. If the retained indices satisfy $|j|\le m$,
+multiply the Laurent polynomial $\sum_{|j|\le m}c_j\zeta^j$ by
+$\zeta^m$ and apply the maximum modulus principle in $|\zeta|\le1$;
+apply it also to the reflected polynomial in $\zeta^{-1}$.
+Its circle norm is at most $1+O(L^{-3})$, so its value at
+$\zeta=\exp(2\pi W/P)$ is bounded by
+$(1+O(L^{-3}))e^{(2\pi m/P)|\Re W|}$. Hence $G_{\rm trunc}(z/R)$
+divided by $1+C L^{-3}$ is in $\Eone$; this argument does not
+require a separate assertion about abstract exponential type.
+Now $RW(T_\delta(u))=d_\kappa\sqrt u+O(\log L/L)$ by
+\eqref{eq:intermediate-tip}. The derivative bound for $\Eone$
+on fixed real compact sets follows by Cauchy's estimate.
+Since $\|\Delta\pi\|_{\rm TV}\le2$ and $\int s_p\,d\Delta\pi=0$,
+the upper comparison has prefactor $w/(2B)$ and error $O(\log L/L)$.
+The frequency cutoff consumes no moments.
+
+\subsection{Lower comparison with the original monomial norm}
+\label{sec:intermediate-lower}
+
+Set $\rho_L=1-L^{-2}$ and $r_L=(1+\rho_L)/2$.
+Move only the circle part of the Riesz measure to $|z|=\rho_L$,
+using the radial pushforward; keep the slit component and the
+additive constant $c_\kappa$ of the logarithmic representation
+of $V_\kappa$ fixed. The resulting potential $U_L$ satisfies
+$\|U_L-V_\kappa\|_{|z|\le1}=O(L^{-2}\log L)$.
+Indeed, bounded angular density bounds the integral of the difference
+of the two log kernels: split at angular distance $O(L^{-2})$
+from the singular direction and sum the complementary dyadic
+bounds $O(L^{-2})$ per annulus.
+
+Take componentwise midpoint quantiles of the two measures scaled by $L$,
+rounding component counts by $O(1)$ to total $N$ and choosing an even
+count on the pushed circle. Use angular quantiles on $[0,2\pi]$ so reflection pairs ranks $j$ and $n+1-j$ for even count $n$. At a flat quantile choose reflected representatives. This gives conjugate-paired circle
+nodes and real slit nodes. Both component masses are bounded below
+on $J$: the slit by the derivative comparison and the circle by its
+nonzero mass and weak continuity (local uniform convergence of
+$V_\kappa$ implies convergence of the Riesz measures against a
+collar cutoff). Let $\omega$ be the monic nodal polynomial.
+Counting discrepancy $O(1)$ integrated against bounded-variation
+kernels gives
+\[
+ \log|\omega(z)|\le L(U_L(z)-c_\kappa)+O(\log L),\quad |z|\le1,
+\]
+and the same estimate two-sided on $|z|=r_L$. On the disk,
+clip the kernel from below at $-4\log L$: its variation is
+$O(\log L)$ on each component, and the continuous clipping
+excess is at most $CL\int_0^{L^{-4}}\sqrt t\,dt/t=O(L^{-1})$.
+On the contour the true distance from every node is $\gtrsim L^{-2}$,
+so clipping is unnecessary. The variation bounds use that distance
+to a fixed point is monotone in at most two pieces on a segment and
+at most a fixed number of pieces on a circle.
+
+For $Q\in\Eone$ put $\lambda=1-A\log L/L$ and periodize by
+\[
+ F(W)=\sum_{j\in\mathbb Z}Q(\lambda L(W+ijP))
+ \left(\frac{\sinh(\pi(W+ijP)/P)}{\pi(W+ijP)/P}\right)^2 .
+\]
+The summands have summable inverse-square weights on compact sets.
+Reindexing gives evenness and periodicity. On $\Re W=0$ the
+weights are nonnegative and sum to one by the squared-sinc identity.
+On $0\le\Re W\le C$ the absolute weights sum to a bounded constant
+and hence $|F(W)|\le C'e^{\lambda LV_\kappa}$ when composed with $W$.
+For $|W|=O(L^{-1})$, the central weight is $1+O(L^{-2})$ and
+the remaining absolute weights have sum $O(L^{-2})$.
+The composition is holomorphic through both banks, which have
+opposite values of $W$ modulo $iP$, and through both tips
+by evenness about $0$ and $iP/2$. It is real on the real axis.
+
+Interpolate this composition inside $|z|=r_L$ with the $N$ nodes.
+The Hermite formula gives a real polynomial $p$ of degree at most $N-1$.
+On $I\cup T_\delta([0,U])$ the Cauchy distance is bounded below
+and $LV_\kappa(z)=O(1)$. In the Hermite integral the potential
+difference and the bound on $F$ give exponent at most
+\[
+ LV_\kappa(z)-(1-\lambda)LV_\kappa(\zeta)+O(\log L).
+\]
+On $|z|=1$, the same integral, up to sign, is $p$ itself because
+the direct Cauchy term vanishes outside the contour. There
+$LV_\kappa(z)\le L$ and the inverse Cauchy distance costs only
+$O(L^2)$. The lower bound on $V_\kappa(\zeta)$ near $C$ lets a
+fixed large $A$ absorb every loss. Thus, for example,
+\[
+ \|p\|_I\le1+O(L^{-3}),\quad
+ \|p\|_C\le e^L O(L^{-3}),\quad
+ p(T_\delta(u))=Q(d_\kappa\sqrt u)+O(\log L/L).
+\]
+The last estimate uses \eqref{eq:intermediate-tip} and the uniform
+derivative bound for $Q$. Parseval on $C$ and Cauchy--Schwarz give
+\[
+ 2e^{-L}\sum_{k=0}^N|[z^k]p|
+ \le2e^{-L}\sqrt{N+1}\,\|p\|_C=O(L^{-5/2}).
+\]
+This bound is for the exact noise support, including the zeroth
+coefficient, not a replacement of the monomial norm by a disk norm.
+Since $R_0(p)\le2+O(L^{-3})$, use $D_\delta(p)\le 2B+O(L^{-5/2})$
+to scale the test and take the supremum over $Q$.
+This proves the lower comparison with the same prefactor and completes
+Theorem~\ref{thm:intermediate-profile}.
+
+\subsection{Exact floor-critical rate}\label{sec:sharp-critical}
+
+\begin{proof}[Proof of Corollary~\ref{cor:sharp-critical}]
+The upper bound is already \eqref{eq:upper}. For the lower bound
+use the explicit global critical potential
+\[
+ V(z)=H(z)\quad(|z|\le1),\qquad
+ V(z)=1+K_b\log|z|\quad(|z|\ge1).
+\]
+Its Riesz measure consists of the slit flux of $H$, with the
+inverse-square-root tip bounds, and the circle density
+$(K_b-\partial_r H)/(2\pi)$ in angular measure. Both are nonnegative
+by the boundary point lemma and the definition of $K_b$.
+There are no tip atoms by the local charts. The total mass is $K_b$.
+To see that the circle part has positive mass, write
+$a(\theta)=\partial_r H(e^{i\theta})$. The disk Green representation
+of $1-H$ for the positive slit flux measure $\mu_H$ gives
+\[
+ a(\theta)=\int_I\frac{1-t^2}{1-2t\cos\theta+t^2}\,d\mu_H(t).
+\]
+The measure has positive mass at $t>0$ by the bank boundary point
+lemma. Thus $a(0)>a(\theta)$ for $0<|\theta|\le\pi$, and its average
+is strictly less than $K_b$.
+The maximum principle on the slit disk and on the exterior of
+the circle also gives $V=V_{K_b}$.
+
+Apply the construction of Section~\ref{sec:intermediate-lower} to
+this explicit measure, whose circle density is bounded directly
+by smoothness of $H$ near $C$. The interior phase is $W=t/\ell$,
+so its period is $2\pi/\ell$, its tip coefficient is $c_b$, and
+$H\ge c>0$ near the outer interpolation contour. No contact-arc
+result or parameter-uniformity at $K_b$ is needed. Rounding the
+two counts by $O(1)$ to $N$ preserves the discrepancy bounds.
+The same inward displacement, exact Parseval estimate, and
+$R_0(p)\le2+O(L^{-3})$ give $S_\delta\ge S_*-O(\log L/L)$.
+\end{proof}
+
+\begin{corollary}[Moving budgets by rescaling]\label{cor:scale}
+Uniformly for $N/L\ge K_b/2$ and all profiles as above,
+\[
+ |S_\delta-S_*|\le C_{b,w,U}\big((K_b-N/L)_++\log L/L\big).
+\]
+\end{corollary}
+\begin{proof}
+Put $L'=\min(L,N/K_b)$ and $a=L'/L\in[1/2,1]$.
+In the exact-floor problem at $L'$ push both profiles forward by
+$u\mapsto a^2u$. The physical points are unchanged since
+$a^2u/(L')^2=u/L^2$. Its degree cap $\lfloor K_bL'\rfloor$ is at
+most $N$ and its noise allowance $e^{-L'}$ is at least $\delta$.
+Every test therefore gives at least as large a ratio in the original
+problem. Corollary~\ref{cor:sharp-critical} bounds that problem from
+below by $w\mathfrak D_{ac_b}/(2B)-O(\log L/L)$.
+Cauchy's derivative estimate on the common compact range and total
+variation at most two bound the change of functional by $O(1-a)$.
+Now $1-a=(K_b-N/L)_+/K_b$ and \eqref{eq:upper} supplies the other side.
+\end{proof}
+This improves the remainder from the exterior construction in
+\eqref{eq:critical-estimate} without extending the compact-interior
+constants to a threshold. A moving deficit can dominate $\log L/L$.
+
+\section{An atomic converse at the exact floor}\label{sec:floor-atomic}
+
+\subsection{Decay of the annular coefficients of raw powers}
+Let $Z(t)$ denote $z(t)$, the inverse annulus coordinate of Section~1.
+For every integer $k\ge0$, consider $f_k(t)=Z(t)^k$.
+The reflection across the inner boundary and the real symmetry give
+$f_k(-t)=f_k(t)$ in the reflected strip. Thus
+\begin{equation}\label{eq:floor-raw-fourier}
+ f_k(t)=a_{k,0}+\sum_{j\ge1}a_{k,j}(e^{jt}+e^{-jt}),
+ \qquad |\Re t|<\ell.
+\end{equation}
+The outer circle is smooth, and its parametrization is
+$Z(\ell+\mathrm i\theta)=e^{\mathrm i\varphi(\theta)}$ with
+$\varphi(0)=0$, $\varphi(\pi)=\pi$ and
+$\varphi(\theta+2\pi)=\varphi(\theta)+2\pi$.
+For $j\ge1$ integrate on the outer edge of the strip to get
+\begin{equation}\label{eq:floor-osc}
+ a_{k,j}=\frac{e^{-\ell j}}{2\pi}
+           \int_0^{2\pi} e^{\mathrm i(k\varphi(\theta)-j\theta)}\,d\theta .
+\end{equation}
+
+Write $a(\psi)=\partial_rH(e^{\mathrm i\psi})$.
+The positive slit measure $\mu_H$ in Section~\ref{sec:sharp-critical}
+gives, by differentiating its disk Poisson kernel,
+\[
+ a'(\psi)=-2\sin\psi\int_I
+    \frac{s(1-s^2)}{(1-2s\cos\psi+s^2)^2}\,d\mu_H(s).
+\]
+The integral is strictly positive, uniformly on the circle for fixed $b$,
+since $\mu_H$ has positive mass off $s=0$.
+By Cauchy--Riemann, $d\,\Im t(e^{\mathrm i\psi})/d\psi=\ell a(\psi)$, so
+\[
+ \varphi'=(\ell a(\varphi))^{-1},\qquad
+ \varphi''=-a'(\varphi)/(\ell^2a(\varphi)^3).
+\]
+In particular $\varphi''$ has simple zeros only at $0,\pi,2\pi$ on the
+closed period, with absolute value bounded below by a positive
+constant times the distance to these three points.
+
+Let $\Phi=k\varphi-j\theta$.
+For $k\le j/(2\|\varphi'\|_\infty)$, one integration by parts with
+$|\Phi'|\ge j/2$ and $\int|\Phi''|=O_b(k)$ bounds the integral in
+\eqref{eq:floor-osc} by $O_b(j^{-1})$.
+Otherwise $k\gtrsim_b j$. Remove $k^{-1/3}$ neighborhoods of the three
+zeros at cost $O(k^{-1/3})$. On each remaining interval $\Phi''$ has
+fixed sign and $|\Phi''|\gtrsim_b k^{2/3}$. More generally, for a
+monotone phase derivative and $|\Phi''|\ge A_0$, discard the set
+$|\Phi'|\le\sqrt{A_0}$ of length at most $2/\sqrt{A_0}$ and integrate
+by parts on its complement. The monotonicity of $1/\Phi'$ gives a
+bound $O(A_0^{-1/2})$ there, including the endpoint terms. Hence
+\begin{equation}\label{eq:raw-amplitude}
+ |a_{k,j}|\le C_b j^{-1/3}e^{-\ell j}
+ \quad(j\ge1,\ k\ge0).
+\end{equation}
+The constant includes the finitely many bounded indices; $k=0$ has
+zero high coefficients. Estimate \eqref{eq:raw-amplitude} is uniform
+in the original raw degree $k$, not a bound on a modified observation.
+
+\subsection{Positive slit backgrounds and the original error boxes}
+Let $u$ lie in a fixed compact interval in $(0,U]$.
+Write $t_u=t(b+u/L^2)$ and choose a constant $A$ later.
+Set
+\[
+ m=\left\lfloor\frac{L-\frac13\log L+A}{\ell}\right\rfloor,\quad
+ x_i=\cos(i\pi/m),\quad z_i=Z(\mathrm i\,i\pi/m)\in I,\quad i=0,\dots,m .
+\]
+Let $\mathcal L_i$ be the real cardinal polynomial for node $x_i$,
+$Y=\cosh t_u>1$, and $\beta_i=\mathcal L_i(Y)-\mathbf1_{\{i=0\}}$.
+For the truncation of \eqref{eq:floor-raw-fourier} through $j=m$,
+the value at $t_u$ minus the value at $0$ is given exactly by these
+weights at the inner nodes: the truncation is a polynomial in
+$\cosh t$ of degree at most $m$.
+Also $\sum_i\beta_i=0$. The signs are $(-1)^i$, including $i=0$
+because $\mathcal L_0(Y)>1$. If $T_m$ is the Chebyshev polynomial,
+$T_m(x_i)=(-1)^i$, so
+\begin{equation}\label{eq:cardinal-cost}
+ \sum_i|\beta_i|=T_m(Y)-1=\cosh(mt_u)-1 .
+\end{equation}
+One bank parametrizes the interval monotonically, and hence the slit
+nodes are distinct. The signed measure $\beta=\sum_i\beta_i\delta_{z_i}$
+has two positive Jordan parts with equal mass
+$\frac12(\cosh(mt_u)-1)$.
+
+For every raw coordinate, define
+\[
+ r_k=(b+u/L^2)^k-b^k-\sum_i\beta_i z_i^k .
+\]
+The truncated modes cancel exactly and \eqref{eq:tip-expansion} gives
+$t_u=O_{b,U}(L^{-1})$. Using \eqref{eq:raw-amplitude} for the remainder
+at $t_u$, $0$ and the inner nodes, and using \eqref{eq:cardinal-cost}, yields
+\[
+ |r_k|\le C_{b,U}m^{-1/3}e^{-\ell m}
+        \le C'_{b,U}e^{-A}\delta \quad(k\ge0),\qquad r_0=0.
+\]
+Indeed the extra $e^{jt_u}$ is absorbed in the geometric tail since
+$m t_u$ is bounded. Here $\ell m\ge L-\frac13\log L+A-\ell$ and
+$m\ge L/(2\ell)$ eventually, so floor rounding changes only constants.
+
+Put $q_L=w(\cosh(mt_u)-1)/(2B)$.
+For each fixed $A$, $mt_u\to c_b\sqrt u$ uniformly.
+Thus the eventual lower bound on $q_L$ can be chosen positive
+and independent of $A$, as can the tail constant since $mt_u$
+is eventually at most $1+c_b\sqrt U$. Fix $A$ sufficiently large that $w|r_k|\le 2\delta q_L$
+there. For any $p$ the background difference $w\beta$ costs at most
+$q_L B R_0(p)$, while the original raw residual costs at most
+$2\delta q_L\sum_k|p_k|$. Therefore $S_\delta^{(u)}\le q_L$.
+
+If $q_L\le1$, actual identical records use $\nu_0=w\beta^+$ and
+$\nu_1=w\beta^-$, where the two masses are $Bq_L\le B$.
+The noiseless difference, hypothesis 1 minus hypothesis 0, is exactly
+$wr_k$. Take $e_{0,k}=wr_k/2$, $e_{1,k}=-wr_k/2$.
+Each lies in the original interval $[-\delta,\delta]$, and the
+zeroth coordinate has exactly zero residual and noise. This yields
+a single common record rather than only a small norm in a dual problem.
+
+\subsection{Proof of the sharp order and threshold assertions}
+The exact-limit two-point formula is
+$S_*^{(u)}=w(\cosh(c_b\sqrt u)-1)/(2B)$, attained by $\cosh$. Indeed, iterating Bernstein's
+inequality for $x\mapsto Q(ix)$ gives $|Q^{(2n)}(0)|\le1$ for
+$n\ge1$, and the even Taylor series gives the matching upper bound. With $\varepsilon_L=\log L/L$, \eqref{eq:tip-expansion} and
+the definition of $m$ give, uniformly for $u$ in the fixed compact
+interval,
+\[
+ mt_u=c_b\sqrt u(1-\varepsilon_L/3)+O(L^{-1}).
+\]
+Subtracting $q_L$ from $S_*^{(u)}$ proves
+\eqref{eq:fixed-pair-coefficient}. The residual estimate holds simultaneously for all $k$, so the same
+$q_L$ bounds the ratio for every degree cap. Conversely, for
+$N\ge\lfloor K_bL\rfloor$ we have $(K_b-N/L)_+\le 1/L$.
+Corollary~\ref{cor:scale} thus gives the uniform absolute upper bound,
+and any fixed $u\in(0,U]$ supplies the lower bound in
+\eqref{eq:floor-sharp}. This yields order optimality, not an optimal
+leading constant.
+
+At $u=u_*$, $S_*^{(u_*)}=1$ whereas $q_L<1$ for all sufficiently
+large $L$. If $U>u_*$, the stipulated $u_L$ lies in the fixed
+support for all sufficiently large $L$. Expanding $c_b\sqrt{u_L}$
+and $m t_{u_L}$ gives, respectively,
+$\gamma_*(1+\varepsilon_L/6)+O(L^{-1})$ and
+$\gamma_*(1-\varepsilon_L/6)+O(L^{-1})$.
+Hence \eqref{eq:moving-pair-sharp} and $q_L<1$ hold simultaneously.
+The positive measures and coordinatewise noise constructed above
+apply in both cases. The latter case requires profiles depending
+on $L$; the limiting margin tends to zero.
+
+\section{Scope and related work}
+The qualitative Bernstein-ball limit and support-function formulation overlap with the author's companion work \cite{profiles}. Here the estimates are uniform over profiles on the fixed common support.
+The moving-budget bound, the compact-interior bandwidth law, and the
+sharp order at and above the critical floor address different regimes.
+The two-point certificates do not decide the threshold for all profiles
+or identify an optimal shrinking subcritical crossover or leading constant.
+The envelope and noise estimates are proved here. Cardinal
+interpolation at the Chebyshev extrema and the elementary
+oscillatory estimate are classical ingredients of the atomic converse.
+No priority claim is made for the constituent methods.
+The periodization is related to \cite{Norvidas}. The contour interpolation
+formula follows by subtracting the interpolant from Cauchy's integral.
+
+Lubinsky and Totik, ``How to discretize a logarithmic potential?'' (Acta Sci. Math. (Szeged) 57 (1993), 419--428), provide a direct antecedent for equal-mass partitions and weight-point placement of polynomial zeros. Their setting is an interval and their estimates are not the present two-component, moving-measure, moving-contour estimate. The $O(\log L)$ discrepancy bound here follows from bounded-variation integration by parts and the uniform ball-mass estimate \eqref{eq:ball-mass}; no claim is made that Lubinsky--Totik already proves this variant. See also \cite{LubinskyTotik}.
+
+\section*{Declarations}
+\noindent Funding. No external funding was received.\\
+Conflicts of interest. The author declares no conflicts of interest.\\
+Data availability. All arguments are analytical. No datasets were generated.\\
+AI assistance. The author formulated the research questions and directed the research. The AI assistant carried out the research and drafted most of the manuscript under the author's direction. The author personally checked and understood some, but not all, parts of the work.
+\begin{thebibliography}{9}
+\bibitem{contactarc}
+L. Tao, \emph{Geometry and Two-Sided Budget Stability of the
+Slit--Circle Contact Arc}, companion manuscript, 16 December 2026.
+
+\bibitem{profiles} L. Tao, The Full Bernstein-Ball Law for Strict Resolution of Near-Edge Spectral Profiles, companion manuscript.
+
+\bibitem{LubinskyTotik}
+D. S. Lubinsky and V. Totik, ``How to discretize a logarithmic potential?'' Acta Sci. Math. (Szeged) 57 (1993), 419--428.
+\bibitem{Norvidas}
+S. Norvidas, \emph{Approximation of entire functions of exponential type by trigonometric sums}, arXiv:2009.03939 (2020), especially Eq.~(1.6) and the discussion of the Lewitan--Krein--H\"ormander construction.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,395 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,top=20mm,bottom=20mm,left=22mm,right=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[protrusion=true,expansion=true]{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=0.3em,topsep=0.35em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\AtBeginDocument{\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}}
+\newtheorem{theorem}{Theorem}
+\title{Sharp bounds on radiative tides\\ at fixed energy and momentum densities}
+  \author{Lin Tao\\[2pt]\small Independent Researcher, Shanghai, China\\
+  \small\href{mailto:teller.lin@outlook.com}{teller.lin@outlook.com}\enspace
+  \href{https://orcid.org/0009-0004-1291-515X}{ORCID: 0009-0004-1291-515X}}
+  \hypersetup{pdfauthor={Lin Tao}}
+\date{}
+\hypersetup{pdftitle={Sharp bounds on radiative tides at fixed energy and momentum densities},pdfsubject={Linearized gravity and causal effective matter}}
+\begin{document}
+\maketitle
+\begin{abstract}
+In \(3+1\)-dimensional linearized gravity on Minkowski spacetime, we quantify how much one filtered radiation-zone tidal component can differ between conserved compact sources with identical energy and momentum densities at every event. For a fixed ball of radius \(a\), band scale \(\omega\), and prescribed stress norm, the sharp diameter has order \(GM\omega^2(\omega a)^2\). A solenoidal stress projection yields the optimal leading coefficient and a remainder uniform over all source histories in the norm ball. The leading coefficient is sharp as a supremum even over sources satisfying the strict dominant energy condition throughout the interior and governed, within each pair, by one autonomous effective material law. Its synchronized internal variables have different unobserved initial velocities, and the material has locally well-posed subluminal evolution including through a zero-stiffness outer collar. One fixed law attains the order as \(\omega a\) tends to zero. The result concerns the specified filter and designed material in the linearized model; it does not supply a new radiation formula or assert realization in ordinary matter.
+\end{abstract}
+\smallskip
+\noindent\textbf{Keywords:} linearized gravity; radiative tidal curvature; stress-energy conservation; relativistic effective matter; sharp bounds.
+\section{Introduction}\label{introduction}
+
+The retarded transverse-traceless field of an arbitrary conserved linearized source already depends on its spatial stresses. In the multipole treatment of Thorne \cite[\S V]{Thorne}, the density-only quadrupole is an approximation with additional source assumptions, including small stresses for Newtonian sources. The question here is quantitative: if the energy and momentum densities of two sources agree at every event, how far apart can one fixed filtered radiative tide be under a fixed norm bound? For arbitrary histories, a long-wavelength derivation based on a Taylor expansion of the source in time would require control of source derivatives that this bound does not give.
+
+We estimate the diameter of the possible tide at fixed measured history. Conservation cancels two spatial moments of the stress difference. The leading remaining moment is a projection in the space of traction-free symmetric stresses on a ball. The retarded formula and that projection give a uniform upper bound. For the converse, we give an autonomous continuum with prestress controlled by an internal coordinate. The two sources have identical visible histories but different complete material Cauchy data. This establishes a lower bound within that effective model, without treating an arbitrarily prescribed divergence-free stress as a dynamical solution.
+
+\section{Source class, observation and theorem}\label{source-class-observation-and-theorem}
+
+Use \(c=1\), signature \((-+++)\), a single inertial laboratory and the retarded solution with no free incoming field. Fix the ball \(B_a\) centered at the origin, its volume \(V=4\pi a^3/3\), the direction \(n=(0,0,1)\) and the unit Frobenius polarization
+\(e=\operatorname{diag}(1,-1,0)/\sqrt2\). Write \(T=(\rho,j,\Sigma)\) for \(T^{00},T^{0i},T^{ij}\). Use smooth symmetric sources supported in \(\overline B_a\) on every slice, conserved on all of Minkowski space. In particular there is no omitted surface force. A pair must have identical \((\rho,j)\) at \textbf{every} event.
+
+Take \(M>0\) with \(GM/a\ll1\), set \(\sigma=2^{-11}\) once, and impose the same single norm bound on each candidate,
+
+\[
+\|T\|_* = V\sup_t\max\left\{
+ \|\rho\|_\infty,\ \|j\|_\infty,\,
+ \sigma^{-1}\left(V^{-1}\int_{B_a}|\Sigma|_F^2\,d^3x\right)^{1/2}
+ \right\}\le M. \tag{1}
+\]
+
+The spatial norms use Euclidean components in the fixed lab. The small fixed relative stress allowance leaves room for a strict energy and sound-speed margin in the construction. It has no frequency dependence. \(M\) is an energy scale and an upper bound on total positive energy. It need not equal that energy.
+
+Put \(u=t-r\) and define one real number
+
+\[
+\mathcal R_T(u)=\lim_{r\to\infty} r\,e^{ij}R^{(1)}_{0i0j}(r+u,rn),
+\qquad
+L_\omega(T)=\int_{\mathbb R}\omega K(\omega u)\mathcal R_T(u)\,du. \tag{2}
+\]
+
+Fix \(K=K_0/\|K_0\|_1\) with
+
+\[
+K_0(s)=\int_1^2 \exp\!\left[-\frac1{(v-1)(2-v)}\right]\sin(vs)\,dv .
+\]
+
+This real odd Schwartz kernel fixes the phase and time origin. Its positive-frequency window is \([\omega,2\omega]\) with the reflected negative band required for reality. Only the scale \(\omega>0\) moves. The time weight has unit \(L^1\) norm. The far-zone limit precedes \(\lambda=\omega a\downarrow0\). No fixed-distance near-zone estimate is intended. The limit and pairing can be taken in distributions, with derivatives transferred to the kernel as below.
+
+Let \(D_\omega\) be the supremum of \(|L_\omega(T_+)-L_\omega(T_-)|\) over the pairs above. Two restricted diameters will also be considered: first restrict to pairs with positive density and strict dominant energy condition (DEC) in the interior of \(B_a\); then restrict to the autonomous effective models constructed below, with the same material law for both members of each pair. Define
+
+\[
+c_B=\frac{2}{\sqrt{245}},\quad
+I_K=\|K^{(4)}\|_1,\qquad
+H_K=\|K^{(5)}\|_1+2\|K^{(6)}\|_1.
+\]
+
+\begin{theorem}[Sharp filtered radiative diameter]
+
+For $0<\lambda<1$, each of the three diameters just specified satisfies
+
+\[
+\boxed{\displaystyle
+ \left|\frac{D_\omega}{2G\sigma M\omega^2\lambda^2}-c_B I_K\right|
+ \le \frac{\lambda}{3} H_K .} \tag{3}
+\]
+
+A single fixed law with one fixed common density attains the power law as $\omega$ varies by initial data alone. The best coefficient is a supremum over admissible profiles and matched histories, not a coefficient claimed for each fixed law, each fixed density, or each pair.
+
+\end{theorem}
+
+For scalar estimation with exact histories and absolute loss, half the corresponding worst diameter is the minimax error. On each data fiber the midpoint between the infimum and supremum of the readings gives the upper bound, and any pair gives the lower bound.
+
+\section{Retarded formula and the conservation cancellations}\label{retarded-formula-and-the-conservation-cancellations}
+
+Thorne \cite[\S V.A, Eqs. (5.2)--(5.9)]{Thorne} uses an effective conserved source \(\tau^{\mu\nu}\) in de Donder coordinates. At the order retained here its gravitational nonlinear terms drop out. Equation (5.5) is the outgoing Green integral, (5.6) its radiation-zone TT decomposition, and (5.7)--(5.9) give source moments including the spatial stresses. We use the angular integral before harmonic decomposition. In our conventions
+
+\[
+\bar h_{\mu\nu}(t,rn)=4G\int
+ \frac{T_{\mu\nu}(t-|rn-x|,x)}{|rn-x|}\,d^3x .
+\]
+
+At leading order \(|rn-x|=r-n\cdot x+O(a^2/r)\). The polarization removes trace reversal and is already transverse and traceless. In the linearized Riemann tensor, leading spatial derivatives on an outgoing wave bring a factor \(-n_i\partial_u\). Terms with a free longitudinal index disappear. With the curvature sign of \cite[Eq. (2.21)]{FlanaganHughes} this gives
+
+\[
+\mathcal R_T(u)=-2G\partial_u^2\int e:\Sigma(u+n\cdot x,x)\,d^3x. \tag{4}
+\]
+
+For the transform \(\widehat f(\nu)=\int e^{i\nu u} f(u)\,du\) the result is \(2G\nu^2\int e^{-i\nu n\cdot x} e:\widehat\Sigma(\nu,x)\,d^3x\). Equation (4) retains the entire retardation phase. Curvature is gauge invariant at this order. Equality of the measured components of \(T\) is specified in the common lab.
+
+Write \(S=\Sigma_+-\Sigma_-\). Conservation gives \(\partial_i S_{ij}=0\) on every slice. Integrate against \(x_k\) and \(x_kx_l\) using a cutoff equal to one on the ball. Then
+
+\[
+\int S_{ij}=0,\qquad M_{kij}=\int x_k S_{ij},\qquad
+M_{kij}=-M_{ikj},\qquad M_{kij}=M_{kji}.
+\]
+
+Thus \(M_{kij}=-M_{ikj}=-M_{ijk}=M_{jik}=M_{jki}=-M_{kji}=-M_{kij}\). All integrals here are spatial. These are exact identities even for rapidly changing stresses.
+
+\textbf{Comparison with the stress term in the mass multipole.} Write \(y=x/a\), \(z=n\cdot y\), \(v=ey\), \(q=y\cdot ey\), \(p=|y|^2\). Let \(J=\int z^2 e:S\,d^3x\). Orthogonality to symmetric gradients gives
+
+\[
+\int p\,e:S=\int q\,\mathrm{tr} S=J,\qquad
+\int v\cdot S y=-J/2. \tag{5}
+\]
+
+For the first and last relations use the test vectors \(p v\) and \(q y\). For the equality involving \(z^2\), the symmetric \(y\)-gradient of
+\([(2z^2+p)v-2q y-zq n]/3\) is \(z^2 e-q\mathbf 1\). Here \(\mathbf 1\) is the identity matrix.
+
+In Thorne \cite[Eqs. (5.23a), (5.24a)--(5.24d)]{Thorne} the \(l=2,k=0\) stress coefficients are \((11/21,-4/7,4/21,0)\). After contraction with \(e\), (5) gives \(a^2J[11/21+2/7+4/21]=a^2J\). This matches the second-order term of (4). Thus the stress contribution is already present in the multipole formalism. The density-only quadrupole drops this contribution under additional stress scaling. Small \(\omega a\) alone provides no such scaling in (1). The argument below needs no convergence assumption on a time-derivative series.
+
+\section{Solenoidal projection and the sharp spatial coefficient}\label{solenoidal-projection-and-the-sharp-spatial-coefficient}
+
+Use the normalized spatial inner product \(\langle A,B\rangle=|B_1|^{-1}\int_{B_1}A:B\,d^3y\) and the associated rms norm. The symmetric \(L^2\) tensors whose zero extension has distributional divergence zero form a closed subspace: testing against each compactly supported smooth gradient is continuous in \(L^2(B_1)\). Define the symmetric polynomial
+
+\[
+P(y)=\frac{(3p-1)e-2(v\otimes y+y\otimes v)+2q\mathbf 1}{7}.
+\]
+
+Direct differentiation gives
+
+\[
+\operatorname{div} P=0,\qquad P y=(p-1)v/7,\qquad
+z^2 e-P=\operatorname{sym}\nabla_y
+ \frac{(3-2p+14z^2)v+q y-7zq n}{21}. \tag{6}
+\]
+
+The extension of \(P\) by zero has zero distributional divergence because the boundary traction vanishes. For any symmetric solenoidal stress supported in the closed ball, the last term in (6) pairs to zero. Consequently \(P\) is the orthogonal projection of \(z^2e\) onto that space. In particular
+
+\[
+\|P\|_{\mathrm{rms}}^2=\langle P,z^2e\rangle
+ =\frac17\left(3\cdot\frac17-\frac15-4\cdot\frac1{35}\right)
+ =\frac4{245}.
+\]
+
+Here the three averages are \(\langle pz^2\rangle\), \(\langle z^2\rangle\) and \(\langle z^2|v|^2\rangle\). Cauchy--Schwarz applied to the \textbf{difference} and (1) imply
+
+\[
+|J(t)|\le 2\sigma M c_B,\qquad
+\int |e:S(t,x)|\,d^3x\le 2\sigma M. \tag{7}
+\]
+
+Each individual stress need not be divergence free. The smooth approximation below shows why the first constant cannot be reduced by requiring true smooth compact support.
+
+\section{The uniform finite-band remainder}\label{the-uniform-finite-band-remainder}
+
+Transfer both derivatives in (4) to the filter and change variables to \(s=\omega(u+n\cdot x)\). Exactly,
+
+\[
+\Delta L_\omega=-2G\omega^2\int ds\int d^3x\,
+     e:S(s/\omega,x) K''(s-\lambda z).
+\]
+
+Expand only the \textbf{known kernel}. The first two terms vanish on every slice by the conservation cancellations. The remainder after the quadratic term has modulus at most
+\(\lambda^3\sup_{|b|\le1}|K^{(5)}(s-b)|/6\).
+The integral of this supremum is at most \(H_K\) by the fundamental theorem of calculus. In particular the bound does not exchange a supremum in time with a spatial integral. It follows that
+
+\[
+\Delta L_\omega=-G\omega^2\lambda^2
+ \int K^{(4)}(s)J(s/\omega)\,ds+E_\omega,\qquad
+ |E_\omega|\le \tfrac23 G\sigma M\omega^2\lambda^3 H_K. \tag{8}
+\]
+
+This proves the upper side of (3). The constant is independent of temporal derivatives, duration, spatial derivatives, distance to the support boundary and any material parameters. The formula also gives the distributional reading for bounded histories directly by an absolutely convergent integral.
+
+\section{Smooth realizing profiles and an autonomous material action}\label{smooth-realizing-profiles-and-an-autonomous-material-action}
+
+\subsection{Smooth interior profiles}\label{smooth-interior-profiles}
+
+Let \(0<d<1\), \(\delta=(1-d)/3\) and \(\eta_\delta\) be a smooth radial probability mollifier supported in \(\overline B_\delta\). For instance rescale the normalized bump \(\exp[-1/(1-|y|^2)]\) on the unit ball, extended by zero. With \(P\) zero-extended, set
+
+\[
+U_d(y)=c_B^{-1}\big[\eta_\delta * P(\,\cdot\,/d)\big](y).
+\]
+
+It is smooth, symmetric, solenoidal, and supported at radii at most \(d+\delta<1\). Scaling and Young\textquotesingle s inequality give \(\|U_d\|_{\mathrm{rms}}\le d^{3/2}\). Also
+\(\|U_d\|_{\infty,F}\le(2+4+2\sqrt3)/(7c_B)<11\). Convolution leaves the second moment unchanged because the zeroth and first moments of the input vanish. Hence
+
+\[
+\langle U_d,z^2e\rangle=d^5 c_B. \tag{9}
+\]
+
+Use smooth radial material profiles \(0\le b,\chi\le1\) on \(B_a\). Choose \(\chi=1\) on a neighborhood of the scaled support of \(U_d\), with compact support inside \(B_a\). Choose \(b=1\) on a neighborhood of \(\operatorname{supp}\chi\), positive everywhere in the open ball and smoothly flat at its boundary, zero outside. These nested cutoffs exist since \(d+\delta<1\). The following target histories, for any odd \(h\in C_c^\infty(\mathbb R)\) with \(|h|\le1\), will be derived from one action,
+
+\[
+\rho_\pm=\frac{M}{V}b(x),\qquad j_\pm=0,\qquad
+\Sigma_\pm(t,x)=\pm\frac{\sigma M}{V} U_d(x/a) h(\omega t). \tag{10}
+\]
+
+Each candidate satisfies (1), since \(\|U_d\|_{\mathrm{rms}}\le d^{3/2}\). In the stressed region \(\|\Sigma_\pm\|_{\mathrm{op}}\le11\sigma\rho_\pm\), and elsewhere the matter is at rest with zero stress. Thus all principal pressures satisfy \(|p_i|<\rho\) throughout the interior. This is strict DEC in the rest frame. At and beyond the boundary there is vacuum. The physical source is spatially compact, with finite-duration varying stress and static tails. Compact support of the \textbf{whole} positive-energy source also in time would force zero total energy by conservation.
+
+\subsection{Material action and exact Cauchy histories}\label{material-action-and-exact-cauchy-histories}
+
+A prescribed function of lab time multiplying a self-equilibrated tensor would pass the divergence test without providing a matter equation. To close this gap, use a Lagrangian body with two internal scalar coordinates per material element. The reference geometry and the worldline action follow Brown\textquotesingle s material-manifold formulation \cite[\S\S III--VI]{Brown}. The coupling, the internal kinetic term and the causal check here are specific to this construction.
+
+Let \(Y\in B_a\) label material elements and \(X^\mu(\tau,Y)\) their spacetime positions. Put
+
+\[
+\alpha=\sqrt{-g(\dot X,\dot X)},\quad u_m=\dot X/\alpha,\quad
+C_{AB}=(g+u_m^\flat\otimes u_m^\flat)(X_{,A},X_{,B}),\quad
+E=(C-\mathbf 1)/2.
+\]
+
+Dots denote \(\tau\) derivatives. Material indices are contracted with the Euclidean reference metric. Let \(Q=(Q^1,Q^2)\) have dimensions of length. Fix
+
+\[
+m_0(Y)=\frac{2M}{3V} b(Y),\quad
+D(Y)=\tfrac32\sigma U_d(Y/a),\quad \mu=1/16,
+\qquad \|D\|_{\infty,F}<1/64.
+\]
+
+Use the action
+
+\[
+\mathcal A=\int d^3Y\,d\tau\ m_0\alpha
+\left[-1+\frac{|\dot Q|^2}{2\alpha^2}
+-\chi^2\left(\frac{\mu}{2}|E|_F^2-h(Q^1/a)D:E\right)\right]. \tag{11}
+\]
+
+All coefficients live on the material labels or the internal state. There is no imposed spacetime force, time program or boundary actuator. The stored energy per unit reference mass including the constant 1 is bounded below by \(1-\|D\|_{\infty,F}^2/(2\mu)>0\) by completing the square. The internal kinetic energy enters the same metric variation as the rest mass. The second scalar is a spectator that keeps this energy fixed across the low-frequency family.
+
+In flat spacetime use the time gauge \(X^0=\tau=t\) and take
+
+\[
+\mathbf X(t,Y)=Y,\qquad
+Q_\pm(t,Y)=(\pm\lambda t,\sqrt{1-\lambda^2}\,t). \tag{12}
+\]
+
+These solutions differ only by the sign of one internal initial velocity. The following checks hold exactly.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  At rest \(\alpha=1\), \(E=0\). The internal equation is
+  \(\partial_t(\dot Q/\alpha)=\alpha\chi^2 h'(Q^1/a)(D:E)(1,0)/a\).
+  It gives constant \(\dot Q\). Off this branch strain acts back on the internal state.
+\item
+  With \(F=\nabla_Y\mathbf X\) and \(v_m=\dot{\mathbf X}\), the radar metric is \(C=F^T(\mathbf 1+v_m v_m^T/(1-|v_m|^2))F\). The translational momentum vanishes at rest. The derivative of the action density with respect to \(F\) there is \(m_0\chi^2 hD\). Its material divergence vanishes since \(m_0\) is constant and \(\chi=1\) on the pattern, \(h\) is spatially uniform on (12), and \(D\) is solenoidal. Traction vanishes in a full outer collar. Worldline reparametrization invariance gives the redundant time equation.
+\item
+  With \(\delta\mathcal A=\tfrac12\int\sqrt{-g}\,T^{\mu\nu}\delta g_{\mu\nu}\,d^4x\), the rest configuration has unit spatial Jacobian, \(\delta\alpha=-\delta g_{00}/2\) and \(\delta E_{AB}=\delta g_{AB}/2\). There is no term linear in \(\delta g_{0i}\). Thus \(T^{00}=m_0(1+|\dot Q|^2/2)\), \(T^{0i}=0\) and \(T^{ij}=m_0\chi^2hD_{ij}\). Since \(|\dot Q|^2=1\) and \(h\) is odd, these are exactly (10). In particular both total energies equal \((M/V)\int b\,d^3x\). Directly, \(\partial_t\rho=0\) and \(\partial_i\Sigma_{ij}=0\), including the smooth vacuum transition.
+\end{enumerate}
+
+The two initial values of \(Q^1\) agree, while its initial velocity has opposite signs. The candidates consequently have different complete matter Cauchy data despite identical measured histories. The second coordinate changes with \(\lambda\) so that the kinetic contribution to the density stays fixed. The initial synchronization is part of the Cauchy data and is imposed before evolution. On the rest solution each element evolves its own internal coordinates independently during the pulse. The internal variables are scalars, so their coordinate rates are not material transport speeds. The latter require a separate check.
+
+\section{Local causality through the zero-stiffness collar}\label{local-causality-through-the-zero-stiffness-collar}
+
+We require local well-posedness for smooth perturbations and a strictly subluminal domain of dependence near the exact histories. The histories themselves exist for all lab times. Strict DEC alone would not establish these propagation properties. The details below address both internal variables and the transition to a dust collar. They use the symmetric hyperbolic method \cite{BeigSchmidt,Tice,Schnaubelt} with an explicit reduction for (11).
+
+\subsection{The compatible material symbol}\label{the-compatible-material-symbol}
+
+Divide the flat time-gauge equations by \(m_0\) in the interior. There is no derivative of \(\log m_0\) left since \(m_0\) is constant wherever the spatial flux can be nonzero. The equations therefore extend smoothly in material labels through the dust collar. Set \(W=(v_m,w)\) with \(w=\dot Q\). Write the Lagrangian per reference mass as \(L=L_0(W)+\chi^2 L_1(Y,W,F,Q)\), where \(L_0=-\alpha+|w|^2/(2\alpha)\) and \(L_1=\alpha(hD:E-\mu |E|_F^2/2)\). Let \(J_A\) insert column \(A\) of a \(3\times3\) matrix into the first three slots of a five-vector, filling the other two with zero. Then \(F_t=\sum_A J_A^T\partial_A W\), \(Q_t=w\).
+
+Define time and spatial Hessians and a mixed block by
+
+\[
+A_0=L_{WW},\quad B^A=L_{1,WF}J_A^T+J_A L_{1,FW},\quad
+C_0=-L_{1,FF}+N,\quad D_0=L_{1,FQ},
+\]
+
+where \(N\) is the constant symmetric form
+\(N[H,H]=\mu[(\mathrm{tr}H)^2-\mathrm{tr}(H^2)]/2\).
+It changes no compatible equation: if \(F_{iA}=\partial_A X^i\), its added divergence is \(\mu(\partial_i\operatorname{tr}F-\sum_A\partial_A F_{Ai})/2=0\). It is added to the principal part \textbf{after} expanding the divergence, so no derivative of \(\chi\) multiplies the correction. With repeated \(A\) summed, the equation for \(W\) is
+
+\[
+ A_0 W_t+\chi^2 B^A\partial_A W
+ -\chi^2 J_A(C_0\partial_A F-D_0\partial_A Q)=f. \tag{13}
+\]
+
+Here \(f\) is smooth in the undifferentiated state and labels. Its \(F\) dependence comes with \(\chi^2\) or \(\partial_A(\chi^2)\), as seen by expanding \(\partial_t L_W+J_A\partial_A L_F=(0,L_Q)\).
+
+At (12), \(B^A=0\) and
+
+\[
+ A_0=\operatorname{diag}\big(\tfrac32\mathbf 1_3+\chi^2hD,\mathbf 1_2\big),
+ \qquad
+ C_0[H,H]=\tfrac\mu2\left(|H|_F^2+(\mathrm{tr}H)^2\right)-hD:H^TH.
+\]
+
+Indeed the uncorrected elastic term is \(\mu|\operatorname{sym}H|^2\). Both corrected blocks are uniformly positive, with \(C_0\ge(1/32-1/64)\mathbf 1\). For nonzero characteristic speeds, \(Q_t=w\) has zero spatial principal part, and the displacement symbol tests \(H=\xi\otimes k\) with \(|k|=1\). The squared speeds there obey
+
+\[
+c^2\le \chi^2\frac{\mu+1/64}{3/2-1/64}\le \frac1{19}.
+\]
+
+The remaining modes have zero speed at rest. The next step gives a regular enlarged system even at \(\chi=0\).
+
+\subsection{A nonsingular differentiated system}\label{a-nonsingular-differentiated-system}
+
+For \(\chi>0\) at a fixed state, the principal change of differentials
+\(\delta Z=\chi C_0^{1/2}\delta F-\chi C_0^{-1/2}D_0\delta Q\)
+makes (13) and the \(F\) equation symmetric in \((\delta W,\delta Z)\) with time blocks \((A_0,\mathbf 1)\). The \(Q\) block has zero principal speed. This change alone loses invertibility at \(\chi=0\).
+
+To handle the collar, retain \((W,F,Q)\) and adjoin the differentiated variables
+
+\[
+P_i=\partial_i W,\quad H_i=\chi\partial_i F,\quad R_i=\partial_i Q.
+\]
+
+The undifferentiated equations are now ODEs in this enlarged state, using \(\chi^2\partial_A F=\chi H_A\). Differentiating gives, up to terms without derivatives of the enlarged state,
+
+\[
+\begin{aligned}
+ A_0\partial_t P_i+\chi^2 B^A\partial_A P_i
+ -\chi J_A(C_0\partial_A H_i-\chi D_0\partial_A R_i)&\simeq 0,\\
+ \partial_t H_i-\chi J_A^T\partial_A P_i&=0,\qquad
+ \partial_t R_i=\partial_i w .
+\end{aligned} \tag{14}
+\]
+
+The last right-hand side is part of \(P_i\). All lower terms are smooth without division by \(\chi\). For example, differentiating \(\chi^2 C_0\partial_A F\) gives terms \(2(\partial_i\chi)C_0 H_A\), \((\partial_F C_0[H_i])H_A\) and \(- (\partial_A\chi) C_0 H_i\) in addition to the principal term and terms with an extra \(\chi\). A derivative of \(A_0\) with respect to \(F\) carries \(\chi^2\); the \(F\) dependence in \(f\) carries \(\chi^2\) or \(\partial_A(\chi^2)=2\chi\partial_A\chi\). Hence replacing \(\chi\partial_i F\) by \(H_i\) also removes every potentially singular lower-order factor from these terms.
+
+For each \(i\) use \(Z_i=C_0^{1/2}H_i-\chi C_0^{-1/2}D_0 R_i\), retaining \(R_i\). This change is uniformly invertible. Its coefficient time derivatives use the undifferentiated ODEs. Spatial coefficient derivatives in the flux are multiplied by \(\chi\), so \(\chi\partial_A F=H_A\) again suffices. Equivalently one may symmetrize (14) pointwise by congruence on principal differentials. The off-diagonal spatial blocks become \(-\chi J_A C_0^{1/2}\) and their transposes. The time form is positive, the \(B^A\) are symmetric, and the other variables have zero principal speed.
+
+For clarity on compatibility, extend the divided equations to a larger periodic label box, taking \(\chi=D=0\) in a collar before the periodic seam. Regularize \textbf{these equations} by using \(\chi+\varepsilon\) for \(\chi\) with \(\varepsilon>0\). For each regularization the undifferentiated reduction is invertible. Initial \(F\) equal to a gradient stays compatible by its evolution (extend the displacement periodically), and actual derivatives solve (14) with the corresponding weight. The enlarged symmetric system has uniform local Sobolev estimates for smooth data, for example at integer order \(s\ge4\) in three dimensions, since its coefficients and symmetrizer are smooth down to zero weight. Write \(U_\varepsilon\) for the enlarged state. On a bounded \(H^s\) set in the positivity region, the symmetric energy of all derivatives through order \(s\) is equivalent to \(\|U_\varepsilon\|_{H^s}^2\). Integration by parts has no boundary term. The coefficient derivatives in the energy estimate are bounded by the \(C^1\) norm of the state and fixed profile bounds. Commuting spatial derivatives gives products controlled by Sobolev multiplication, as in \cite[Thm.~2.4.2]{Tice}, here with smooth periodic label dependence. Thus the energy derivative is bounded on this set independently of small \(\varepsilon\). The initial enlarged norms are uniformly bounded. For each fixed positive regularization its original solution continues on this common local interval by the same bounds and invertibility there. For weights differing by \(\eta\), the difference equation has forcing bounded in \(H^{s-1}\) by a constant times \(|\eta|+\|U_{\varepsilon+\eta}-U_\varepsilon\|_{H^{s-1}}\), since one derivative may fall on a uniformly bounded \(H^s\) solution. The difference energy estimate and Gronwall's inequality give convergence in \(C_t H^{s-1}\). Distributional passage to the limit preserves \(P_i=\partial_iW\), \(H_i=\chi\partial_iF\), \(R_i=\partial_iQ\). The same difference estimate gives uniqueness. On a shrinking ball the boundary energy flux is nonpositive if the inward speed dominates every normal characteristic speed, giving finite propagation by the cone argument of \cite[Thm.~2.6]{Schnaubelt}. The extension is made to the divided evolution system, not to a positive physical mass density outside the body. In the unregularized collar the material labels evolve independently.
+
+At the solutions, labels coincide with spatial coordinates. Symmetric characteristic speeds stay below \(1/2\) in a sufficiently small neighborhood by continuity. Shrink it so that \(|v_m|+\|F\|_{\mathrm{op}}/2<1\). This bounds lab signal speed since a label path of velocity \(c_Y\) maps to velocity \(v_m+F c_Y\). Thus the closure is locally causal even for nonsynchronized perturbations. The argument makes no assertion of long-time stability of perturbed data, passivity of ordinary solids or a uniform perturbation lifespan along a sequence of increasingly steep profiles.
+
+\section{Attainment of the order and sharpness of the leading coefficient}\label{attainment-of-the-order-and-sharpness-of-the-leading-coefficient}
+
+For (10), (9) gives \(J(t)=2\sigma M d^5 c_B h(\omega t)\). Equation (8) yields
+
+\[
+\left|\frac{\Delta L_\omega}{2G\sigma M\omega^2\lambda^2}
+ +d^5 c_B\int K^{(4)}(s)h(s)\,ds\right|
+ \le \frac{\lambda H_K}{3}. \tag{15}
+\]
+
+\textbf{One law and one density for the entire limit.} Fix \(d=3/4\), the nested profiles and mollifier once. Use \(h(s)=s\exp[-1/(1-s^2)]\) for \(|s|<1\) and zero elsewhere. The fourth derivative of the defining sine integral for \(K\) has positive integrand for \(0<s<1\) because \(0<vs<2<\pi\). By oddness the overlap \(I_h=\int K^{(4)}h\) is strictly positive. For \(\lambda<\min\{1,3d^5 c_B I_h/(2 H_K)\}\) the discrepancy is at least \(G\sigma M\omega^2\lambda^2 d^5c_B I_h\). Only (12) varies. Both candidates have the same complete \((\rho,j)\) history even across this family of frequencies. In fact the stress spectra of this pulse have nonzero sine quadrature at every positive scaled frequency in \([1,2]\), by the same sign test.
+
+\textbf{Best leading coefficient over the frozen class.} Take an even smooth cutoff \(0\le\psi\le1\) equal to one on \([-1,1]\) and zero outside \([-2,2]\). For integers \(m\to\infty\) choose
+
+\[
+ h_m(s)=\psi(s/m)\tanh\!\big(mK^{(4)}(s)\big).
+\]
+
+These are odd, smooth and bounded by one. Dominated convergence gives \(\int K^{(4)}h_m\to I_K\). Let \(d\uparrow1\) as well. Each pair is a smooth compact body of the form (11) with strictly interior stresses. The error in (15) is independent of \(m,d\). Taking the supremum at each \(\lambda\) gives the lower side of (3), without interchanging a source-dependent asymptotic series and a supremum. The limiting discontinuous ball profile and a discontinuous sign response are never required as physical solutions.
+
+\textbf{Range of the result.} The observable is a single linear functional of the radiative curvature. Its sharp order and coefficient involve the norm, the readout normalization and the available constitutive freedom. The uniform upper estimate uses only support, symmetry, conservation and the budget. A freely assigned double curl would by itself give only a conserved effective source. Equations (11)--(14) supply the extra dynamical evidence for the lower estimate. A fixed equation of state with no hidden variables may allow a smaller ambiguity, including zero. The calculation is first order in the gravitational coupling with flat-background matter evolution. Radiation reaction, self-gravitating equilibrium and uniform accuracy of that approximation over arbitrarily long physical times are outside this statement.
+
+\section{Conclusion}\label{conclusion}
+
+At first order in \(G\) on fixed Minkowski spacetime, the lowest two spatial moments of the stress difference vanish on each density-\/-momentum fiber. The next spatial moment has a nonzero sharp RMS coefficient and can be realized, to arbitrary leading accuracy in the supremum, by locally causal effective matter with strictly interior dominant-energy margin. A fixed law suffices for the power law. The result concerns the specified ball, polarization, smooth band filter and stress norm. It does not identify any ordinary material with the designed law, assert that different states arise from the same complete Cauchy data, or provide a limit for fully coupled Einstein-\/-matter evolution or a finite-distance near-zone observable.
+\section*{Declarations}
+\noindent\textbf{Data availability.} No experimental data were used. Supplementary code checks the ball projection.\\
+\textbf{Funding.} None. \textbf{Conflicts of interest.} The author declares no conflicts of interest.\\
+\textbf{AI assistance.} The author formulated the research questions and directed the research. The AI assistant carried out the research and drafted most of the manuscript under the author's direction. The author personally checked and understood some, but not all, parts of the work. OpenAI Codex assisted with literature checks, revision and code.
+
+\small\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{Thorne}
+K. S. Thorne, Multipole expansions of gravitational radiation,
+\emph{Rev. Mod. Phys.} \textbf{52}, 299--339 (1980),
+\href{https://doi.org/10.1103/RevModPhys.52.299}{doi:10.1103/RevModPhys.52.299}.
+
+\bibitem{FlanaganHughes}
+\'E. \'E. Flanagan and S. A. Hughes, The basics of gravitational wave theory,
+\emph{New J. Phys.} \textbf{7}, 204 (2005),
+\href{https://arxiv.org/abs/gr-qc/0501041}{arXiv:gr-qc/0501041}.
+
+\bibitem{Brown}
+J. D. Brown, Elasticity theory in general relativity,
+\emph{Class. Quantum Grav.} \textbf{38}, 085017 (2021),
+\href{https://arxiv.org/abs/2004.03641}{arXiv:2004.03641}.
+
+\bibitem{BeigSchmidt}
+R. Beig and B. G. Schmidt, Relativistic elasticity,
+\emph{Class. Quantum Grav.} \textbf{20}, 889--904 (2003),
+\href{https://arxiv.org/abs/gr-qc/0211054}{arXiv:gr-qc/0211054}.
+
+\bibitem{Tice}
+I. Tice, \emph{Quasilinear symmetric hyperbolic systems},
+\href{https://www.math.cmu.edu/~iantice/notes/quasilinear_hyperbolic_systems.pdf}{lecture notes}, especially \S\S2.3--2.4.
+
+\bibitem{Schnaubelt}
+R. Schnaubelt, \emph{Nonlinear Maxwell equations},
+\href{https://iana.math.kit.edu/downloads/iana3/schnaubelt/Skripten/nmaxw-skript.pdf}{lecture notes}, especially Chapter~2.
+\end{thebibliography}
+\end{document}

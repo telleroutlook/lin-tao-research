@@ -2084,5 +2084,95 @@
       "https://hexagonmath.org/pdf/2612.02295v2"
     ],
     "bundled": "hexagon-2612.02295v2.pdf"
+  },
+  "2612.07458v1": {
+    "path": "fulltext/hexagon-2612.07458v1.pdf",
+    "sha256": "72895ad296c07cadda708ba523f7c2a390a1fc8255ef3b5475fd0221664f51ae",
+    "bytes": 442540,
+    "urls": [
+      "https://hexagonmath.org/pdf/2612.07458v1"
+    ],
+    "bundled": "hexagon-2612.07458v1.pdf"
+  },
+  "2612.07460v1": {
+    "path": "fulltext/hexagon-2612.07460v1.pdf",
+    "sha256": "7af5e9c9de0c9471f6a206975de69445f3a1e37ee6fc15726bf5f851229b65cc",
+    "bytes": 358291,
+    "urls": [
+      "https://hexagonmath.org/pdf/2612.07460v1"
+    ],
+    "bundled": "hexagon-2612.07460v1.pdf"
+  },
+  "2612.07461v1": {
+    "path": "fulltext/hexagon-2612.07461v1.pdf",
+    "sha256": "cb5490b0466081b489220356b8627ceaf7989b188029e577fb9bf78d78d007f9",
+    "bytes": 397590,
+    "urls": [
+      "https://hexagonmath.org/pdf/2612.07461v1"
+    ],
+    "bundled": "hexagon-2612.07461v1.pdf"
+  },
+  "2612.07462v1": {
+    "path": "fulltext/hexagon-2612.07462v1.pdf",
+    "sha256": "22db40f381aebd1cc853e2f0990db2f4ee2ad1f60274193d86fbaa161413f5a6",
+    "bytes": 384550,
+    "urls": [
+      "https://hexagonmath.org/pdf/2612.07462v1"
+    ],
+    "bundled": "hexagon-2612.07462v1.pdf"
+  },
+  "2612.07463v1": {
+    "path": "fulltext/hexagon-2612.07463v1.pdf",
+    "sha256": "e41e863b1fe6cde832df6f009e420adea1a9562d04b0641d1bea508c556a1c38",
+    "bytes": 334530,
+    "urls": [
+      "https://hexagonmath.org/pdf/2612.07463v1"
+    ],
+    "bundled": "hexagon-2612.07463v1.pdf"
+  },
+  "2612.07464v1": {
+    "path": "fulltext/hexagon-2612.07464v1.pdf",
+    "sha256": "da2904003dfd9c654fdaacf1a8caef61cc75f0988beb9d6ab62c797a5021d1ac",
+    "bytes": 399528,
+    "urls": [
+      "https://hexagonmath.org/pdf/2612.07464v1"
+    ],
+    "bundled": "hexagon-2612.07464v1.pdf"
+  },
+  "2612.07465v1": {
+    "path": "fulltext/hexagon-2612.07465v1.pdf",
+    "sha256": "6a99931f663dfdc2e54d0446e1c70953d114bf893500ceb965696d34bf999d6d",
+    "bytes": 478174,
+    "urls": [
+      "https://hexagonmath.org/pdf/2612.07465v1"
+    ],
+    "bundled": "hexagon-2612.07465v1.pdf"
+  },
+  "2612.07466v1": {
+    "path": "fulltext/hexagon-2612.07466v1.pdf",
+    "sha256": "dd2dfb77ad2fc04173cb39b70feac44fc60c090d0bdd76ac69b0cebdf1fb9168",
+    "bytes": 287926,
+    "urls": [
+      "https://hexagonmath.org/pdf/2612.07466v1"
+    ],
+    "bundled": "hexagon-2612.07466v1.pdf"
+  },
+  "2612.07467v1": {
+    "path": "fulltext/hexagon-2612.07467v1.pdf",
+    "sha256": "b77668c793bce45fc2eda07e32247b90fe8c9a7b8db9271c93a81d146dd2e9ff",
+    "bytes": 314813,
+    "urls": [
+      "https://hexagonmath.org/pdf/2612.07467v1"
+    ],
+    "bundled": "hexagon-2612.07467v1.pdf"
+  },
+  "2612.07468v1": {
+    "path": "fulltext/hexagon-2612.07468v1.pdf",
+    "sha256": "f972a25112a6bf9876796315c73c124926695497e29eb4bf7e83030f0323d183",
+    "bytes": 282234,
+    "urls": [
+      "https://hexagonmath.org/pdf/2612.07468v1"
+    ],
+    "bundled": "hexagon-2612.07468v1.pdf"
   }
 }

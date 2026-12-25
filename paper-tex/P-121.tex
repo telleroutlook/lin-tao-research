@@ -1,0 +1,819 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{bm}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Gamma Proper-Time Cutoffs and Photon P-Channel Positivity: A Complete Shape Classification},
+  pdfauthor={Lin Tao},
+  pdfsubject={Gamma proper-time laws and photon partial-wave positivity}
+}
+
+\setlength{\parskip}{0.42em}
+\setlength{\parindent}{1.15em}
+\setlist{nosep,leftmargin=2em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\B}{\mathrm B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathsf P}
+\newcommand{\R}{\mathbb R}
+
+\title{Gamma Proper-Time Cutoffs and Photon P-Channel Positivity:\\A Complete Shape Classification}
+\author{Lin Tao\\
+\small Independent Researcher, Shanghai, China\\
+\small \href{mailto:teller.lin@outlook.com}{teller.lin@outlook.com}\\
+\small ORCID: \href{https://orcid.org/0009-0004-1291-515X}{0009-0004-1291-515X}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can mixing Gamma proper-time laws restore positive photon partial waves? We study the parity-odd channel of zero helicity difference for a single vectorial Abelian Dirac block in flat four-dimensional spacetime. We assume causal dispersion relations with finitely many subtractions and separate right and crossed cuts for the auxiliary massive determinants. We classify the obstruction for every pure shape and extend it to every nonzero finite positive joint mixture of shapes and scales bounded above. Neither parameter needs a positive lower bound. At a common integer order, we invert the forward distribution and characterize forward positivity by a factorization of the scale law into arcsine and Beta factors with a unique residual positive measure. This recovers the complete angular cut through the auxiliary determinant representation. For every such measure, finite angular differences yield a necessary moment inequality that fails on a compact energy window. For shape two, singular continuous scale laws already fail forward positivity, while an arcsine scale law restores it. Neither admits positive partial waves.
+\end{abstract}
+
+\noindent\textbf{Keywords:} photon scattering; helicity partial waves; proper-time representation; Gamma distribution; spectral action; absorptive positivity; scale mixtures.
+
+\section{Scope and main result}
+
+Forward positivity can survive averaging even when individual cuts change sign. Theorem~\ref{thm:mix} characterizes precisely when it survives, identifies the unique residual scale measure and transfers the factorization to the entire angular cut. Section~\ref{sec:window} proves the obstruction for that residual class directly. The distinction matters because the forward polarization test of \cite{TaoForward2026} alone admits this class.
+
+We consider one flat four-dimensional vectorially charged Abelian Dirac block, with no additional scalar, graviton, or other same-order exchange that changes the total four-photon P-channel right discontinuity. The object tested is the complete fourth-variation tensor, continued with the common Wick and tensor-crossing prescription, and only then projected onto the two-beam parity-odd state
+\begin{equation}
+ |P\rangle=\frac{|x\rangle_1|y\rangle_2-|y\rangle_1|x\rangle_2}{\sqrt2}
+ =-\frac{i}{\sqrt2}(|++\rangle-|--\rangle).
+ \label{eq:Pstate}
+\end{equation}
+The two opposing momentum modes use a common real transverse pair $(x,y)$; the outgoing axes are transported together by the same proper rotation in the scattering plane. Thus $P$ is parity odd and has helicity difference zero. Bose symmetry selects even $J$. In the $(++,--)$ helicity block,
+\begin{equation}
+ \mathsf A_J=\begin{pmatrix}A_J^2&A_J^1\\ A_J^1&A_J^2\end{pmatrix},
+ \qquad c_P=\frac1{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix},
+ \qquad c_P^\dagger\mathsf A_Jc_P=A_J^2-A_J^1.
+ \label{eq:helicityblock}
+\end{equation}
+The P eigenvalue is therefore coherent, not an incoherent average of the two helicity diagonals. Unitarity gives $\ImPart(A_J^2-A_J^1)\geq0$ for even $J$, as in the standard parity-resolved photon positivity framework of \cite{Henriksson2022}.
+
+Set
+\begin{equation}
+ e\ne0,\qquad C=\frac{e^4}{8\pi},\qquad Y=\frac{s}{4},\qquad r=Y^{-1},\qquad q=\frac{t}{Y}.
+ \label{eq:units}
+\end{equation}
+The proper-time profile under study is
+\begin{equation}
+ d\nu_\alpha(\tau)=\frac{\tau^{\alpha-1}e^{-\tau}}{\Gamma(\alpha)}\,d\tau,
+ \qquad g_\alpha(u)=\int_0^\infty e^{-u\tau}\,d\nu_\alpha(\tau)=(1+u)^{-\alpha}.
+ \label{eq:gamma}
+\end{equation}
+The auxiliary massive Dirac determinant used below is a calculational and dispersive device. Its fermion is not asserted to be a physical intermediate state of the candidate spectral model.
+
+\begin{theorem}[Gamma-family P-channel obstruction]
+Fix $\alpha>0$. Assume (i) the tested object is the complete same-order P-channel right discontinuity of the isolated flat four-dimensional vectorial Abelian Dirac block with profile $g_\alpha$; (ii) the common-axis, parity-odd helicity-zero state defined in \eqref{eq:Pstate} and its Jacob--Wick normalization are used; (iii) every auxiliary massive Dirac determinant appearing in the proper-time bridge has its ordinary causal, polynomially bounded, finite-subtraction dispersion representation into separately defined right and crossed-left pieces; and (iv) a physical realization requires a positive Hilbert space and a locally finite positive forward P-channel spectral measure. Then the complete P-channel right discontinuity has no locally finite positive physical Jacob--Wick partial-wave representation for this shape.
+\end{theorem}
+
+Section~\ref{sec:mixtures} proves a stronger statement for joint mixtures. Its proof identifies when scale averaging can recover a positive forward measure and why this still fails the angular test. The pure-shape analysis below gives additional information about the sign, location and distributional order of the obstruction.
+
+The proof of Theorem~1 is split by the threshold and scale representations. The partition is
+\begin{equation}
+ (0,1/2],\quad (1/2,3/2),\quad \{3/2\},\quad
+ (3/2,2),\quad \{2\},\quad (2,\infty).
+ \label{eq:partition}
+\end{equation}
+The boundaries $\alpha=1/2$, $1$, $3/2$, and $2$ are treated with their actual nondegenerate representations; no zero-parameter Beta density is used.
+
+\section{Complete-tensor proper-time bridges and separated cuts}
+
+\subsection{The common kernel and the half-integer components}
+
+Define
+\begin{equation}
+ f(u)=(1+u)^{-1/2},\qquad h(u)=(1+u)^{-3/2},\qquad
+ g_*(u)=\frac12[f(u)+h(u)].
+ \label{eq:fhstar}
+\end{equation}
+The elementary identity
+\begin{equation}
+ \boxed{f(u)=\int_0^1g_*(cu)\,dc,\qquad h(u)=2g_*(u)-f(u)}
+ \label{eq:fscale}
+\end{equation}
+holds for $u\geq0$. It also holds at the proper-time heat-vertex level because the complete fourth variation is linear in its proper-time measure before polarization projection. Consequently the complete tensors and their already separated right and left cuts obey the same linear identities, modulo real local subtraction polynomials.
+
+The $g_*$ profile itself has an exact full-tensor bridge. Let
+\begin{equation}
+ d\omega(a)=\frac{da}{\pi\sqrt{a(1-a)}},\qquad 0<a<1,
+ \qquad w(z)=\int_0^1e^{-z/a}\,d\omega(a)=\operatorname{erfc}(\sqrt z).
+ \label{eq:arcsine}
+\end{equation}
+A direct differentiation gives
+\begin{equation}
+ z\partial_z(z\partial_z-1)w(z)
+ =\frac{\sqrt z}{\sqrt\pi}\left(z+\frac12\right)e^{-z}.
+ \label{eq:arcsineidentity}
+\end{equation}
+After averaging the auxiliary determinant over $a$, changing variables in proper time, and integrating by parts with respect to $d\tau/\tau$, one obtains
+\begin{equation}
+ 2E_q(E_q+1)\int_0^1\cD_{4,1/(ab)}^{(4)}(Y,q)\,d\omega(a)
+ =\int_0^\infty e^{-\tau/b}
+ \left[\frac{\tau^{-1/2}}{2\sqrt{\pi b}}
+       +\frac{\tau^{1/2}}{\sqrt\pi b^{3/2}}\right]
+ K_4(\tau Y,q)\,d\tau.
+ \label{eq:gstarbridge}
+\end{equation}
+The Laplace transform of the proper-time density on the right is exactly $g_*(bu)$. The identity is for the complete tensor; the only discarded terms are real local subtractions. Since the auxiliary determinant has separate causal right and crossed-left dispersion pieces, the real Euler operator acts on those pieces separately. This is the cut bridge used for the $f/h$ reductions below.
+
+For a finite positive scale measure $\xi$ on $(0,A]$, write
+\begin{equation}
+ \eta_\xi(B)=\int_{(0,A]}\int_0^1\mathbf 1_B(cb)\,dc\,d\xi(b).
+ \label{eq:eta}
+\end{equation}
+Then $f(bu)$ is a positive $g_*$ scale mixture with scale measure the uniform contraction of $\delta_b$, while $h(bu)=2g_*(bu)-f(bu)$. For the forward P measure, a single $g_*$ scale $b$ contributes $8\delta_b$ in the $r$ variable. Hence
+\begin{equation}
+ dH_0^{f,b}(r)=\frac8b\mathbf 1_{(0,b)}(r)\,dr,
+ \qquad
+ dH_0^{h,b}(r)=16\delta_b(dr)-\frac8b\mathbf 1_{(0,b)}(r)\,dr.
+ \label{eq:fhforward}
+\end{equation}
+These formulae are distributional consequences of the complete-tensor bridge; they are not reconstructed from total Taylor coefficients.
+
+\subsection{Integer Gamma laws and the Euler operator}
+
+Let $K_4(\tau Y,q)$ denote the complete fourth variation tensor of the flat Dirac heat trace, including all ordered Duhamel insertions of total degree four, including the quadratic insertions. After the standard real local subtractions, its small-proper-time expansion starts at $O(\tau^2)$; for each fixed integer $n$, the first $n$ Euler derivatives have the same $O(\tau^2)$ behavior. In a sufficiently small Euclidean momentum neighborhood the large-$\tau$ heat kernel has at most polynomial growth and is dominated by the auxiliary exponential weight.
+
+For a scale $b>0$, define the ordinary auxiliary determinant
+\begin{equation}
+ \cD_{4,1/b}^{(4)}(Y,q)=\int_0^\infty\frac{e^{-\tau/b}}{2\tau}K_4(\tau Y,q)\,d\tau,
+ \label{eq:auxdet}
+\end{equation}
+with its standard real local subtractions. Let $E_q=Y\partial_Y|_q$. Four-dimensional heat scaling gives $E_qK_4=\tau\partial_\tau K_4$. For every integer $n\geq1$, repeated integration by parts in $s=\log\tau$ yields the full-tensor identity
+\begin{equation}
+ \boxed{
+ \frac{2}{(n-1)!}\prod_{j=0}^{n-1}(E_q+j)\,\cD_{4,1/b}^{(4)}
+ =\int_0^\infty\frac{\tau^{n-1}e^{-\tau/b}}{\Gamma(n)b^n}
+ K_4(\tau Y,q)\,d\tau
+ \quad\bmod\text{ real local terms}.}
+ \label{eq:Enbridge}
+\end{equation}
+Indeed, with $w_b(s)=e^{-e^s/b}$,
+\begin{equation}
+ \prod_{j=0}^{n-1}(j-\partial_s)w_b(s)
+ =\left(\frac{\tau}{b}\right)^n e^{-\tau/b}.
+ \label{eq:weightidentity}
+\end{equation}
+The lower boundary terms vanish by the subtracted $O(\tau^2)$ heat expansion and the upper boundary terms vanish in the Euclidean neighborhood by exponential damping. The identity is for the complete tensor before P projection.
+
+For $0<\alpha<n$ define the positive Beta measure
+\begin{equation}
+ d\mu_{\alpha,n}(b)=
+ \frac{b^{\alpha-1}(1-b)^{n-\alpha-1}}
+ {B(\alpha,n-\alpha)}\,db,
+ \qquad 0<b<1.
+ \label{eq:betameasure}
+\end{equation}
+The first identity below follows from Euler's beta integral by setting $v=(1+u)b/(1+ub)$. The two identities are
+\begin{align}
+ (1+u)^{-\alpha}
+ &=\int_0^1(1+bu)^{-n}\,d\mu_{\alpha,n}(b),
+ \label{eq:betacutoff}\\
+ \int_0^1d\mu_{\alpha,n}(b)
+ \frac{\tau^{n-1}e^{-\tau/b}}{\Gamma(n)b^n}
+ &=\frac{\tau^{\alpha-1}e^{-\tau}}{\Gamma(\alpha)}.
+ \label{eq:betaproper}
+\end{align}
+The second identity follows by setting $x=(1-b)/b$ and evaluating the Gamma integral. Thus the Beta average is exact at the proper-time-density level and therefore at the complete-tensor level.
+
+For each fixed $b$, the auxiliary determinant has its ordinary causal, polynomially bounded, finite-subtraction dispersion representation with separately defined right and crossed-left pieces. The real Euler operator in \eqref{eq:Enbridge} acts separately on these pieces and cannot move their supports across the real-axis origin. The right threshold is $Y\geq b^{-1}$; the crossed $t/u$ thresholds remain on the negative ray. A raw energy test supported in $[Y_-,Y_+]\subset(0,\infty)$ receives contributions only from $b\geq Y_+^{-1}$. Therefore the $b=0$ endpoint is absent on every fixed compact energy test, and the finite Beta scale integral commutes with distributional right-cut pairing there. This is the only dispersive premise used in the Gamma family. No arbitrary entire remainder is set to zero for a general heat law.
+
+\subsection{Auxiliary P-channel cut and measure convention}
+
+We take $e\ne0$. Set $x=(bY)^{-1}$, $\beta=\sqrt{1-x}$, $v=a(1-a)$, and $C=e^4/(8\pi)$. In beam-energy units set $p=(1,\mathbf p)$, $\bar p=(1,-\mathbf p)$, $|\mathbf p|=\beta$, $m=\sqrt{x}$ and $k_\pm=(1,\pm n)$. Write $\not v=\gamma^\mu v_\mu$. With the charge stripped off, antisymmetrize
+\[
+ C_{ij}=\gamma^i\frac{\not p-\not k_++m}{-2p\cdot k_+}\gamma^j+
+ \gamma^j\frac{\not p-\not k_-+m}{-2p\cdot k_-}\gamma^i
+\]
+in the oriented transverse axes, $C_P=(C_{xy}-C_{yx})/\sqrt2$. Clearing denominators and using the Clifford relations and $p^2=m^2$ gives, up to a common phase,
+\[
+ (1-(\mathbf p\cdot n)^2)(\not p+m)C_P(\not{\bar p}-m)
+ =-i\sqrt2m(\not p+m)\gamma^5(\not{\bar p}-m).
+\]
+The spin trace thus gives $16x$ divided by the two factors $1-(\mathbf p\cdot n)^2$ and $1-(\mathbf p\cdot n')^2$. Multiply the spherical average by $e^4\beta/(16\pi)$ (half the integrated two-body phase space times the charge factor). Split each quadratic reciprocal into the mean of its two linear reciprocals. Combining the pair with parameter $a$ gives $w=an\pm(1-a)n'$. The spherical mean of $(1-\mathbf p\cdot w)^{-2}$ is $(1-\beta^2|w|^2)^{-1}$ by direct integration. Since $n\cdot n'=1+q/2$, this yields the P-channel right-cut boundary value
+\begin{equation}
+ \ImPart\cD_{4,P}^{R}(Y,q)=C B(x,q)\mathbf 1_{Y>b^{-1}},
+ \label{eq:Bcut}
+\end{equation}
+where
+\begin{equation}
+ B(x,q)=4\beta x\int_0^1\left[
+ \frac1{x-\beta^2vq}+
+ \frac1{x+4\beta^2v+\beta^2vq}\right]da.
+ \label{eq:Bexact}
+\end{equation}
+At $q=0$,
+\begin{equation}
+ B_0(x)=4\sqrt{1-x}
+ +2x\log\frac{1+\sqrt{1-x}}{1-\sqrt{1-x}},
+ \qquad 0<x<1,
+ \label{eq:B0}
+\end{equation}
+and $B_0$ is extended by zero for $x\geq1$. At threshold,
+\begin{equation}
+ B_0(1-s)=8s^{1/2}\Phi(s),\qquad
+ \Phi(s)=1-\frac{s}{3}-\frac{s^2}{15}+O(s^3),
+ \label{eq:B0threshold}
+\end{equation}
+with $\Phi$ analytic near $s=0$. The first two nonforward coefficients are
+\begin{align}
+ B_1(x)&=4(1-x)^{3/2}x\int_0^1v
+ \left[x^{-2}-(x+4(1-x)v)^{-2}\right]da,
+ \label{eq:B1}\\
+ B_2(x)&=4(1-x)^{5/2}x\int_0^1v^2
+ \left[x^{-3}+(x+4(1-x)v)^{-3}\right]da.
+ \label{eq:B2}
+\end{align}
+For the arcsine transfer, define
+\begin{equation}
+ \overline B_m(z)=\frac1\pi\int_z^1
+ \frac{B_m(z/a)}{\sqrt{a(1-a)}}\,da,
+ \qquad m=0,1,2,
+ \label{eq:Bbar}
+\end{equation}
+extended by zero for $z\geq1$. The forward arcsine average is exactly
+\begin{equation}
+ \overline B_0(z)=4(1-z)_+,\qquad \overline B_0''(z)=4\delta(1-z),
+ \label{eq:Bbar0}
+\end{equation}
+as follows by averaging the two terms separately. In the first, $a=z+(1-z)\sin^2\theta$ gives $4(1-\sqrt z)$. In the second, write the logarithm as $\int_z^a du/\sqrt{u(u-z)}$ and integrate first in $a$. The inner integral of $a^{-3/2}(1-a)^{-1/2}$ is $2\sqrt{(1-u)/u}$, giving $4(\sqrt z-z)$ after the same substitution. Thus a single $g_*$ scale $b$ contributes $dH_0^{*,b}=8\delta_b$. The outer Euler operator acts at fixed $q=t/Y$ and therefore has the chain factor
+\begin{equation}
+ 2E_q(E_q+1)[t^m f_m(Y)]=2t^m(D+m)(D+m+1)f_m(Y),
+ \qquad D=Y\partial_Y\big|_t.
+ \label{eq:chainfactor}
+\end{equation}
+Consequently the fixed-$Y$ coefficients of the $g_*$ right cut are
+\begin{equation}
+ h_1^{(b)}(r)=2z^2\overline B_1''(z),\qquad
+ h_2^{(b)}(r)=2r z^2\overline B_2''(z),\qquad z=r/b,
+ \label{eq:oneScaleH12}
+\end{equation}
+for $0<r<b$, and vanish for $r>b$. To record the high-energy control used below, put $d=x+4(1-x)v$ and
+\begin{equation}
+\begin{aligned}
+ f_1(x)&=xB_1(x)=16(1-x)^{5/2}
+       \int_0^1v^2\frac{d+x}{d^2}\,da,\\
+ f_2(x)&=x^2B_2(x)=4(1-x)^{5/2}
+       \int_0^1v^2\left(1+\frac{x^3}{d^3}\right)da.
+\end{aligned}
+ \label{eq:f12}
+\end{equation}
+For $H=(d+x)/d^2$ and $G=x^3/d^3$, with $d_x=1-4v$, the derivatives are
+\begin{align}
+ H'&=\frac{4v}{d^2}-\frac{2xd_x}{d^3},&
+ H''&=-\frac{8vd_x}{d^3}-\frac{2d_x}{d^3}+\frac{6xd_x^2}{d^4},\label{eq:Hderivs}\\
+ G'&=\frac{3x^2}{d^3}-\frac{3x^3d_x}{d^4},&
+ G''&=\frac{6x}{d^3}-\frac{18x^2d_x}{d^4}+\frac{12x^3d_x^2}{d^5}.
+ \label{eq:Gderivs}
+\end{align}
+For $x\leq1/2$, $d\geq x+2v$; for $x\geq1/2$, $d\geq x\geq1/2$. Multiplication by $v^2$ in \eqref{eq:f12} then gives the integrable bounds $|f_j'(x)|\leq C_1$ and $|f_j''(x)|\leq C_2/x$ on $0<x<1$. The endpoint behavior at $x=1$ is regular because $B_1,B_2=O((1-x)^{5/2})$. With $K_m(z)=z^m\overline B_m(z)$, the change of variables $x=z(1+u)$ gives
+\begin{equation}
+ K_m(z)=\frac1\pi\int_0^{1/z-1}
+ \frac{f_m(z(1+u))}{(1+u)^{m+1}\sqrt u}\,du.
+ \label{eq:Km}
+\end{equation}
+The endpoint terms vanish because $f_m(1)=f_m'(1)=0$. Dominated differentiation gives $K_m'=O(1)$ and $K_m''=O(1/z)$, while $K_m(0)=c_m\,B(1/2,m+1/2)/\pi$ with $c_1=2/3$ and $c_2=2/15$. Applying the arcsine integral in \eqref{eq:Bbar} then gives
+\begin{equation}
+ z^3\overline B_1''(z)\longrightarrow\frac23,
+ \qquad z^4\overline B_2''(z)\longrightarrow\frac3{10},
+ \qquad
+ |h_1^{(b)}(r)|\leq C\frac br,
+ \quad |h_2^{(b)}(r)|\leq C\frac{b^2}{r}.
+ \label{eq:oneScaleBounds}
+\end{equation}
+In particular, $h_1^{(b)}(r)\sim4b/(3r)$ and $h_2^{(b)}(r)\sim3b^2/(5r)$ as $r/b\downarrow0$. These are the only one-scale high-energy estimates needed for the small-$\alpha$ moment test.
+
+The P state in \eqref{eq:Pstate} is a coherent parity-odd helicity-zero state. Its positive partial-wave spectral eigenvalue is $\ImPart(A_J^2-A_J^1)\geq0$ for even $J$; the Wigner kernel is $d^J_{00}(\theta)=P_J(\cos\theta)$.
+
+For any raw Lebesgue-energy distribution $\rho_m(Y)$, define the normalized inverse-energy coefficient distribution by pushing forward $C^{-1}d\rho_m(Y)/Y$ under $r=1/Y$. Thus, for $W\in C_c^\infty((0,\infty))$,
+\begin{equation}
+ \boxed{
+ D_m(W):=\int W(r)\,dH_m(r)
+ =\frac1C\left\langle\rho_m(Y),\frac{W(1/Y)}Y\right\rangle_{dY}.}
+ \label{eq:rawtest}
+\end{equation}
+The factor $1/Y$ appears exactly once. If the pairing is already written with respect to $dY/Y$, it must not be inserted again. More explicitly, define $\rho_m$ as the coefficients in the weak fixed-$Y$ expansion of the raw right discontinuity, $\rho_P(Y,t)=\sum_{m=0}^2t^m\rho_m(Y)+O_\varphi(|t|^3)$ for each fixed compact energy test. Put
+\begin{equation}
+ F_t(W)=\frac1C\left\langle\rho_P(\cdot,t),\frac{W(1/Y)}Y\right\rangle_{dY}.
+ \label{eq:Ftest}
+\end{equation}
+On a fixed compact window the active auxiliary scales have a positive lower bound, so $x$ stays away from zero. The denominators in \eqref{eq:Bexact} admit a uniform Taylor remainder of order $q^3$ near zero. Move Euler derivatives to the smooth test at fixed $q$ before restricting to $q=tr$ (equivalently use $E_q=Y\partial_Y|_t+t\partial_t$). The same remainder estimate holds after up to two $q\partial_q$ operations. Moreover $B_1,B_2$ vanish as $O((1-x)^{5/2})$ with analytic residual factors, so their arcsine averages vanish cubically and generate no threshold atoms after two derivatives. Then $F_{-h}(W)=D_0(W)-hD_1(W)+h^2D_2(W)+O_W(h^3)$. Since $q=t/Y=tr$, the angular variable is $z=\cos\theta=1+tr/2$, so the finite differences below use $P_J(1-hr/2)$.
+
+\section{The necessary positive-partial-wave moment inequality}
+
+Write $L_J=J(J+1)$ and define
+\begin{equation}
+ a_J(r)=\frac{rL_J}{4},\qquad
+ c_J(r)=\frac{r^2L_J(L_J-2)}{64}.
+ \label{eq:ac}
+\end{equation}
+For a positive P-channel Jacob--Wick representation, the first three fixed-$Y$ coefficient measures have the form
+\begin{equation}
+ dH_0=\sum_{J\,\mathrm{even}}d\sigma_J,\quad
+ dH_1=\sum_{J\,\mathrm{even}}a_Jd\sigma_J,\quad
+ dH_2=\sum_{J\,\mathrm{even}}c_Jd\sigma_J,
+ \qquad d\sigma_J\geq0.
+ \label{eq:partialmoments}
+\end{equation}
+The exact identity
+\begin{equation}
+ a_J(r)^2=4c_J(r)+\frac r2a_J(r)
+ \label{eq:acidentity}
+\end{equation}
+then gives the necessary compact-test inequality
+\begin{equation}
+ \boxed{
+ D_1(W)^2\leq D_0(W)
+ \left[4D_2(W)+\frac12D_1(rW)\right],
+ \qquad W\geq0,\quad W\in C_c^\infty((0,\infty)).}
+ \label{eq:CS}
+\end{equation}
+For completeness, this inequality is valid for infinitely many partial waves without differentiating their sum. For $h>0$ small enough that $1-hr/2\in[-1,1]$ on $\supp W$, set
+\begin{equation}
+ A_{J,h}=\frac{1-P_J(1-hr/2)}h,\qquad
+ B_{J,h}=\frac{P_J(1-hr/2)-1+ha_J(r)}{h^2}.
+ \label{eq:finiteDiff}
+\end{equation}
+Both are nonnegative: the first follows from $|P_J(x)|\leq1$; the second follows from
+\begin{equation}
+ P_J'(x)=\sum_{k=J-1,J-3,\ldots\geq0}(2k+1)P_k(x)
+ \leq\frac{J(J+1)}2,\qquad -1\leq x\leq1.
+ \label{eq:legendrederivative}
+\end{equation}
+A second application of the derivative expansion gives $|P_J^{\prime\prime}(x)|\le P_J^{\prime\prime}(1)$, hence $B_{J,h}\le c_J$ by Taylor's formula.
+Indeed the representation means
+\[
+ F_{-h}(W)=\sum_{J\ {\rm even}}\int W(r)P_J(1-hr/2)\,d\sigma_J(r).
+\]
+Local finiteness at $h=0$ gives absolute convergence on this window. Subtracting from $F_0$ and dividing by $h$ therefore pairs $A_{J,h}$ against the same positive measure on spin and energy. For fixed $J,r$ the two quotients tend to $a_J,c_J$, respectively.
+The weak fixed-$Y$ expansion through $t^2$ gives
+\begin{equation}
+ F_{-h}(W)=D_0(W)-hD_1(W)+h^2D_2(W)+O_W(h^3).
+ \label{eq:weak}
+\end{equation}
+Fatou applied to $A_{J,h}$ first gives $H_1^{\rm pw}(W):=\sum_J\int Wa_J\,d\sigma_J\leq D_1(W)$. The second difference is the exact identity
+\begin{equation}
+ \frac{F_{-h}(W)-F_0(W)+hD_1(W)}{h^2}
+ =\frac{D_1(W)-H_1^{\rm pw}(W)}h
+ +\sum_J\int WB_{J,h}\,d\sigma_J.
+ \label{eq:seconddecomp}
+\end{equation}
+Both terms on the right are nonnegative. The left has the finite limit $D_2(W)$, so the first-moment defect must vanish; a second Fatou step gives $H_2^{\rm pw}(W):=\sum_J\int Wc_J\,d\sigma_J\leq D_2(W)$. The sums are legitimate: $\sum_J\int Wd\sigma_J=D_0(W)<\infty$, the first moment is finite by the first Fatou step, and the $B_{J,h}$ terms are nonnegative monotone limits of finite partial sums. The same argument applies to $rW$. Finally,
+\begin{equation}
+\begin{aligned}
+ D_1(W)^2&\leq D_0(W)\sum_J\int Wa_J^2\,d\sigma_J\\
+ &=D_0(W)\left[4H_2^{\rm pw}(W)+\frac12H_1^{\rm pw}(rW)\right]\\
+ &\leq D_0(W)\left[4D_2(W)+\frac12D_1(rW)\right].
+\end{aligned}
+\end{equation}
+Since the second Fatou bound makes $Wc_J$ integrable over spins and energy, dominated convergence also gives $H_2^{\rm pw}(W)=D_2(W)$. The displayed inequalities follow by Cauchy--Schwarz and \eqref{eq:acidentity}. This is the only nonforward positivity input used below.
+
+\section{Proof of the Gamma-family theorem}
+
+\subsection{\texorpdfstring{The interval $0<\alpha\leq1/2$: a positive $g_*$ mixture}{The interval 0 < alpha <= 1/2: a positive g-star mixture}}
+
+For $0<\alpha<1/2$, Euler's beta identity gives
+\begin{equation}
+ (1+u)^{-\alpha}
+ =\int_0^1(1+bu)^{-1/2}
+ \frac{b^{\alpha-1}(1-b)^{-\alpha-1/2}}
+ {B(\alpha,1/2-\alpha)}\,db.
+ \label{eq:smallbeta}
+\end{equation}
+Together with $f(u)=\int_0^1g_*(cu)dc$, this expresses $g_\alpha$ as a positive $g_*$ scale mixture. More precisely, let $B$ have the probability law $\operatorname{Beta}(\alpha,1/2-\alpha)$ and let $U$ be independent and uniform on $(0,1)$. The effective scale $S=BU$ has a finite positive probability law $\xi_\alpha$ on $(0,1]$. At $\alpha=1/2$, use $B=1$ and $S=U$; the degenerate Beta endpoint is not treated as a density. In this boundary case the forward measure is exactly $dH_0^{(1/2)}=8\,dr$ on $(0,1)$.
+
+The first two scale moments are explicit:
+\begin{equation}
+ M_0=1,\qquad M_1=\mathbb E S=\alpha,\qquad
+ M_2=\mathbb E S^2=\frac{4\alpha(\alpha+1)}9.
+ \label{eq:smallmoments}
+\end{equation}
+For the common nonnegative window $W_\epsilon(r)=\eta(r/\epsilon)\zeta(r)$, where $0\leq\eta,\zeta\leq1$, $\eta=0$ on $(-\infty,1]$, $\eta=1$ on $[2,\infty)$, and $\zeta=1$ on $[0,1]$ with compact support, the one-scale Dirac cut and its first two weak angular coefficients give
+\begin{equation}
+ D_0(W_\epsilon)\to8,
+ \qquad \frac{D_1(W_\epsilon)}{L_\epsilon}\to\frac{4\alpha}{3},
+ \qquad \frac{D_2(W_\epsilon)}{L_\epsilon}\to\frac{4\alpha(\alpha+1)}{15},
+ \qquad D_1(rW_\epsilon)=O(1),
+ \label{eq:smallasymptotics}
+\end{equation}
+where $L_\epsilon=\log(1/\epsilon)$. For each fixed energy window, only effective scales $s\geq Y_+^{-1}$ contribute, so the scale mixture and the weak angular expansion commute before the window is enlarged. The dominators are the one-scale bounds $|h_1^{(b)}(r)|\leq C_1b/r$ and $|h_2^{(b)}(r)|\leq C_2b^2/r$; they are integrable against $\xi_\alpha$ and justify the limit without a lower scale bound. Inserting \eqref{eq:smallasymptotics} into \eqref{eq:CS}, the ratio of the left side to the right side is
+\begin{equation}
+ \frac{D_1(W_\epsilon)^2}
+ {D_0(W_\epsilon)[4D_2(W_\epsilon)+D_1(rW_\epsilon)/2]}
+ \sim \frac{5\alpha}{24(\alpha+1)}L_\epsilon\longrightarrow\infty.
+ \label{eq:smallratio}
+\end{equation}
+The coefficient is positive for every fixed $\alpha>0$. The corresponding raw Lebesgue-energy test is $\varphi_\epsilon(Y)=W_\epsilon(1/Y)/Y\geq0$, as in \eqref{eq:rawtest}; it is compactly supported for each fixed $\epsilon$. Thus no $0<\alpha\leq1/2$ admits a positive P-channel partial-wave representation, even though its forward measure is nonnegative. This is the Gamma-specific specialization of the finite-window nonforward obstruction; it does not restate the general finite-positive-scale theorem.
+
+\subsection{\texorpdfstring{The interval $1/2<\alpha<3/2$: a negative forward measure}{The interval 1/2 < alpha < 3/2: a negative forward measure}}
+
+For every $1/2<\alpha<3/2$, the positive Beta average
+\begin{equation}
+ (1+u)^{-\alpha}
+ =\int_0^1(1+bu)^{-3/2}p_\alpha(b)\,db,
+ \qquad
+ p_\alpha(b)=\frac{b^{\alpha-1}(1-b)^{1/2-\alpha}}
+ {B(\alpha,3/2-\alpha)}
+ \label{eq:hbeta}
+\end{equation}
+is finite and normalized. In particular, at $\alpha=1$ the density is $p_1(b)=\tfrac12(1-b)^{-1/2}$, so this endpoint is covered without taking a zero-parameter Beta limit. The same shape also follows directly from the exponential proper-time law.
+
+Using $h=2g_*-f$ and the one-scale forward measures in \eqref{eq:fhforward}, the normalized forward measure is absolutely continuous on $(0,1)$ with density
+\begin{equation}
+ \frac{dH_0^\alpha}{dr}=8\mu_\alpha(r),\qquad
+ \mu_\alpha(r)=2p_\alpha(r)-q_\alpha(r),\qquad
+ q_\alpha(r)=\int_r^1\frac{p_\alpha(b)}b\,db.
+ \label{eq:mu}
+\end{equation}
+For $1/2<\alpha<1$, direct endpoint integration gives
+\begin{equation}
+ \mu_\alpha(r)=
+ \frac{1-2\alpha}{(1-\alpha)B(\alpha,3/2-\alpha)}r^{\alpha-1}+O(1)
+ \quad(r\downarrow0),
+ \label{eq:mu1}
+\end{equation}
+whose leading coefficient is strictly negative. At $\alpha=1$,
+\begin{equation}
+ \mu_1(r)=-\frac12\log(1/r)+O(1),
+ \label{eq:mu2}
+\end{equation}
+and for $1<\alpha<3/2$,
+\begin{equation}
+ \mu_\alpha(r)\longrightarrow-
+ \frac{B(\alpha-1,3/2-\alpha)}{B(\alpha,3/2-\alpha)}
+ =-\frac1{2(\alpha-1)}.
+ \label{eq:mu3}
+\end{equation}
+Thus for each fixed $\alpha$ in this interval there is a nonempty open interval $(0,r_\alpha)$ on which $dH_0^\alpha/dr<0$. Choose any nonzero $W\geq0$ in $C_c^\infty((r_\alpha/2,r_\alpha))$. The corresponding raw energy test is $\varphi(Y)=W(1/Y)/Y\geq0$, supported in a finite energy interval, and \eqref{eq:rawtest} gives a strictly negative forward weight. This contradicts optical positivity. The result is a high-energy window statement, not a claim that the entire forward density is negative.
+
+\subsection{\texorpdfstring{The boundary $\alpha=3/2$}{The boundary alpha = 3/2}}
+
+At $\alpha=3/2$, the Beta representation \eqref{eq:hbeta} degenerates and must be replaced by the single profile $h(u)=(1+u)^{-3/2}$. The exact forward measure is
+\begin{equation}
+ \boxed{dH_0^{(3/2)}=16\delta_1-8\mathbf1_{(0,1)}(r)\,dr.}
+ \label{eq:alpha32}
+\end{equation}
+A nonzero nonnegative test supported strictly inside $(0,1)$ sees negative continuum weight. The positive threshold atom does not repair the negative open-cut measure.
+
+\subsection{\texorpdfstring{The interval $3/2<\alpha<2$: Beta-smoothed Gamma$(2)$}{The interval 3/2 < alpha < 2: Beta-smoothed Gamma(2)}}
+
+Take $n=2$ in \eqref{eq:betacutoff}. Define the locally integrable auxiliary threshold root
+\begin{equation}
+ F_\alpha(r)=\frac1{B(\alpha,2-\alpha)}
+ \int_r^1b^{\alpha-1}(1-b)^{1-\alpha}B_0(r/b)\,db,
+ \qquad F_\alpha(r)=0\quad(r\geq1).
+ \label{eq:Falpha2}
+\end{equation}
+One must average $B_0$ before differentiating; the bare open-cut factor $(b-r)^{-3/2}$ is not locally integrable through its threshold. The exact raw-measure pairing is
+\begin{equation}
+ D_0(W)=2\langle F_\alpha'',rW\rangle
+ =\frac1C\left\langle\rho_0,\frac{W(1/Y)}Y\right\rangle_{dY}.
+ \label{eq:Fpair2}
+\end{equation}
+Put $s=1-r$ and $\lambda=5/2-\alpha\in(1/2,1)$. The substitution $b=1-sz$ and the expansion $B_0(1-v)=8v^{1/2}+v^{3/2}R(v)$, with $R$ analytic near zero, give
+\begin{equation}
+ F_\alpha(1-s)=K_\alpha s^\lambda A_\alpha(s),
+ \quad K_\alpha=\frac{8B(2-\alpha,3/2)}{B(\alpha,2-\alpha)}>0,
+ \quad A_\alpha(0)=1.
+ \label{eq:Ffactor2}
+\end{equation}
+More explicitly, with $B_0(1-v)=8v^{1/2}\Phi(v)$,
+\begin{equation}
+ A_\alpha(s)=\frac1{B(2-\alpha,3/2)}\int_0^1
+ z^{1-\alpha}(1-z)^{1/2}(1-sz)^{\alpha-3/2}
+ \Phi\!\left(\frac{s(1-z)}{1-sz}\right)dz.
+ \label{eq:Aalpha}
+\end{equation}
+The transformed Beta endpoint weights are $z^{1-\alpha}(1-z)^{1/2}$, integrable at both endpoints for the fixed range $3/2<\alpha<2$. Differentiating the residual integral twice leaves a common integrable majorant, so $A_\alpha$ has bounded first and second derivatives on a fixed threshold neighborhood. Hence
+\begin{equation}
+ \frac{dH_0^\alpha}{dr}=2rF_\alpha''(r)
+ =2K_\alpha\lambda(\lambda-1)(1-r)^{1/2-\alpha}
+ +O((1-r)^{3/2-\alpha}).
+ \label{eq:thresholdnegative}
+\end{equation}
+The leading coefficient is strictly negative. A nonzero nonnegative $\chi\in C_c^\infty((1,2))$ and
+\begin{equation}
+ W_\epsilon(r)=\chi\left(\frac{1-r}{\epsilon}\right)
+ \label{eq:Wthreshold}
+\end{equation}
+therefore give
+\begin{equation}
+ D_0(W_\epsilon)=
+ 2K_\alpha\lambda(\lambda-1)\epsilon^{3/2-\alpha}
+ \int_1^2\chi(s)s^{1/2-\alpha}\,ds
+ +O(\epsilon^{5/2-\alpha})<0
+ \label{eq:negativewindow2}
+\end{equation}
+for sufficiently small positive $\epsilon$. The test remains on the $r<1$ side (above threshold in energy) and corresponds to a finite raw energy window. At the threshold itself,
+\begin{equation}
+ F_\alpha''(r)=K_\alpha\lambda(\lambda-1)\operatorname{Fp}(1-r)_+^{\lambda-2}
+ +O((1-r)_+^{\lambda-1}),\qquad
+ \frac{d^2}{dr^2}(1-r)_+^\lambda=\lambda(\lambda-1)\operatorname{Fp}(1-r)_+^{\lambda-2}.
+ \label{eq:R10Fp}
+\end{equation}
+This is a Hadamard finite-part distribution, not an ordinary integrable density and not a Dirac atom.
+
+\subsection{\texorpdfstring{The boundary $\alpha=2$}{The boundary alpha = 2}}
+
+At $\alpha=2$, the Beta measure degenerates to the single Gamma$(2,1)$ law. The zero-extended threshold derivative is a Hadamard finite part (with no additional $\delta_1$ or $\delta_1'$ term); the exact normalized open-cut density is
+\begin{equation}
+ \boxed{h_0^{(2)}(r)=-\frac4{(1-r)^{3/2}}<0,\qquad 0<r<1.}
+ \label{eq:alpha2}
+\end{equation}
+A nonnegative compact test in any open subinterval of $(0,1)$ gives a strict forward contradiction. The threshold extension is a finite-part distribution; no additional threshold delta is present.
+
+\subsection{\texorpdfstring{The upper tail $\alpha>2$: threshold distributions are not measures}{The upper tail alpha greater than 2: threshold distributions are not measures}}
+
+For each fixed $\alpha>2$, choose the least integer $n>\alpha$, namely $n=\lfloor\alpha\rfloor+1$, and put
+\begin{equation}
+ \lambda=n+\frac12-\alpha\in(1/2,3/2],\qquad
+ K_{\alpha,n}=\frac{8B(n-\alpha,3/2)}{B(\alpha,n-\alpha)}>0.
+ \label{eq:lambdan}
+\end{equation}
+The Beta-averaged threshold root is
+\begin{equation}
+ F_{\alpha,n}(r)=\frac1{B(\alpha,n-\alpha)}
+ \int_r^1b^{\alpha-1}(1-b)^{n-\alpha-1}B_0(r/b)\,db.
+ \label{eq:FalphaN}
+\end{equation}
+With $s=1-r$ and $b=1-sz$, one obtains
+\begin{equation}
+ F_{\alpha,n}(1-s)=K_{\alpha,n}s^\lambda A_{\alpha,n}(s),
+ \qquad A_{\alpha,n}(0)=1.
+ \label{eq:FfactorN}
+\end{equation}
+At $q=0$, $E=-r\partial_r$ and
+\begin{equation}
+ E(E+1)\cdots(E+n-1)=(-1)^n r^n\partial_r^n.
+ \label{eq:EulerRadial}
+\end{equation}
+More explicitly, with $B_0(1-v)=8v^{1/2}\Phi(v)$,
+\begin{equation}
+ A_{\alpha,n}(s)=\frac1{B(n-\alpha,3/2)}\int_0^1
+ z^{n-\alpha-1}(1-z)^{1/2}(1-sz)^{\alpha-3/2}
+ \Phi\!\left(\frac{s(1-z)}{1-sz}\right)dz.
+ \label{eq:AalphaN}
+\end{equation}
+The transformed endpoint weight is $z^{n-\alpha-1}(1-z)^{1/2}$, which is integrable because $n>\alpha$. The remaining factor is analytic near $s=0$ and bounded with its first $n$ derivatives. Thus the open-cut density of the normalized forward distribution is
+\begin{equation}
+ h_\alpha(r)=
+ \frac{2K_{\alpha,n}}{(n-1)!}
+ (\lambda)_{\underline n}(1-r)^{1/2-\alpha}
+ +O((1-r)^{3/2-\alpha}),
+ \label{eq:upperdensity}
+\end{equation}
+where $(\lambda)_{\underline n}=\lambda(\lambda-1)\cdots(\lambda-n+1)$. The raw test pairing remains exactly \eqref{eq:rawtest}; the distributional Euler formula is
+\begin{equation}
+ D_0(W)=\frac{2(-1)^n}{(n-1)!}
+ \left\langle F_{\alpha,n}^{(n)},r^{n-1}W\right\rangle.
+ \label{eq:upperpair}
+\end{equation}
+
+If $\alpha$ is not of the form $3/2+k$ with integer $k\geq1$, then $\lambda$ is noninteger and $(\lambda)_{\underline n}\ne0$. Choose a fixed $0\leq\chi\leq1$, nonzero and supported in $(1,2)$, and set $W_\epsilon(r)=\chi((1-r)/\epsilon)$. These tests have supports in one fixed compact neighborhood of $r=1$, stay on the $r<1$ side (above threshold in energy), and have uniformly bounded amplitude. Equation \eqref{eq:upperdensity} gives
+\begin{equation}
+ D_0(W_\epsilon)=c_{\alpha,n}\epsilon^{3/2-\alpha}
+ \int_1^2\chi(s)s^{1/2-\alpha}\,ds
+ +O(\epsilon^{5/2-\alpha}),
+ \qquad c_{\alpha,n}\ne0.
+ \label{eq:upperwindow}
+\end{equation}
+Since $\alpha>2$, the magnitude diverges. If the leading coefficient is negative, positivity fails; if it is positive, the pairings are unbounded on a common compact set for tests of sup norm at most one, contradicting local finiteness of a positive measure. For noninteger $\lambda$, the differentiated powers remain noninteger and define the corresponding Hadamard finite-part distribution, with no point-supported delta term. The threshold distribution is therefore not a locally finite positive measure. This uses the standard fact that a positive distribution on an open interval is a Radon measure.
+
+If $\alpha=3/2+k$ with integer $k\geq1$, then $n=k+2$ and $\lambda=1$. The leading root term is $K_{\alpha,n}(1-r)_+$. After $n$ derivatives and multiplication by the smooth factor $r^{n-1}$, the highest threshold term is
+\begin{equation}
+ \boxed{
+ \frac{8(-1)^k\sqrt\pi}{\Gamma(k+3/2)}\,\delta_1^{(k)}.
+ }
+ \label{eq:deltak}
+\end{equation}
+The coefficient is nonzero: here $K_{\alpha,n}=4\sqrt\pi (k+1)!/\Gamma(k+3/2)$. Locally the full structure is
+\begin{equation}
+ H_\alpha=\frac{8(-1)^k\sqrt\pi}{\Gamma(k+3/2)}\delta_1^{(k)}
+ +\sum_{j=0}^{k-1}c_j\delta_1^{(j)}+H_{\rm reg},
+ \qquad H_{\rm reg}\in L^1_{\rm loc}.
+ \label{eq:deltaexpansion}
+\end{equation}
+Lower powers in the analytic factor produce only lower derivatives of $\delta_1$, while the remaining terms are locally integrable. Multiplication by $r^{n-1}$ leaves the highest derivative coefficient unchanged. A distribution containing a nonzero $\delta_1^{(k)}$ for $k\geq1$ is not a measure. This is distinct from $\alpha=3/2$, where the threshold term is an ordinary $\delta_1$ atom and the negative continuum supplies the obstruction.
+
+\section{Bounded mixtures of shapes and scales}\label{sec:mixtures}
+
+The signs of individual open-cut densities cannot simply be averaged across moving thresholds. In fact, smoothing the scale can restore forward positivity. We show that whenever this happens, the entire cut belongs to the class for which the nonforward moment test applies.
+
+\begin{theorem}[Forward classification and obstruction for mixtures]\label{thm:mix}
+Keep the block, projection and auxiliary dispersion assumptions of Theorem~1. Replace its profile by
+\[
+ g(u)=\int (1+bu)^{-\alpha}\,d\Pi(\alpha,b),
+\]
+where $\Pi$ is any nonzero finite positive Borel measure on
+$(0,M]\times(0,A]$ with $M,A<\infty$. Choose an integer $n\ge2$ with $n\ge M$. Define $\lambda$ by mixing the laws of $bV$ against $\Pi$, with $V$ of law $\operatorname{Beta}(\alpha,n-\alpha)$ for $\alpha<n$ and $V=1$ for $\alpha=n$.
+
+The forward distribution $H_0$ is a positive locally finite measure if and only if $\lambda$ is a mixture of the laws of
+\[
+ sUT,\qquad U\sim\omega,\qquad
+ T\sim\operatorname{Beta}(2,n-2)\ \ (n>2),\qquad T=1\ \ (n=2),
+\]
+with independent factors, arcsine law $\omega$ from \eqref{eq:arcsine} and a finite positive mixing measure $\xi(ds)$ on $(0,A]$. This measure is unique and equals $H_0/8$. In this case the complete right cut is the $g_*$ mixture with scales $\xi$. In every case the profile excludes a locally finite positive P-channel partial-wave representation.
+\end{theorem}
+
+\begin{proof}
+\emph{Common integer order.}
+Equations \eqref{eq:betacutoff} and \eqref{eq:betaproper}, with rescaled proper time, replace the joint mixture by Gamma laws of order $n$ with scales $\lambda$. Its total mass is $\Pi((0,M]\times(0,A])$. In the Euclidean heat integral the Gamma variables after rescaling by their scale have a single fixed law. The scale bound and the subtracted heat estimate of Section~2 give an integrable polynomial majorant against that law. On compact right-cut tests scales below $Y_+^{-1}$ drop out. For the remaining scales the common finite number of Euler derivatives can be moved onto the test, with uniformly bounded pairings by local integrability of the auxiliary cut on the compact scaled range. Thus no bound uniform in a diverging derivative order is needed.
+
+\emph{Recovering the scale law from a positive forward cut.}
+Extend $B_0$ by zero above one and set
+\[
+ F(r)=\int B_0(r/b)\,d\lambda(b),\qquad
+ H_0=\frac{2(-1)^n}{(n-1)!}\,r^{n-1}F^{(n)}
+ \quad\text{on }(0,\infty).
+\]
+The distributional equality follows from \eqref{eq:Enbridge}, \eqref{eq:EulerRadial} and \eqref{eq:rawtest}. In particular the power is $n-1$ after the inverse-energy change of measure. The function $F$ is continuous, vanishes for $r>A$, and has limit $4\lambda((0,A])$ at zero by bounded convergence.
+
+Suppose $H_0$ is positive. It is supported in $(0,A]$. Then
+\begin{equation}
+ F(r)=\frac12\int (1-r/s)_+^{n-1}\,dH_0(s).
+ \label{eq:recover}
+\end{equation}
+Indeed the integral is locally finite for $r>0$. Its $n$th distributional derivative agrees with that of $F$, since the derivative of the kernel at this order is
+$(-1)^n(n-1)!\,s^{1-n}\delta_s$. The difference is a polynomial of degree at most $n-1$ on the connected open half-line and vanishes above $A$. This argument includes a possible atom at $A$. Monotone convergence as $r\downarrow0$ now gives $H_0((0,A])=8\lambda((0,A])$. The power kernel in \eqref{eq:recover} is the classical Williamson transform \cite[Proposition~3.1]{WilliamsonTransform}. We have derived its normalization directly from the cut.
+
+\emph{Identifying the underlying auxiliary mixture.}
+Set $\xi=H_0/8$ and let $\widetilde\lambda$ be the proposed mixture of $sUT$. By \eqref{eq:Bbar0} averaging over $U$ gives $4(1-r/(sT))_+$. For $n>2$ and $0\le x<1$,
+\[
+ \mathbb E(1-x/T)_+
+ =(n-1)(n-2)\int_x^1(t-x)(1-t)^{n-3}\,dt
+ =(1-x)^{n-1}.
+\]
+For $n=2$ the same identity holds directly. Thus $\widetilde\lambda$ gives exactly \eqref{eq:recover}. To prove injectivity, for every integer $j\ge1$ integrate against $r^{j-1}$:
+\[
+ \int_0^A r^{j-1} F(r)\,dr
+ =\left(\int_0^1 x^{j-1}B_0(x)\,dx\right)
+   \int b^j\,d\lambda(b).
+\]
+The first factor is finite and strictly positive. All positive integer moments agree, and the masses agree by the limit at zero. Extend both measures by zero at zero. Polynomial approximation on $[0,A]$ gives $\lambda=\widetilde\lambda$. Conversely the same kernel calculation and distributional differentiation give $H_0=8\xi$ for any such mixture. This determines $\xi$, without asserting uniqueness of the original joint shape and scale law.
+
+\emph{Transfer of the angular cut.}
+For fixed $s,U$, averaging the order-$n$ law over $T$ gives the order-two law at scale $sU$ by \eqref{eq:betaproper}. The same reduction works separately on the right cut. To see this directly for $n>2$, write $m=n-2$ and $G(t)$ for the auxiliary determinant cut at scale $sUt$, using $t$ here only as an integration variable. At fixed angle the scaling generator is $t\partial_t=E_q$ on this cut. Hence
+\[
+ \prod_{j=2}^{n-1}(E_q+j)G(t)
+ =t^{-1}\partial_t^m[t^{m+1}G(t)].
+\]
+Pair first with a smooth energy test. Dilation of a distribution gives a smooth pairing in $t>0$ and the threshold kills a neighborhood of zero. Integrating against $m(m+1)t(1-t)^{m-1}dt$ and integrating by parts gives $(m+1)!\,G(1)$, including the upper endpoint. This cancels the factorial in \eqref{eq:Enbridge}, leaving $2E_q(E_q+1)G(1)$. For $n=2$ this is already the operator. The arcsine average is now exactly \eqref{eq:gstarbridge}. This proves equality before taking angular coefficients. It uses the recovered auxiliary scale law, not a reconstruction of arbitrary discontinuities from a Taylor series.
+
+If forward positivity fails, some nonnegative compact smooth test detects it, since every positive distribution is a locally finite measure. Otherwise the following direct argument applies to the recovered cut.
+\end{proof}
+
+\subsection{The finite window for an arbitrary residual measure}\label{sec:window}
+
+Take any finite nonzero positive $\xi$ on $(0,A]$. The joint law
+\[
+ d\Pi(\alpha,b)=\tfrac12(\delta_{1/2}+\delta_{3/2})(d\alpha)\,d\xi(b)
+\]
+gives exactly $\int g_*(bu)\,d\xi(b)$ by \eqref{eq:fhstar}. At order two the two contraction densities are $2(1-v)$ and $2v$ times the arcsine density, respectively. Their average gives the law of $bU$ at each scale. In particular this specialization works before projection, with no inference from equality of forward moments.
+
+For the prescribed right cut in \eqref{eq:gstarbridge} the following argument needs only the auxiliary pair discontinuity. Indeed at fixed $-4\le q\le0$ the auxiliary mass squared $S_0$ gives $Y\ge S_0$ on the right and $Y\le-4S_0/|q|$ or $Y\le-4S_0/(4+q)$ on the crossed cuts by the pair thresholds in $s,t,u$ (omit a zero denominator). Dilation and Euler derivatives preserve this separation. No subtraction polynomial affects this test. Identifying the cut of a dispersive amplitude remains subject to the assumptions of Theorem~1.
+
+In raw energy the forward atom is $8Cb^{-1}\delta(Y-b^{-1})$, hence \eqref{eq:rawtest} gives $H_0=8\xi$. The higher coefficients have no threshold atoms by Section~2. For smooth windows as in Section~4.1 take $\zeta=1$ on $[0,A]$, $0<\epsilon<A/2$ and $L=\log(A/\epsilon)$. On each fixed window only $b\ge\epsilon$ contributes. Take the finite-difference limits of Section~3 first. Write $M_j=\int b^j\,d\xi(b)$ and $k_m(r/b)=rh_m^{(b)}(r)/b^m$. By \eqref{eq:oneScaleH12} and \eqref{eq:oneScaleBounds}, $k_1,k_2$ are bounded with limits $4/3,3/5$ at zero. Thus
+\[
+ D_m(W_\epsilon)=\int_{b>\epsilon} b^m\int_\epsilon^b
+ \eta(r/\epsilon)k_m(r/b)\frac{dr}{r}\,d\xi(b),\qquad m=1,2.
+\]
+Removing $\eta$ costs at most $\|k_m\|_\infty\log 2$ in the inner integral. For each fixed $b>0$, splitting at $r=\delta b$ leaves a bounded upper part for fixed $0<\delta<1$; on the lower part the error after division by $L$ is bounded by $\sup_{0<x<\delta}|k_m(x)-k_m(0)|$. Since $\log(b/\epsilon)/L\to1$ and the normalized integrand is dominated by $b^m\|k_m\|_\infty$, dominated convergence gives
+\[
+ D_0\to8M_0,\quad D_1/L\to4M_1/3,\quad D_2/L\to3M_2/5,
+ \quad |D_1(rW_\epsilon)|\le\|k_1\|_\infty M_2.
+\]
+Here $D_0$ uses bounded convergence and the last bound follows by cancelling $1/r$. The ratio in \eqref{eq:CS} is therefore asymptotic to
+$5M_1^2 L/(54M_0M_2)$. All three moments are strictly positive. For each law some fixed positive $\epsilon$ gives a violation on one common compact test for all terms. No uniform window over laws is required.
+
+For example $\xi=\sum_{j\ge1}2^{-j}\delta_{2^{-j}}$ has scales tending to zero. Here $(M_0,M_1,M_2)=(1,1/3,1/7)$. The ratio grows as $35L/486$.
+
+\subsection{What smoothing can and cannot restore}
+
+For independent scale measures $\xi_f,\xi_h$ of the two profiles in Section~2.1, let $\eta_\nu$ denote multiplication of a scale drawn from $\nu$ by an independent uniform variable on $(0,1)$. Equation~\eqref{eq:fhforward} gives
+\[
+ H_0/8=2\xi_h+\eta_{\xi_f}-\eta_{\xi_h}.
+\]
+This signed measure decides forward positivity directly. If positive, its mass is the sum of the two input masses and the preceding window argument applies.
+
+For any mixture supported on shapes at most two choose $n=2$. The scale law $\lambda$ must be absolutely continuous if forward positivity holds, since every positive dilation of $U$ has a density. Thus even a singular continuous component in the shape-two scale law precludes positivity: the other contributions to $\lambda$ are positive and cannot remove singular mass. In particular a single positive atom suffices, wherever it lies among other thresholds. As an atomless example, take the scale $1+\sum_{j\ge1}2X_j3^{-j}$ with independent fair binary digits $X_j$. This shifted Cantor law has no atoms and lies on a null set, since the level-$k$ intervals have total length $(2/3)^k$ and mass $2^{-k}$ each.
+
+\paragraph{A quantitative test at an atom.}
+Still taking $n=2$, let $\lambda$ have mass $a>0$ at $b_0$. For a nonzero nonnegative $\chi\in C_c^\infty((1,2))$ put $W_\epsilon(r)=\chi((b_0-r)/\epsilon)$. Then
+\[
+ \lim_{\epsilon\downarrow0}\sqrt\epsilon\,D_0(W_\epsilon)
+ =-4a\sqrt{b_0}\int_1^2\chi(v)v^{-3/2}\,dv<0 .
+\]
+Indeed the open density at scale $b$ is $-4\sqrt b\,(b-r)^{-3/2}$ below $b$, by \eqref{eq:alpha2} and dilation. At $b=b_0$ it gives the stated contribution exactly. For $b\le b_0-2\epsilon$ the pairing vanishes. For $b>b_0+\epsilon$ the scaled pairing is bounded by a constant times $\sqrt A$ by the open density and tends to zero for each fixed $b>b_0$. In the remaining band use the distributional pairing
+\[
+ 2\sqrt\epsilon\int_0^1 B_0(x)\,\partial_x^2[xW_\epsilon(bx)]\,dx.
+\]
+For $\epsilon<b_0/4$, the support inside $(0,1)$ has length at most $\epsilon/b$, $B_0=O(\sqrt{\epsilon/b})$ there and the differentiated factor is $O(b^2/\epsilon^2)$. Their product after integration and scaling is $O(\sqrt b)$. Dominated convergence against the remaining finite scale measure proves the limit even with accumulating thresholds.
+
+\paragraph{A positive forward example.}
+In contrast the shape-two scale law $sU$ for fixed $s$ gives the positive forward atom $8\delta_s$. Thus a negative open-cut density for each individual shape-two component cannot justify averaging those densities through the thresholds. Even this smoothed example fails the angular inequality. The joint mixture result allows shapes and scales approaching zero but requires finite upper bounds and excludes a zero-scale component.
+
+\section{Discussion, related work, and limits}
+
+The classification covers pure Gamma laws and positive mixtures with bounded shapes and scales for one channel of one matter block. It does not classify arbitrary proper-time laws, arbitrary exponential-tail profiles, signed heat measures, or general spectral actions. In particular, a fixed proper time $\tau_0$ gives the heat vertex $K_4(\tau_0Y,q)$, which is a non-polynomial entire function with zero right and left discontinuities but nonzero Taylor coefficients. This negative control is why the separate-cut bridge is stated as an explicit auxiliary-determinant premise; total Taylor coefficients or proper-time moments alone do not determine a physical right cut.
+
+The standard Jacob--Wick helicity expansion, the auxiliary Dirac pair-cut normalization, and the parity-odd photon partial-wave positivity condition are established framework, not new results \cite{JacobWick1959,Pascalutsa2010,Henriksson2022}. Henriksson et al. derive the condition $2\ImPart(A_J^2-A_J^1)\geq|A_J^2-A_J^1|^2\geq0$ for even $J$. The present work uses only nonnegativity and a model-specific finite-window moment consequence. Häring et al. study nonperturbative photon-scattering observables and numerical bounds from full unitarity \cite{Haring2024}; their setup does not address Gamma proper-time profiles or the threshold distributions derived here. The recent analysis of Huang, Lindwasser and Tsai assumes finitely many isolated levels below a cutoff and Regge boundedness, treats partial-wave spectral densities as distributions, and proves finiteness of fractional inverse-mass forward moments under those assumptions \cite{Huang2026}. This is the closest recent conceptual overlap in photon partial-wave measure theory, but its fractional moments are not fractional Dirac/proper-time form factors, and it does not derive the Gamma threshold distributions or the single-block no-go proved here.
+
+There is also a scope overlap with the author's earlier common-kernel forward-classification manuscript (2026), which treats a restricted Stieltjes family and its full forward polarization matrix. In fact, for $0<\alpha\leq1$ the Gamma profile belongs to that common-kernel class: set
+\begin{equation}
+ p_{\alpha}(b)=\frac{b^{\alpha-1}(1-b)^{3/2-\alpha}}{B(\alpha,5/2-\alpha)},
+ \qquad g_0(u)=\int_0^1(1+tu)^{-5/2}dt,
+ \label{eq:prioroverlap}
+\end{equation}
+so that $g_\alpha(u)=\int_0^1(1+bu)^{-5/2}p_\alpha(b)db$. For $0<\alpha\leq1$, $p_\alpha$ is decreasing and $\lambda_\alpha(db)=-b p_\alpha'(b)db$ is a finite positive measure whose uniform multiplicative contraction has density $p_\alpha$; hence $g_\alpha(u)=\int g_0(bu)d\lambda_\alpha(b)$. We do not invoke the earlier forward-classification theorem in this paper; the Gamma-specific right-cut signs and the small-$\alpha$ nonforward moment obstruction are derived directly. This overlap is not claimed as new. Within that earlier class the equivalence between forward matrix positivity, antisymmetric positivity and a unique positive $g_*$ representation was already established, together with a sharp ultraviolet lower bound. Here the inverse problem concerns the common integer-order scale law for bounded Gamma mixtures. We recover it from one forward channel and use the resulting angular cut to exclude positive partial waves even in the forward-positive case.
+
+The spectral-action literature most closely related to the heat-kernel setting includes the gauge perturbation analysis of Iochum, Levy and Vassilevich \cite{Iochum2012} and the cyclic-cocycle/one-loop analysis of van Nuland and van Suijlekom \cite{vanNuland2022}. These works address different perturbative sectors and do not provide the four-photon P-channel right-cut classification considered here. The Beta and Gamma integral identities, integer Euler differential operators, and the auxiliary Dirac determinant dispersion relation are standard tools. The model-specific content is the assembly of their complete-tensor cut bridges with the three distinct positivity obstructions across the full Gamma family.
+
+The conclusion is conditional on the complete same-order P-channel cut of the isolated Dirac block. Adding a nonlocal exchange or another sector at the same order can change the total cut and requires a new analysis. No all-channel, all-nonforward, crossing-unitary, all-order S-matrix, or quantum-gravity theorem is claimed. The auxiliary massive fermion is not identified with a physical state of the candidate spectral model.
+
+\section*{Declarations}
+Funding: None. Competing interests: None. AI assistance: The author formulated the research questions and directed the research. The AI assistant carried out the research and drafted most of the manuscript under the author's direction. The author personally checked and understood some, but not all, parts of the work. OpenAI ChatGPT and Codex also assisted with verification code. Data and code: The supplementary archive contains the numerical checks and reproduction instructions. No experimental data were used.
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+
+\bibitem{WilliamsonTransform}
+A. J. McNeil and J. Ne\v{s}lehov\'a,
+\newblock Multivariate Archimedean copulas, $d$-monotone functions and $\ell_1$-norm symmetric distributions,
+\newblock \emph{Annals of Statistics} \textbf{37} (2009), 3059--3097.
+\newblock \href{https://arxiv.org/abs/0908.3750}{arXiv:0908.3750}.
+
+\bibitem{TaoForward2026}
+L. Tao,
+\newblock Full forward polarization positivity and a sharp ultraviolet obstruction in a common-kernel Abelian spectral action,
+\newblock unpublished author manuscript (2026).
+
+\bibitem{JacobWick1959}
+M. Jacob and G. C. Wick,
+\newblock On the general theory of collisions for particles with spin,
+\newblock \emph{Ann. Phys.} \textbf{7} (1959), 404--428,
+\newblock doi:10.1016/0003-4916(59)90051-X.
+
+\bibitem{Pascalutsa2010}
+V. Pascalutsa and M. Vanderhaeghen,
+\newblock Sum rules for light-by-light scattering,
+\newblock \emph{Phys. Rev. Lett.} \textbf{105} (2010) 201603, arXiv:1008.1088,
+\newblock doi:10.1103/PhysRevLett.105.201603.
+
+\bibitem{Henriksson2022}
+J. Henriksson, B. McPeak, F. Russo and A. Vichi,
+\newblock Rigorous bounds on light-by-light scattering,
+\newblock \emph{JHEP} \textbf{06} (2022) 158, arXiv:2107.13009,
+\newblock doi:10.1007/JHEP06(2022)158.
+
+\bibitem{Haring2024}
+K. H\"aring, A. Hebbar, D. Karateev, M. Meineri and J. Penedones,
+\newblock Bounds on photon scattering,
+\newblock \emph{JHEP} \textbf{10} (2024) 103, arXiv:2211.05795,
+\newblock doi:10.1007/JHEP10(2024)103.
+
+\bibitem{Huang2026}
+Y.-T. Huang, L. W. Lindwasser and J.-D. Tsai,
+\newblock Analytic constraints on elastic scattering amplitudes with helicity,
+\newblock arXiv:2612.07900 (2026).
+
+\bibitem{Iochum2012}
+B. Iochum, C. Levy and D. Vassilevich,
+\newblock Spectral action beyond the weak-field approximation,
+\newblock \emph{Commun. Math. Phys.} \textbf{316} (2012), 595--613, arXiv:1108.3749,
+\newblock doi:10.1007/s00220-012-1587-8.
+
+\bibitem{vanNuland2022}
+T. D. H. van Nuland and W. D. van Suijlekom,
+\newblock Cyclic cocycles and one-loop corrections in the spectral action,
+\newblock \emph{Proc. Sympos. Pure Math.} \textbf{105} (2023), 515--539, arXiv:2209.10094,
+\newblock doi:10.1090/pspum/105/01916.
+
+\end{thebibliography}
+
+\end{document}

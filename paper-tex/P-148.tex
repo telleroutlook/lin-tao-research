@@ -1,0 +1,497 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cQ}{\mathcal Q}
+
+
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\HS}{\operatorname{HS}}\newcommand{\Op}{\operatorname{op}}\newcommand{\wh}{\widehat h}
+\title{Linear Inertial-Energy Cost for Strict Circular Negative-Energy Targets}
+\author{Lin Tao\\Independent Researcher, Shanghai, China\\\texttt{teller.lin@outlook.com}\\ORCID: \href{https://orcid.org/0009-0004-1291-515X}{0009-0004-1291-515X}}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the real massless minimally coupled Klein--Gordon field on four-dimensional Minkowski spacetime, fix a subluminal uniformly circular observer, its comoving orthonormal tetrad, Minkowski-vacuum normal ordering, and a normalized dilated smooth sampling window. Let $I_{\rm circ}$ be the exact long-sampling infimum over all global Hadamard states, expressed by the four-channel positive/negative-helical Gram matrices. We prove $I_{\rm circ}<0$. For every fixed strict target $I_{\rm circ}<e<0$, we construct, for all sufficiently large sampling durations $T$, global Minkowski-Fock-normal quasifree Hadamard states whose sampled energy is at most $e$ and whose expected inertial energy is $O_e(T)$. Combining this construction with the finite-energy lower estimate proved below, with its weighted covariance factorization written in the complementary block order, gives the minimum energy scale $\Theta_e(T)$. No endpoint attainment, optimal coefficient, finite-$T$ minimizer, or saturation of a published QEI constant is claimed.
+\end{abstract}
+\noindent\textbf{Keywords.} negative energy, circular motion, inertial energy, Hadamard states.
+
+\section{Setup and statement}
+Work in four-dimensional Minkowski spacetime with signature $(+---)$ and units $c=\hbar=1$. Let $\Phi$ be a real massless minimally coupled Klein--Gordon field. Fix $R>0$ and $\Omega>0$ with $v=R\Omega\in(0,1)$, and put $\Gamma=(1-v^2)^{-1/2}$. The observer and tetrad are
+\begin{align}
+ \gamma(s)&=(t,r,\phi,z)=(\Gamma s,R,\Gamma\Omega s,0),\\
+ e_0&=\Gamma(\partial_t+\Omega\partial_\phi),&e_1&=\partial_r,\\
+ e_2&=\Gamma(v\partial_t+r^{-1}\partial_\phi),&e_3&=\partial_z.
+\end{align}
+Let $g\in C_0^\infty(\R,\R)$ with $\|g\|_2=1$, and set $g_T(s)=T^{-1/2}g(s/T)$. The sampled normal-ordered energy is
+\begin{equation}
+ \cE_T(\rho)=\frac12\sum_{A=0}^3\int_\R ds\,g_T(s)^2
+ \left(\langle(e_A\Phi)^2\rangle_\rho-\langle(e_A\Phi)^2\rangle_0\right)(\gamma(s)),
+ \label{eq:sample}
+\end{equation}
+where $0$ denotes the global Minkowski vacuum. The inertial Hamiltonian is $d\Gamma(H)$ with $H=|\mathbf p|$ on the positive-Minkowski-frequency one-particle space.
+
+Use the cylindrical modes
+\[
+ u_{mpk}=J_m(pr)e^{im\phi+ikz-iEt},\qquad E=(p^2+k^2)^{1/2},\quad p>0,
+\]
+with measure $p\,dp\,dk/(8\pi^2E)$. Put $\lambda=\Gamma|E-m\Omega|$ and
+\[
+ E_\pm=m\Omega\pm\lambda/\Gamma,\qquad
+ p_\pm=(E_\pm^2-k^2)^{1/2},\qquad E_\pm>|k|.
+\]
+The tetrad-derivative mode vector is
+\begin{equation}
+ V_{mpk}=\begin{pmatrix}
+ -i\Gamma(E-m\Omega)J_m(pR)\\
+ pJ'_m(pR)\\
+ i\Gamma(m/R-vE)J_m(pR)\\
+ ikJ_m(pR)
+ \end{pmatrix}.
+ \label{eq:V}
+\end{equation}
+Since $p\,dp/E=d\lambda/\Gamma$ on either fixed-sign branch, define
+\begin{align}
+ G_+(\lambda)&=\sum_m\int_{E_+>|k|}\frac{dk}{8\pi^2\Gamma}V_+V_+^*,\\
+ G_-(\lambda)&=\sum_m\int_{E_->|k|}\frac{dk}{8\pi^2\Gamma}\overline{V_-}V_-^T,
+ &C(\lambda)&=G_+(\lambda)-G_-(\lambda).
+ \label{eq:grams}
+\end{align}
+The conjugation and transpose in $G_-$ are fixed by the negative-helical-frequency creation coefficient and are not interchangeable with $V_-V_-^*$.
+
+The companion paper \cite{Circular} establishes the exact long-sampling infimum
+\begin{equation}
+ I_{\rm circ}=\frac12\int_0^\infty\left[\tr|G_+-G_-|-\tr(G_++G_-)\right]d\lambda
+ =-\int_0^\infty h(G_+,G_-)\,d\lambda,
+ \label{eq:I}
+\end{equation}
+where
+\[
+ h(A,B)=\frac12\{\tr A+\tr B-\tr|A-B|\}
+ =\min_{0\le P\le I}\tr[(I-P)A+PB].
+\]
+The baseline statement is an all-global-Hadamard variational limit; it does not itself assert Minkowski-Fock normality or finite expected inertial energy of a minimizing sequence.
+
+\begin{theorem}[Strict-target realization and linear energy cost]\label{thm:main}
+For every fixed subluminal circular orbit as above, $I_{\rm circ}<0$. For every fixed $e$ with $I_{\rm circ}<e<0$, there are constants $T_e,C_e,c_e>0$ and global Minkowski-Fock-normal quasifree Hadamard states $\rho_T^{(e)}$, for all $T\ge T_e$, such that
+\begin{equation}
+ \cE_T(\rho_T^{(e)})\le e,\qquad
+ \tr\!\left(\rho_T^{(e)}d\Gamma(H)\right)\le C_eT.
+ \label{eq:upper}
+\end{equation}
+Define $E_{\min}(T;e)$ as the infimum of $\tr(\rho d\Gamma(H))$ over global Fock-normal Hadamard states with $\cE_T(\rho)\le e$. The finite-energy lower estimate in Proposition~\ref{prop:lower} then gives $c_eT\le E_{\min}(T;e)\le C_eT$ for all sufficiently large $T$. Thus $E_{\min}(T;e)=\Theta_e(T)$.
+\end{theorem}
+
+\section{Nonvacuity: strict negativity of the circular infimum}
+\begin{lemma}\label{lem:pd}
+For every $\lambda>0$, both $G_+(\lambda)$ and $G_-(\lambda)$ are positive definite.
+\end{lemma}
+\begin{proof}
+Fix a branch sign and $\lambda>0$. Choose arbitrarily large positive integers $m$ so that $E_\pm>0$ and $E_\pm R\le wm$ for one fixed $w\in(v,1)$. This is possible because $E_\pm R=vm\pm R\lambda/\Gamma$. For sufficiently large $m$, $J_m(x)>0$ for $0<x\le wm$. Indeed, $y(x)=\sqrt{x}J_m(x)$ obeys
+\[
+ y''+\left(1-\frac{m^2-1/4}{x^2}\right)y=0.
+\]
+The coefficient in parentheses is strictly negative on this interval for sufficiently large $m$. Near zero, $y,y'>0$; while $y>0$, the equation gives $y''>0$, so $y'$ remains positive and a first zero is impossible.
+
+Suppose $z^*G_\pm(\lambda)z=0$. Positivity of the integrand implies $z^*V_{mp_+ k}=0$ on the positive branch and $z^*\overline{V_{mp_- k}}=0$ on the negative branch. Conjugate the first equation to use the components of $z$ in both cases, so that $z^T\overline{V_{mp_\pm k}}=0$ for almost every admissible $k$, for every sufficiently large selected $m$. Continuity extends the identity to the full open $k$-interval. Pairing $k$ and $-k$ forces $z_3=0$. Varying $k$ varies $x=pR$ over $(0,E_\pm R)$, and division by the nonzero $J_m(x)$ gives
+\[
+ a_\pm z_0-b_m^\pm z_2+\frac{z_1}{R}x\frac{J'_m(x)}{J_m(x)}=0,
+\]
+where $a_\pm$ is a nonzero multiple of $\lambda$ independent of $m$, and
+\[
+ b_m^\pm=i\Gamma\left(\frac mR-vE_\pm\right)
+ =i\left(\frac{m}{\Gamma R}\mp v\lambda\right).
+\]
+The function $xJ'_m(x)/J_m(x)$ cannot be constant on an open interval: otherwise $J_m$ would be a pure power there, contrary to its Bessel differential equation. Hence $z_1=0$. Applying the remaining identity to two distinct sufficiently large values of $m$, for which $b_m^\pm$ differ by a nonzero amount while $a_\pm$ is fixed, gives $z_0=z_2=0$. Thus $z=0$. This proves full four-channel rank on each helical branch, not merely nonvanishing of one derivative component.
+\end{proof}
+
+For positive definite $A,B$, compactness of the unit sphere gives $\eta>0$ with $A,B\ge\eta I_4$. Therefore, for every $0\le P\le I_4$,
+\[
+ \tr[(I-P)A+PB]\ge4\eta>0.
+\]
+Lemma~\ref{lem:pd} implies $h(G_+(\lambda),G_-(\lambda))>0$ for every $\lambda>0$. The integrability estimate $h(G_+,G_-)\le\tr G_-$ makes the integral finite, so
+\begin{equation}
+ -\infty<I_{\rm circ}<0.
+ \label{eq:negative}
+\end{equation}
+This is an analytic Bessel-ODE argument, not a numerical nonvacuity check.
+
+\section{A frozen strict-band covariance}
+Fix $e\in(I_{\rm circ},0)$. By the compact spectral exhaustion and positive regulator in the companion finite-band construction, choose once and for all a compact helical-frequency interval $I\Subset(0,\infty)$, finitely many angular sectors $M\subset\Z$, compact measurable momentum subsets strictly inside $E_\pm>|k|$ and away from $p_\pm=0$ and $E_\pm=0$, and a fixed positive regulator $\epsilon$, so that the associated global helically invariant quasifree covariance $Q$ satisfies
+\begin{equation}
+ \cE(Q)<e-2\delta
+ \label{eq:margin}
+\end{equation}
+for some $\delta>0$. All cutoffs and the regulator are frozen before $T\to\infty$. Extend $Q$ by the Minkowski vacuum on the orthogonal complement of the selected physical band. Write $Q_0$ for the vacuum covariance and $\Delta Q=Q-Q_0$. On the underlying real one-particle phase space, $Q$ is bounded and obeys the CCR uncertainty inequality; $\Delta Q$ is bounded and supported in one fixed compact inertial-momentum band $K$.
+
+The point derivative at a spacetime point is not, in general, represented by a vector in the full one-particle Hilbert space. We therefore first restrict it to the fixed physical band. Let $\Pi_K$ be the complex orthogonal projection onto the positive-Minkowski-frequency modes in $K$. For $f\in\cH_1$, let $\ell_{A,s}(f)$ be the $A$th tetrad derivative of the associated positive-frequency solution at $\gamma(s)$, with the fixed Riesz inner-product convention. Restriction to $K$ makes $\ell_{A,s}$ bounded, so its Riesz representative $x_A(s)\in\cH_K:=\Pi_K\cH_1$ is an ordinary $L^2$ vector. The band has finite measure, finitely many $m$, compact $k$-support, and stays away from the branch endpoints. Let $\mathsf U(s)$ be the one-particle unitary induced by the helical isometry. Since the field and the transported tetrad are covariant under this isometry, $x_A(s)=\mathsf U(s)x_A(0)$. Let $E_+$ and $E_-$ be the positive- and negative-helical spectral projections of its generator on $\cH_K$, and define $a_{A,\pm}=E_\pm x_A(0)$. Its spectral decomposition gives the orthogonal decomposition
+\begin{equation}
+ x_A(s)=x_{A,+}(s)+x_{A,-}(s),\qquad
+ x_{A,\pm}(s)=e^{\pm i\lambda s}a_{A,\pm},
+ \label{eq:physicaldecomp}
+\end{equation}
+where $a_{A,+}$ and $a_{A,-}$ are the two spectral restrictions of this same physical Riesz vector at $s=0$. They are not independently postulated vectors. The negative-branch coefficient in the mode Gram matrix remains the conjugated creation coefficient in \eqref{eq:grams}; it is not used to replace the physical negative-frequency component by an unrelated vector in $\cH_1$.
+
+\section{Uniform time-frequency compression}
+Choose a slightly larger interval of period $P$ containing $I$, and a fixed $\chi\in C_c^\infty$ in that interval, equal to one on the $\lambda$-support of $\Delta Q$ and zero near the period endpoints. For either sign set
+\[
+ c_j^\pm(s)=\frac1P\int\chi(\lambda)e^{\pm i\lambda s}e^{-2\pi ij\lambda/P}\,d\lambda.
+\]
+Integration by parts differentiates only the fixed cutoff, leaving the full oscillatory phase intact. Thus, for every integer $N\ge1$,
+\begin{equation}
+ |c_j^\pm(s)|\le C_N\bigl(1+|2\pi j/P\mp s|\bigr)^{-N}.
+ \label{eq:coeff}
+\end{equation}
+Choose $A>0$ with $\supp g\subset[-A,A]$ and choose $c>AP/(2\pi)$ with a strict margin. For $|s|\le AT$, \eqref{eq:coeff} gives
+\begin{equation}
+ \sup_{|s|\le AT}\sum_{|j|>cT}|c_j^\pm(s)|=O(T^{1-N}).
+ \label{eq:tail}
+\end{equation}
+Define
+\begin{equation}
+ \cS_T=\operatorname{span}_{\mathbb C}\left\{e^{2\pi ij\lambda/P}a_{A,\pm}:
+ A=0,1,2,3,\ |j|\le cT\right\}
+ \subset\cH_K,
+ \label{eq:ST}
+\end{equation}
+and let $P_T$ be the complex orthogonal projection onto $\cS_T$. Then
+\[
+ \operatorname{rank}_{\mathbb C}P_T\le8(2\lfloor cT\rfloor+1)=O(T).
+\]
+No orthogonality of the generators is assumed. The Fourier series and its absolute tail imply, for each sign and channel,
+\[
+ \sup_{|s|\le AT}\|(1-P_T)x_{A,\pm}(s)\|\le C_NT^{1-N}.
+\]
+Because the two sign components in \eqref{eq:physicaldecomp} are restrictions of the same physical vector and both are included in $\cS_T$, we obtain the estimate for the complete real-field test vector:
+\begin{equation}
+ \boxed{\sup_{|s|\le AT}\|(1-P_T)x_A(s)\|\le C_N'T^{1-N},\qquad A=0,1,2,3.}
+ \label{eq:fullvector}
+\end{equation}
+This is a norm estimate on the actual band-restricted Riesz vectors, not on a formal continuum basis or on independently assigned branch vectors.
+
+\section{The compressed covariance is a global Fock-normal Hadamard state}
+On the underlying real phase space define
+\begin{equation}
+ Q_T=P_TQP_T+(1-P_T)Q_0(1-P_T).
+ \label{eq:QT}
+\end{equation}
+Because $P_T$ is complex-linear, it commutes with the one-particle complex structure. Hence $\cS_T$ and its orthogonal complement are symplectically orthogonal real subspaces. The restriction of a valid covariance to either symplectic summand is valid, and their direct sum in \eqref{eq:QT} obeys the global CCR uncertainty inequality. Equivalently,
+\[
+ Q_T-Q_0=P_T\Delta QP_T,
+\]
+since the vacuum covariance is compatible with the complex structure. No commutation of $P_T$ with $H$ is used.
+
+The perturbation $Q_T-Q_0$ has finite rank. Its range is contained in the fixed compact inertial-momentum band $K$, because multiplication by a phase in $\lambda$ changes no momentum support. The restriction of $Q_T$ to the finite-dimensional symplectic space underlying $\cS_T$ is a bona fide finite-mode bosonic Gaussian covariance. Its CCR uncertainty inequality gives a positive trace-class Gaussian density matrix on the finite-mode Fock space. Tensoring with the vacuum on $\cS_T^\perp$ gives a normal density matrix in the full global Minkowski Fock representation.
+
+Every vector in $\cS_T$ is a finite linear combination of compact-momentum-supported one-particle wavefunctions with finitely many angular sectors. All spacetime derivatives of the corresponding mode solutions remain square-integrable on the compact band; Cauchy--Schwarz on the finite-measure band therefore gives smooth global solutions. The two-point-function difference is a finite sum of products of such smooth solutions and their conjugates. It is a smooth global bisolution, so the state is globally Hadamard.
+
+Let $\gamma_T$ be its number covariance. It is positive, supported on $\cS_T$, and $\|\gamma_T\|\le C_Q$, with $C_Q$ fixed by the frozen covariance and independent of $T$. Since $H=|\mathbf p|\le E_{\max}$ on $K$,
+\begin{align}
+ E_T^{\rm in}&=\tr(H^{1/2}\gamma_TH^{1/2})
+ =\tr(P_THP_T\gamma_T)\\
+ &\le E_{\max}\tr\gamma_T
+ \le E_{\max}C_Q\operatorname{rank}P_T
+ \le C_eT.
+ \label{eq:energyupper}
+\end{align}
+The trace is finite. The estimate uses the support of the range of $P_T$, not $[P_T,H]=0$.
+
+\section{Sampled-energy convergence and strict-target attainment}
+For a real covariance, the contribution of channel $A$ to the point-split normal-ordered energy difference is the real quadratic pairing of $\Delta Q$ with the complete physical vector $x_A(s)$. Since $Q_T-Q_0=P_T\Delta QP_T$, self-adjointness and boundedness of $\Delta Q$ give
+\begin{align}
+ &\left|\langle x_A(s),(P_T\Delta QP_T-\Delta Q)x_A(s)\rangle_{\mathbb R}\right|\\
+ &\qquad\le \|\Delta Q\|\,\|(1-P_T)x_A(s)\|
+ \left(\|x_A(s)\|+\|P_Tx_A(s)\|\right).
+ \label{eq:quadratic}
+\end{align}
+The norms of $x_A(s)$ are uniformly bounded (indeed constant under the helical unitary). Estimate \eqref{eq:fullvector} therefore controls the full real quadratic form, including both mixed-helical terms, in one step. No separate assumption about the mixed term and no informal appeal to polarization is needed.
+
+Summing the four channels and integrating against $g_T^2$, whose integral is one, yields
+\[
+ \cE_T(Q_T)=\cE(Q)+O(T^{1-N})=\cE(Q)+o(1).
+\]
+Choose $N\ge3$ and then $T$ sufficiently large that the error is below $\delta$. By \eqref{eq:margin}, $\cE_T(Q_T)\le e$. Together with \eqref{eq:energyupper}, this proves the upper half of Theorem~\ref{thm:main}.
+
+\section{The lower bound for arbitrary finite-energy states}
+\begin{proposition}[finite-energy lower estimate]\label{prop:lower}
+There is a constant $C$ depending only on the fixed orbit and window such that every global Minkowski-Fock-normal Hadamard state with finite expected inertial energy $E=\tr(\rho d\Gamma(H))$ satisfies, for $T\ge1$,
+\begin{equation}
+ \cE_T(\rho)\ge-C\left(\sqrt{E/T}+E/T\right).
+ \label{eq:lower}
+\end{equation}
+\end{proposition}
+Write $h=g^2$ in the kernel estimates below.
+\section{Cylindrical modes and exact coefficients}
+Use the positive Minkowski-frequency cylindrical modes
+\[
+u_{mpk}=J_m(pr)e^{im\phi+ikz-iEt},\qquad E=\sqrt{p^2+k^2},\quad p>0,\quad k\in\R,\quad m\in\mathbb Z,
+\]
+with measure
+\begin{equation}\label{eq:measure}
+d\mu(m,p,k)=\frac{p\,dp\,dk}{8\pi^2E}.
+\end{equation}
+The angular integral has already been performed; there is no further angular factor. Along $\gamma$ the phase is $e^{-i\nu(q)s}$, where
+\[
+q=(m,p,k),\qquad \nu(q)=\Gamma(E-m\Omega).
+\]
+At $s=0$, the exact four tetrad-derivative coefficients are
+\begin{equation}\label{eq:kernelV}
+V(q)=\begin{pmatrix}
+-i\Gamma(E-m\Omega)J_m(pR)\\
+pJ'_m(pR)\\
+i\Gamma(m/R-R\Omega E)J_m(pR)\\
+ikJ_m(pR)
+\end{pmatrix}.
+\end{equation}
+In particular, the third entry is the derivative along the boosted orthonormal spatial vector $e_2$, not merely $R^{-1}\partial_\phi$.
+
+At fixed $m,k$, changing $p$ to $\nu$ gives $p\,dp/E=dE=d\nu/\Gamma$. Thus the direct-integral fiber measure is
+\begin{equation}\label{eq:fibermeasure}
+d\mu=\frac{dk\,d\nu}{8\pi^2\Gamma},\qquad E=m\Omega+\nu/\Gamma>|k|.
+\end{equation}
+All fiber integrals below are over this admissible set.
+
+\section{Uniform Bessel estimates, including the infrared}
+For every integer $m$ and real $x$, use
+\begin{equation}\label{eq:recurrences}
+J'_m(x)=\tfrac12(J_{m-1}(x)-J_{m+1}(x)),\qquad
+\frac{m}{R}J_m(pR)=\frac p2\bigl(J_{m-1}(pR)+J_{m+1}(pR)\bigr).
+\end{equation}
+The second identity is valid also for negative $m$. Since $|J_n(x)|\leq1$ for real $x$, these imply
+\[
+|pJ'_m(pR)|\leq p,\qquad |(m/R)J_m(pR)|\leq p.
+\]
+As $R\Omega=v$, every component of \eqref{eq:kernelV} therefore satisfies
+\begin{equation}\label{eq:IR}
+|V_m(p,k)|\leq C_0 E
+\end{equation}
+uniformly in $m,p,k$. In particular, no inference that $E\downarrow0$ forces $m=0$ is made; modes of every fixed angular momentum can approach zero inertial energy. The estimate $|V|^2/E\leq C E$ and the fiber interval $|k|<E$ give local integrability at $E=0$.
+
+For $n\geq0$, $r>1$ and $x\geq0$, the Bessel generating function and Cauchy's coefficient estimate give
+\begin{equation}\label{eq:Besselcircle}
+|J_n(x)|\leq r^{-n}\exp\!\left[\frac{x}{2}(r-r^{-1})\right].
+\end{equation}
+For any $w<1$, choose $r>1$ close enough to one that $c_w=\log r-\frac w2(r-r^{-1})>0$. Then $x\leq wn$ implies $|J_n(x)|\leq e^{-c_wn}$. To apply this to $J'_{m}$ and to the $mJ_m$ term in \eqref{eq:kernelV}, one uses orders $m-1$ and $m+1$. If $x\leq v m$ with $v<w<1$, then for all sufficiently large $m$ one has $x\leq w'(m-1)$ and $x\leq w'(m+1)$ for a fixed $w'<1$. The finitely many remaining orders are treated separately and absorbed into constants. For negative orders use $J_{-n}=(-1)^nJ_n$. This finite-order separation is necessary; the ratio $vm/(m-1)$ is not bounded by a fixed number below one for every small $m$.
+
+\subsection{Negative helical frequency}
+If $\nu<0$, then
+\[
+m\Omega=E+|\nu|/\Gamma,
+\quad m>\frac{|\nu|}{\Gamma\Omega},
+\quad pR\leq ER=vm-\frac R\Gamma|\nu|\leq vm.
+\]
+Fix $w\in(v,1)$. For all sufficiently large $m$, \eqref{eq:Besselcircle} applies to the orders $m,m-1,m+1$ with a common exponential rate. The finite set of smaller positive $m$ is absorbed separately. Using \eqref{eq:kernelV}, \eqref{eq:recurrences}, $E\leq m\Omega$, and $|k|<E$, there are constants $b,c,C>0$ such that
+\[
+|V_m(p,k)|\leq C E(1+m)^b e^{-cm},\qquad \nu<0.
+\]
+Hence, for $a(q)=|V(q)|/\sqrt E$, the fiber supremum and fiber integral obey
+\begin{equation}\label{eq:negative-envelope}
+a_*(\nu)+L(\nu)\leq C(1+|\nu|)^M e^{-c_-|\nu|},\qquad \nu<0,
+\end{equation}
+where
+\[
+a_*(\nu)=\sup_{m,k}a(m,k,\nu),\qquad
+L(\nu)=\sum_m\int_{|k|<E}\frac{dk}{8\pi^2\Gamma}\,a(m,k,\nu).
+\]
+The bound is uniform as $E\downarrow0$ by \eqref{eq:IR}.
+
+\subsection{Positive helical frequency}
+For $\nu\geq0$, admissibility implies $m\Omega+\nu/\Gamma=E>0$, so negative $m$ satisfy $|m|<\nu/(\Gamma\Omega)$. Choose $C_1$ large enough that for $m>C_1(1+\nu)$,
+\[
+pR\leq ER=vm+R\nu/\Gamma\leq wm
+\]
+for a fixed $w\in(v,1)$. Split into $|m|\leq C_1(1+\nu)$ and the remaining positive $m$. The first set has $O(1+\nu)$ sectors, $E\leq C(1+\nu)$, $|k|<E$, and $a\leq C\sqrt E$ by \eqref{eq:IR}; its contribution to $a_*$ and $L$ is polynomial in $1+\nu$. In the second set the Bessel-circle estimate applies to $m,m-1,m+1$ after excluding a fixed finite set of small $m$; the resulting polynomial in $m+\nu$ times $e^{-cm}$ is summable and has polynomial total bound in $1+\nu$. Thus
+\begin{equation}\label{eq:positive-envelope}
+a_*(\nu)+L(\nu)\leq C(1+\nu)^M,\qquad \nu\geq0.
+\end{equation}
+Combining \eqref{eq:negative-envelope} and \eqref{eq:positive-envelope},
+\begin{equation}\label{eq:one-sided}
+a_*(x)+L(x)\leq C(1+x_+)^M e^{-cx_-},\quad x_+=\max(x,0),\quad x_-=\max(-x,0).
+\end{equation}
+The same one-sided polynomial/exponential form holds for
+\[
+D_0(\nu)=\sum_m\int\frac{dk}{8\pi^2\Gamma}|V|^2,
+\qquad
+D_1(\nu)=\sum_m\int\frac{dk}{8\pi^2\Gamma}\frac{|V|^2}{E}.
+\]
+Indeed $D_1\leq a_*L$; for $D_0$ insert the extra factor $E=m\Omega+\nu/\Gamma$, which is polynomial on the low-$m$ positive branch and on the negative branch, while the high positive-$m$ tail is exponentially summable. At the zero-energy endpoint, \eqref{eq:IR} gives the explicit integrable bound $|V|^2/E\leq C E$.
+
+\section{The sampled quadratic form and the correct covariance factorization}
+Let $\gamma$ and $\alpha$ be the one-particle and anomalous two-point covariance forms of the state. The sampled vacuum-normal-ordered quadratic observable has the form
+\begin{equation}\label{eq:kernelquadratic}
+\cE_T(\rho)=\Tr(A_T\gamma)+\operatorname{Re}\Tr(B_T\alpha),
+\end{equation}
+with convention-dependent fixed factors absorbed into $B_T$, and kernels
+\begin{align}
+A_T(q,q')&=\wh\bigl(T(\nu(q)-\nu(q'))\bigr)V(q)^*\!\cdot V(q'),\\
+B_T(q,q')&=\wh\bigl(T(\nu(q)+\nu(q'))\bigr)V(q)\cdot V(q').
+\end{align}
+The number kernel is positive: it is the Gram form obtained by integrating
+\[g_T(s)^2\sum_A|V_A(s)\rangle\langle V_A(s)|.\]
+Hence only the anomalous term can lower the sampled energy.
+
+For clarity, two complementary covariance block inequalities follow from positivity of the state on linear combinations of annihilation and creation operators:
+\begin{equation}\label{eq:blocks}
+\begin{pmatrix}\gamma&\alpha\\\alpha^*&1+\bar\gamma\end{pmatrix}\geq0,
+\qquad
+\begin{pmatrix}1+\gamma&\alpha\\\alpha^*&\bar\gamma\end{pmatrix}\geq0.
+\end{equation}
+The first yields $\alpha=\gamma^{1/2}K(1+\bar\gamma)^{1/2}$; that factorization by itself does not put the energy weight on the correct side of $B_T$ in the estimate below. The second block follows directly by applying $\omega(AA^*)\geq0$ to $A=a(f)+a^\dagger(g)$. We instead use that block and Douglas factorization:
+\begin{equation}\label{eq:correct-factor}
+\alpha=(1+\gamma)^{1/2}K\bar\gamma^{1/2},\qquad \|K\|\leq1.
+\end{equation}
+All formulas are first read on bounded energy cutoffs, where the covariance operators are bounded; the extension is justified in Section~\ref{sec:cutoff}.
+
+Put $H=|\mathbf p|$ and define
+\[
+C_T=H^{-1/2}B_TH^{-1/2}.
+\]
+Using \eqref{eq:correct-factor}, cyclicity of the cutoff trace and Hilbert--Schmidt Cauchy--Schwarz give
+\begin{align}
+|\Tr(B_T\alpha)|
+&=\left|\Tr\left[(H^{1/2}\bar\gamma^{1/2})^*
+  H^{-1/2}B_T(1+\gamma)^{1/2}K\right]\right|\\
+&\leq \bigl[\Tr(H\gamma)\bigr]^{1/2}
+ \|H^{-1/2}B_T(1+\gamma)^{1/2}\|_{\HS}.
+\end{align}
+Since
+\begin{align}
+\|H^{-1/2}B_T(1+\gamma)^{1/2}\|_{\HS}^2
+&=\|H^{-1/2}B_T\|_{\HS}^2
+ +\|H^{-1/2}B_T\gamma^{1/2}\|_{\HS}^2\\
+&\leq \|B_TH^{-1/2}\|_{\HS}^2
+ +\|C_T\|_{\Op}^2\Tr(H\gamma),
+\end{align}
+where symmetry of the pair kernel and the real multiplication operator $H$ give $\|H^{-1/2}B_T\|_{\HS}=\|B_TH^{-1/2}\|_{\HS}$, and
+\[
+H^{-1/2}B_T\gamma^{1/2}=C_T H^{1/2}\gamma^{1/2}.
+\]
+Thus, with $E=\Tr(H\gamma)$,
+\begin{equation}\label{eq:weighted}
+|\Tr(B_T\alpha)|\leq \sqrt E\left(\|B_TH^{-1/2}\|_{\HS}^2
++E\|H^{-1/2}B_TH^{-1/2}\|_{\Op}^2\right)^{1/2}.
+\end{equation}
+This argument does not use $\Tr\gamma<\infty$.
+
+\section{Hilbert--Schmidt estimate}
+Using \eqref{eq:fibermeasure}, $|V(q)\cdot V(q')|\leq|V(q)||V(q')|$, and the definitions of $D_0,D_1$,
+\begin{equation}\label{eq:HSintegral}
+\|B_TH^{-1/2}\|_{\HS}^2\leq C\int_{\R^2}D_0(x)D_1(y)|\wh(T(x+y))|^2\,dx\,dy.
+\end{equation}
+The one-sided envelopes imply that $K(s)=\int D_0(x)D_1(s-x)dx$ obeys
+\[
+K(s)\leq C(1+s_+)^{M_1}e^{-c_1s_-}.
+\]
+For bounded $s$ and $|x|\to\infty$, the two arguments have opposite signs and the negative-side exponential controls the polynomial factor. For $s\to-\infty$, the interval where both arguments are negative is exponentially small, and on either exterior interval the negative argument still supplies exponential decay. Therefore this is a full-line convolution estimate. With $u=Ts$ and $T\geq1$,
+\begin{align}
+\|B_TH^{-1/2}\|_{\HS}^2
+&\leq \frac CT\int_\R K(u/T)|\wh(u)|^2du\\
+&\leq \frac{C_h}{T},
+\end{align}
+because $\wh$ is Schwartz.
+\begin{equation}\label{eq:HSbound}
+\boxed{\|B_TH^{-1/2}\|_{\HS}^2\leq C/T.}
+\end{equation}
+
+\section{Full-line weighted Schur estimate}
+The kernel of $H^{-1/2}B_TH^{-1/2}$ is bounded by
+\[
+C a(q)a(q')|\wh(T(\nu+\nu'))|.
+\]
+For fixed $q$ with $\nu=x$, its row integral is bounded by
+\[
+C a_*(x)\int_\R L(y)|\wh(T(x+y))|dy.
+\]
+\begin{lemma}[Opposite-sign Schur envelope]\label{lem:schur}
+If $a_*,L$ satisfy \eqref{eq:one-sided} and $f$ is Schwartz, then
+\[
+\sup_{x\in\R}a_*(x)\int_\R L(y)|f(T(x+y))|dy\leq C_f/T,
+\qquad T\geq1.
+\]
+\end{lemma}
+\begin{proof}
+Set $u=T(x+y)$. The row integral becomes
+\[
+\frac1T\int_\R a_*(x)L(-x+u/T)|f(u)|du.
+\]
+The one-sided envelopes imply, uniformly in $x,\delta$,
+\[
+a_*(x)L(-x+\delta)\leq C(1+|\delta|)^{2M+1}.
+\]
+If $|x|\leq2(1+|\delta|)$, both polynomial factors are bounded by a polynomial in $1+|\delta|$. If $|x|>2(1+|\delta|)$, the two arguments have opposite signs and at least one negative-side exponential absorbs every polynomial in $|x|$. Since $T\geq1$, the integrand is bounded by $C(1+|u|)^{2M+1}|f(u)|/T$, which is integrable.
+\end{proof}
+
+Apply Lemma~\ref{lem:schur} with $f=\wh$. The row bound is uniform over all mode labels and frequencies. The pair kernel is symmetric under interchange of its two variables, so the same estimate holds for columns. Schur's test gives
+\begin{equation}\label{eq:Schurbound}
+\boxed{\|H^{-1/2}B_TH^{-1/2}\|_{\Op}\leq C/T.}
+\end{equation}
+The integral is over the whole real line. In particular, the cancellation region $\nu'\simeq-\nu$ is controlled by the negative-frequency exponential envelope; no finite-strip restriction or spectral-gap assumption is used.
+
+\section{Removing the cutoff on smeared derivatives}\label{sec:cutoff}
+ Use projections onto $|m|\le n$ and $1/n\le H\le n$. They commute with $H$ and the cutoff covariance has trace at most $nE$. Thus every factorization above is needed only there. For the differentiated, spatially mollified field below, each one-particle coefficient $f_s$ and $H^{-1/2}f_s$ are square integrable, uniformly on the sampling interval. Indeed the derivative contributes one power of momentum and the spatial Fourier multiplier is Schwartz. The time phases do not change either norm. Projection errors tend to zero in both norms. By Cauchy--Schwarz in each particle sector,
+ \[
+  \|a(f)\psi\|\le\|H^{-1/2}f\|\|d\Gamma(H)^{1/2}\psi\|.
+ \]
+ For creation the squared norm gains $\|f\|^2\|\psi\|^2$. Applying these bounds to a density matrix decomposition and using dominated convergence gives convergence of all smeared quadratic expectations at fixed smoothing radius. The uniform cutoff estimates therefore pass to the full smeared observable without assuming that an unweighted full number covariance is bounded.
+ \section{Spatial mollification and the Hadamard state domain}
+A spectral momentum cutoff is not used as the definition of the local stress tensor. Choose a nonnegative radial $\eta\in C_c^\infty(\R^3)$ with $\int\eta=1$ and let $\eta_\epsilon(x)=\epsilon^{-3}\eta(x/\epsilon)$. At each orbit time, spatially mollify the differentiated field in inertial Cartesian coordinates. On shell this multiplies each mode by $\widehat\eta(\epsilon\mathbf p)$, where
+\[
+|\widehat\eta(\epsilon\mathbf p)|\leq1,\qquad
+\widehat\eta(\epsilon\mathbf p)\to1.
+\]
+Radiality makes the multiplier a function of $E=|\mathbf p|$ alone; it preserves $m$ and the helical phase. The pair kernel obtains the product of the two multipliers, and the number kernel remains a positive Gram kernel. All pair Hilbert--Schmidt and Schur estimates above are uniform in $\epsilon$.
+
+For each fixed $\epsilon>0$, the number kernel is also controlled as a quadratic form by $H$. Indeed its energy-conjugated fiber envelope is integrable in both helical directions: for large positive $\nu$, split into $E\geq\nu/(2\Gamma)$, where rapid decay of $\widehat\eta(\epsilon\mathbf p)$ applies, and $E<\nu/(2\Gamma)$, where $m< -\nu/(2\Gamma\Omega)$ and $pR/|m|<v$, so the Bessel-circle estimate applies. For negative $\nu$ the original negative-helical Bessel suppression applies. Schur's test with the number-kernel window $\wh(T(\nu-\nu'))$ therefore gives $H^{-1/2}A_{T,\epsilon}H^{-1/2}$ bounded for fixed $T,\epsilon$. Thus the mollified number expectation is finite for finite $E$, and is nonnegative.
+
+For every global Hadamard state, $W_\rho-W_0$ is smooth on all of Minkowski spacetime. Its differentiated restriction to the compact orbit segment selected by $g_T$ is smooth. The spatial approximate identity in both arguments therefore converges, with the required derivatives, uniformly on that compact segment. It follows that the sum of the mollified normal-ordered number and pair expectations converges to the actual point-split sampled energy. We do not assert that the two non-vacuum pieces converge separately as $\epsilon\downarrow0$. For every $\epsilon$, the number term is nonnegative and the pair term has the same lower bound \eqref{eq:weighted}, uniformly in $\epsilon$, because the multiplier has modulus at most one. Taking the limit of the full sum proves the lower bound for the actual local observable in the stated Hadamard domain.
+
+\section{Conclusion and consequences}
+Combining \eqref{eq:weighted}, \eqref{eq:HSbound}, and \eqref{eq:Schurbound} gives
+\[
+\cE_T(\rho)\geq-C\sqrt E\left(T^{-1}+ET^{-2}\right)^{1/2}
+\geq-C\left(\sqrt{E/T}+E/T\right),\qquad T\geq1.
+\]
+If $E_T^{\rm bud}=o(T)$, the theorem gives a lower bound tending to zero for the constrained infimum, while the Minkowski vacuum is an admissible state with sampled energy zero. Hence the infimum tends to zero. If $\cE_T(\rho_T)\leq-\varepsilon_0$, put $x_T=E(\rho_T)/T$. Then $\varepsilon_0\leq C(\sqrt{x_T}+x_T)$, which forces $x_T\geq c(\varepsilon_0,C)>0$. A fixed negative sampled value therefore requires $E(\rho_T)=\Omega(T)$.
+
+\section{Scope and literature boundary}
+The theorem concerns only the fixed four-dimensional free massless minimally coupled real scalar field, the specified subluminal circular orbit and tetrad, global Minkowski-Fock-normal quasifree Hadamard states, and fixed strict targets $I_{\rm circ}<e<0$. It does not assert attainment at $I_{\rm circ}$, uniformity as $e\downarrow I_{\rm circ}$, an optimal coefficient of $T$, an exact finite-$T$ minimizer, backreaction, interacting fields, other trajectories, or saturation of a published QEI constant.
+
+Fewster and Thompson derive stationary-worldline QEIs for the massless minimally coupled scalar field and explicitly leave attainment for non-inertial stationary curves, including uniform rotation, as an open issue in their QEI sense \cite{FewsterThompson}. The present result addresses strict interior targets above the all-global-Hadamard spectral infimum, with a global Minkowski-Fock normality requirement and a finite inertial-energy budget; it does not identify that infimum with their QEI constant. Fewster and Ford extend the QEI analysis to tetrads rotating relative to the Frenet--Serret frame and emphasize that optimized QEI bounds need not be sharp \cite{FewsterFord}. Again, no equality with their QEI constant is claimed.
+
+Slepian--Pollak develop the classical prolate-spheroidal theory of simultaneous time and frequency concentration \cite{SlepianPollak}. The present rank estimate uses only a direct Fourier-series truncation with a uniform absolute tail. No prolate-spheroidal optimality is invoked. Classical concentration theory does not establish CCR positivity, a Fock density matrix, Hadamard regularity, or the inertial-energy trace.
+
+\section{Conclusion}
+The nonvacuity proof gives $I_{\rm circ}<0$. For every fixed strict target $I_{\rm circ}<e<0$, the band-restricted physical point-derivative vectors admit a rank-$O(T)$ approximation by a complex subspace of the actual Minkowski one-particle space. Compressing a frozen strict-band covariance onto this subspace preserves the CCR by a symplectic direct-sum argument, produces a finite-mode Gaussian density matrix tensored with vacuum, remains globally Hadamard, and has expected inertial energy $O_e(T)$. The full real quadratic pairing, including mixed helical terms, converges uniformly on the sampling window. The finite-energy lower estimate then gives the matching $\Omega_e(T)$ cost. Hence the strict-target minimum energy scale is $\Theta_e(T)$.
+
+\section*{Declarations}
+\noindent Funding. No external funding was received.\\
+Conflicts of interest. The author declares no conflicts of interest.\\
+Data availability. All arguments are analytical. No datasets were generated.\\
+AI assistance. The author formulated the research questions and directed the research. The AI assistant carried out the research and drafted most of the manuscript under the author's direction. The author personally checked and understood some, but not all, parts of the work.
+\begin{thebibliography}{9}
+\bibitem{Circular} L. Tao, \emph{The Exact Long-Sampling Infimum for a Circular Observer in the Minkowski Vacuum}, manuscript, 2026.
+
+\bibitem{FewsterThompson} C. J. Fewster and J. Thompson, \emph{Quantum energy inequalities along stationary worldlines}, Class. Quantum Grav. \textbf{40} (2023), 175008, arXiv:2301.01698, doi:10.1088/1361-6382/ace233.
+\bibitem{FewsterFord} C. J. Fewster and D. L. Ford, \emph{Quantum Energy Inequalities with a twist: rotating frames along stationary worldlines}, arXiv:2610.14927 (2026).
+\bibitem{SlepianPollak} D. Slepian and H. O. Pollak, \emph{Prolate spheroidal wave functions, Fourier analysis and uncertainty---I}, Bell System Technical Journal \textbf{40} (1961), 43--63, doi:10.1002/j.1538-7305.1961.tb03976.x.
+\end{thebibliography}
+\end{document}

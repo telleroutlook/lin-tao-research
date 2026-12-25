@@ -1,0 +1,419 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[letterpaper,hmargin=0.95in,vmargin=0.9in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp Negative-Energy Asymptotics along Vanishing-Mass Paths under a Fixed Total-Energy Moment},pdfauthor={Lin Tao}}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calH}{\mathcal H}
+\title{Sharp Negative-Energy Asymptotics along Vanishing-Mass Paths under a Fixed Total-Energy Moment}
+\author{Lin Tao\\\small Independent Researcher, Shanghai, China\\\small \texttt{teller.lin@outlook.com}\\\small ORCID: 0009-0004-1291-515X}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider the four-dimensional free minimally coupled real Klein--Gordon field on Minkowski spacetime, sampled with a fixed proper-time window translated along a uniformly accelerated observer. Under a fixed moment bound on the actual total laboratory energy, we determine the sharp negative-energy asymptotics as the central boost tends to infinity and the mass tends to zero along an arbitrary path, including exact zero mass. For each fixed moment order $1\le p<2$, the coefficient is the energy-weighted norm of the full massless vacuum-to-two-particle vector. At $p=2$, the scale is instead $w\sqrt{\log(1/(m^2+w))}$, where $w$ is the inverse exponential of the central rapidity; the coefficient is a collinear two-particle integral. A finite-dimensional positive classical covariance remainder retains the entire number Gram and permits localization of only the pair term. The leading bound then uses the original state's hard Fock marginal and its true total-energy moment, not a comparison Gaussian state's moment. Genuine vacuum-plus-two-particle Hadamard vectors attain both coefficients asymptotically. No decay in the sum of momenta is assumed for the difference-phase number kernel.
+\end{abstract}
+\noindent\textbf{Keywords.} negative energy, mass shell, critical logarithm, total energy moments.
+
+\section{Observable and main results}
+Fix $a>0$, a real $g\in C_c^\infty(\mathbb R)$ with $\int g^2\dd\tau=1$, and the acceleration direction $+x$. We use metric $(+---)$ and natural units, measuring energies in a fixed reference unit. The central comoving inertial coordinates of the observer and its tetrad are
+\begin{align*}
+ X(\tau)&=a^{-1}(\sinh a\tau,\cosh a\tau,0,0),\\
+ e_0(\tau)&=(\cosh a\tau,\sinh a\tau,0,0),\\
+ e_1(\tau)&=(\sinh a\tau,\cosh a\tau,0,0),\qquad
+ e_2=(0,0,1,0),\quad e_3=(0,0,0,1).
+\end{align*}
+A translate of the fixed window has central rapidity $\eta$ in the laboratory; put $w=e^{-\eta}$. In the comoving coordinates the orbit and the observable are fixed, and the laboratory energy is obtained by the boost. For $m\ge0$ use the actual mass-$m$ Minkowski vacuum $\Omega_m$ and one-particle space
+\[
+ \calH_m=L^2(\mathbb R^3,\dd\mu_m),\qquad
+ \dd\mu_m(k)=\frac{\dd^3 k}{(2\pi)^3 2\omega},\qquad
+ \omega=\sqrt{|\mathbf k|^2+m^2}.
+\]
+All Fock sectors have their usual symmetric tensor-product norm. The massless zero-momentum set is null. With $F_A=e_A\cdot\partial\phi$ for $0\le A\le3$ and $F_4=m\phi$, define the vacuum-normal-ordered observable by its Hadamard expectation,
+\begin{equation}\label{eq:Q}
+ Q_m=\frac12\int g(\tau)^2\sum_{A=0}^4 :F_A(\tau)^2:\,\dd\tau.
+\end{equation}
+The notation $Q_m$ denotes this quadratic form (with point splitting where needed); no self-adjoint realization of the unsmeared-in-space number operator is required. On the actual mass-$m$ Fock space let
+\begin{equation}\label{eq:H}
+ H=w^{-1}\frac{\omega+k_x}{2}+w\frac{\omega-k_x}{2},\qquad \calE=d\Gamma(H).
+\end{equation}
+This is the total laboratory energy with vacuum energy zero. For fixed $M>0$ and $1\le p\le2$, set
+\begin{equation}\label{eq:opt}
+ N_-(m,w;p,M)=-\inf_{\rho}\langle Q_m\rangle_\rho,
+ \qquad \Tr\rho\calE^p\le M^p,
+\end{equation}
+where the infimum runs over global vacuum-Fock-normal Hadamard states at the actual mass, and the moment inequality is interpreted by the spectral calculus of the total energy. The vacuum is admissible. In particular the constraint is neither a one-particle moment nor a moment of a centered energy distribution.
+
+We take the Hilbert-space inner product linear in its second argument. Use $[a(k),a^*(l)]=\delta_\mu(k,l)$ and $a^*(f)^2\Omega_m=\sqrt{2}\,f\otimes f$. The creation vectors of $F_A$ are
+\[
+ b_A(\tau,k)=i(e_A(\tau)\cdot k)e^{ik\cdot X(\tau)}\quad(A\le3),\qquad b_4(\tau,k)=m e^{ik\cdot X(\tau)}.
+\]
+The symmetric creation-pair kernel $B_m$ and positive number Gram $N_m$ are
+\begin{align}
+ B_m(k,l)&=\int g^2\sum_A b_A(\tau,k)b_A(\tau,l)\dd\tau\notag\\
+ &=\int g^2\left[m^2-\sum_{A=0}^3(e_A\cdot k)(e_A\cdot l)\right]e^{i(k+l)\cdot X}\dd\tau,\label{eq:B}\\
+ N_m(k,l)&=\int g^2\sum_A b_A(\tau,k)\overline{b_A(\tau,l)}\dd\tau.\label{eq:N}
+\end{align}
+The number part is $d\Gamma(N_m)$, and the pair part is $\frac12\iint B_m a^*(k)a^*(l)\dd\mu_m(k)\dd\mu_m(l)+\mathrm{h.c.}$ The actual vacuum-to-two wavefunction is $A_m=B_m/\sqrt2$ (and is square integrable, as proved below). Let $h(k)=(\omega+k_x)/2$. On the massless two-particle space define
+\begin{equation}\label{eq:J0}
+ J_{p,0}=\|(h_1+h_2)^{-p/2}A_{m=0}\|_{\mathrm{Sym}^2\calH_0},\qquad 1\le p<2.
+\end{equation}
+For the critical case define the distinct collinear function on $(0,\infty)^2$ by $k_*(r)=r(1,-1,0,0)$ and
+\begin{align}
+ A_{\rm col}(r,s)&=-\frac1{\sqrt2}\int g^2\sum_{A=0}^3(e_A\cdot k_*(r))(e_A\cdot k_*(s))e^{i(k_*(r)+k_*(s))\cdot X}\dd\tau\notag\\
+ &=-\sqrt2\,rs\int g(\tau)^2 e^{2a\tau}e^{i(r+s)e^{a\tau}/a}\dd\tau,\label{eq:col}\\
+ C_g&=(2\pi)^{-4}\int_0^\infty\int_0^\infty|A_{\rm col}(r,s)|^2\dd r\dd s.\label{eq:C}
+\end{align}
+These are different norms, with different measures; in particular \eqref{eq:J0} is not a collinear restriction.
+\begin{theorem}\label{thm:main}
+Let $w\downarrow0$ and $m=m(w)\ge0$ tend to zero along any path, including the identically massless path. For fixed $a,g,M$ as above and each fixed $1\le p<2$,
+\begin{equation}\label{eq:sub}
+ \lim_{w\downarrow0}w^{-p/2}N_-(m(w),w;p,M)=2M^{p/2}J_{p,0},\qquad 0<J_{p,0}<\infty.
+\end{equation}
+For $p=2$, writing $\ell_w=\log(1/(m(w)^2+w))$ in the fixed energy units,
+\begin{equation}\label{eq:crit}
+ \lim_{w\downarrow0}\frac{N_-(m(w),w;2,M)}{Mw\sqrt{\ell_w}}
+ =2\sqrt{C_g}=\frac{2}{(2\pi)^2}\|A_{\rm col}\|_{L^2(\dd r\dd s)},\qquad 0<C_g<\infty.
+\end{equation}
+A fixed change of energy units inside the logarithm changes it by at most a bounded term. No relation between $m^2$ and $w$ is assumed. Neither limit asserts attainment of the infimum or uniformity in $p$ or $M$.
+\end{theorem}
+
+\section{Exact mass-shell coordinates and uniform phase estimate}\label{sec:coords}
+In the central comoving frame put
+\begin{equation}\label{eq:coords}
+ r=\frac{\omega-k_x}{2},\quad h=\frac{\omega+k_x}{2},\quad e=h/w,
+ \qquad \omega=r+h,\quad k_x=h-r,
+\end{equation}
+so $r,h>0$, $4rh\ge m^2$, $|k_\perp|^2=4rh-m^2$, and
+\[
+ H=h/w+wr=e+wr,\qquad wH=h+w^2r.
+\]
+In particular, with the stated signature,
+ \[
+  k\cdot X(\tau)=(r e^{a\tau}-h e^{-a\tau})/a,\qquad
+  k\cdot e_0=r e^{a\tau}+h e^{-a\tau}.
+ \]
+ Thus at $h=0$ both longitudinal contractions equal $r e^{a\tau}$ and the creation phase agrees with \eqref{eq:col}. The equalities hold away from the measure-zero chart boundary. At fixed $k_\perp$, $|\partial k_x/\partial r|=\omega/r$; at fixed $r$, $\dd^2 k_\perp=2r\dd h\dd\theta$ with $0\le\theta<2\pi$. The exact invariant measure, including the mass floor, is therefore
+\begin{equation}\label{eq:measure}
+ \dd\mu_m=c_\mu\dd r\dd h\dd\theta=c_\mu w\dd r\dd u\dd\theta,
+ \quad c_\mu=(2\pi)^{-3},\quad u=H\ge wr+\frac{m^2}{4wr}.
+\end{equation}
+Use $(s,f,\varphi)$ for the second leg's $(r,h,\theta)$ and $v=H(l)$. In the $h,f$ variables use the common quadrant and two angular circles with measure
+\[
+ \dd\nu=c_\mu^2\dd r\dd h\dd\theta\dd s\dd f\dd\varphi.
+\] Kernels are extended by zero outside the two actual mass floors. This embeds the integration spaces, not their physical states, in a common measure space. All angular variables are retained at finite parameters.
+
+On the fixed support of $g$, the amplitudes of $b_A$ before their exponentials and their time derivatives of every fixed order are bounded by $C\omega$ (including $m\le\omega$). For the same-sign phase $\Phi=(k+l)\cdot X$, future causality on the compact orbit segment gives $\Phi'\ge c(\omega_k+\omega_l)$ and $|\Phi^{(j)}|\le C_j(\omega_k+\omega_l)$ for $j\ge1$. In the region $\omega_k+\omega_l\ge1$, repeated integration by parts using $(i\Phi')^{-1}\partial_\tau e^{i\Phi}=e^{i\Phi}$ produces arbitrarily many inverse powers of $\omega_k+\omega_l$: the derivatives of each inverse phase factor are bounded by constants times the same inverse energy, and there are no boundary terms. Direct integration covers the remaining region. Hence for every $n$,
+\begin{equation}\label{eq:phase}
+ |B_m|\le C_n(r+h)(s+f)(1+r+s+h+f)^{-n}.
+\end{equation}
+Increasing the integration-by-parts order absorbs the numerator. We may thus use a common majorant
+\begin{equation}\label{eq:G}
+ |A_m|+|B_m|\le G_n=C_n(1+r+s+h+f)^{-n},
+\end{equation}
+with $n$ arbitrarily large and constants independent of $m,w$. In the laboratory-energy chart $S=r+s$, $q=u+v$, we have $S+h+f=(1-w^2)S+wq$. For $w\le1/2$ the right side of \eqref{eq:G} can therefore be replaced by $C_n(1+S+wq)^{-n}$. These estimates imply square integrability of the pair kernel for each fixed mass. At positive fixed $r,h,s,f$, the actual massive momenta and phase converge to their massless values as $m\to0$; eventually both mass floors are satisfied. This proves almost-everywhere convergence of the extended kernels in the common $h,f$ chart. We make no corresponding sum-energy decay assumption for the number kernel \eqref{eq:N}.
+
+\section{Weighted pair norms in the two regimes}\label{sec:norms}
+The hard set will always be a spectral set $\{H\ge R\}$; write $\Pi$ for this projection, $B_h$ and $A_h$ for kernels with both legs hard, and $B_c=B_m-B_h$ for the whole complement, including both mixed blocks. Set
+\begin{equation}\label{eq:J}
+ D_2=H_1+H_2,\qquad J_R=\|D_2^{-p/2}A_h\|,
+\end{equation}
+with $p,w,m$ suppressed in $J_R$. We use $C$ for constants allowed to depend on the fixed sampling and $p$, but not on the mass path, state or mollifier. Cutoff-dependent constants are subscripted.
+
+\subsection{Subcritical weights and hard norm}
+Fix $1\le p<2$ and $\delta>0$; take $R=\delta/w$, so the hard set is exactly $h+w^2r\ge\delta$. With $T=h+f$ and $x=h/T$, $\dd h\dd f=T\dd T\dd x$. For sufficiently large $n$,
+\begin{equation}\label{eq:integrable}
+ \int G_n^2(h+f)^{-p}\dd\nu<\infty,
+ \qquad \int G_n^2\max(h,f)^{-p}\dd\nu<\infty.
+\end{equation}
+Indeed $\max(h,f)^{-p}\le2^p T^{-p}$, and integrating $r,s$ bounds the radial factor by $C(1+T)^{2-2n}$, using $\int_0^\infty z(1+T+z)^{-2n}\dd z$. Thus the lower end is controlled by $\int_0^1T^{1-p}\dd T$ and the upper end by a rapid power. Define
+\[
+ \epsilon_p(\delta)^2=\int_{\min(h,f)<\delta}G_n^2\max(h,f)^{-p}\dd\nu.
+\]
+Dominated convergence gives $\epsilon_p(\delta)\to0$ as $\delta\downarrow0$. If $\min(wH_1,wH_2)<\delta$ then $\min(h,f)<\delta$, and $H_1\ge h/w$, $H_2\ge f/w$. Therefore
+\begin{align}
+ \int\frac{|B_c|^2}{\max(H_1,H_2)^p}\dd\mu_m^2&\le w^p\epsilon_p(\delta)^2,\label{eq:scsoft}\\
+ \int\frac{|B_m|^2}{\max(H_1,H_2)^p}\dd\mu_m^2&\le Cw^p,\notag\\
+ \|H^{-p/2}B_hH^{-p/2}\|_{\HS}&\le C(w/\delta)^p.\label{eq:schard}
+\end{align}
+Here and below an operator expression with inverse energy weights means the kernel divided by the respective energies. The last bound follows from the true hard threshold and the unweighted HS bound. No double inverse weight is used on the soft complement.
+
+In the exact hard sum norm \eqref{eq:J}, scaling by $w^{-p}$ gives
+\[
+ w^{-p}J_R^2=\int_{h+w^2r,\ f+w^2s\ge\delta}
+ \frac{|A_m|^2}{(h+f+w^2(r+s))^p}\dd\nu.
+\]
+The mass floors are already in the extended kernel. By \eqref{eq:integrable}, pointwise convergence, and the null threshold boundaries, for every specified mass path,
+\begin{equation}\label{eq:scJ}
+ w^{-p/2}J_{\delta/w}\longrightarrow J_{p,0,\delta}
+ :=\|\one_{\{h,f\ge\delta\}}(h+f)^{-p/2}A_{m=0}\|,
+ \qquad J_{p,0,\delta}\uparrow J_{p,0}\quad(\delta\downarrow0).
+\end{equation}
+This also establishes finiteness of \eqref{eq:J0}. Positivity follows from \eqref{eq:col}: for small positive $r,s$, $A_{\rm col}/(rs)\to-\sqrt2\int g^2e^{2a\tau}\dd\tau\ne0$. Continuity of the massless amplitude into the region $h,f>0$ yields a positive-measure region with $A_{m=0}\ne0$. Only this nonvanishing argument uses the collinear function in the subcritical case.
+
+\subsection{Critical hybrid weight and hard logarithm}
+Now fix $p=2$ and $R>0$ independent of $w,m$. Use $u=H(k)$ and $v=H(l)$ in \eqref{eq:measure}, with $W(T)^2=T+T^2$. The whole complement of the hard--hard block satisfies
+\begin{align}
+ \int\frac{|B_c|^2}{W(\max(u,v))^2}\dd\mu_m^2
+ &\le Cw^2\int_0^\infty\int_0^\infty(1+r+s)^{-2n}\dd r\dd s
+ \,2\int_0^\infty\frac{\min(T,R)}{T+T^2}\dd T\notag\\
+ &\le C_Rw^2.\label{eq:crsoft}
+\end{align}
+We extended the true mass floors to the quadrant only for this upper bound. The last integral including the factor $2$ equals $2[\log(1+R)+R\log(1+1/R)]$. It is integrable even when both energies vanish. On the hard--hard block,
+\begin{equation}\label{eq:crhard}
+ \|H^{-1}B_hH^{-1}\|_{\HS}^2\le C w^2\int(1+r+s)^{-2n}\dd r\dd s
+ \left(\int_R^\infty u^{-2}\dd u\right)^2\le Cw^2/R^2.
+\end{equation}
+Both estimates are independent of the relative rate of $m^2$ and $w$.
+
+\begin{lemma}[Exact hard logarithm]\label{lem:log}
+For each fixed $R>0$ and every vanishing-mass path,
+\begin{equation}\label{eq:log}
+ \frac{J_R^2}{w^2\ell_w}\longrightarrow C_g.
+\end{equation}
+The exact larger-leg hard one-sided norm satisfies
+\[
+ \left(\int|B_h|^2/\max(u,v)^2\dd\mu_m^2\right)^{1/2}\le2\sqrt2 J_R.
+\]
+\end{lemma}
+\begin{proof}
+Put $q=u+v$, $y=u/q$; the Jacobian is $q$, and the exact sum norm reads
+\begin{equation}\label{eq:logint}
+ J_R^2=c_\mu^2w^2\int |A_m|^2\one_{\mathcal D_R}\,
+ \dd r\dd s\dd\theta\dd\varphi\dd y\frac{\dd q}{q},
+\end{equation}
+where $0<y<1$ and $\mathcal D_R$ imposes $u,v\ge R$ and both floors of \eqref{eq:measure}. In particular $q\ge2R$ and $q\ge m^2/(wS)$ because $(1/r+1/s)/4\ge1/(r+s)$. Set $d_w=m^2+w$, $q_0=d_w/w\ge1$, $q_1=1/w$; eventually $d_w<1$. The exterior squared-norm contributions are $O_R(w^2)$. To see this, if $m^2\le w$, $q_0\le2$, so below $q_0$ the logarithmic length is at most $[\log(1/R)]_+$. If $m^2>w$, the lower mass floor makes that length at most $[\log(2S)]_+$. The radial majorant $C_R(1+S)^{-2n}(1+\log_+S)$ is integrable. For $q>q_1$, use $z=wq>1$ and $C_n(1+S+z)^{-2n}$ to obtain a finite radial and $\dd z/z$ integral, independent of the path. These bounds include both fraction endpoints and angular integrations.
+
+Inside $[q_0,q_1]$, put $q=(d_w/w)\exp(t\ell_w)$ for $0\le t\le1$. Then $\dd q/q=\ell_w\dd t$. For $0<t<1$, $q\to\infty$ and $wq=d_w^{1-t}\to0$. At fixed $r,s>0$, $0<y<1$, both floor-to-$q$ ratios tend to zero, since for instance
+\[
+ \frac{wr+m^2/(4wr)}q\le \frac{wr}q+\frac{d_w^t}{4r}\to0.
+\]
+The hard indicators also eventually hold. The exact momenta satisfy $h=w(u-wr)\to0$, $f=w(v-ws)\to0$, with transverse squares $4rh-m^2$ and $4sf-m^2$ tending to zero. The inverse longitudinal coordinate has the sign $h-r$, so the limit is $k_*(r),k_*(s)$ of \eqref{eq:col}. The same-sign integrand converges on the compact time support to that defining $A_{\rm col}$. On the whole interior in $(r,s,y,t,\theta,\varphi)$, $C_n(1+S)^{-2n}$ dominates $|A_m|^2\one_{\mathcal D_R}$. Its radial integral is finite; fraction strips have integral bounded by a constant times their width. Dominated convergence thus applies without a radial, angular, or fraction cutoff. In the limit $\int_0^1\dd y=\int_0^1\dd t=1$ and the two angular integrals give $(2\pi)^2$. Together with the exterior bounds and $\ell_w\to\infty$, this proves \eqref{eq:log}. The same estimate and the small-$r,s$ value used above establish $0<C_g<\infty$. Finally $1/\max(u,v)\le2/q$ and $B_h=\sqrt2 A_h$ prove the one-sided comparison. No claim of a full soft inverse-total-energy norm at zero mass is needed.
+\end{proof}
+
+\section{Classical positive remainder and localization}\label{sec:alg}
+The actual energy budget implies, for the one-particle density $\gamma$,
+\begin{equation}\label{eq:mom}
+ \Tr(H\gamma)\le M,\qquad \Tr(H^p\gamma)\le M^p.
+\end{equation}
+The first follows by the scalar moment inequality and the second by $\sum_i H_i^p\le(\sum_i H_i)^p$ sector by sector for $p\ge1$. These are positive weighted traces, meaningful even when $\Tr\gamma$ is infinite. We use them only as consequences of the original total moment.
+
+\begin{lemma}[Finite-dimensional classical remainder]\label{lem:psd}
+On finitely many real-basis CCR modes of the actual normalized state, let $\gamma_{ij}=\langle a_j^*a_i\rangle$ and $\alpha_{ij}=\langle a_i a_j\rangle$, with $\alpha^T=\alpha$. There is a symmetric matrix $\alpha_v=K_0\bar\gamma_0^{1/2}$, with $K_0$ unitary and $0\le\gamma_0\le\gamma$, such that
+\begin{equation}\label{eq:psd}
+ \begin{pmatrix}\gamma&\alpha-\alpha_v\\(\alpha-\alpha_v)^*&\bar\gamma\end{pmatrix}\ge0.
+\end{equation}
+For the complete compressed integral of squares \eqref{eq:Q}, this implies $\langle Q_m\rangle\ge\operatorname{Re}\Tr(\bar B_m\alpha_v)$, where kernels and field vectors are compressed to these modes.
+\end{lemma}
+\begin{proof}
+Use the uncentered symmetrized quadrature second moment $V$; the uncertainty inequality $V+i\Omega/2\ge0$ follows from positivity of linear combinations of quadratures, with $\Omega$ their real canonical symplectic matrix. In finite dimension $V>0$: a real vector of zero quadratic form would be annihilated by the positive Hermitian matrix $V+i\Omega/2$, hence also by the nonsingular $\Omega$. Williamson reduction gives $V=S\operatorname{diag}(\nu_j,\nu_j)S^T$ for real symplectic $S$ with $\nu_j\ge1/2$. Put $V_0=SS^T/2\le V$. In complex quadrature coordinates the symmetrized diagonal blocks have offsets $I/2$, which cancel in the difference. Hence
+\[
+ \begin{pmatrix}\gamma-\gamma_0&\alpha-\alpha_0\\(\alpha-\alpha_0)^*&\bar\gamma-\bar\gamma_0\end{pmatrix}\ge0,\qquad 0\le\gamma_0\le\gamma.
+\]
+Here $\gamma_0\ge0$ follows from the uncertainty inequality for $V_0$ (it is the symplectic transform of the vacuum matrix). In complex coordinates the purity identity is $C_0^{\rm sym}J C_0^{\rm sym}=J/4$, $J=\operatorname{diag}(I,-I)$. Its top-left block gives $\alpha_0\alpha_0^*=\gamma_0(1+\gamma_0)$. Takagi factorization of symmetric $\alpha_0$ and uniqueness of the positive solution for $\gamma_0$ give
+\[
+ \gamma_0=U\operatorname{diag}(n_j)U^*,\quad
+ \alpha_0=U\operatorname{diag}(\sqrt{n_j(1+n_j)})U^T,\quad n_j\ge0.
+\]
+Set $\alpha_v=U\operatorname{diag}(\sqrt{n_j})U^T$, $K_0=UU^T$. Because $0\le\sqrt{n(1+n)}-\sqrt n\le n$, the block with diagonals $\gamma_0,\bar\gamma_0$ and off-diagonal $\alpha_0-\alpha_v$ is positive: after the unitary congruence it consists of two-by-two blocks with eigenvalues $n_j\pm(\sqrt{n_j(1+n_j)}-\sqrt{n_j})$. Adding the preceding positive difference proves \eqref{eq:psd}. This comparison uses no moment of any Gaussian state.
+
+For a creation vector $b$ of a real square, its normal-ordered half-square expectation is $b^*\gamma b+\operatorname{Re}(b^*\alpha\bar b)$. With $\beta=\alpha-\alpha_v$, the expression with $\beta$ instead of $\alpha$ equals half of the positive quadratic form of \eqref{eq:psd} on $(b,\bar b)$. Thus only the $\alpha_v$ pairing needs to be bounded. Integrating and summing gives the asserted trace, using symmetry of $B_m,\alpha_v$. The pair convention is $\operatorname{Re}\sum_{ij}\overline{B_{ij}}\alpha_{ij}=\operatorname{Re}\Tr(\bar B\alpha)$, with the $1/2$ of the creation term canceled by its conjugate. The entire original number Gram, including mixed hard/soft entries and any nonzero means, is used here, before any localization.
+\end{proof}
+
+\subsection{Ordered weighted traces}
+Partition the actual spectrum of $H$ into $[R2^j,R2^{j+1})$, $j\in\mathbb Z$, and denote the lower bin endpoint by $b$ (not the creation vectors $b_A$). Then $b\le H<2b$ and the hard threshold is an exact bin boundary. Use finite-rank real projections inside finitely many bins, commuting with $b$ and $\Pi$ but not required to commute with $H$. By \eqref{eq:mom}, the weighted traces of the restricted covariance and of $\gamma_0$ satisfy the same bounds with $b$ and $b^p$, since a finite orthonormal sum inside each bin is bounded by the full positive trace. The same holds for conjugate matrices because the weights are real.
+
+For a symmetric trace kernel $K_B=\bar B$ order by row bin: retain the larger-row blocks and half of each equal-bin block, discarding the smaller-row blocks. The resulting $K_>$ satisfies $K_B=K_>+K_>^T$, so its contraction with a symmetric covariance is half of the full trace. This ordering is performed before compression. With a real positive bin weight $D$, and $G=\bar\gamma_0^{1/2}$, cyclicity gives
+\begin{equation}\label{eq:one}
+ \Tr(K_>\alpha_v)=\Tr[(D^{-1}K_>K_0)(GD)],
+ \qquad |\Tr(K_>\alpha_v)|\le\|D^{-1}K_>\|_{\HS}\|GD\|_{\HS}.
+\end{equation}
+No weight is commuted through a covariance or contraction. For the complement take $D=b^{p/2}$ in the subcritical case and $D=(b+b^2)^{1/2}$ in the critical case. On selected blocks the row inverse squared weight is bounded by $2^p/\max(H_1,H_2)^p$ or $4/W(\max(H_1,H_2))^2$, respectively. Since projections commute with the bin weights, HS norms of compressed ordered weighted kernels cannot exceed the continuum estimates. By \eqref{eq:scsoft}, \eqref{eq:crsoft}, and \eqref{eq:mom},
+\begin{equation}\label{eq:softbound}
+ |\Tr(\bar B_c\alpha_v)|\le E_c:=
+ \begin{cases}
+ C M^{p/2}w^{p/2}\epsilon_p(\delta),&1\le p<2,\\
+ C_Rw\sqrt{M+M^2},&p=2.
+ \end{cases}
+\end{equation}
+This includes both mixed orientations without using any double inverse weight on soft--soft.
+
+On the hard--hard block, \eqref{eq:psd} gives the identity-free factorization $\beta_h=\gamma_h^{1/2}K\bar\gamma_h^{1/2}$, $\|K\|\le1$, where $\gamma_h$ is the actual restricted hard covariance. Indeed the positivity of a block $\left(\begin{smallmatrix}X&Y\\Y^*&Z\end{smallmatrix}\right)$ implies $|\langle x,Yz\rangle|^2\le\langle x,Xx\rangle\langle z,Zz\rangle$ by the scalar quadratic inequality, which yields $Y=X^{1/2}KZ^{1/2}$ on the ranges of the square roots, extended by zero. With $D=b^{p/2}$ on the hard modes, cyclicity gives
+\begin{equation}\label{eq:two}
+ \Tr(K_{B_h}\beta_h)=\Tr[(D^{-1}K_{B_h}D^{-1})(D\gamma_h^{1/2})K(\bar\gamma_h^{1/2}D)].
+\end{equation}
+The last product has trace norm at most $M^p$, by Hilbert--Schmidt H\"older and \eqref{eq:mom}. Equations \eqref{eq:schard} and \eqref{eq:crhard}, with fixed bin comparison factors, bound the first operator by its HS norm. We conclude
+\begin{equation}\label{eq:rembound}
+ |\Tr(\bar B_h\beta_h)|\le E_h:=
+ \begin{cases}
+ C_\delta M^pw^p,&1\le p<2,\\
+ CM^2w/R,&p=2.
+ \end{cases}
+\end{equation}
+Replacing only the hard--hard component of $\alpha_v$ by $\alpha-\beta$, Lemma~\ref{lem:psd} and \eqref{eq:softbound}--\eqref{eq:rembound} yield on each compression
+\begin{equation}\label{eq:loc}
+ \langle Q\rangle\ge\operatorname{Re}\Tr(\bar B_h\alpha_h)-E_c-E_h.
+\end{equation}
+Thus the leading term is the actual hard anomalous covariance; the comparison covariance is not assigned a total-energy constraint.
+
+\section{Continuum passage and the original hard marginal}\label{sec:actual}
+\subsection{Compression and point splitting}
+At fixed $w,m$, use a real, even, nonnegative smooth compactly supported spatial approximate identity of integral one in the central comoving inertial frame. Smear the field at each time by spatial translations in these fixed coordinates with tetrad coefficients held fixed. Its Fourier multiplier $\mu_\varepsilon$ is real, $|\mu_\varepsilon|\le1$, rapidly decreasing in spatial momentum for fixed $\varepsilon>0$, and tends pointwise to one. The smeared vectors $v_{A,\tau}=\mu_\varepsilon b_A(\tau)$ again generate a complete real-square Gram, and the pair kernel is multiplied on both legs. All weighted estimates above hold uniformly in $\varepsilon$.
+
+At fixed $w,m,\varepsilon$, $w\omega\le H\le w^{-1}\omega$ and $|v_{A,\tau}|\le C\omega|\mu_\varepsilon|$ on the time support, so
+\begin{equation}\label{eq:dom}
+ \sup_\tau\big(\|v_{A,\tau}\|+\|b^{-1/2}v_{A,\tau}\|\big)<\infty.
+\end{equation}
+The infrared at $m=0$ is harmless: the radial measure is proportional to $\omega\dd\omega$ and $H^{-1}\omega^2\le w^{-1}\omega$. At positive mass there is no zero-energy singularity. The mollifier handles the ultraviolet; $b\ge H/2$. Increasing real finite-rank projections inside each retained bin and then exhausting bins gives convergence of $Pv$ to $v$ both in norm and in the $b^{-1/2}$-weighted norm, by orthogonal convergence in each bin and summing the squared tails.
+
+For any actual state of first moment at most $M$, the sectorwise weighted Cauchy--Schwarz inequality for the annihilation form gives
+\begin{align}
+ n_\rho(z):=\langle a^*(z)a(z)\rangle_\rho&\le M\|H^{-1/2}z\|^2,\notag\\
+ |\langle a(v)a(z)\rangle_\rho|^2&\le (n_\rho(v)+\|v\|^2)n_\rho(z),\label{eq:fieldbound}
+\end{align}
+with the legs interchangeable in the pair bound; number pairings have ordinary Cauchy--Schwarz. The first estimate follows by Cauchy--Schwarz with weight $H$ in the integrated variable on each symmetric sector and then summing, and the second is positivity and CCR. These inequalities justify passage for the true pair and number expectations by replacing one vector at a time by its projection error. The dominator \eqref{eq:dom} is uniform on the compact time support for fixed parameters, and the same reasoning applies to $\Pi v$ because the projections commute with $\Pi$. Thus \eqref{eq:loc} passes to
+\begin{equation}\label{eq:cont}
+ \langle Q_{m,\varepsilon}\rangle_\rho\ge\langle P_{h,\varepsilon}\rangle_\rho-E_c-E_h,
+\end{equation}
+where $P_{h,\varepsilon}$ is the actual pair-only form with both legs hard. No comparison covariance is taken to a continuum limit. No compressed state is required to have the original total moment or to be Hadamard.
+
+\subsection{Hard Fock space: true vacuum coherence and excited contribution}
+The exact spectral hard/soft factorization of Fock space gives a normal hard marginal $\rho_h$ of the original state. Its energy $\calE_h=d\Gamma(H|_{\Pi\calH_m})$ satisfies
+\begin{equation}\label{eq:hardbudget}
+ \Tr\rho_h\calE_h^p\le M^p,
+\end{equation}
+because $\calE=\calE_h+\calE_s$ with commuting nonnegative terms. In particular the conclusion holds with arbitrary soft spectators and correlations. Write $P_0$ for the hard vacuum projection, $P_*=1-P_0$, $\sigma=P_*\rho_h P_*$ and $t=\Tr\sigma$. The actual spectrum gives $\calE_h\ge RP_*$ and these projections commute with energy. Thus
+\begin{equation}\label{eq:t}
+ t\le(M/R)^p,\qquad \Tr\sigma\calE_h^p\le M^p.
+\end{equation}
+The hard marginal has finite number mean since $\calE_h\ge R\mathcal N_h$. No second number moment is needed at $p<2$. At fixed parameters the hard pair creation operator with HS kernel has a form bound by a constant times $\mathcal N_h+1$: on the $n$-particle sector its creation part maps to the $n+2$ sector with norm at most $\frac12\sqrt{(n+1)(n+2)}\|B_h\|_{\HS}$, by symmetrizing the tensor product. Summing matrix elements by Cauchy--Schwarz proves the form bound. Hence the vacuum/excited decomposition is legitimate on this marginal, including for the mollified kernel.
+
+The pair form changes hard particle number by two. Its only vacuum--excited matrix element is to the two-particle sector, with vector $A_{h,\varepsilon}=(\mu_\varepsilon\otimes\mu_\varepsilon)A_h$. For a spectral decomposition $\rho_h=\sum_j q_j|\psi_j\rangle\langle\psi_j|$, write $c_j$ for the vacuum coefficient and $\psi_{j,2}$ for the hard two-particle component. The absolute cross expectation is bounded by
+\begin{align}
+ 2\left|\operatorname{Re}\sum_j q_j\bar c_j\langle A_{h,\varepsilon},\psi_{j,2}\rangle\right|
+ &\le2\|D_2^{-p/2}A_{h,\varepsilon}\|
+ \left(\sum_jq_j|c_j|^2\right)^{1/2}
+ \left(\sum_jq_j\|D_2^{p/2}\psi_{j,2}\|^2\right)^{1/2}\notag\\
+ &\le 2 M^{p/2}J_R.\label{eq:vac}
+\end{align}
+The last weighted sum is bounded by \eqref{eq:hardbudget}, because $D_2$ is the exact two-particle restriction of the total hard energy, and the vacuum weight is at most one. The mollifier is a contraction in this weighted norm. This is the sole leading coefficient estimate: neither a larger-leg weight nor a sum of individual $p$-moments replaces the total moment.
+
+For the subnormalized functional $\sigma$, positivity and CCR on finite hard modes imply
+\[
+ \begin{pmatrix}tI+\gamma_\sigma&\alpha_\sigma\\\alpha_\sigma^*&\bar\gamma_\sigma\end{pmatrix}\ge0,
+ \qquad\alpha_\sigma=(tI+\gamma_\sigma)^{1/2}K\bar\gamma_\sigma^{1/2},\quad\|K\|\le1.
+\]
+Let $S_t=(tI+\gamma_\sigma)^{1/2}-\sqrt t I$; functional calculus yields $0\le S_t^2\le\gamma_\sigma$. Thus $\alpha_\sigma=\sqrt t K G_\sigma+S_t K G_\sigma$ with $G_\sigma=\bar\gamma_\sigma^{1/2}$. Order the symmetric trace kernel $K_{h,>}$ before splitting the symmetric $\alpha_\sigma$ (its two summands need not be symmetric). With $D=b^{p/2}$ the two traces are
+\begin{align*}
+ \Tr(K_{h,>}K G_\sigma)&=\Tr[(D^{-1}K_{h,>}K)(G_\sigma D)],\\
+ \Tr(K_{h,>}S_t K G_\sigma)&=\Tr[(D^{-1}K_{h,>}D^{-1})(DS_t)K(G_\sigma D)].
+\end{align*}
+The weighted covariance factors satisfy $\|G_\sigma D\|_{\HS}^2,\|DS_t\|_{\HS}^2\le M^p$ by \eqref{eq:t}, the sectorwise moment inequality, and $S_t^2\le\gamma_\sigma$. The one-sided kernel bounds are $Cw^{p/2}$ at $p<2$ by \eqref{eq:integrable}, and $CJ_R$ at $p=2$ by Lemma~\ref{lem:log}, with bin factors independent of $R$. The double-weighted norms are those of \eqref{eq:schard}, \eqref{eq:crhard}; ordering does not increase them. Restoring the factor two for the ordered trace and $\sqrt t\le(M/R)^{p/2}$ gives
+\begin{equation}\label{eq:exc}
+ |\langle P_{h,\varepsilon}\rangle_\sigma|\le
+ \begin{cases}
+ C_\delta M^pw^p,&1\le p<2,\\
+ C(M/R)M J_R+CM^2w/R,&p=2.
+ \end{cases}
+\end{equation}
+Here the true $R$ is $\delta/w$ in the first case. The constants in the second line apart from explicit $R$ are independent of $R$. The compression limit for these pairings follows either from the hard number form bound and HS convergence of the kernels, or from \eqref{eq:fieldbound} with $t\|v\|^2$ in the CCR term and $\Tr\sigma\calE_h\le M$. Restriction to modes does not renormalize the functional. This proves \eqref{eq:exc} for the original excited hard block with its correct $tI$.
+
+\subsection{Upper bounds for the uncut observable}
+Combining \eqref{eq:cont}, \eqref{eq:vac} and \eqref{eq:exc}, including \eqref{eq:softbound}--\eqref{eq:rembound}, gives
+\begin{align}
+ -\langle Q_{m,\varepsilon}\rangle_\rho&\le2M^{p/2}J_{\delta/w}+CM^{p/2}w^{p/2}\epsilon_p(\delta)+C_\delta M^pw^p,&p<2,\label{eq:usc}\\
+ -\langle Q_{m,\varepsilon}\rangle_\rho&\le(2+CM/R)M J_R+C_R w\sqrt{M+M^2}+CM^2w/R,&p=2.\label{eq:ucr}
+\end{align}
+The right sides are uniform in the original state and the mollifier. At each fixed $w,m$ the Hadamard state's two-point difference from the same-mass vacuum is smooth. Smearing both spatial variables and taking the differentiated diagonal converges on the compact time segment to the original sampled observable, with the same vacuum subtraction and mass term. Thus $Q_{m,\varepsilon}$ can be replaced by $Q_m$ in these inequalities state by state. The order is finite ranks, band exhaustion, mollifier removal at fixed parameters, and only then the path limit. No uniform point-split convergence over states or masses is needed.
+
+Take the supremum over the original states. For $p<2$, divide \eqref{eq:usc} by $w^{p/2}$, take the path limit at fixed $\delta$, and use \eqref{eq:scJ}. Sending $\delta\downarrow0$ yields the upper coefficient in \eqref{eq:sub}. For $p=2$ divide \eqref{eq:ucr} by $Mw\sqrt{\ell_w}$ and take the path limit at fixed $R$, using \eqref{eq:log} and $\ell_w\to\infty$. The upper limit is at most $(2+CM/R)\sqrt{C_g}$. Only then send $R\to\infty$, giving the upper coefficient in \eqref{eq:crit}.
+
+\section{Matching actual Hadamard trials}\label{sec:trials}
+We use only the actual vacuum and two-particle sector. For a real symmetric cutoff $0\le\chi\le1$ (which may depend on $w$), define on the genuine two-particle space
+\begin{equation}\label{eq:trial}
+ Z_\chi=\|D_2^{-p/2}\chi A_m\|,\qquad
+ \zeta_w=-\frac{(M')^{p/2}}{Z_\chi}D_2^{-p}\chi A_m,\qquad
+ \Psi_w=\frac{\Omega_m+\zeta_w}{\sqrt{1+\|\zeta_w\|^2}},
+\end{equation}
+where $0<M'<M$ is fixed and we use cutoffs for which $Z_\chi>0$ at sufficiently small $w$. The exact moment is
+\begin{equation}\label{eq:trialbudget}
+ \langle\Psi_w,\calE^p\Psi_w\rangle=\frac{\|D_2^{p/2}\zeta_w\|^2}{1+\|\zeta_w\|^2}
+ =\frac{(M')^p}{1+\|\zeta_w\|^2}\le M^p.
+\end{equation}
+The pair form has no diagonal expectation within either of these two sectors; the uncut vacuum-to-two contribution is
+\begin{equation}\label{eq:trialcross}
+ -\frac{2(M')^{p/2}}{Z_\chi(1+\|\zeta_w\|^2)}\int D_2^{-p}\chi|A_m|^2\dd\mu_m^2
+ \le-\frac{2(M')^{p/2}Z_\chi}{1+\|\zeta_w\|^2},
+\end{equation}
+since $\chi\ge\chi^2$. The sign uses the actual complex wavefunction, and the two integrals with $\chi$ and $\chi^2$ are not identified. We estimate the original positive number contribution in each regime below. For the cutoffs specified there, at each fixed $w,m$ the wavefunction is smooth and compactly supported in Cartesian momentum variables, away from the massless zero momentum. The boost to laboratory momenta is smooth at finite parameters. The difference of the two-point function from the actual vacuum is a finite sum of compact momentum integrals, differentiable to every spacetime order. Thus the normalized trial is a genuine global Fock-normal Hadamard state, not a formal covariance.
+
+\subsection{Subcritical trial}
+Take a fixed smooth symmetric compact cutoff in $r,h,s,f>0$, bounded away from the four low ends and independent of angles. Its support lies within the true mass floors and away from polar degeneracy for sufficiently small $m$. The Cartesian support is compact, and all cutoff functions and $A_m$ are smooth there. By \eqref{eq:integrable} and dominated convergence,
+\begin{equation}\label{eq:subtrialnorm}
+ w^{-p/2}Z_\chi\to Z_{0,\chi}:=\|(h+f)^{-p/2}\chi A_{m=0}\|>0
+\end{equation}
+for cutoffs with nonzero limiting norm. Since $D_2\ge c_\chi/w$ on the support, \eqref{eq:trialbudget} implies $\|\zeta_w\|^2\le C_\chi(M')^pw^p$. To control the uncut number expectation, the one-particle projection of the support lies in a fixed compact region in the common chart of bounded measure, with bounded comoving energies. Formula \eqref{eq:N} bounds the number kernel on this region times itself by a uniform constant using the unintegrated amplitudes, so its restricted operator norm is uniformly bounded (by its HS norm). On the symmetric two-particle sector both legs contribute; hence
+\begin{equation}\label{eq:subnum}
+ 0\le\langle\zeta_w,d\Gamma(N_m)\zeta_w\rangle\le 2C_\chi\|\zeta_w\|^2=O_\chi(w^p)
+\end{equation}
+for fixed $M'$. The number operator has no vacuum or vacuum--two term. Combining \eqref{eq:trialcross}, \eqref{eq:subtrialnorm}, and \eqref{eq:subnum}, the path lower limit of $w^{-p/2}N_-$ is at least $2(M')^{p/2}Z_{0,\chi}$. Exhaust the quadrant by such symmetric compact cutoffs tending pointwise to one, after the path limit. Equation \eqref{eq:integrable} gives $Z_{0,\chi}\to J_{p,0}$. Then send $M'\uparrow M$. This matches \eqref{eq:sub}.
+
+\subsection{Critical trial}
+Fix $R>0$, a smooth radial cutoff $0\le z\le1$ compactly supported in $(0,\infty)$, a smooth symmetric fraction cutoff $0\le\xi(y)\le1$ compactly supported in $(0,1)$, and smooth functions $0\le\psi,\kappa\le1$ with $\psi(x)=0$ for $x\le1$, $\psi(x)=1$ for $x\ge2$, $\kappa(x)=1$ for $0\le x\le1/2$, $\kappa(x)=0$ for $x\ge1$. Use
+\begin{equation}\label{eq:crcut}
+ \chi_w=z(r)z(s)\xi(u/(u+v))\psi(u/R)\psi(v/R)\kappa(w(u+v)).
+\end{equation}
+For fixed $w$ its support is compact in the true momentum coordinates and excludes zero momentum, since $r,s$ are bounded away from zero. It is smooth in Cartesian coordinates even at the transverse axis, as no angular coordinate cutoff is used. At each interior point of the logarithmic change of variables in Lemma~\ref{lem:log}, the two hard cutoffs and $\kappa$ tend to one. The same dominated convergence and exterior estimates, now with $\chi_w^2$, give
+\begin{equation}\label{eq:crtrialnorm}
+ \frac{Z_{\chi_w}^2}{w^2\ell_w}\to C_\chi=(2\pi)^{-4}\int z(r)^2z(s)^2|A_{\rm col}(r,s)|^2\dd r\dd s\int_0^1\xi(y)^2\dd y.
+\end{equation}
+Choose cutoffs with $C_\chi>0$. The fixed radial supports, $u,v\ge R$, and \eqref{eq:G} imply
+\[
+ \|D_2^{-2}\chi_w A_m\|^2\le Cw^2\int_R^\infty\int_R^\infty(u+v)^{-4}\dd u\dd v=O_R(w^2).
+\]
+By \eqref{eq:trial} and \eqref{eq:crtrialnorm}, $\|\zeta_w\|^2=O_{R,\chi,M'}(1/\ell_w)$. It remains to estimate the uncut number form; the number kernel must not be replaced by a same-sign phase kernel. On the support of either trial wavefunction, each radial variable is at most a fixed $r_1$, each laboratory energy is at most $1/w$, and $\omega=(1-w^2)r+wH\le r_1+1$. Hence \eqref{eq:N} directly bounds $|N_m(k,k')|$ by a constant on the active one-particle region. In the actual $\dd\mu_m^2$ normalization,
+\[
+ |\zeta_w(k,l)|\le\frac{CM'}{w\sqrt{\ell_w}}(u+v)^{-2}
+\]
+on its support. Symmetry gives the full number expectation as
+\begin{equation}\label{eq:num3}
+ 2\int\overline{\zeta_w(k,l)}N_m(k,k')\zeta_w(k',l)\dd\mu_m(k)\dd\mu_m(k')\dd\mu_m(l)\ge0.
+\end{equation}
+The three invariant measures supply $w^3$ and the two wavefunctions $w^{-2}/\ell_w$. All radial and angular integrals have bounded volumes. Extending the true energy domains to $[R,\infty)$ for an absolute upper bound yields the finite integral
+\[
+ \int_R^\infty\left(\int_R^\infty (u+v)^{-2}\dd u\right)^2\dd v
+ =\int_R^\infty(R+v)^{-2}\dd v=\frac1{2R}.
+\]
+Therefore the full number term in \eqref{eq:num3} is $O_{R,\chi}((M')^2w/\ell_w)=o(w\sqrt{\ell_w})$. Together with \eqref{eq:trialbudget}--\eqref{eq:trialcross}, this gives
+\[
+ \liminf_{w\downarrow0}\frac{N_-(m(w),w;2,M)}{Mw\sqrt{\ell_w}}\ge 2(M'/M)\sqrt{C_\chi}.
+\]
+Exhaust the fixed radial and fraction cutoffs after the path limit, so $C_\chi\to C_g$, then let $M'\uparrow M$. The lower bound matches \eqref{eq:crit}. The upper and lower arguments complete the proof of Theorem~\ref{thm:main}.\qed
+
+\section{Context, scope, and limitations}
+The worldline quantum energy inequalities for free fields are state-independent lower bounds, not optimizations at a fixed total laboratory-energy moment. Fewster and Thompson \cite[Sec.~5.2, Eqs.~(5.3)--(5.5)]{FT} use the same uniformly accelerated geometry (with their metric convention) and compute the massless stationary-worldline QEI; their Eq.~(1.1) has no total-energy budget. Eveson and Fewster \cite[Eqs.~(1), (8)--(9)]{EF} study inertial-worldline bounds and their mass and sampling-duration dependence, not late translates of a fixed accelerated window with a fixed laboratory-energy moment. Ford, Helfer and Roman \cite[Sec.~II.1]{FHR} use vacuum--multimode-two-particle superpositions to exhibit negative energy for spatial averages; the coherence construction itself is established methodology. The bosonic block-operator framework of Nam, Napiórkowski and Solovej \cite[Theorems~1--2]{NNS} concerns diagonalization and implementability under operator hypotheses. Our comparison uses only finite-dimensional covariance algebra and not their infinite-dimensional diagonalization or a Gaussian minimization assumption. In these inspected results the joint mass-path optimization and the two sharp coefficients under \eqref{eq:opt} are not supplied. This is a targeted comparison, not an exhaustive priority determination.
+
+The exact zero-mass first-moment endpoint is treated here as an already established special case \cite{Moment}, not as a separate novelty claim. The present subcritical proof uses the full massless vector and does not extend to $p=2$ by substitution: the joint low-end integral in \eqref{eq:integrable} ceases to be integrable there. The critical proof instead uses a fixed true laboratory hard threshold and the logarithmic shell of the exact sum energy. For $m^2=\lambda w$, fixed $\lambda>0$, $\ell_w=\log(1/w)-\log(1+\lambda)$, so the critical theorem also gives the fixed-rescaled-mass coefficient. Both conclusions concern this free minimally coupled scalar, the fixed real sampling function and uniformly accelerated orbit, and the fixed actual total moment. We make no claim about fixed positive mass, varying moment order, varying budget, $p>2$, another trajectory, interacting fields, or optimal-state existence. All estimates are valid along arbitrary vanishing-mass sequences; no uniform rate of approach is asserted.
+
+\small\section*{Declarations}
+\noindent Funding. No external funding was received.\\
+Conflicts of interest. The author declares no conflicts of interest.\\
+Data availability. All arguments are analytical. No datasets were generated.\\
+AI assistance. The author formulated the research questions and directed the research. The AI assistant carried out the research and drafted most of the manuscript under the author's direction. The author personally checked and understood some, but not all, parts of the work.
+\begin{thebibliography}{9}
+\bibitem{Moment} L. Tao, \emph{A Three-Phase Law and the Sharp First-Moment Endpoint for Late-Time Negative Energy under Total-Energy Moment Constraints}, manuscript, 2026.
+ \bibitem{FT} C. J. Fewster and J. Thompson, ``Quantum energy inequalities along stationary worldlines,'' \emph{Class. Quantum Grav.} \textbf{40} (2023), 175008, \href{https://arxiv.org/abs/2301.01698}{arXiv:2301.01698}.
+\bibitem{EF} S. P. Eveson and C. J. Fewster, ``Mass dependence of quantum energy inequality bounds,'' \emph{J. Math. Phys.} \textbf{48} (2007), 093506, \href{https://arxiv.org/abs/math-ph/0702074}{arXiv:math-ph/0702074}.
+\bibitem{FHR} L. H. Ford, A. D. Helfer and T. A. Roman, ``Spatially averaged quantum inequalities do not exist in four-dimensional spacetime,'' \emph{Phys. Rev. D} \textbf{66} (2002), 124012, \href{https://arxiv.org/abs/gr-qc/0208045}{arXiv:gr-qc/0208045}.
+\bibitem{NNS} P. T. Nam, M. Napiórkowski and J. P. Solovej, ``Diagonalization of bosonic quadratic Hamiltonians by Bogoliubov transformations,'' \emph{J. Funct. Anal.} \textbf{270} (2016), 4340--4368, \href{https://arxiv.org/abs/1508.07321}{arXiv:1508.07321}.
+\end{thebibliography}
+\end{document}

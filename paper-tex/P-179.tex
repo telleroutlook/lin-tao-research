@@ -1,0 +1,825 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1.1in]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Sharp switching work for an exact finite-time local vacuum exchange},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Sharp switching work for an exact finite-time local vacuum
+exchange}
+  \author{Lin Tao\\[2pt]\small Independent Researcher, Shanghai, China\\
+    \small\href{mailto:teller.lin@outlook.com}{teller.lin@outlook.com}\enspace
+    \href{https://orcid.org/0009-0004-1291-515X}{ORCID: 0009-0004-1291-515X}}
+  \hypersetup{pdfauthor={Lin Tao}}
+\date{}
+
+\allowdisplaybreaks[2]
+\begin{document}
+\maketitle
+\begin{abstract}
+A smooth compact rotation of two equal-mass Klein--Gordon fields in one
+spatial dimension can replace the measured field on one interval by an
+independent vacuum copy while leaving a separated interval untouched. We
+show that for a prescribed pulse of duration \(d/8\) at separation
+\(d\), the integral of the absolute mean switching power has order
+\(d^{-1}\log(1/(md))\) at fixed positive mass and fixed interval
+lengths. The same order bounds the transient total free quadratic energy
+of both fields. The proof retains an exact factor of the pulse in the
+derivative of the energy-weighted creation columns, yielding an
+integrated estimate that does not use cancellation of positive and
+negative mean power. We express the positive leading coefficient of the work through a classical zero-mass Cauchy problem, with a remainder of order \(d^{-1}\). Both results use the prescribed drive and canonical energy convention.
+\par\smallskip\noindent\textbf{Keywords.} Klein--Gordon field, local vacuum exchange, switching work, Bogoliubov transformations, quantum field theory
+\end{abstract}
+
+\section{Main result}\label{main-result}
+
+Section 7 identifies the leading coefficient and the role of the two spatial transitions. The local product mechanism follows Fewster {[}1{]}; Sanders {[}2{]}
+considers a different resource described by energy density in three spatial dimensions. A companion manuscript [6] studies the least outgoing energy over states with prescribed restrictions. We use the same two-copy rotation principle here. The input in this problem includes the entire time history of a specific control. A bound on
+final energy alone does not bound the absolute switching work when the
+mean power can change sign. We therefore keep both continuum fields in
+the accounting and control the power throughout the pulse.
+
+\textbf{Main theorem.} For the pulse defined in (2) at angle \(\pi/2\),
+fixed positive interval lengths and fixed \(m>0\), there are constants
+\(0<c<C<\infty\) such that, for all sufficiently small \(d\),
+
+\[
+ c\,\frac{\log(1/(md))}{d}
+ \ \le\ W_{\rm abs}(d)
+ :=\int_{\mathbb R}\big|g'(t)\langle K\rangle_t\big|\,dt
+ \ \le\ C\,\frac{\log(1/(md))}{d}.
+\tag{1}
+\]
+
+The upper bound uses the evolution of the energy-weighted creation block
+at \textbf{every} time in the pulse. Its energy derivative contains the
+pulse amplitude as an exact factor. After removing that factor on the
+open switching interval, the remaining integral controls the time
+derivative of the mean charge \(\langle K\rangle\). This controls the
+absolute work even if the power changes sign. The final free energy
+enters the proof of the lower bound only.
+
+\section{The drive and the accounting
+convention}\label{the-drive-and-the-accounting-convention}
+
+Use \(\hbar=c=1\), the intervals \((-\ell_L,0)\) and \((d,d+\ell_R)\) on
+\(t=0\), and the incoming product of two free mass-\(m\) vacua. Fix the
+following dimensionless variables and profiles
+
+\[
+\begin{aligned}
+ T&=d/8,\quad s=(t+2T)/T,\quad y=(x-d+4T)/T,\quad
+ L=\ell_R/T,\quad \mu=mT,\\
+ \rho(s)&= Z^{-1}e^{-1/[s(1-s)]}\mathbf 1_{(0,1)}(s),
+ \qquad \int\rho=1,\quad F(y)=\int_{-\infty}^y\rho(u)\,du,\\
+ f(s)&=(\pi/2)\rho(s),\qquad g(t)=T^{-1}f(s),\\
+ \chi(y)&=F(y)F(L+8-y),\qquad \chi_d(x)=\chi(y).
+\end{aligned}
+\tag{2}
+\]
+
+Here \(\rho\) is defined to be zero off the open interval. The
+laboratory connection has \(a_t=g(t)\chi_d(x)\), \(a_x=0\),
+\(D_t=\partial_t-a_tJ\), with \(J_{12}=1\), \(J_{21}=-1\),
+\(J_{11}=J_{22}=0\). Its curvature is \(-g\partial_x\chi_d\). No
+time-dependent change of gauge or energy subtraction is made. The classical control norm squared is
+\(\int (|\partial_t a_t|^2+|\partial_x a_t|^2+m^2|a_t|^2)\,dt\,dx\) for each \(d\). That budget is allowed to
+depend on \(d\).
+
+With \(q\) the real field doublet and \(p=D_tq\), the Hamiltonian is
+\(H_0+gK\), with the fixed free-vacuum subtraction and
+
+\[
+ H_0=\frac12\int :(|p|^2+|\partial_xq|^2+m^2|q|^2):\,dx,\qquad K=\int :p^T\chi_d Jq:\,dx .
+\]
+
+Set \(Q=q\), \(P=Tp\), \(\nabla=\partial_s-f\chi J\),
+\(D=-i\partial_y\), \(\Omega=\sqrt{D^2+\mu^2}\). The exact scaled
+equations and work variables are
+
+\[
+\begin{aligned}
+ &\nabla Q=P,\qquad \nabla P=-\Omega^2 Q,\qquad
+ K=\int :P^T\chi JQ:\,dy,\\
+ &\mathcal E(s)=T\langle H_0\rangle_t,\qquad
+ \kappa(s)=\langle K\rangle_t,\qquad
+ T W_{\rm abs}=\int_0^1|f'(s)\kappa(s)|\,ds .
+\end{aligned}
+\tag{3}
+\]
+
+The scaling is canonical in one spatial dimension. The scaled free
+energy is the expectation of \(d\Gamma(\Omega)\) with both species
+included. During the pulse the momentum used in it is \(P=\nabla Q\).
+The full scaled Hamiltonian has the additional term \(fK\).
+
+The support of \(\chi\) is \([0,L+8]\), and it is one on \([1,L+7]\).
+Readout occurs at \(s=2\). During \(0\le s\le1\) the right backward
+cones stay in \([2,L+6]\) and the left cones stay at \(y\le-2\). Thus
+the left data are free, and both right data are freely propagated data
+rotated by \(e^{(\pi/2)J}\). Finite propagation and Cauchy uniqueness
+{[}3{]} justify this comparison independently in each cone. At the full
+exchange angle the left Weyl factors of copy one use only incoming copy
+one and the right factors use only incoming copy two. Their expectation
+factorizes and each is the same free-vacuum marginal; by normality the
+identity extends in each variable to the generated von Neumann algebras.
+The uniform rotation is used only for the cone comparison, not as the
+laboratory drive. The outgoing state is Hadamard: the normally
+hyperbolic coupled system has the same principal cones and agrees with
+the free system outside a compact time slab, with a real metric connection (the matrix \(J\) is skew). Both operators on the complexified doublet are real, formally hermitian and Green hyperbolic. Their common Minkowski principal symbol gives the same future and past null decomposition by [5, Theorem 5.3]. Thus [5, Theorem 5.22] applies to the incoming product vacuum.
+
+We use the following fixed-\(d\) identity with continuous \(\kappa\),
+justified in the Appendix including cutoff removal,
+
+\[
+ \mathcal E(s)+f(s)\kappa(s)=\int_0^s f'(u)\kappa(u)\,du,\qquad
+ \mathcal E(0)=\kappa(0)=0.
+\tag{4}
+\]
+
+\section{The energy-weighted columns of the original creation
+block}\label{the-energy-weighted-columns-of-the-original-creation-block}
+
+For \(k\in\mathbb R\) let \(\omega=\omega_k=\sqrt{k^2+\mu^2}\). Solve
+(3) on the two input columns with unnormalized data
+
+\[
+ Q_k(0,y)=e^{iky}I_2,\qquad P_k(0,y)=i\omega e^{iky}I_2 .
+\]
+
+These have the \textbf{negative} time-frequency sign \(e^{+i\omega s}\).
+Define the matrix-valued functions
+
+\[
+ R_k=\Omega Q_k+iP_k,\qquad B_k=[\Omega,\chi]JQ_k .
+\tag{5}
+\]
+
+Throughout, the \(L^2(dy)\) norms and inner products include the
+Frobenius sum over input and output species. For each finite \(L\) and
+\(\mu>0\) the solution differs from the free plane wave by smooth
+spatially compact data at each finite time. The free plane wave cancels
+in \(R_k\). In particular the operations in (5) can be performed on the
+plane wave and its compact correction separately.
+
+Use the unitary Fourier transform \(e^{-iky}/\sqrt{2\pi}\) on both
+doubled coordinates. For \(z=(\Omega^{1/2}Q+i\Omega^{-1/2}P)/\sqrt 2\),
+the input \((z,\bar z)=(0,e^{iky}I_2/\sqrt{2\pi})\) in the complexified
+system gives the above \(Q_k,P_k\) divided by \(\sqrt{4\pi\omega}\).
+Consequently, up to free unitary phases, the column of
+\(\Omega^{1/2}\beta_s\) is \(R_k/\sqrt{8\pi\omega}\). Equivalently,
+
+\[
+ \mathcal E(s)=\|\Omega^{1/2}\beta_s\|_{\rm HS}^2
+ =\frac{1}{8\pi}\int_{\mathbb R}\frac{\|R_k(s)\|_2^2}{\omega_k}\,dk .
+\tag{6}
+\]
+
+One can first superpose smooth compact momentum packets to identify the
+kernel and then use the square-integrability proved below. This
+normalization counts the total Minkowski energy of both fields with the
+vacuum value subtracted. In particular there is no second inverse
+frequency on the output leg.
+
+Differentiating (5) gives the exact equation
+
+\[
+ \partial_s R_k=(-i\Omega+f\chi J)R_k+f B_k,\qquad
+ \partial_s\|R_k\|_2^2=2 f\,\operatorname{Re}\langle R_k,B_k\rangle .
+\tag{7}
+\]
+
+The homogeneous generator is skew-adjoint. This identity will retain the
+factor \(f\) all the way to (4).
+
+\section{Uniform estimates at all stop
+times}\label{uniform-estimates-at-all-stop-times}
+
+For \(0<\mu\le1\), \(L>0\), \(0\le s\le1\) we prove
+
+\[
+ \|R_k\|_2\le C h(k),\qquad \|B_k\|_2\le C,\qquad
+ h(k)=\begin{cases}1,& |k|\le1,\\ |k|^{-1},& |k|>1.\end{cases}
+\tag{8}
+\]
+
+The constants below depend only on the fixed profile and upper bounds on
+its indicated derivatives. In particular they do not involve the growing
+length of the plateau, \(\|\chi\|_2\), or an inverse power of \(\mu\).
+
+\textbf{Forced energy estimate.} Write
+\(\mathcal P_\mu=\nabla^2-\partial_y^2+\mu^2\). For
+\(\mathcal P_\mu w=H\) with zero data, use
+
+\[
+ Z_w^2=\|\nabla w\|_2^2+\|\partial_y w\|_2^2+(1+\mu^2)\|w\|_2^2 .
+\]
+
+The derivative of \(Z_w^2/2\) is the real part of
+
+\[
+ \langle \nabla w,H\rangle+
+ \langle w,\nabla w\rangle+
+ \langle\partial_y w,f\chi'Jw\rangle .
+\]
+
+This follows by integration by parts and skewness of \(J\). Hence on the
+unit time interval
+
+\[
+ \sup_s Z_w(s)\le \exp(1+\|f\|_1\|\chi'\|_\infty)
+                   \int_0^1\|H(u)\|_2\,du .
+\tag{9}
+\]
+
+The extra \(\|w\|_2^2\) makes the estimate uniform down to zero mass.
+
+\textbf{Transport and residual.} Put \(\psi=e^{i(ky+\omega s)}\),
+\(v=k/\omega\), \(\mathcal L_v=\nabla-v\partial_y\) and
+\(\mathcal P_0=\nabla^2-\partial_y^2\). Exactly,
+
+\[
+ \mathcal P_\mu(\psi U)=\psi(2i\omega\mathcal L_v U+\mathcal P_0 U).
+\]
+
+Use two transport solutions
+
+\[
+ \mathcal L_v U_0=0,\quad U_0(0)=I_2,\qquad
+ \mathcal L_v U_1=-\mathcal P_0 U_0,\quad U_1(0)=0 .
+\tag{10}
+\]
+
+In fact \(U_0=\exp[J\int_0^s f(u)\chi(y+v(s-u))\,du]\) and
+
+\[
+ \mathcal P_0 U_0=(v^2-1)\partial_y^2 U_0+v f\chi' J U_0 .
+\]
+
+All spatial derivatives of positive order of \(U_0\), its covariant time
+derivative, and \(\mathcal P_0 U_0\) are supported within distance \(s\)
+of the two ramps \([0,1]\) and \([L+7,L+8]\). The same holds for \(U_1\)
+and its derivatives. In fact, writing \(y_u=y+v(s-u)\), one has
+
+\[
+ U_1(s,y)=-\int_0^s
+ U_0(s,y)U_0(u,y_u)^T\,(\mathcal P_0 U_0)(u,y_u)\,du .
+\]
+
+The total length of these neighborhoods is at most six. Differentiating
+the explicit rotation and the characteristic integral for \(U_1\) bounds
+each fixed derivative in supremum norm uniformly for \(|v|\le1\). In
+particular \(\mathcal P_0 U_j\) and their first spatial derivatives have
+uniformly bounded \(L^2\) norms. Time derivatives of \(U_0\) alone need
+not be localized, which is why the covariant derivative occurs here.
+
+Choose \(U=U_0\) for \(|k|\le1\) and \(U=U_0+U_1/(2i\omega)\) for
+\(|k|>1\). The trial wave \(\psi U\) has the exact initial data, since
+\(\mathcal P_0 U_0(0)=0\). Its residual is \(\psi\mathcal P_0 U_0\) in
+the first case and \(\psi\mathcal P_0 U_1/(2i\omega)\) in the second.
+Applying (9) to \(w=Q_k-\psi U\) proves
+
+\[
+ \sup_s Z_w(s)\le C h(k).
+\tag{11}
+\]
+
+The transport approximation is used only through this bound on the exact
+remainder.
+
+\textbf{Cancellation in the energy column.} Let
+\(\delta_k(\xi)=\omega_{k+\xi}-\omega_k\). Then
+
+\[
+ |\delta_k(\xi)|\le|\xi|,\qquad
+ 0\le\delta_k(\xi)-v\xi
+   =\frac{\xi^2-\delta_k(\xi)^2}{2\omega}\le\frac{\xi^2}{2\omega}.
+\tag{12}
+\]
+
+For the trial wave, the two terms in \(R_k\) combine to give
+
+\[
+ \psi^{-1}R_k^{\rm trial}
+   = \delta_k(D)U+i\nabla U
+   = [\delta_k(D)-vD]U+i\mathcal L_v U .
+\]
+
+At low frequency use the first expression, bounded in norm by
+\(\|\partial_y U_0\|_2+\|\nabla U_0\|_2\). At high frequency the second
+expression is bounded by
+\((\|\partial_y^2 U\|_2+\|\mathcal P_0 U_0\|_2)/(2\omega)\). These
+multiplier estimates annihilate the constant background of \(U\). The
+error costs at most \(\|\Omega w\|_2+\|\nabla w\|_2\). This proves the
+first part of (8).
+
+For the commutator term of the trial wave the constant symbol \(\omega\)
+cancels, so
+
+\[
+ \|[\Omega,\chi]J(\psi U)\|_2
+ \le \|\partial_y(\chi U)\|_2+\|\chi\|_\infty\|\partial_y U\|_2\le C .
+\]
+
+On the remainder use
+\(\|\Omega(\chi w)\|_2+\|\chi\Omega w\|_2\le C Z_w\). This proves (8).
+Only derivatives and the localized residual are needed from the plateau
+profile.
+
+\textbf{One checkable constant for (8).} Define
+
+\[
+ \begin{aligned}
+  M_{\rm tr}=\max_{|v|\le1,\,0\le s\le1}
+  \sum_{j=0}^1\big(&\|\partial_y U_j\|_2+\|\partial_y^2 U_j\|_2\\
+             &+\|\mathcal P_0 U_j\|_2+\|\chi' U_j\|_2\big)
+  \quad\text{at }L=1 .
+ \end{aligned}
+\]
+
+Every term is unchanged for any \(L>0\) because the two enlarged ramps
+are disjoint and each characteristic sees at most one ramp. The right
+contribution is simply translated. Thus \(M_{\rm tr}\) uses only compact
+integrations and a compact maximum over the fixed profiles. Put
+\(\gamma=\exp(1+\|f\|_1\|\rho\|_\infty)\). Equation (11) holds with
+\(\gamma M_{\rm tr}\), and both constants in (8) may be taken to be
+
+\[
+ C_{\rm tr}=\big[2+(2+\|\rho\|_\infty)\gamma\big]M_{\rm tr}.
+\]
+
+Indeed the trial bounds cost at most \(2M_{\rm tr}\) with the respective
+weights in (8). The remainder bounds follow from
+\(\|\Omega w\|_2\le Z_w\) and
+\(\|\Omega(\chi w)\|_2\le\|\Omega w\|_2+\|\chi'\|_\infty\|w\|_2\).
+
+\textbf{Output-frequency tail.} For clarity one also has
+\(\sup_{s,k}\|\Omega R_k\|_2\le C\) uniformly in \(\mu,L\). Indeed
+\(\partial_y R_k^{\rm trial}\) is bounded by differentiating the
+preceding multiplier expressions. The derivative of \(\psi\) costs
+\(|k|h(k)\) and the differentiated amplitudes use at most three spatial
+derivatives of \(U\) and one of \(\mathcal P_0 U_0\). For
+\(H=\mathcal P_\mu w\) in (11), \(\|\partial_y H\|_2\le C\) by the same
+\(|k|h(k)\) bound. The differentiated equation is
+
+\[
+ \mathcal P_\mu\partial_y w
+ =\partial_y H+ f'\chi'J w+2f\chi'J\nabla w .
+\]
+
+Its data vanish, so (9) bounds \(Z_{\partial_y w}\). Use
+\(\partial_y\nabla w=\nabla\partial_y w-f\chi'Jw\) to finish. This also
+justifies (7) in the spatial Hilbert space.
+
+\section{From all-time bounds to absolute switching
+work}\label{from-all-time-bounds-to-absolute-switching-work}
+
+The two integrals controlling (6) and the derivative in (7) converge
+uniformly in the stop time for each \(\mu>0\). In particular,
+
+\[
+ \int_{\mathbb R}\frac{h(k)^2}{\omega_k}\,dk
+ \le\int_{\mathbb R}\frac{h(k)}{\omega_k}\,dk
+ \le 2\operatorname{arsinh}(1/\mu)+2 .
+\tag{13}
+\]
+
+The low-input band contributes one logarithm. The high-input band for
+the derivative is bounded by \(2\int_1^\infty k^{-2}\,dk\). Set
+
+\[
+ \mathcal J(s)=\frac{1}{4\pi}
+   \int_{\mathbb R}\frac{\operatorname{Re}\langle R_k(s),B_k(s)\rangle}{\omega_k}\,dk .
+\]
+
+Integration of (7), or dominated differentiation, gives
+
+\[
+ \mathcal E'= f\mathcal J,\qquad
+ \sup_{0\le s\le1}\big(\mathcal E(s)+|\mathcal J(s)|\big)
+      \le C[1+\log(1/\mu)] .
+\tag{14}
+\]
+
+For example, if the two bounds in (8) use constants \(C_R,C_B\), one may
+take
+\(|\mathcal J|\le C_R C_B [2\operatorname{arsinh}(1/\mu)+2]/(4\pi)\). No
+positive lower bound on \(f\) has been used.
+
+For the exact solution, restriction of both integrals to \(|k|\le N\)
+and outgoing \(\Omega\le N\) makes an error at most
+\(C[1+\log(N/\mu)]/N\) for \(N\ge2\), uniformly in \(s\). Indeed use (8)
+outside the incoming band. Inside it,
+\(\|\mathbf 1_{\{\Omega>N\}}R_k\|_2\le C/N\) by the output-tail
+estimate, and the other factor is bounded. This error divided by
+\(1+\log(1/\mu)\) tends to zero uniformly for \(0<\mu\le1\). The
+separate approximation of the \textbf{dynamics} in the Appendix is
+needed to verify the work convention.
+
+\textbf{Recovering the mean charge.} Differentiate (4) distributionally
+on \((0,1)\) and insert (14). One obtains
+
+\[
+ f(\kappa'+\mathcal J)=0 .
+\]
+
+The prescribed bump is strictly positive on the open interval. On each
+compact subinterval division by \(f\) is valid. Continuity of \(\kappa\)
+to both endpoints, \(\kappa(0)=0\) and boundedness of \(\mathcal J\)
+therefore give
+
+\[
+ \kappa(s)=-\int_0^s \mathcal J(u)\,du,\qquad 0\le s\le1.
+\tag{15}
+\]
+
+In particular there is no endpoint estimate involving \(1/\min f\) or
+\(\int |f'|/f\). The constant of integration is fixed by the incoming
+vacuum and by the normal ordering of \(K\). Stopping at \(s\) means
+evaluating the actual evolution there, with no additional physical
+switch.
+
+Taking the absolute value of the mean power \textbf{before} the time
+integration now yields
+
+\[
+ \boxed{\displaystyle
+ W_{\rm abs}\le
+ \frac{\|f'\|_1}{T}\,\sup_{0\le s\le1}|\mathcal J(s)|
+ \le \frac{\|f'\|_1 C_{\rm tr}^2}{2\pi T}\big[\operatorname{arsinh}(1/\mu)+1\big].}
+\tag{16}
+\]
+
+The instantaneous power is zero outside the active interval. The free
+energy is zero before it and constant after it. Bound (16) holds also
+for the absolute work accumulated up to any laboratory stop time,
+including both endpoints. The full signed integral is
+\(\mathcal E(1)/T\) by (4). An upper bound on that signed integral alone
+would not prove (16).
+
+\section{Matching lower bound for the same
+pulse}\label{matching-lower-bound-for-the-same-pulse}
+
+This lower check concerns the same absolute work. A nonzero
+low-frequency contribution survives the full-angle exchange. The
+argument must allow the two ramps to recede from each other in scaled
+coordinates.
+
+Write \(U_k^{\rm ex}=\psi^{-1}Q_k\), \(V_k=\nabla U_k^{\rm ex}\). Let
+\(U_*\) be the real solution of \(\mathcal P_0 U_*=0\) with constant
+initial data \(I_2\) and zero covariant velocity, and
+\(V_*=\nabla U_*\). This is an auxiliary classical solution for each
+\(L\). It invokes no massless vacuum. For \(|k|\le1\), (10)--(11) give
+uniform \(L^2\) bounds on \(\partial_y U_k^{\rm ex}\) and \(V_k\) by
+differentiating \(\psi^{-1}w\) and using \(\omega\le\sqrt2\). Moreover
+
+\[
+ \mathcal P_0(U_k^{\rm ex}-U_*)=-2i\omega V_k+2ik\,\partial_y U_k^{\rm ex}.
+\]
+
+The difference has zero initial data. Applying (9) at mass zero proves
+
+\[
+ \|\partial_y(U_k^{\rm ex}-U_*)\|_2+\|V_k-V_*\|_2\le C\omega .
+\tag{17}
+\]
+
+By finite propagation \(\partial_y U_*\) is supported in the same two
+enlarged ramps, so its \(L^1\) norm is uniformly bounded by its \(L^2\)
+bound times \(\sqrt6\).
+
+For \(\xi\ne0\) put \(b_k(\xi)=\delta_k(\xi)/\xi\). It satisfies
+
+\[
+ |b_k|\le1,\qquad
+ |b_k(\xi)-\operatorname{sgn}\xi|\le \min(2,2\omega/|\xi|).
+\]
+
+The second bound follows from
+\(\big|\omega_{k+\xi}-|\xi|\big|\le\omega\) by the Euclidean triangle
+inequality. The right side has \(L^2(d\xi)\) norm \(O(\sqrt\omega)\).
+The Fourier transform of \(D U_*\) is uniformly bounded by the preceding
+\(L^1\) estimate, regardless of the ramp separation. Since
+
+\[
+ \psi^{-1}R_k=b_k(D)D U_k^{\rm ex}+i V_k ,
+\]
+
+Plancherel and (17) give the following uniform comparison for
+\(\omega\le1\),
+
+\[
+ \big\|\psi^{-1}R_k-\big(\operatorname{sgn}(D)D U_*+iV_*\big)\big\|_2
+ \le C\sqrt{\omega}.
+\tag{18}
+\]
+
+The multiplier \(\operatorname{sgn}(D)D\) has real even symbol
+\(|\xi|\). On the real input its output is real, and its squared norm is
+\(\|\partial_y U_*\|_2^2\). Thus the two limiting terms in (18) cannot
+cancel in the squared norm. At \(s=1\), the cones at \(y=-1\) and
+\(y=2\) give \(U_*(1,-1)=I_2\) and \(U_*(1,2)=e^{(\pi/2)J}\).
+Cauchy--Schwarz on this interval gives
+
+\[
+ \|\partial_y U_*(1)\|_2^2\ge
+ \frac{\|e^{(\pi/2)J}-I_2\|_{\rm F}^2}{3}=\frac43 .
+\]
+
+It follows that \(\|R_k(1)\|_2\ge c_0>0\) for \(\omega\le\omega_0\) with
+fixed \(\omega_0>0\), uniformly in \(L\). For \(\mu\le\omega_0/2\)
+integrate (6) on \(|k|\le\omega_0/2\). This yields
+\(\mathcal E(1)\ge c_1\operatorname{arsinh}(\omega_0/(2\mu))\). Now the
+signed work gives the allowed \textbf{lower} comparison
+\(W_{\rm abs}\ge\mathcal E(1)/T\). Together with (16), \(T=d/8\) and
+\(\mu=md/8\), this proves (1).
+
+\section{The leading coefficient of absolute work}
+Let
+\[
+ a(s)=\int_{\mathbb R}\chi'(y)
+ \operatorname{tr}\big((\partial_y U_*)^T J U_*\big)(s,y)\,dy,\qquad
+ A_0(s)=\int_0^s a(u)\,du .
+\]
+These functions can be computed at \(L=1\). Each point of either ramp
+has a backward cone meeting only that transition, with constant data
+at its base. Translating the right ramp therefore leaves its integral
+unchanged. We claim that
+\[
+ W_{\rm abs}(d)=\frac{C_*}{d}\log\frac1{md}+O(d^{-1}),\qquad
+ C_*=\frac4\pi\int_0^1 |f'(s) A_0(s)|\,ds>0 .
+\]
+
+To see why the nonlocal multiplier in (7) leads to a local coefficient,
+write \(U_e=U_k^{\rm ex}\). For \(\omega\le1\),
+\[
+ \psi^{-1} B_k=\delta_k(D)(\chi J U_e)-\chi J\delta_k(D) U_e
+ = [|D|,\chi]J U_*+O_{L^2}(\sqrt{\omega}).
+\]
+Indeed (9) applied as in (17) controls also the undifferentiated
+difference in \(L^2\) by \(C\omega\), so replacing \(U_e\) by \(U_*\)
+costs \(O(\omega)\) by (12) and the product rule. Both \(D U_*\) and
+\(D(\chi J U_*)\) have uniformly bounded \(L^1\) norms by localization
+and the bounded values of the classical solution on the two ramps
+(fixed smooth cone data up to translation). The multiplier argument of
+(18) thus applies to both terms.
+
+Taking the real pairing with (18) removes \(iV_*\), since the limiting
+commutator is real. Skewness eliminates the pairing of \(|D|U_*\)
+with \(\chi J|D|U_*\). By Plancherel the remaining pairing is
+\(\langle\partial_y U_*,\partial_y(\chi J U_*)\rangle=a(s)\),
+again by skewness. One may subtract \(I_2\) from the first argument
+before applying \(|D|\). Thus uniformly in time,
+\[
+ \mathcal J(s)=\frac{a(s)}{2\pi}\log(1/\mu)+O(1).
+\]
+In fact on \(|k|\le1/2\), for \(\mu\le1/2\), the integrated error
+is bounded by a constant times \(\int_{-1/2}^{1/2}|k|^{-1/2}dk\).
+The main integral in this band is \(2\operatorname{arsinh}(1/(2\mu))\)
+before the factor \(1/(4\pi)\), and (8) controls the complement.
+Now (15), the reverse triangle inequality inside (3), and \(T=d/8\)
+give the expansion. Section 6 forces strict positivity. As a check,
+the classical equation gives
+\[
+ \tfrac12\partial_s(\|\partial_y U_*\|_2^2+\|V_*\|_2^2)=f a .
+\]
+Consequently \(\int |f'A_0|\ge |\int f'A_0|=\int f a\ge 2/3\)
+by the same endpoint estimate.
+
+\appendix
+
+\section{Verification of the fixed-gap balance at every
+stop}\label{verification-of-the-fixed-gap-balance-at-every-stop}
+
+This step fixes the meaning of \(\kappa\) and rules out a missing
+boundary or subtraction term in (15). Hold \(\mu>0\) and \(L<\infty\)
+fixed here. Constants in this Appendix are \textbf{not} small-gap
+estimates.
+
+In the \(z,\bar z\) representation the perturbation in the first row is
+\(f(Az+B\bar z)\) with
+
+\[
+ A=\tfrac12(X+Y)J,\quad B=\tfrac12(X-Y)J,\qquad
+ X=\Omega^{1/2}\chi\Omega^{-1/2},\quad Y=\Omega^{-1/2}\chi\Omega^{1/2}.
+\]
+
+Here \(A^*=-A\), \(B^T=B\) in the real position convention. The operator
+\(B\) differs from the mode function \(B_k\) of (5). Its Fourier kernel
+has scalar factor
+\((\omega_p-\omega_k)\widehat\chi(p-k)/(2\sqrt{2\pi\omega_p\omega_k})\)
+multiplying \(J\). Hence
+
+\[
+ \|B\|_{\rm HS}^2\le\|\chi'\|_2^2/(4\mu),
+ \qquad \|A-\chi J\|_{\rm HS}\le\|\chi'\|_2/(2\sqrt\mu).
+\]
+
+Indeed \(|\omega_p-\omega_k|\le|p-k|\),
+\(\int dk/(\omega_{k+r}\omega_k)\le\pi/\mu\) and the numerator for
+\(A-\chi J\) uses \((\sqrt{\omega_p}-\sqrt{\omega_k})^2\). This gives
+bounded one-particle generators in the interaction picture and a
+Hilbert--Schmidt creation block, hence Fock implementability {[}4{]}.
+
+Let \(\Pi_\Lambda=\mathbf1_{\{\Omega\le\Lambda\}}\) and compress \(A,B\)
+on both sides by \(\Pi_\Lambda\), leaving free propagation intact. This
+is an auxiliary approximation, never the physical control. In
+Schrödinger-picture phases let \(n=\beta\beta^*\), \(r=\alpha\beta^T\)
+be the normal and pair densities for the incoming vacuum. The
+Wick-ordered charge has expectation
+
+\[
+ \kappa=\operatorname{Tr}(iA n)+
+             \operatorname{Re}\operatorname{Tr}((iB)^* r).
+\tag{19}
+\]
+
+Indeed the number and symmetric pair coefficients of \(K\) are \(iA,iB\)
+respectively, as follows from \(\partial_s z=-i\Omega z+f(Az+B\bar z)\)
+with the standard one-half in front of pair creation plus its adjoint.
+Equation (19) has zero vacuum constant. The same formula with all
+quantities compressed or evolved by the compressed coefficients defines
+\(\kappa_\Lambda\).
+
+On the active frequency subspace let \(H_1=\Omega+fiA_\Lambda\) and
+\(\Delta=fiB_\Lambda\). The cutoff covariances obey
+
+\[
+ \begin{aligned}
+ i n'&=[H_1,n]+\Delta r^*-r\Delta^*,\\
+ i r'&=H_1r+rH_1^T+\Delta n^T+(1+n)\Delta .
+ \end{aligned}
+\]
+
+These follow by differentiating the two Bogoliubov blocks. In the
+derivative of
+\(\operatorname{Tr}(H_1 n)+\operatorname{Re}\operatorname{Tr}(\Delta^* r)\)
+the covariance derivatives contribute
+\(-2\operatorname{Im}\operatorname{Tr}(\Delta^*H_1r)\) and its opposite.
+The remaining derivative is \(f'\kappa_\Lambda\). The traces are
+justified by bounded frequency, trace-class \(n\) and Hilbert--Schmidt
+\(r,\Delta\). This proves the cutoff version of (4).
+
+\textbf{Convergence of the work.} In the interaction picture write \(G\)
+for the doubled perturbation with first row \((A,B)\) and second row
+\((\bar B,\bar A)\), and
+\(\mathcal D=\operatorname{diag}(\Omega,-\Omega)\). The generator is
+\(f(s)e^{is\mathcal D}Ge^{-is\mathcal D}\). Take
+\(M_0\ge 1+\|A\|_{\rm op}+\|B\|_{\rm HS}\), \(b_0=\|B\|_{\rm HS}\) and
+\(q_0=\|f\|_1\). The same bounds apply to all projections. For an
+arbitrary time segment with integrated absolute amplitude \(q\), ordered
+integration bounds the propagator by \(e^{M_0 q}\) and its creation
+block in Hilbert--Schmidt norm by \(b_0 q e^{M_0 q}\). For the latter,
+telescope a product of \(j\) doubled factors against its diagonal
+product, estimating the upper-right block by \(j b_0 M_0^{j-1}\) by
+taking the first off-diagonal factor from the left.
+
+As \(\Lambda\to\infty\), \(A_\Lambda\) converges strongly with its
+adjoint and \(B_\Lambda\) in Hilbert--Schmidt norm. The Dyson series
+therefore gives strong convergence with adjoints for \(\alpha_\Lambda\)
+and Hilbert--Schmidt convergence for \(\beta_\Lambda\), uniformly in the
+stop time. For each term, use finite-rank approximation next to a
+Hilbert--Schmidt factor and bound the integral of the difference over
+the full time simplex. The preceding summable bounds apply. Free phases
+preserve these conclusions by strong continuity on compact time
+intervals. Thus \(n_\Lambda\to n\) in trace norm and \(r_\Lambda\to r\)
+in Hilbert--Schmidt norm uniformly. In taking products one uses uniform
+strong convergence on compact sets of vectors, or finite-rank
+approximation of the continuous Hilbert--Schmidt paths. Formula (19)
+yields continuous \(\kappa\) and uniform convergence
+\(\kappa_\Lambda\to\kappa\). In particular both the signed and absolute
+mean power integrals converge, since their differences in absolute value
+are bounded by \(\|f'\|_1\sup_s|\kappa_\Lambda-\kappa|\).
+
+\textbf{Convergence of the energy.} To see that energy cannot escape to
+arbitrarily high frequencies in this approximation, use the stopped
+coefficient \(v=f\mathbf1_{(-\infty,s]}\) in the interaction picture.
+Its total variation is at most \(\|f'\|_1\), including the endpoint
+jump. For \(v_\tau(u)=v(u-\tau)\), translation of the ordered integrals
+multiplies the creation kernel by \(e^{i\tau(\omega_p+\omega_k)}\), also
+for compressed generators. Duhamel's difference formula and the segment
+bounds give
+
+\[
+ \|\beta_\Lambda[v_\tau]-\beta_\Lambda[v]\|_{\rm HS}
+ \le b_0 e^{2M_0q_0}(1+2M_0q_0)\,\|v_\tau-v\|_1 .
+\]
+
+In the product of a later propagator, one perturbation and an earlier
+propagator, the upper-right block uses either the later off-diagonal
+block, the inserted off-diagonal block, or the earlier off-diagonal
+block. These give the three terms of the bound. As
+\(\|v_\tau-v\|_1\le|\tau|\|f'\|_1\), Fatou on the squared difference
+quotient bounds
+\(\|(\omega_p+\omega_k)\beta_\Lambda(p,k)\|_{L^2_{p,k}}\) uniformly in
+\(\Lambda,s\) at this fixed gap. The energy above outgoing frequency
+\(N\) is at most the square of that bound divided by \(N\). On bounded
+frequencies use trace-norm convergence. This gives uniform convergence
+of the energies to (6) and proves (4) for every \(s\).
+
+The auxiliary projection is removed at each fixed gap. The estimates in
+Sections 3--7 are made directly on the resulting unprojected local
+equation with constants uniform in the gap. Thus the large fixed-gap
+exponential in the Appendix does not enter (1), and no interchange of a
+singular mass limit with the projected dynamics is required.
+
+\section{Scope and references}\label{scope-and-references}
+
+The localized rotation and product preparation are known from Fewster
+{[}1{]}. Only the right-hand cone uses the auxiliary vacuum, and all
+quadratic quantities are Wick ordered in the fixed incoming
+representation. Sanders {[}2{]} gives a quasifree product criterion and,
+in Theorem 3.2, a homogeneous construction with a renormalized
+energy-density estimate in three spatial dimensions. These results serve
+different purposes from the absolute mean work estimate above. The
+second field remains in the energy accounting and can carry
+correlations. The short-gap estimate is specific to this drive and
+canonical gauge. It is not an infimum over alternative controls or
+states with the specified marginals, not a work-fluctuation bound, and
+not a calculation of the energy of a dynamical source. The control norm
+is allowed to increase as the gap shrinks. The uniform transient
+estimate is for the vacuum-subtracted free Hamiltonian in the fixed
+canonical variables, not a time-dependent gauge invariant apparatus
+energy.
+
+\paragraph{Declarations.}
+Funding and conflicts of interest are both absent.
+No empirical data were used. All derivations are contained in the article.
+The author formulated the research questions and directed the research. The AI assistant carried out the research and drafted most of the manuscript under the author's direction. The author personally checked and understood some, but not all, parts of the work.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  C. J. Fewster, \href{https://arxiv.org/pdf/2508.21426v1}{Measurement
+  and preparation protocols for quantum field theory on curved
+  spacetimes}, Sections 2--4, especially equations (6), (8) and (9).
+\item
+  K. Sanders, \href{https://arxiv.org/pdf/2304.03120v2}{On separable
+  states in relativistic quantum field theory}, Section 3, equation (24)
+  and Theorem 3.2.
+\item
+  C. Bär, N. Ginoux and F. Pfäffle,
+  \href{https://arxiv.org/pdf/0806.1036}{Wave Equations on Lorentzian
+  Manifolds and Quantization}, Theorem 3.2.11, used for the causal
+  Cauchy comparisons. Plane-wave data may be cut off outside each
+  relevant backward cone.
+\item
+  J. Dereziński,
+  \href{https://arxiv.org/pdf/math-ph/0511030}{Introduction to
+  representations of the canonical commutation and anticommutation
+  relations}, Section 6.4, Theorem 24, bosonic Shale criterion.
+\item
+  C. J. Fewster, \href{https://arxiv.org/abs/2503.12537v2}{Hadamard
+  states for decomposable Green-hyperbolic operators}, Theorem 5.22.
+\item L. Tao, Sharp energy cost of splitting two vacuum restrictions in the massive Klein--Gordon field, unpublished manuscript, 2026.
+\end{enumerate}
+
+\end{document}
