@@ -1,0 +1,429 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A four-moment collision in crossing-symmetric amplitudes with positive pole residues},pdfauthor={Lin Tao}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\KR}{\mathcal K_R}
+\newcommand{\HH}{H_{\rm het}}
+\newcommand{\FH}{F_{\rm het}}
+\newcommand{\Bs}{\mathcal B}
+\newcommand{\Ss}{\mathcal S}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Leg}{\succeq_{\rm L}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bg}{\mathrm{bg}}
+\newcommand{\tot}{\mathrm{tot}}
+\newcommand{\iu}{\mathrm i}
+\title{A four-moment collision in crossing-symmetric amplitudes with positive pole residues}
+\author{Lin Tao\\[-1mm]\small Independent Researcher, Shanghai, China\\
+\small Correspondence\quad\href{mailto:teller.lin@outlook.com}{teller.lin@outlook.com}\\
+\small ORCID\quad\href{https://orcid.org/0009-0004-1291-515X}{0009-0004-1291-515X}}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How close can low-energy coefficients be when two heavy poles approach each other in a crossing-symmetric amplitude? We construct two families of meromorphic four-point amplitudes for neutral massless vector multiplets. They retain the integer mass levels of a heterotic reference amplitude and allow additional ordinary poles above the gap. A common supersymmetric factor, positive coupled residues at every level, prescribed complex growth bounds and the full four-derivative contact are maintained. Each moving pole belongs to an infinite tower obtained from a known deformation of the Virasoro-Shapiro amplitude. At fixed normalization, the first three moments of the forward heavy spectrum agree exactly. The fourth differs by a positive constant times the fourth power of the splitting to leading order, while the Wasserstein distance in the inverse squared dispersion variable is bounded below linearly in the splitting. The two spectra have two and three moving leading poles, respectively, on top of infinite spectra. A finite change of pole data alone is impossible under the same growth and crossing assumptions. The result concerns four light external states and leaves higher-point consistency open.
+\end{abstract}
+\noindent\textbf{Keywords}\quad dispersion relations, spectral moments, crossing symmetry, pole positivity, inverse problems
+
+\section{Question and scope}
+Finite low-energy data can distinguish separated resonances far better than nearly coincident ones. A sharp obstruction for scalar measures is easy to write down. Place half the mass at each of $x_0\pm h$. A second measure puts half at $x_0$ and a quarter at each of $x_0\pm\sqrt2h$. Their first three moments agree, their fourth moments differ by $h^4$, and the transport distance is of order $h$. The one-sided sparse moment comparison of Wu and Yang~\cite{WY} already gives the corresponding fourth-root exponent. Its direct application to scattering leaves two questions. Can one move a visible pole while keeping all the crossed channels consistent? If so, can one still match the moments of the \emph{entire} spectrum after accounting for the accompanying poles?
+
+Our example answers both questions within a specified four-point comparison class. The construction uses a family of Cheung, Hillman and Remmen~\cite{CHR}. Its moving masses give a way to meet a fixed set of contour bounds. A reserve tower calibrates two low-energy coefficients simultaneously. A common choice of the integer-level background restores a prescribed negative contact. The final cancellation concerns the moments of two infinite spectra with a common background, including all changes of their residues.
+
+\paragraph{Relation to earlier results.}
+The scalar exchange of Caron-Huot and Van Duong~\cite[Sec.~4.2 and Eq.~(5.2)]{CHV} independently obeys crossing. Attaching the right kinematic factor required here gives excessive growth in the crossed channel. Wan and Zhou~\cite[Secs.~3.2 and 5]{WZ} relate low-energy coefficients to matrix moments and give reconstruction methods and determinacy criteria. Determinacy for the full forward Hausdorff sequence is consistent with the near coincidence of finitely many moments studied here. The input scalar functions, their pole formulas and their spectrum come from Ref.~\cite[Eqs.~(7)--(10)]{CHR}. We give an all-level argument in our parameter range and prove uniform bounds on prescribed complex circles. The reference contact and signed disk profile come from an earlier four-point comparison~\cite{Tao}. We specify the required formulas below, including the positivity margin needed to change that profile. The finite-pole argument adapts a related mixed-channel obstruction in Ref.~\cite{Tao}. The distinctive result is the calibrated two-versus-three leading-pole collision subject to these simultaneous conditions.
+
+\section{Comparison class and statement}
+Use dimensionless Mandelstam variables $s,t,u$ in units of $S_*=4/\alpha'$, so $s+t+u=0$. Write $F=\mathcal M/(8\pi G S_*)$, and $\chi=-(st+tu+us)$. A positive-energy pole at $s=M$ has mass squared $MS_*$ and is written with denominator $M-s$. All residues below are coefficients in this convention. The external states are the neutral massless vector multiplets of a generic heterotic torus compactification to four dimensions. There are 22 left flavors with an active geometric six-plane and a common right multiplet. We use the following four-point conditions.
+\begin{enumerate}
+\item Real meromorphic amplitudes retain the full two-derivative light data of $\FH$ and all its positive integer mass levels. Extra poles with $M>1$ are allowed. The heavy poles are simple with polynomial residues. The difference is supported on the active left flavors.
+\item All-flavor crossing and the common linear right Ward identities hold. Amplitudes have the local right supervertex $\KR$ times a left tensor. Heavy angular residues are positive semidefinite kernels on physical state pairs, including all coupled flavor and helicity channels at every mass.
+\item For each $-1/8\le t<0$ on $|s|=R=m+1/2$, $m\to\infty$ through integers, the difference from $\FH$ is $O_t(R)$, hence $o_t(R^{2+2t})$, in the fixed normalized physical frame. For a difference $\KR D$ require also $\oint D(s,0,-s)\dd s/s\to0$. In the identical scalar channel below, require the relative amplitude divided by $\chi$ to vanish on $|\chi|=R^2$ at $stu=r\chi$, $0\le r\le1/8$.
+\end{enumerate}
+These conditions allow a changing massive state space. In particular the new towers need not factor through the original integer-level production maps.
+
+Use the canonical polarization $E=\diag(1,1,1,-1,-1,-1)/\sqrt6$ in the active left and right scalar spaces. Subtract the entire common two-derivative amplitude before taking the forward limit. Denote the resulting series by $f(s)=\sum_{k\ge1}c_{2k}s^{2k}$. For the amplitudes constructed below, with total forward residues $r_M\ge0$, we will verify
+\begin{equation}\label{measure}
+ c_{2k}=2\sum_M\frac{r_M}{M^{2k+1}}\quad(k\ge2),\qquad
+ \mu=\frac{2}{c_4}\sum_M\frac{r_M}{M^5}\delta_{M^{-2}},
+ \qquad m_j=\int x^j\dd\mu=\frac{c_{4+2j}}{c_4}.
+\end{equation}
+Here $c_2$ is a subtraction constant. The cost in $W_1$ is $|x-x'|$ on $[0,1]$. A mass metric would require additional control near zero.
+
+\begin{theorem}\label{main}
+In the preceding class, for all sufficiently small $h>0$, there exist amplitudes $F_-,F_+$ with the same full four-derivative contact tensor as the signed comparison specified in Section~\ref{background}. In particular
+\[
+ c_2=\frac43-\frac{5\pi^2}{36}<0,\qquad c_4=C_{\tot}>0
+\]
+are common and independent of $h$. Their moving leading poles have $x=M^{-2}$ equal to $1/2\pm h$ for $F_-$ and $1/2,1/2\pm\sqrt2h$ for $F_+$. Each such pole has a share of the normalized spectrum bounded below independently of $h$. For constants $c_*,c>0$,
+\begin{equation}\label{collision}
+ m_j^+=m_j^-\quad(1\le j\le3),\qquad
+ m_4^+-m_4^-=c_*h^4+O(h^5),\qquad W_1(\mu^+,\mu^-)\ge ch.
+\end{equation}
+Every fixed finite list of additional low-energy Taylor coefficients of light-subtracted amplitudes differs by at most $O(h^4)$, with constants allowed to depend on the list.
+\end{theorem}
+
+This excludes a uniform estimate $W_1\le C\eps^\beta$ with $\beta>1/4$ for the maximum error in these data, even along the displayed families. No matching upper bound on the whole class follows. Both total spectra have infinite support. A statement for a strictly two-atomic total target would require different hypotheses.
+
+\begin{proposition}\label{rigid}
+Within this class no two different amplitudes can have a difference supported at only finitely many heavy pole masses, even allowing an entire contact ambiguity.
+\end{proposition}
+\begin{proof}
+On the symmetric traceless right scalar pair subspace $\KR=s^2$ in unit compression, as seen in~\eqref{parent}. Thus the difference $\KR D$ has $D=O_t(1/R)$ componentwise. The left tensor has no extra poles. Indeed at a generic point of each divisor one can compress with a nonzero right component, using the crossed compressions at $s=0$. At a positive $s$ pole the compression divides by the constant $M^2$, so the left residue is polynomial in $t$. Fix negative $t$ in the stated interval. Subtract the finitely many $s$ and $u$ principal parts of $D$. The remaining entire function of $s$ is $O_t(1/R)$ on the circles and hence zero by the maximum modulus principle. The resulting finite sum, continued in $t$, has no $t$-pole at generic $s$. Crossing transfers this conclusion to the other channels. The finite sum is therefore zero.
+\end{proof}
+For example $\sum_{p=s,t,u}(M-p)^{-1}$ with a symmetric left tensor gives a term $s^2/(M-t)$ in that compression at large $s$. The proposition explains why a finite repair of this ansatz fails.
+
+
+\section{An integer-level background with room for a positive addition}\label{background}
+\subsection{Reference amplitude and physical inputs}
+On left ordered pairs let $I$ be the identity, $P$ the swap and $J=|\Omega\rangle\langle\Omega|$, $\Omega=\sum_i|ii\rangle$. Right scalar tensors use the subscript $R$. Put $p_s=s,p_t=t,p_u=u$, and $(L_s,L_t,L_u)=(J,I,P)$. The heterotic modulus amplitude of Ref.~\cite[Eq.~(4.16)]{ST}, in our pole convention and light normalization, is
+\begin{align}\label{parent}
+ V&=\prod_{p=s,t,u}\frac{\Gamma(1-p)}{\Gamma(1+p)},&
+ \FH&=\KR\HH,\quad \HH=-V\sum_{i=s,t,u}\frac{L_i}{p_i(1+p_i)},\notag\\
+ \KR\big|_{\rm scalar}&=-tuJ_R-suI_R-stP_R,&
+ F_{\rm light}&=-\KR\sum_{i=s,t,u}\frac{L_i}{p_i}.
+\end{align}
+The left tensors in~\eqref{parent} act on all neutral oscillator directions. Deformations below use their restrictions to the six-plane, extended by zero. We use two physical inputs of the four-point comparison~\cite{Tao}. The heterotic parent factorizes on positive-norm physical states. The common local right supervertex is a positive angular kernel on physical pairs at any fixed positive mass. The latter is the right numerator of the first abelian open superstring pole up to a positive factor, with the same kernel at other masses by homogeneous rescaling~\cite{AH}. Its crossing and right Ward identities are inherited from that supervertex. These inputs fix the helicity extension of the scalar formulas. In the fixed physical frame the right numerator grows at most quadratically at fixed transfer.
+
+Write $O=J/6$, $T=(I+P)/2-O$, $A_L=(I-P)/2$ on the six-plane and $\Bs=J+I+P=8O+2T$. Define
+\begin{align}
+ W_i&=\Bs/8-L_i,\qquad
+ g(p,q)=\frac{1-\Gamma(1-p)\Gamma(1-q)/\Gamma(1-p-q)}{pq},\notag\\
+ D_0&=W_sg(t,u)+W_tg(s,u)+W_ug(s,t),\qquad
+ F_{\bg}=\FH+\alpha\KR D_0,\qquad \alpha=1+\frac9{10\pi^2}.
+ \label{disk}
+\end{align}
+The comparison with $\alpha=1$ in~\eqref{disk} is the reference of Ref.~\cite{Tao}. The three tensors are permuted with their arguments, so crossing holds also with spectator flavors. The numerator of $g$ vanishes on both axes, giving $g(0,0)=\zeta(2)$. The inverse gamma factor cancels the simultaneous pole part at crossed intersections. In particular the two-derivative amplitude is unchanged. Since $\sum_i W_i=-5\Bs/8$,
+\begin{equation}\label{contact}
+ D_0(0,0,0)=-5\pi^2\Bs/48.
+\end{equation}
+
+\subsection{Integer pole positivity and contours}
+At $s=n\ge1$ set $Z=1+2t/n$ and
+\[
+ Q_n(Z)=\prod_{i=1}^{n-1}\left(1-\frac{n(1-Z)}{2i}\right).
+\]
+By gamma recurrence the residues of $g(s,t)$ and $g(s,u)$ are $Q_n/n$ and $(-1)^{n-1}Q_n/n$. Since $W_u+W_t=-3T/2$ and $W_u-W_t=2A_L$, in the unit right symmetric traceless compression the change is $-3\alpha n Q_n T/2$ at odd $n$ and $2\alpha n Q_n A_L$ at even $n$. The actual left residues are the compressed ones divided by $n^2$.
+
+Write $\Leg$ for coefficientwise Legendre order. The stripped open superstring positivity theorem in six dimensions~\cite[Sec.~4.1]{AH} gives nonnegative $C_\ell^{3/2}$ coefficients of $Q_n$. See also Ref.~\cite{Man}. Since
+\begin{equation}\label{leg}
+ C_\ell^{3/2}(Z)=P'_{\ell+1}(Z)=
+ \sum_{j=\ell,\ell-2,\ldots\ge0}(2j+1)P_j(Z),
+\end{equation}
+$Q_n\Leg0$ and its normalized coefficients $[Q_n]_j/(2j+1)$ decrease weakly in steps of two along the allowed parity. Here $P_j$ denotes a Legendre polynomial. The derivative formula and three-term recurrence make the matrix of $Z\partial_Z$ entrywise nonnegative. Exponentiation on polynomials shows that dilation $Z\mapsto cZ$, $c\ge1$, preserves this cone. Products preserve it by the Gaunt formula.
+
+The only subtraction occurs on $T$. The parent eigenvalue there in the same compression satisfies
+\begin{equation}\label{dominance}
+ R_n^T\Leg (33/20)n Q_n\qquad(n\ {\rm odd}).
+\end{equation}
+Appendix~\ref{margin} gives a proof for the margin needed here, including a finite exact check. Since $3\alpha/2<33/20$, the background is positive. In fact the active $T$ and $A_L$ are subspaces of the corresponding full left representations. The other eigenchannels retain the parent values. The right compression detects the entire stripped left kernel since it is $n^2$ times that kernel. For the physical lifting, the addition theorem realizes each nonnegative Legendre expansion as a positive kernel. Tensor products of its Gram vectors with the right physical Gram vectors give the full kernel. Restriction to the exchange symmetry sector and projection onto angular momentum preserve positivity. This proves coupled positivity and retains every integer mass. No sign assumption on the signed change separately is needed.
+
+For fixed negative $t$ the ratios in $g(s,t)$ give $O_t(R^{t-1})$ for the unsubtracted part, and the Born term is $O_t(R^{-1})$. The same bound holds with $s$ replaced by $u$. For $g(s,u)$ use
+\[
+ \Gamma(-s)\Gamma(s+t)=
+ -\frac{\pi\,\Gamma(s+t)}{\sin(\pi s)\Gamma(1+s)}
+\]
+on the half-plane with $s$ large towards the right, interchanging $s,u$ on the other half. Reflection, the fixed pole separation and the gamma ratio estimate give the stated power. At $t=0$ one has
+\[
+ g(s,0)=-\frac{\psi(1-s)+\gamma_E}{s},\qquad
+ g(s,-s)=\frac{\pi}{s\sin(\pi s)}-\frac1{s^2}.
+\]
+The relative left factor is $O(\log R/R)$ on the circles. On the fixed-$r$ contours the same bounds apply with the bounded shifts described in Section~\ref{contours}. Thus the common background passes both outer tests.
+
+\subsection{Forward normalization}
+For $E$ the left and right tensor contractions have value one for matched pairings and $1/6$ for distinct pairings. With $(k_s,k_t,k_u)=(-tu,-su,-st)$ the parent contraction uses $A_i=\chi/6+5k_i/6$. After light subtraction it is
+\[
+ (1-V)\sum_i A_i/p_i + V\sum_i A_i/(1+p_i).
+\]
+Although $V=1$ at $t=0$, the first term contributes $-s^2\partial_t\log V|_{t=0}$, where the derivative follows $u=-s-t$. The digamma partial fraction expansion gives
+\[
+ \partial_t\log V|_{t=0}=\psi(1+s)+\psi(1-s)-2\psi(1)
+ =-2s^2\sum_{n\ge1}\frac1{n(n^2-s^2)} .
+\]
+The contraction of $W_i$ with the corresponding right pairing is $-5/6$ and the other two contractions vanish. Thus the subtracted forward background is
+\begin{align}
+ \frac{f_{\bg}(s)}{s^2}
+ &=1+\frac1{3(1-s^2)}+2s^2\sum_{n\ge1}\frac1{n(n^2-s^2)}
+ -\frac{5\alpha}{3}\sum_{n\ge1}\frac{(-1)^{n-1}}{n^2-s^2},\label{forward}\\
+ r_n^{\bg}&=n^2+\tfrac16\mathbf1_{n=1}-\tfrac{5\alpha}{6}(-1)^{n-1}n.\notag
+\end{align}
+Subtracting the constant on the right side of~\eqref{forward} gives the representation $f_{\bg}=c_2^{\bg}s^2+2s^4\sum_n r_n^{\bg}/[n^3(n^2-s^2)]$. This proves~\eqref{measure} for the background. The sum $2\sum_n r_n^{\bg}/n^3$ diverges. In particular the subtraction at order $s^2$ is essential.
+
+
+\section{A movable tower on fixed contours}
+\subsection{Residue calculation}
+Take $a\in I_*=[7/5,10/7]$ or $a=b=9/5$. The following is the $\rho=0$ scalar amplitude in Ref.~\cite[Eq.~(10)]{CHR} with deformation parameter $a$, arguments $(s,t,u)/a$ and overall factor $1/a$. Put $z=3a-1$, $A=(1+a)/2$, $B=(1+3a)/2$ and define
+\begin{equation}\label{tower}
+ H_a(s,t,u)=\sum_{k=0}^\infty
+ \frac{z^2\Gamma(k+z)}{(z+2k)k!}
+ \prod_{p=s,t,u}\frac{\Gamma(k+a-p)}{\Gamma(k+2a+p)} .
+\end{equation}
+The choice keeps the mass-squared spacing equal to one as the first pole moves. On compact sets away from poles the coefficient is $O(k^{3\Re a-3})$ and the product is $O(k^{-3\Re a})$. The series is normally convergent, also in small complex parameter neighborhoods. The function is symmetric, analytic at the origin and has only the candidate masses $M_n=a+n$, $n\ge0$. At a simultaneous intersection the inverse gamma factor from the third variable cancels the product of principal parts.
+
+For clarity we derive the residue of Ref.~\cite[Eq.~(7)]{CHR}. At $s=M_n$ only $0\le k\le n$ contribute. The recurrence of the gamma function gives, with rising factorials,
+\begin{equation}\label{sat}
+ R_n(t)=\sum_{k=0}^n
+ \frac{(-1)^{n-k}z^2(k+a-n-t)_n(k+2a+t)_n}
+ {k!(n-k)!(2k+z)(k+z)_{n+1}} .
+\end{equation}
+Set $X_k=k(k+z)$, $X_*=-z^2/4$, and take
+\[
+ P(X)=\prod_{i=0}^{n-1}\big[X+(2a+t+i)(a-1-t-i)\big],
+ \qquad L_0(X)=\prod_{k=0}^n(X-X_k).
+\]
+The two numerator factorials in reverse pairing yield $P(X_k)$. Also
+$L_0'(X_k)=(-1)^{n-k}k!(n-k)!(k+z)_{n+1}/(2k+z)$.
+Evaluating the Lagrange interpolant of $P$ at $X_*$ reduces~\eqref{sat} to
+\begin{equation}\label{square}
+ R_n(t)=-\frac{z^2 P(X_*)}{4L_0(X_*)}
+ =\left(\frac{(A+t)_n}{(B)_n}\right)^2
+ =\left[\frac{n!}{(B)_n}Q_{n+1}\left(\frac{n+a}{n+1}Z\right)\right]^2 ,
+\end{equation}
+where $Z=1+2t/M_n$. Indeed $P(X_*)=(-1)^n(A+t)_n^2$ and $L_0(X_*)=(-1)^{n+1}(z/2)_{n+1}^2$. This proves ordinary polynomial residues, including $R_0=1$.
+
+Define $\Ss=3\Bs/4$ and $V_a=\KR\Ss H_a$. The fully symmetric tensor $\Bs=8O+2T$ gives all-flavor crossing. The common vertex starts at four derivatives. The dilation in~\eqref{square} is at least one, so~\eqref{leg}, dilation and multiplication give a nonnegative Legendre expansion at every level. Only even spins occur in the left polynomial. The same Gram tensor product argument as for the background gives physical coupled positivity. This argument uses more than pointwise nonnegativity of a square. It applies without a cutoff on the tower. In polarization $E$ the contraction with $\Ss$ gives one for each right pairing, hence $V_a|_E=\chi H_a$.
+
+\subsection{Uniform bounds}\label{contours}
+For $|s|=R=m+1/2$, $-1/8\le t\le0$, both positive and crossed pole locations are separated from the circle by at least $1/14$. For the moving tower $a\le10/7<3/2$ and the crossed radii are $n+a+t$. For the reserve $b-1/8-3/2=7/40$. Put $d=a-t$, so $7/5\le d\le77/40$. The large arguments pair as
+\[
+ \frac{\Gamma(k+a-s)}{\Gamma(k+a-s+d)}
+ \frac{\Gamma(k+a+t+s)}{\Gamma(k+a+t+s+d)} .
+\]
+Away from numerator poles by a fixed distance,
+$|\Gamma(w)/\Gamma(w+d)|\le C(1+|w|)^{-\Re d}$ for the compact shifts here. This follows from the uniform Stirling expansion on the right and reflection on the left. The sine ratio is bounded by the pole separation near the real axis and the bounded shift away from it. The coefficient and the fixed-$t$ ratio in~\eqref{tower} give $O((1+k)^{2d-3})$. Up to additive constants the larger argument has size at least a fixed multiple of $k+R$ and the smaller one at least $|k-R|$. Thus
+\begin{equation}\label{large}
+ |H_a|\le C\sum_{k\ge0}
+ \frac{(1+k)^{2d-3}}{(R+k)^d(1+|k-R|)^d}
+ \le C'(R^{-2}+R^{d-3})=O(R^{-43/40}).
+\end{equation}
+For $k<R/2$ use $2d-3>-1$, for $R/2\le k\le2R$ sum the last distance factor using $d>1$, and for $k>2R$ sum $O(k^{-3})$. The constants are uniform. The full $V_a$ is $O(R^{37/40})$. At $t=0$ the same bound for $H_a$ directly gives the relative forward condition.
+
+On $|\chi|=R^2$, $stu=r\chi$, the three roots of $p^3-\chi p-r\chi=0$ are $-r+O(R^{-2})$ and $\pm\sqrt\chi+r/2+O(R^{-1})$. The expansions follow by scaling to three simple roots, uniformly for $0\le r\le1/8$. The two large moduli differ from $R$ by at most $1/16+O(R^{-1})$. The limiting separation margin is at least $1/14-1/16=1/112$. Assign the small root to $t$ by symmetry. Estimate~\eqref{large} holds with $\Re d$, whose upper bound now changes by $O(R^{-2})$. In particular $V_a|_E/\chi\to0$. The same pole-distance argument applies to the disk estimates above with the integer lattice. The proof of~\eqref{large} avoids reliance on a real-axis fit to the Regge power.
+
+\section{Calibration of the common contact and normalization}
+The forward contour in~\eqref{large} gives a paired pole expansion without a polynomial ambiguity. Write
+\begin{align}
+ H_a(s,0,-s)&=\sum_{n\ge0} R_n(0)
+ \left(\frac1{M_n-s}+\frac1{M_n+s}\right),\notag\\
+ C_j(a)&=2\sum_{n\ge0}\frac{R_n(0)}{(a+n)^{2j+1}}\qquad (0\le j\le5).
+ \label{C}
+\end{align}
+Thus $C_j$ is the contribution of $V_a$ to $c_{2+2j}$ and $C_0(a)=H_a(0,0,0)$. The forward residue of $V_a$ at $M_n$ is $M_n^2 R_n(0)$, which verifies~\eqref{measure} also for the additions. After division by $C_1(a)$ the probability at $x_n=M_n^{-2}$ is $p_n=2R_n(0)/(M_n^3 C_1(a))$.
+
+For complex $\Re a\ge1$,
+\begin{equation}\label{simple}
+ \left|\frac{2i+1+a}{2i+1+3a}\right|\le\frac{i+1}{i+2}
+ \quad(i\ge0),\qquad |R_n(0)|\le(n+1)^{-2}.
+\end{equation}
+For the real parts of the factors use $\Re a\ge1$ and for the imaginary parts use $i+2\le3(i+1)$, then square and add. For real $a$, $L(a)=C_0(a)/C_1(a)$ is the $p_n$-weighted mean of $M_n^2$. On $I_*$,
+\[
+ a^2\le L(a)\le a^2+a^3/4<3,\qquad L(b)\ge81/25>3 .
+\]
+Indeed $C_1(a)\ge 2/a^3$ and $\sum_{m\ge2}m^{-3}\le1/4$. Also $p_0\ge(1+3a^3/64)^{-1}$ by $\sum_{m\ge2}m^{-5}\le3/64$.
+
+For each choice of the moving parameter form a positive mixture
+\begin{equation}\label{mix}
+ w(a)=\frac{L(b)-3}{L(b)-L(a)},\qquad
+ U_a=w(a)\frac{V_a}{C_1(a)}+(1-w(a))\frac{V_b}{C_1(b)} .
+\end{equation}
+Then $3/16\le w(a)<1$, and $U_a$ contributes exactly $c_2=3$ and $c_4=1$. Its leading pole carries $w(a)p_0>1/8$ in its probability measure. The leading location $x=a^{-2}$ ranges over $[49/100,25/49]$, while every other added location is at most $25/81$. The original locations are $1$ and a subset of $[0,1/4]$.
+
+For any finitely supported probability vector $\omega$ choose
+\begin{equation}\label{total}
+ F[\omega]=F_{\bg}+\tau\sum_i\omega_i U_{a_i},\qquad
+ \tau=1/24,\quad a_i\in I_* .
+\end{equation}
+The stripped constant of each $U_a$ is $3\Ss=9\Bs/4$. Relative to $\alpha=1$ the total change of that constant vanishes since
+\[
+ -(\alpha-1)5\pi^2/48+9\tau/4=0 .
+\]
+This fixes the entire four-derivative tensor. From~\eqref{forward} and~\eqref{C} we obtain the stated $c_2$ and
+\[
+ C_{\tot}=2\zeta(3)+1/3-(5\alpha/3)(1-2^{-3})\zeta(4)+\tau>0 .
+\]
+The fraction of the normalized total measure supplied by the combined $U$ terms is $\gamma=\tau/C_{\tot}>0$, independent of the choice of $\omega$. The use of one recalibrated background is essential. Directly adding a forward-visible positive tower with vanishing relative forward boundary to the unmodified signed comparison would strictly increase $c_2$.
+
+
+\section{Matching the full spectral moments}\label{match}
+For $x=a^{-2}$ write
+\[
+ f_j(x)=w(a)\frac{C_{j+1}(a)}{C_1(a)}
+       +(1-w(a))\frac{C_{j+1}(b)}{C_1(b)},\qquad 1\le j\le4 .
+\]
+The total $m_j$ is a common background contribution plus $\gamma\sum_i\omega_i f_j(x_i)$. These functions are analytic in a neighborhood of $x_0=1/2$. For the tail $T_{j,N}$ in~\eqref{C} starting at $n=N\ge1$,~\eqref{simple} gives, on the disk $|a-a_0|\le1/4$ for every real $a_0\in I_*\cup\{b\}$,
+\begin{equation}\label{error}
+ |T_{j,N}(a)|\le\frac{1}{(j+1)N^{2j+2}},\qquad
+ \frac{|T_{j,N}^{(k)}(a_0)|}{k!}\le
+ \frac{4^k}{(j+1)N^{2j+2}}.
+\end{equation}
+The first inequality follows by integration and the second by Cauchy's estimate. The full sums have modulus at most $5/2$ there. The real denominators in~\eqref{mix} have uniform positive lower bounds. This controls the first four derivatives of the normalized observables by the quotient rule. For any fixed low-energy coefficient of $V_a$, take $|s|,|t|\le1/8$ and the same $a$ disks in~\eqref{tower}. Its $O(k^{-3})$ summand bound is uniform, and Cauchy estimates give an $O(N^{-2})$ remainder for that coefficient and its first four parameter derivatives. The constants may depend on the chosen coefficient. The change of variable to $x$ is regular on this interval.
+
+Already the elementary weights from the introduction on the \emph{locations} make every such averaged observable differ by at most $h^4\sup|f^{(4)}|/8$, by Taylor's theorem. Their actual spectral moments include the accompanying residues. To obtain exact equality of three of them we adjust the weights.
+
+\begin{lemma}\label{jet}
+Let $W_m$ be the determinant whose rows are the Taylor coefficients of orders $0$ through $m$ at $x_0$ of the row vector $(1,f_1,\ldots,f_m)$. Then $W_3>0$ and $W_4>0$.
+\end{lemma}
+\begin{proof}
+Set $a_*=\sqrt2$, $v_m(a)=(C_0(a),\ldots,C_{m+1}(a))$. Let $D_m$ have first row $v_m(b)$ followed by the rows $v_m^{(k)}(a_*)/k!$, $0\le k\le m$. Appendix~\ref{certificate} certifies $\det D_m>0$ for $m=3,4$. Replace $v_m(a)$ in the lower rows by
+\[
+ Y_m(a)=\frac{w(a)}{C_1(a)}v_m(a)+
+ \frac{1-w(a)}{C_1(b)}v_m(b)=(3,1,f_1(x),\ldots,f_m(x)).
+\]
+This triangular row operation multiplies the determinant by $u_*^{m+1}$, where $u_*=w(a_*)/C_1(a_*)$. Subtract three times the second column from the first. Only its top entry survives, equal to $C_1(b)(L(b)-3)>0$. The variable change has diagonal entries $(a'(x_0))^k$. Consequently
+\begin{equation}\label{jetformula}
+ W_m=\frac{u_*^{m+1}\det D_m}{C_1(b)(L(b)-3)}
+       (-\sqrt2)^{m(m+1)/2}.
+\end{equation}
+Both exponents are even.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use the ordered offsets $(r_0,\ldots,r_4)=(-\sqrt2,-1,0,1,\sqrt2)$, set $x_i=x_0+hr_i$, $a_i=x_i^{-1/2}$ and take $h>0$ small. Let $A_h$ have columns $(1,f_1(x_i),f_2(x_i),f_3(x_i))^T$. Put $\ell_i=(-1)^i\det A_h^{\widehat i}$ with column $i$ deleted. Expansion by minors gives $A_h\ell=0$.
+
+For ordered offsets indexed by $S$ let $\mathcal V_S=\prod_{i<j,\ i,j\in S}(r_j-r_i)$, and let $\mathcal V$ denote the full product. Taylor expansion, or successive divided differences, gives
+\[
+ \det A_h^{\widehat i}=h^6 W_3\mathcal V_{\widehat i}+O(h^7).
+\]
+Thus even indices have positive $\ell_i$ and odd indices negative $\ell_i$. The two sums of absolute weights are equal by the first row. If $P_h=\sum_{i\ {\rm even}}\ell_i$, then
+\[
+ P_h=h^6W_3\mathcal V+O(h^7).
+\]
+Indeed $\mathcal V_{\widehat i}/\mathcal V$ equals the inverse absolute derivative of $r(r^2-1)(r^2-2)$ at $r_i$. The even ratios are $1/4,1/2,1/4$ and the odd ratios are $1/2,1/2$. Use $\ell_i/P_h$ on the even indices in~\eqref{total} for $F_+$ and $-\ell_i/P_h$ on the odd indices for $F_-$. These probabilities approach the displayed ratios.
+
+The three actual moments agree by the remaining rows of $A_h$. Append $(f_4(x_i))_i$ as the last row. The resulting determinant is $h^{10}W_4\mathcal V+O(h^{11})$. Expansion in the last row therefore yields
+\[
+ m_4^+-m_4^-=\gamma\frac{W_4}{W_3}h^4+O(h^5),\qquad
+ c_* =4\gamma u_*\frac{\det D_4}{\det D_3}>0 .
+\]
+For any other fixed smooth observable the last row of divided differences remains bounded through order four, giving a determinant of order at most $h^{10}$. The common background cancels, proving the finite-list assertion.
+
+Finally $\phi_h(x)=(h-|x-x_0|)_+$ is 1-Lipschitz. Only the positive central pole contributes to its integral difference, by the spectral separation following~\eqref{mix}. Its selection weight eventually exceeds $1/4$, and its within-component mass exceeds $1/8$. Every coupling thus costs at least $\gamma h/32$. The limiting weights also ensure a positive uniform mass at every other selected leading pole.
+\end{proof}
+
+\section{Interpretation}
+The collision is local in the selected leading locations. The accompanying tower is required by the analytic obstruction of Proposition~\ref{rigid}. The contact and the forward normalization are fixed across the experiment, and every pair obeys the same contour conditions. A finite collection of Taylor data can therefore show a fourth-order response to a first-order transport separation even after full four-point crossing is enforced. A general inverse problem on infinite spectra can also suffer from nonuniqueness. The explicit local construction makes a stronger specification of which leading poles move and which moments agree.
+
+Keeping only the integer mass lattice would prevent the continuous displacement used here. Keeping the original production space, or requiring a two-sided comparison with the parent Gram at every possible mass, would likewise exclude the added towers. We make no assertion of higher-point completion, a new compactification or a finite-coupling quantum scattering theory.
+
+\appendix
+\section{A positivity margin on the odd integer levels}\label{margin}
+We detail the background estimate since the disk coefficient has changed. The proof adapts the convolution argument of Ref.~\cite{Tao} with a single cutoff for all odd $n\ge65$. Write $v=n(1-Z)/2$, $Q=Q_n(Z)$ and
+\[
+ U=Q_{n-2}\left(\frac{nZ}{n-2}\right)
+   =(n-2)\prod_{i=2}^{n-2}(1-v/i).
+\]
+For $n\ge3$ the gamma recurrence in~\eqref{parent} gives
+\[
+ R_n^T=Q^2\left(\frac{n(n-v)}{1-v}+\frac{nv}{1+v-n}\right)
+       =nQ(2Q+U).
+\]
+The apparent poles cancel. In the first level $R_1^T=2$. For odd $3\le n\le63$ the supplementary program checks $Q(2Q+U-2)\Leg0$ exactly. It scales $Q,U$ by $2^{n-1}(n-1)!$ and eliminates leading monomials with the integer polynomials $2^\ell P_\ell$. Including the direct first level, all 528 signs through spin $n-1$ are nonnegative with one equality. The higher signs are checked too.
+
+For odd $n\ge65$ let $H=H_{n-1}$ be the harmonic number, $q_j=[Q]_j$, $\bar q_j=q_j/(2j+1)$ and $w_l=[U]_l$. The bracket extracts the Legendre coefficient. By~\eqref{leg}, $w_l\ge0$ and $\bar q_j$ is nonincreasing along even indices. We have $H\ge9/2$, $H/(n-2)\le2/25$, $H_{n-2}-1\ge3H/4$ by the endpoint values and monotonicity. Take the smallest even $L$ with
+\[
+ S_L=\sum_{l=0,2,\ldots,L}(2l+1)=(L+1)(L+2)/2\ge7H .
+\]
+Then $L(L-1)<14H$ and $L<2H$.
+
+On $0\le v\le1$ the product formulas give
+\[
+ 0\le Q\le e^{-Hv},\qquad
+ (n-2)e^{-Hv}\le U\le(n-2)e^{-3Hv/4}.
+\]
+On $[0,1/2]$ also $Q\ge e^{-(H+1)v}$. Use $\log(1-y)\ge-y-y^2$ for $0\le y\le1/2$ with $\sum_{i\ge2}i^{-2}\le1$. For $v=k+t'$, $1\le k\le\lfloor n/2\rfloor$ and $0\le t'\le1$, the first $k$ factors have absolute product at most $t'$ and the rest at most $(1-t')/\binom{n-1}k$. Hence
+\[
+ \int_1^{n/2}|Q|\,\dd v\le\frac1{3(n-1)} .
+\]
+Here the sum of inverse binomials is at most $2/(n-1)$ by separating $k=1$ and bounding the others by $2/[(n-1)(n-2)]$. Applying this argument to $U$ at $v-1$ gives $|U|\le1$ on $[1,n/2]$ with integral at most $1/H_{n-3}+1/[3(n-3)]<1$.
+
+For even $l$, parity gives $w_l/(2l+1)=(2/n)\int_0^{n/2} UP_l(1-2v/n)\dd v$. On the first unit interval $\int U\ge7(n-2)/(8H)$ and $\int vU\le16(n-2)/(9H^2)$. Using $|P_l|\le1$ and $|P_l'|\le l(l+1)/2$ gives
+\[
+ \frac{w_l}{2l+1}\ge\frac{2(n-2)}{nH}
+ \left(\frac78-\frac{16l(l+1)}{9nH}-\frac H{n-2}\right).
+\]
+The weighted mean of $l(l+1)$ up to $L$ with weights $2l+1$ on even indices is $L(L+3)/2<11H$. Thus
+\begin{equation}\label{mass}
+ \sum_{l\le L}w_l\ge
+ 2\frac{62}{64}\,7\left(\frac78-\frac{16\cdot11}{9\cdot64}-\frac2{25}\right)
+ =\frac{191177}{28800}>\frac{33}5 .
+\end{equation}
+
+For $j\ge2L$ even, let $p(j,l,i)$ be the coefficient of $P_i$ in $P_jP_l$. For even $l\le L$ at least one quarter of its coefficient mass lies at $i\le j$. Indeed at $i=j+l-2k$ put $h'=j+l-k$ and $B_v=\binom{2v}v$. The Gaunt formula gives
+\[
+ p(j,l,i)=\frac{(2i+1)B_{l-k}B_{j-k}B_k}{(2h'+1)B_{h'}}.
+\]
+Pair $k<l/2$ with $l-k$ and let $d=l-2k$. The down-to-up ratio is at least $(2(j-d)+1)/(2(j+d)+1)\ge1/3$. The factor from $2h'+1$ is at least one, as is the remaining ratio $B_{j-l+k}B_{j+l-k}/(B_{j-k}B_{j+k})$ by increasing consecutive binomial ratios. Count the center with the lower spins and evaluate at $Z=1$ to normalize. Orthogonality gives
+\[
+ \frac{[QU]_j}{2j+1}=\sum_l w_l\sum_i p(j,l,i)\bar q_i.
+\]
+Keep $l\le L$ and use monotonicity and~\eqref{mass} to obtain $[QU]_j\ge(33/20)q_j$.
+
+For even $j<2L$, $j(j+1)<60H$. Set $D=QU/(n-2)$. On $[0,1]$ we have $0\le D\le e^{-7Hv/4}$, and on $[0,1/2]$ also $D\ge e^{-(2H+1)v}$. Therefore $H\int_0^1D\,\dd v\ge (9/20)(1-e^{-5})>11/25$. The Legendre derivative bound on the first interval and $|U|\le1$ thereafter give
+\[
+ \frac{nH}{2(n-2)}\frac{[QU]_j}{2j+1}
+ \ge\frac{11}{25}-\frac{16\cdot60}{49\cdot64}-\frac H{3(n-1)(n-2)}>0.13 .
+\]
+In the same units $(33/20)\bar q_j$ is at most
+$(33/20)(1+H/[3(n-1)])/(n-2)<0.028$. Since $Q^2\Leg0$, this proves~\eqref{dominance} at every remaining level.
+
+
+\section{Exact interval certificate for the Taylor determinants}\label{certificate}
+The supplementary file \texttt{verify.py} uses only integer intervals and rational arithmetic for decisions. For each of $a_*=\sqrt2$ and $b=9/5$ start at $R_0=1$ and propagate
+\[
+ R_{n+1}(0)=R_n(0)\left(\frac{1+a+2n}{1+3a+2n}\right)^2 .
+\]
+Compute Taylor coefficients up to order four at $a_*$ and just values at $b$. For an inverse linear factor $(d+cy)^{-1}$ start at $1/d$ and multiply repeatedly by $-c/d$, then use finite convolutions. Sum the first 1024 terms of~\eqref{C} and add the symmetric errors in~\eqref{error}. Interval endpoints are integers in units of $10^{-27}$, with products and reciprocals rounded outwards. The square root is enclosed by consecutive integers at that scale.
+
+For a matrix box write its integer midpoint rounded down as $A$ and let $E$ be the matrix of entrywise upper deviations. Each true scaled matrix is $A+\Delta$ with $|\Delta|\le E$. Compute determinants and cofactors by the permutation formula and test
+\[
+ \det A>0,\qquad q=\frac{\|\,|\operatorname{adj}A|E\|_\infty}{\det A}<1 .
+\]
+The norm is the largest absolute row sum. Every matrix $A+t\Delta$, $0\le t\le1$, is then invertible by the geometric series bound. The determinant sign is fixed throughout. This gives the following values, with midpoint determinants displayed in unscaled units.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$m$ & Midpoint determinant (rounded) & Upper bound for $q$\\
+\midrule
+3 & $9.16333556\,10^{-4}$ & $0.00742$\\
+4 & $6.24243192\,10^{-5}$ & $0.06986$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The displayed bounds can be tested by integer cross multiplication. Floating output is for readability only. A separate finite check of~\eqref{sat} against~\eqref{square} is a diagnostic and plays no role in the all-level interpolation proof.
+
+\section*{Data and code availability}
+No empirical data are used. The supplementary material contains the standalone verification programs, reproduction instructions and checksums. The only numerical inputs are the constants specified above.
+
+\section*{AI assistance}
+The author formulated the research questions and directed the research. The AI assistant carried out the research and drafted most of the manuscript under the author's direction. The author personally checked and understood some, but not all, parts of the work. OpenAI ChatGPT and Codex were used for literature searches, mathematical derivations, verification code, drafting and typesetting.
+
+\section*{Funding}
+This research received no external funding.
+
+\section*{Conflicts of Interest}
+The author declares no conflicts of interest.
+
+\begin{thebibliography}{10}
+\bibitem{WY} Y. Wu and P. Yang, Optimal estimation of Gaussian mixtures via denoised method of moments, \emph{Ann. Statist.} \textbf{48} (2020), 1981--2007. \href{https://arxiv.org/abs/1807.07237}{arXiv:1807.07237}.
+\bibitem{CHR} C. Cheung, A. Hillman and G. N. Remmen, Uniqueness criteria for the Virasoro-Shapiro amplitude, \emph{Phys. Rev. D} \textbf{111} (2025), 086034. \href{https://arxiv.org/abs/2408.03362}{arXiv:2408.03362}.
+\bibitem{CHV} S. Caron-Huot and V. Van Duong, Extremal effective field theories, \emph{JHEP} \textbf{05} (2021), 280. \href{https://arxiv.org/abs/2011.02957}{arXiv:2011.02957}.
+\bibitem{WZ} S.-L. Wan and S.-Y. Zhou, Matrix moment approach to positivity bounds and UV reconstruction from IR, \href{https://arxiv.org/abs/2411.11964}{arXiv:2411.11964} (2024).
+\bibitem{Tao} L. Tao, A negative four-derivative contact with all-level pole positivity in a heterotic-inspired four-point amplitude, manuscript dated December 12, 2026. The ingredients used here are reproduced in Section~\ref{background} and Appendix~\ref{margin}.
+\bibitem{ST} S. Stieberger and T. R. Taylor, Closed string amplitudes as single-valued open string amplitudes, \emph{Nucl. Phys. B} \textbf{881} (2014), 269--287. \href{https://arxiv.org/abs/1401.1218}{arXiv:1401.1218}.
+\bibitem{AH} N. Arkani-Hamed, L. Eberhardt, Y.-t. Huang and S. Mizera, On unitarity of tree-level string amplitudes, \emph{JHEP} \textbf{02} (2022), 197. \href{https://arxiv.org/abs/2201.11575}{arXiv:2201.11575}.
+\bibitem{Man} G. Mansfield, Positivity of the Veneziano amplitude in ten dimensions, \emph{JHEP} \textbf{07} (2025), 179. \href{https://arxiv.org/abs/2502.20372}{arXiv:2502.20372}.
+\end{thebibliography}
+\end{document}

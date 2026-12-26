@@ -3709,5 +3709,41 @@
     "supplement_url": "https://hexagonmath.org/src/2612.07468v1/files",
     "public_tex": "P-185.tex",
     "public_tex_sha256": "30ec428f312afa8b41afc3223177fecc6c55984767314bb5a819681a784d8253"
+  },
+  {
+    "source": "Hexagon",
+    "key": "2612.08104v1",
+    "doi": "",
+    "title": "Sharp finite-band continuation from vacuum pairing to particle scattering",
+    "date": "2026-12-26",
+    "type": "preprint",
+    "description": "A compactly supported mass perturbation of the massive Klein–Gordon field determines two first-Born blocks: vacuum pairing on a timelike sum band and particle transfer on a spacelike difference band. For explicit separated bands in 1 + 1 dimensions, measured in the physical shell norms, we give a sharp conditional stability law for real sources in a fixed H³ ball. Let M(δ) be the supremum of the transfer norm when the pairing norm is at most δ. With L = log(1/δ) we prove lim[δ→0] (log L)/L log(M(δ)/δ) = Γ, arcosh 8 ≤ Γ ≤ arcosh 16. The constant is the supremum on the transfer band of a polynomial extremal function of the reflected pairing band. A compactly supported source construction from polynomial extremizers realizes the same constant as the upper bound. The result concerns complex Born kernels, not intensities or nonlinear scattering.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://hexagonmath.org/2612.08104v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2612.08104v1",
+    "description_kind": "author_abstract",
+    "identifier": "hexagon:2612.08104v1",
+    "supplement_url": "https://hexagonmath.org/src/2612.08104v1/files",
+    "public_tex": "P-191.tex",
+    "public_tex_sha256": "6f5b1ea1eba0edbfe7da46066283673efd6d5a8c2874943b53e72f903b364cf5"
+  },
+  {
+    "source": "Hexagon",
+    "key": "2612.08105v1",
+    "doi": "",
+    "title": "A four-moment collision in crossing-symmetric amplitudes with positive pole residues",
+    "date": "2026-12-26",
+    "type": "preprint",
+    "description": "How close can low-energy coefficients be when two heavy poles approach each other in a crossing-symmetric amplitude? We construct two families of meromorphic four-point amplitudes for neutral massless vector multiplets. They retain the integer mass levels of a heterotic reference amplitude and allow additional ordinary poles above the gap. A common supersymmetric factor, positive coupled residues at every level, prescribed complex growth bounds and the full four-derivative contact are maintained. Each moving pole belongs to an infinite tower obtained from a known deformation of the Virasoro-Shapiro amplitude. At fixed normalization, the first three moments of the forward heavy spectrum agree exactly. The fourth differs by a positive constant times the fourth power of the splitting to leading order, while the Wasserstein distance in the inverse squared dispersion variable is bounded below linearly in the splitting. The two spectra have two and three moving leading poles, respectively, on top of infinite spectra. A finite change of pole data alone is impossible under the same growth and crossing assumptions. The result concerns four light external states and leaves higher-point consistency open.",
+    "license": "cc-by-4.0",
+    "version": "v1",
+    "recordUrl": "https://hexagonmath.org/2612.08105v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2612.08105v1",
+    "description_kind": "author_abstract",
+    "identifier": "hexagon:2612.08105v1",
+    "supplement_url": "https://hexagonmath.org/src/2612.08105v1/files",
+    "public_tex": "P-120.tex",
+    "public_tex_sha256": "7c4e4d40282a86accd241d7ae60386193e949ac1d147d2d771084f1434144cf0"
   }
 ]

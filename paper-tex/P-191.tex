@@ -1,0 +1,342 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Sharp finite-band continuation from vacuum pairing to particle scattering},
+  hidelinks,
+  pdfcreator={LaTeX}}
+
+\title{Sharp finite-band continuation from vacuum pairing to particle scattering}
+\author{Lin Tao\\[2pt]\small Independent Researcher, Shanghai, China\\
+  \small\href{mailto:teller.lin@outlook.com}{teller.lin@outlook.com}\enspace
+  \href{https://orcid.org/0009-0004-1291-515X}{ORCID: 0009-0004-1291-515X}}
+\hypersetup{pdfauthor={Lin Tao}}
+\newtheorem{theorem}{Theorem}
+\date{}
+
+\allowdisplaybreaks[2]
+\begin{document}
+\maketitle
+\begin{abstract}
+A compactly supported mass perturbation of the massive Klein--Gordon field determines two first-Born blocks: vacuum pairing on a timelike sum band and particle transfer on a spacelike difference band. For explicit separated bands in \(1+1\) dimensions, measured in the physical shell norms, we give a sharp conditional stability law for real sources in a fixed \(H^3\) ball. Let \(M(\delta)\) be the supremum of the transfer norm when the pairing norm is at most \(\delta\). With \(L=\log(1/\delta)\) we prove
+\[
+ \lim_{\delta\downarrow0}\frac{\log L}{L}\log\frac{M(\delta)}{\delta}
+ =\Gamma,
+ \qquad \operatorname{arcosh}8\le\Gamma\le\operatorname{arcosh}16 .
+\]
+The constant is the supremum on the transfer band of a polynomial extremal function of the reflected pairing band. A compactly supported source construction from polynomial extremizers realizes the same constant as the upper bound. The result concerns complex Born kernels, not intensities or nonlinear scattering.
+\end{abstract}
+\noindent\textbf{Keywords.} Klein--Gordon field, Born approximation, Fourier continuation, conditional stability, polynomial extremal function.
+\section{Normalization and geometry}\label{normalization-and-geometry}
+
+Use mass units \(m=1\), with \[
+(\partial_t^2-\partial_x^2+1+\lambda V)\phi=0,\qquad
+V\in C_c^\infty((-1,1)^2;\mathbb R),\quad
+\sum_{|\gamma|\le3}\|\partial^\gamma V\|_2^2\le1 .
+\] This fixes the \(H^3\) convention. Write \(P_p=(E_p,p)\),
+\(E_p=\sqrt{1+p^2}\), \(d\mu(p)=dp/(4\pi E_p)\), \(u_p=e^{-iE_pt+ipx}\),
+and \[
+ F(\omega,k)=\int V(t,x)e^{i\omega t-ikx}\,dt\,dx.
+\] Expand the free field with measure \(d\mu\) and modes
+\(u_p,\bar u_p\), with commutator \(4\pi E_p\delta(p-q)\). Define the
+blocks by expanding the outgoing annihilator in incoming annihilators
+and creators, integrating both against \(d\mu(q)\). The KG projection
+\(i\int\bar u_p\overleftrightarrow{\partial_t}\phi\,dx\) has derivative
+\(-i\lambda\int\bar u_p V\phi\,dx\) by spatial integration by parts.
+Integrating and inserting the incoming free field at order zero gives \[
+ \alpha_1(p,q)=-iF(P_p-P_q),\qquad
+ \beta_1(p,q)=-iF(P_p+P_q).
+\] These are derivatives at \(\lambda=0\). In the unitarily equivalent
+Lebesgue representation both kernels acquire \(1/(4\pi\sqrt{E_pE_q})\).
+There is no unordered-pair factor in a kernel norm.
+
+Choose ordered momentum products \[
+ D=[1,2]\times[-2,-1],\qquad T=[3,4]\times[-4,-3].
+\] Define \(B^2=\int_D|\beta_1|^2d\mu(p)d\mu(q)\),
+\(A^2=\int_T|\alpha_1|^2d\mu(p)d\mu(q)\), and
+\(M(\delta)=\sup_{V:\,B\le\delta} A\) within the stated ball. The
+zeroth-order identity kernel has no support in \(T\). The norm of the full ordered kernel on \(D\) is the
+data constraint. A count alone at general nonzero signal would not
+supply complex kernel differences.
+
+Put \(K_+=\{P_p+P_q:(p,q)\in D\}\), \(K=K_+\cup(-K_+)\), and
+\(S=\{P_p-P_q:(p,q)\in T\}\). Then
+\(K_+\subset[2\sqrt2,2\sqrt5]\times[-1,1]\) and
+\(S\subset[-1,1]\times[6,8]\), with strict causal margins. The absolute
+Jacobian in either case is \(v_p-v_q\ge\sqrt2\), \(v_p=p/E_p\). At fixed
+spatial component, substituting \(q=k-p\) or \(q=p-k\) leaves an
+interval on which energy is strictly increasing in \(p\). Thus each map
+is one-to-one. The pushed measure on each image has density \[
+ [16\pi^2 E_p E_q(v_p-v_q)]^{-1}
+\] bounded above and below by positive constants. Write \(b(f),a(f)\)
+for the corresponding weighted norms on \(K_+,S\). In particular
+\(b(F)=B,\ a(F)=A\). Reality gives \(F(-z)=\overline{F(z)}\) for real
+\(z\), which explains the reflected data set without adding
+measurements.
+
+\section{A finite-dimensional characterization of the
+constant}\label{a-finite-dimensional-characterization-of-the-constant}
+
+Use sup norms \(\|\cdot\|_X\) and total degree. Define \[
+ R_n=\max_{\deg P\le n,\ \|P\|_K\le1}\|P\|_S,\qquad
+ \Gamma=\sup_{n\ge1}n^{-1}\log R_n .
+\] Complex coefficients are allowed. The maximum exists since \(K\) has
+interior. At a maximizing target point, rotate the phase and take the
+real part to obtain a real maximizer. Powers of a degree-\(d\) maximizer
+give \(R_n\ge R_d^{\lfloor n/d\rfloor}\). Hence \(\log R_n/n\to\Gamma\),
+even if maximizing points vary. Equivalently, \(\Gamma=\sup_{z\in S}V_K(z)\),
+where \(V_K(z)=\sup_{n\ge1,\,\deg P\le n,\,\|P\|_K\le1}n^{-1}\log|P(z)|\)
+is the pointwise polynomial extremal function \cite{Siciak}.
+The two suprema commute.
+
+For explicit bounds, \(T_n(k)\), the Chebyshev polynomial, gives
+\(R_n\ge\cosh(n\operatorname{arcosh}8)\) since \((0,8)\in S\).
+Conversely \[
+ Q=[13/4,4]\times[-1/2,1/2]\subset K_+ .
+\] Indeed at fixed \(|k|\le1/2\) the smallest energy sum is at most
+\(\sqrt2+\sqrt{13}/2<13/4\), and the largest is at least
+\(\sqrt5+\sqrt{13}/2>4\). Map Q to the square centered at zero with
+coordinates \(((8\omega-29)/3,2k)\) in \([-1,1]^2\). Every target has
+max norm at most 16 there. Restrict to the line from the center through
+the target, parametrized by max norm, and apply the univariate Chebyshev
+inequality on \([-1,1]\). This gives \(R_n\le T_n(16)\). Also any
+admissible polynomial has monomial coefficient sum at most \(C^n\) for
+\(n\ge1\). Indeed the tensor Chebyshev coefficients on Q are bounded by
+4 by cosine orthogonality, and the recurrence \(T_{j+1}=2xT_j-T_{j-1}\)
+after each fixed affine substitution costs at most exponentially in j.
+The polynomial number of terms is absorbed in C.
+
+For \(X=K_+\) or S, the corresponding weighted norm satisfies \[
+ c n^{-2}\|P\|_X\le \|P\|_{L^2(X,w)}\le C\|P\|_X,\qquad n\ge1 .
+\] Here is a boundary check. Both images admit solid sectors of uniform
+positive radius and aperture based at every point and contained in the
+image. On the original rectangles choose inward directions toward the
+longer remaining half of each coordinate, with directions bounded away
+from the quadrant edges. The maps extend smoothly with invertible
+derivative to neighborhoods. On a finite cover the local inverses have
+uniform first and second derivative bounds. Narrowing the transformed
+cones and shortening the radius keeps the inverse rays inside the chosen
+quadrants by Taylor's formula, with linear inward displacement
+dominating quadratic error. At a maximum rotate the polynomial to
+positive real value and use the real part on each sector ray. The
+univariate Markov inequality on a length-r ray bounds the derivative by
+\(2n^2\|P\|_X/r\). Thus at least half the maximum persists on area
+\(\gtrsim n^{-4}\). The density bounds finish the claim.
+
+\begin{theorem}\label{thm:stability}
+For the real smooth drives supported in \((-1,1)^2\) with \(H^3\) norm
+at most one and the ordered shell windows \(D,T\) above,
+\[
+ \lim_{\delta\downarrow0}
+ \frac{\log\log(1/\delta)}{\log(1/\delta)}
+ \log\frac{M(\delta)}{\delta}
+ =\Gamma,\qquad
+ \operatorname{arcosh}8\le\Gamma\le\operatorname{arcosh}16 .
+\]
+In particular, \(M(\delta)/\delta\to\infty\) and
+\(M(\delta)/\delta^\theta\to0\) for every fixed \(0<\theta<1\).
+\end{theorem}
+
+\section{Upper bound}\label{upper-bound}
+
+Taylor expand the exponential in the real phase through total degree n
+to obtain \(P_n\). The support, \(L^1\) bound and fixed frequencies give
+\[
+ \|F-P_n\|_{K\cup S}\le e_n=2\,12^{n+1}/(n+1)! .
+\] This uses the real-axis integral remainder and
+\(|\omega t-kx|\le 12\). The truncation preserves Hermitian symmetry, so
+\[
+ A\le C[e_n+R_n n^2(\delta+e_n)] .
+\] Take the first n on the decreasing tail with \(e_n\le\delta\).
+Stirling's estimate and the preceding index give \(n\sim L/\log L\).
+This proves the required limsup. In particular exact vanishing forces
+zero transfer, but that alone gives no rate.
+
+\section{Matching real drives}\label{matching-real-drives}
+
+For each n take the real maximizer from Section 2. Split it into even
+and odd parts under simultaneous inversion. Each has K norm at most one
+by symmetry. At the maximizing point one part has magnitude at least
+\(R_n/2\). Keep that part, multiplying by \(i\) if odd, and call the
+result \(H_n\). Then \[
+ H_n(-z)=\overline{H_n(z)},\quad \|H_n\|_K\le1,\quad
+ \|H_n\|_S\ge R_n/2 .
+\] This step avoids imposing a complex potential or losing a factor two
+in degree.
+
+Let \(\rho\) be the normalized nonnegative radial bump proportional to
+\(\exp[-1/(1-4|y|^2)]\) for \(|y|<1/2\), zero elsewhere. Set \(N=n+4\),
+\(\rho_N(y)=N^2\rho(Ny)\), and let \(g_n\) be the convolution of N
+copies of \(\rho_N\). It is real smooth and supported in the closed
+radius-\(1/2\) disk. Its transform is \(\widehat\rho(z/N)^N\) in our
+convention. Evenness and \(1-\cos u\le u^2/2\) bound this between
+\(1-C/N\) and 1 on \(K\cup S\) for large n, hence uniformly above
+\(1/2\).
+
+Define the actual unscaled drive \[
+ W_n=H_n(i\partial_t,-i\partial_x)g_n .
+\] Integration by parts gives transform \(H_n\widehat g_n\). The parity
+phase makes every differential coefficient real. For any derivative of
+order \(j\le n+3\), put one derivative on each of j distinct convolution
+factors and reserve an undifferentiated factor for \(L^2\). Young's
+inequality gives \[
+ \|\partial^\gamma g_n\|_2\le N\|\rho\|_2
+ (N\max_{l=1,2}\|\partial_l\rho\|_1)^j,\qquad |\gamma|=j .
+\] There is no sum over assignments since a convolution derivative can
+be taken on any single factor. The coefficient estimate now gives \[
+ \|W_n\|_{H^3}\le \exp(n\log n+C_1 n),\quad
+ B(W_n)\le C_0,\qquad A(W_n)\ge c n^{-2}R_n
+\] for fixed constants, taking \(C_0\ge1\). The last inequality uses the
+sector estimate on \(H_n\) and the pointwise lower bound on the bump
+transform.
+
+For \textbf{every} sufficiently small \(\delta\), use \[
+ n=\lfloor L/\log L\rfloor,\qquad V_\delta=(\delta/C_0) W_n .
+\] Indeed \(L-n\log n\ge n\log\log L\) eventually dominates \(C_1 n\).
+Thus the drive satisfies the cap and \(B\le\delta\), while
+\(A\ge c'\delta n^{-2}R_n\). Taking logarithms proves the matching
+liminf. The same drive supplies both kernels at each noise level. For a
+fully explicit sequence proving the strict barrier alone one can replace
+the maximizer by \(T_n(k)\) with the same parity rule.
+
+\section{Verification and scope}\label{verification-and-scope}
+
+The proof needs no numerical extremizer or external data. To reproduce
+the geometry bounds, the supplementary Python 3 script uses exact
+rational upper or lower enclosures for the square roots. The analytical
+bounds, not floating-point samples, control the full windows.
+
+
+The result is conditional stability at zero for the linearized blocks.
+For two real drives with complex kernel difference bounded by
+\(\delta\), applying the result to half their difference gives the upper
+bound \(2M(\delta/2)\), attained in the supremum by opposite drives.
+Equal intensities away from zero do not imply close amplitudes. No
+estimate here controls the higher Born terms relative to exponentially
+small band signals at fixed coupling. The two-dimensional image and
+positive Jacobian are essential to this proof.
+
+\section{Relation to prior work}\label{relation-to-prior-work}
+
+\begin{itemize}
+\tightlist
+\item
+  Isaev and Novikov,
+  \cite{IsaevCube}, §2 and
+  §5, treat Chebyshev continuation from a cube and instability for
+  reconstruction of the source. Their
+  \cite{IsaevBall}, §§2--3,
+  treats continuation from a ball and reconstruction under rapid decay.
+  A small-data example with large source norm does not itself
+  lower-bound a second fixed frequency band. The upper-bound mechanism
+  here shares the familiar degree versus factorial balance.
+\item
+  Batenkov, Demanet and Mhaskar,
+  \cite{BDM}, especially
+  Theorem 2.2, prove sharp near-linear behavior for a one-dimensional
+  soft extrapolation problem. The polynomial growth constant in our
+  fixed-band geometry is the supremum of the (unregularized)
+  Siciak extremal function \cite{Siciak} on the target set. The contribution here is the matching
+  sharp correction between two curved, fixed mass-shell bands and the
+  realization by real, compactly supported \(H^3\) sources. No priority
+  claim for polynomial extrapolation is made.
+\item
+  Dereziński, \cite{Derezinski},
+  §§2.3.3--2.3.4, especially the Born blocks following (2.103) and
+  (2.105), gives the mass-perturbation benchmark in three spatial
+  dimensions. The shell factors above were derived directly in one
+  dimension. Franchino-Viñas and Mazzitelli,
+  \cite{FVM},
+  compute vacuum production for a time-dependent inhomogeneous delta
+  mirror using the effective action. That singular mirror and integrated
+  probability differ from the two smooth-drive shell blocks here.
+\end{itemize}
+
+\section*{Declarations}
+\textbf{Funding.} None.
+
+\textbf{Conflicts of interest.} None.
+
+\textbf{Data availability.} No datasets were used. The supplementary
+Python script verifies the rational geometry enclosures.
+
+\textbf{AI assistance.} The author formulated the research questions and directed the research. The AI assistant carried out the research and drafted most of the manuscript under the author's direction. The author personally checked and understood some, but not all, parts of the work.
+
+\begin{thebibliography}{6}
+\bibitem{IsaevCube} M. Isaev and R. G. Novikov,
+H\"older-logarithmic stability in Fourier synthesis,
+\href{https://arxiv.org/abs/2005.01414v2}{arXiv:2005.01414v2}.
+\bibitem{IsaevBall} M. Isaev and R. G. Novikov,
+Stability estimates for reconstruction from the Fourier transform on the ball,
+\href{https://arxiv.org/abs/2007.12013v1}{arXiv:2007.12013v1}.
+\bibitem{BDM} D. Batenkov, L. Demanet, and H. N. Mhaskar,
+Stable soft extrapolation of entire functions,
+\href{https://arxiv.org/abs/1806.09749}{arXiv:1806.09749}.
+\bibitem{Siciak} J. Siciak, Extremal plurisubharmonic functions in
+\(\mathbb{C}^N\), Ann. Polon. Math. 39 (1981), 175--211,
+\href{https://doi.org/10.4064/ap-39-1-175-211}{doi:10.4064/ap-39-1-175-211}.
+\bibitem{Derezinski} J. Derezi\'nski, Quantum fields with classical
+interactions, \href{https://arxiv.org/abs/1307.1162}{arXiv:1307.1162}.
+\bibitem{FVM} S. A. Franchino-Vi\~nas and F. D. Mazzitelli,
+Effective action for delta potentials: Spacetime-dependent inhomogeneities
+and Casimir self-energy, Phys. Rev. D 103 (2021), 065006,
+\href{https://doi.org/10.1103/PhysRevD.103.065006}{doi:10.1103/PhysRevD.103.065006}.
+\end{thebibliography}
+\end{document}
