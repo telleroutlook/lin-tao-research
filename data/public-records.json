@@ -1,5 +1,38 @@
 [
   {
+    "source": "Zenodo",
+    "key": "25718494",
+    "doi": "10.5281/zenodo.25718494",
+    "title": "A certified energy bracket for an exact radial thermal restriction",
+    "date": "2026-12-28",
+    "type": "preprint",
+    "version": "v1",
+    "description": "For the zero-angular-momentum sector of a massive free scalar field, we bound the least normal-state energy compatible with an exact interior thermal Weyl law at the fixed parameter point m = β = R = 1. The bracket is 0.19809 ＜ e₀ ＜ 0.2875. The lower certificate uses five genuine local quadratures and a nonnegative remainder on the full one-particle Hilbert space. The upper state is a finite-rank squeezed vacuum with an independent smooth positive classical residual; it has exactly the target law on all interior observables, not just at the quadratures used below. Both numerical endpoints are checked by outward integer intervals.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://zenodo.org/records/25718494",
+    "externalPdf": "https://zenodo.org/records/25718494/files/Manuscript.pdf?download=1",
+    "supplement_url": "https://zenodo.org/records/25718494/files/Source.zip?download=1"
+  },
+  {
+    "source": "Zenodo",
+    "key": "25658702",
+    "doi": "10.5281/zenodo.25658702",
+    "title": "Calibration limits for distinguishing diffusion from discrete kicks with four trapped-ion counts",
+    "date": "2026-12-26",
+    "type": "preprint",
+    "version": "v2",
+    "description": "We consider a fixed-time, four-cell trapped-ion protocol that compares Gaussian displacement diffusion with symmetric finite-rate jumps of the same known variance. Two settings interrogate a characteristic function at nominally doubled arguments, with one injection-off control per setting. For known population offsets we give the exact threshold in the differential gain tolerance: below it the four-population families are disjoint, and at and above it a full-rate two-point jump law yields exactly the same four probabilities as diffusion. The fixed-error shot cost is inverse squared in the distance to this threshold. For bounded unknown offsets we find a sharp first-order joint tolerance boundary, away from its critical line. Its two constraints correspond to the endpoints of the allowed gain interval; strong attenuation can make the upper endpoint decisive. On the overlap side we construct coincident probabilities while keeping every calibration parameter fixed throughout the experiment. For a fixed illustrative finite-rate scenario we also derive an exact joint calibration contact criterion and certify its separation and overlap boundaries. At one separated calibration point we also certify lower and upper fixed shot budgets, with adaptive allocation allowed in the lower bound. At the same fixed example an unequal nonadaptive design suffices with 15 trillion trials, whereas more than 4.4 trillion are necessary even with adaptive selection. We then model i.i.d. hidden common gain, independent of the chosen cell. Even with exact doubling this can erase the diffusion signature: the sharp leading jitter half-width is $1/\\sqrt{12U}$, with U the jump cap per interrogation. We give an exact population-contact criterion and a leading joint boundary with the systematic ratio error. Retaining one hidden gain across fresh trials restores identifiability. On a fixed-width gain interval four trials per block are necessary and sufficient, with total count of order U²; three or fewer admit an exact adaptive-transcript alias. In the shrinking-width regime above the one-trial threshold, two trials per block suffice and are necessary. For gain that is only approximately shared across four-shot blocks, a sharp leading threshold depends on a finite moment ratio over the allowed block-center gains. This characterizes a tolerance to within-block drift, not a calibration or an observation on an existing ion. For an exactly shared shrinking gain band, two and three shots per block have sharp thresholds in Uω⁵ and Uω⁹, respectively. Above the thresholds, a physical matched pair remains indistinguishable even under adaptive choices and stopping. Changing the exact probe ratio, rather than narrowing the gain band, can also shorten the shared block: a squared ratio m/n ＞ 1 in lowest terms requires m slots, so ratio $\\sqrt2$ needs only two. Irrational squared ratios have no sufficient fixed block cap as the jump cap grows. The two-slot rational design survives ratio errors small compared with U⁻¹. For the two-slot $\\sqrt2$ design we also give the sharp strict-sided fractional ratio tolerance, with an explicit constant for a bounded-width attenuation interval. For one conditional finite example at U = 1000 and stipulated balanced reference contrasts, the ratio-error separation and alias certificates bracket the contact between 16.57 and 16.67 ppm. At a stipulated 5 ppm error the fixed 5% test requires more than 37 billion trials and fewer than 960 billion suffice. No published apparatus is asserted to meet these calibration conditions.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://zenodo.org/records/25658702",
+    "externalPdf": "https://zenodo.org/records/25658702/files/P-209_Manuscript.pdf?download=1",
+    "supplement_url": "https://zenodo.org/records/25658702/files/P-209_Source.zip?download=1",
+    "corrected": true,
+    "stable_slug": "zenodo-25440715",
+    "version_lineage": "Zenodo:25440715"
+  },
+  {
     "source": "Hexagon",
     "key": "2612.08372v1",
     "doi": "",
@@ -3122,7 +3155,8 @@
     "version": "v1",
     "recordUrl": "https://zenodo.org/records/25440715",
     "externalPdf": "https://zenodo.org/records/25440715/files/P-209_Manuscript.pdf?download=1",
-    "description_kind": "author_abstract"
+    "description_kind": "author_abstract",
+    "version_lineage": "Zenodo:25440715"
   },
   {
     "source": "Zenodo",

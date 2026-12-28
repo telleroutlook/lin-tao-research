@@ -2579,5 +2579,23 @@
       "https://hexagonmath.org/pdf/2612.08373v1"
     ],
     "bundled": "hexagon-2612.08373v1.pdf"
+  },
+  "25718494": {
+    "path": "fulltext/zenodo-25718494.pdf",
+    "sha256": "76723f7c9e0b2b8b998fc1ff98a3a8f785cd978aa0496befb6c2c32df29b4aab",
+    "bytes": 219464,
+    "urls": [
+      "https://zenodo.org/records/25718494/files/Manuscript.pdf?download=1"
+    ],
+    "bundled": "zenodo-25718494.pdf"
+  },
+  "25658702": {
+    "path": "fulltext/zenodo-25658702.pdf",
+    "sha256": "c961dd4c923e4dba19e93415fd1102d2736d8627dc13e381ad5a53d04da940bd",
+    "bytes": 526354,
+    "urls": [
+      "https://zenodo.org/records/25658702/files/P-209_Manuscript.pdf?download=1"
+    ],
+    "bundled": "zenodo-25658702.pdf"
   }
 }
