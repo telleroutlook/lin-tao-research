@@ -2561,5 +2561,23 @@
       "https://hexagonmath.org/pdf/2612.09041v1"
     ],
     "bundled": "hexagon-2612.09041v1.pdf"
+  },
+  "2612.08372v1": {
+    "path": "fulltext/hexagon-2612.08372v1.pdf",
+    "sha256": "7c48b51b9efbf79ad6c8d0b7f1697e8ad1c26848bbdaef9a46a1c61c1faf59c1",
+    "bytes": 516866,
+    "urls": [
+      "https://hexagonmath.org/pdf/2612.08372v1"
+    ],
+    "bundled": "hexagon-2612.08372v1.pdf"
+  },
+  "2612.08373v1": {
+    "path": "fulltext/hexagon-2612.08373v1.pdf",
+    "sha256": "32841939f53249383c74ac3de52588cd6eca9f938694e1dbaa9ff0eb6e70ea20",
+    "bytes": 237306,
+    "urls": [
+      "https://hexagonmath.org/pdf/2612.08373v1"
+    ],
+    "bundled": "hexagon-2612.08373v1.pdf"
   }
 }

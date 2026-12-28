@@ -1,5 +1,73 @@
 [
   {
+    "source": "Hexagon",
+    "key": "2612.08372v1",
+    "doi": "",
+    "identifier": "hexagon:2612.08372v1",
+    "title": "Exact minimax noise thresholds for a Chebyshev contrast from raw moments",
+    "date": "2026-12-26",
+    "type": "preprint",
+    "version": "v1",
+    "description": "We estimate the degree-n Chebyshev moment of an arbitrary probability measure given its first n raw moments with bounded deterministic noise. On an interval centered at zero or lying to one side of zero, the minimax absolute error is exactly the smaller of one and the noise budget times the weighted dual norm of the nonconstant Chebyshev coefficients, for every degree, noise level, and ℓ^(p) noise model. Thus positivity cannot improve on linear conversion before saturation. The lower bound uses two positive measures on alternating Lobatto extrema, aligned exactly with a norming direction of the noise ball. For unweighted moments the noise thresholds are of order $n^{1/(2p)}(1+\\sqrt2)^{-n}$ on [−1, 1], and $n^{1/(2p)}(3+2\\sqrt2)^{-n}$ on [0, 1], with constants uniform in p. An asymmetric interval straddling zero provides an explicit case where positivity does improve on coefficient amplification. For centered unweighted coordinate noise, the first additional raw moment leaves the saturation threshold unchanged, whereas two extra moments increase it by a square-root factor with a sharp constant. The two extra powers also change accuracy before saturation. On the smaller noise scale the limit is $\\min\\{\\lim\\sigma A_n,3-2\\sqrt2\\}$ when $\\sigma A_n=o(\\sqrt n)$; at each fixed interior fraction of the saturation scale the risk is strictly below one, but uniformly above linear interpolation at that fraction. The results concern the specified contrast, not full distribution recovery. For any fixed number of additional raw moments, every additional same-parity moment increases the deterministic saturation noise by a factor of order $\\sqrt n$. The lower bound is matched by actual nonnegative Lobatto-grid probabilities. Even observing all raw powers at equal deterministic precision leaves an exponential saturation barrier, with sharp rate log 2. The all-power exponential rate is attained by consecutive prefixes precisely when their length divided by n diverges. A finite list of O(n²log (2n)) powers already attains that exponential rate. If orders may be selected sparsely and deterministically, ⌈n/2⌉ queries instead suffice to match any finite prefix saturation radius exactly, and fewer cannot avoid saturation even without noise. The maximum degree, not the sparse count, must grow superlinearly to attain the all-power exponent. At minimum query count, retaining a strictly improved saturation radius necessarily loses noiseless identifiability. For the third Chebyshev moment, querying only orders 1 and 5 preserves the saturation radius of the prefix through 5, but the exact noiseless minimax error is 1/5. In contrast, a single privately randomized order already has worst-case expected absolute error strictly below one exactly when the full available set avoids saturation, even with seed-dependent bounded errors. Even with all orders available, noiseless zero risk still requires ⌈n/2⌉ queries even for randomized adaptive policies; more generally any polynomial contrast requires its exact number of nonconstant nonzero powers, with a strictly positive lower risk for fewer queries uniform over unbounded order choices. Deterministic adaptive selection can nevertheless avoid complete saturation in even degree n = 2m using only ⌊m/2⌋ + 1 raw queries, with a positive bounded-noise window, compared with m fixed orders. For degrees 2, 4, 6, 8, 10 the adaptive counts are exactly 1, 2, 2, 3, 3; the general exact count remains open.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2612.08372v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2612.08372v1",
+    "supplement_url": "https://hexagonmath.org/src/2612.08372v1"
+  },
+  {
+    "source": "Hexagon",
+    "key": "2612.08373v1",
+    "doi": "",
+    "identifier": "hexagon:2612.08373v1",
+    "title": "Counting Positive Spectral Lines from Finite Stieltjes Samples with an Unknown Offset",
+    "date": "2026-12-26",
+    "type": "preprint",
+    "version": "v1",
+    "description": "We distinguish K separated positive atoms from at most K − 1 using finitely many positive Stieltjes samples, with known total mass and an unknown additive offset. Any 2K − 1 distinct fixed tags suffice, with a sharp deterministic-noise separation of order Δ^(2K − 2) in the minimum target gap Δ. Every fixed design with one fewer tag admits exact coincidences for all sufficiently small positive gaps. The lower example unfolds a positive Gaussian quadrature into an exact rational-data alias without losing positivity. By contrast, recovery of all K line parameters and the offset needs 2K fixed tags. In the doublet case, the minimax error in the ordered lower-line weight has sharp order min (1, δ/Δ³), where δ is the readout error. If mass is uncertain, retaining the saved tag requires calibration at order Δ^(2K − 2); one additional tag restores the separation order. These distinctions concern the specified rational forward map, not continuous Fourier data or a nonlinear pressure law.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2612.08373v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2612.08373v1",
+    "supplement_url": "https://hexagonmath.org/src/2612.08373v1"
+  },
+  {
+    "source": "Zenodo",
+    "key": "25657414",
+    "doi": "10.5281/zenodo.25657414",
+    "title": "Particle Counts, Phase, and Sharp Finite-Band Resolution for Positive Mass Pulses",
+    "date": "2026-12-26",
+    "type": "preprint",
+    "version": "v2",
+    "description": "Can the late vacuum data recover a transient homogeneous mass perturbation? For a real massive free scalar, we construct two smooth mass-squared increments that are strictly positive throughout the same finite support. They have the same area and exactly the same particle count at every momentum but distinct anomalous covariance. With both covariance quadratures included, any fixed physical frequency band determines the pulse uniquely in the specified class. For uniform deterministic data error δ, the optimal worst-case waveform error in L² on a fixed interior H^(s) perturbation ball is of order (log log (1/δ)/log (1/δ))^(s). The nonlinear lower bound matches finite transfer-coefficient jets; the upper bound combines an exact two-solution Wronskian with a triangular transformation and finite-band Fourier continuation. No Born approximation, independent transmission phase, or assumption on the discrete scattering spectrum is needed. For a finite set of M predetermined physical frequencies, the best-design error has the same noise floor and a separate sharp M^(−s) resolution floor, with both lower bounds uniform over all designs.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://zenodo.org/records/25657414",
+    "externalPdf": "https://zenodo.org/records/25657414/files/P-188_Manuscript.pdf?download=1",
+    "supplement_url": "https://zenodo.org/records/25657414/files/P-188_Source.zip?download=1",
+    "corrected": true,
+    "stable_slug": "zenodo-25367101",
+    "version_lineage": "Zenodo:25367101"
+  },
+  {
+    "source": "Zenodo",
+    "key": "25657528",
+    "doi": "10.5281/zenodo.25657528",
+    "title": "Sharp boundary discrimination and tunable return fronts in a dimerized Majorana chain",
+    "date": "2026-12-26",
+    "type": "preprint",
+    "version": "v2",
+    "description": "We compare two semi-infinite dimerized Majorana chains with the same first L cells. The first stays topological; the second has a reversed, topologically trivial tail, joined without cutting any bond. For each fixed observation time per cell below the maximal-velocity round-trip threshold, the supremum of the difference between their normalized boundary return amplitudes has a matching exponential rate. This rate is an explicit two-branch function. A fractional-linear resolvent identity retains both continuum and point-spectrum contributions, and a tilted Laplace argument gives the lower bound without assuming the endpoint itself has a nonzero leading signal. The result gives the deterministic precision threshold, on the exponential scale, for discriminating this specified pair. In a time window of width proportional to L^(1/3) around the first ballistic return, the original seam has an Airy envelope of order L^(−1/3). A strictly positive four-bond impedance-matched seam with the same reversed tail cancels the complex leading coefficient at the maximal group velocity. Its first return has an Airy derivative envelope of order L^(−2/3). In the same physical model, varying one matched bond produces a two-term Airy and Airy derivative crossover at calibration scale L^(−1/3). We give a codimension-two exact matching surface for four positive bonds. For the original matched design we show that a fixed positive right-length fraction changes the surface return only exponentially at the front, and compute the leading two delayed end terms when the right length is itself of order L^(1/3). For short open-ended samples, generic half-line matching leaves a round-trip transmission phase that restores the ordinary Airy front. A third independent scalar calibration removes it locally; the remaining return again has the smaller Airy derivative scale. The registered earlier version is Zenodo v1 [8]. We also resolve the remaining tangent to the exactly calibrated finite-end curve. A transverse change of its scaled parameter gives an order L⁻¹ return contrast. Four predetermined raw boundary readings preserve that scale even when the two records have independent bounded physical clock offsets, constant within each record. The ordinary end echo excludes nonzero carrier-period aliases; the limiting coefficient is then a real projection on the remaining clock direction. The required number of raw readings can be reduced to two when the experimenter may choose a sufficiently large fixed compact front interval. If the allowed clock interval spans at least half a carrier period, one reading cannot provide uniform separation at the same scale.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://zenodo.org/records/25657528",
+    "externalPdf": "https://zenodo.org/records/25657528/files/P-196_Manuscript.pdf?download=1",
+    "supplement_url": "https://zenodo.org/records/25657528/files/P-196_Source.zip?download=1",
+    "corrected": true,
+    "stable_slug": "zenodo-25415123",
+    "version_lineage": "Zenodo:25415123"
+  },
+  {
     "source": "Zenodo",
     "key": "25690428",
     "doi": "10.5281/zenodo.25690428",
@@ -2450,7 +2518,8 @@
     "description": "For a free real massive scalar field, the late particle number spectrum need not determine a smooth mass-squared pulse, even when both pulses are strictly positive throughout one common finite support interval and have equal area. An explicit second-order intertwiner, built from the known one-dimensional scattering transformation, yields two such pulses that are not translates or reversals. They have identical complex transmission coefficient and identical particle counts at every momentum. Their anomalous covariances differ on an explicit open momentum band, with a rigorous nonzero bound. We also give a separate three-cell construction with gaps, based on exact transfer-matrix multiplication. The claim is an ambiguity under these positivity and compact-support constraints, not a general phase-retrieval theorem or a new intertwining transformation.",
     "license": "cc-by-4.0",
     "version": "v1",
-    "description_kind": "author_abstract"
+    "description_kind": "author_abstract",
+    "version_lineage": "Zenodo:25367101"
   },
   {
     "source": "Zenodo",
@@ -2603,7 +2672,8 @@
     "recordUrl": "https://zenodo.org/records/25415123",
     "externalPdf": "https://zenodo.org/records/25415123/files/P-196_Manuscript.pdf?download=1",
     "supplement_url": "https://zenodo.org/records/25415123#files",
-    "description_kind": "author_abstract"
+    "description_kind": "author_abstract",
+    "version_lineage": "Zenodo:25415123"
   },
   {
     "source": "Zenodo",
