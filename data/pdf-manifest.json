@@ -2192,5 +2192,194 @@
       "https://hexagonmath.org/pdf/2612.08105v1"
     ],
     "bundled": "hexagon-2612.08105v1.pdf"
+  },
+  "25705618": {
+    "path": "fulltext/zenodo-25705618.pdf",
+    "sha256": "a541a13dd95a85187c29b2c86c3851b7fa4759cb4390d262b82fca2b677648cb",
+    "bytes": 308564,
+    "urls": [
+      "https://zenodo.org/records/25705618/files/P-384_Manuscript.pdf?download=1"
+    ],
+    "bundled": "zenodo-25705618.pdf"
+  },
+  "25705224": {
+    "path": "fulltext/zenodo-25705224.pdf",
+    "sha256": "bf274da42ce59fb9b5a88e036f303e4ddcdfb6ce2affb2ff17940d0efec56399",
+    "bytes": 286241,
+    "urls": [
+      "https://zenodo.org/records/25705224/files/P-383_Manuscript.pdf?download=1"
+    ],
+    "bundled": "zenodo-25705224.pdf"
+  },
+  "25705130": {
+    "path": "fulltext/zenodo-25705130.pdf",
+    "sha256": "e5f46c77983ba78875051fd0baa54f480226cb64291169248478473eac22dc0d",
+    "bytes": 316984,
+    "urls": [
+      "https://zenodo.org/records/25705130/files/P-379_Manuscript.pdf?download=1"
+    ],
+    "bundled": "zenodo-25705130.pdf"
+  },
+  "25704116": {
+    "path": "fulltext/zenodo-25704116.pdf",
+    "sha256": "d17d5c73efad15200b94002f5398eefd0c4b54f43f014f60ab80d2c273a20c17",
+    "bytes": 374420,
+    "urls": [
+      "https://zenodo.org/records/25704116/files/P-377_Manuscript.pdf?download=1"
+    ],
+    "bundled": "zenodo-25704116.pdf"
+  },
+  "25703407": {
+    "path": "fulltext/zenodo-25703407.pdf",
+    "sha256": "42dd3ecdbeaf2dc72ca5a952c52bdb89280d3a149fa9afdc64d1e82e3d497072",
+    "bytes": 278227,
+    "urls": [
+      "https://zenodo.org/records/25703407/files/P-375_Manuscript.pdf?download=1"
+    ],
+    "bundled": "zenodo-25703407.pdf"
+  },
+  "2612.09855v1": {
+    "path": "fulltext/hexagon-2612.09855v1.pdf",
+    "sha256": "5df3ec0fe5458e95499306454da371f0edda4130bf06367c080dc669f49729fa",
+    "bytes": 302074,
+    "urls": [
+      "https://hexagonmath.org/pdf/2612.09855v1"
+    ],
+    "bundled": "hexagon-2612.09855v1.pdf"
+  },
+  "2612.09838v1": {
+    "path": "fulltext/hexagon-2612.09838v1.pdf",
+    "sha256": "39079f0564fc6f8e4ffad6d59f6bf0b2a1f82feebd3ef9a5cad512cb91b571d7",
+    "bytes": 295717,
+    "urls": [
+      "https://hexagonmath.org/pdf/2612.09838v1"
+    ],
+    "bundled": "hexagon-2612.09838v1.pdf"
+  },
+  "2612.09832v1": {
+    "path": "fulltext/hexagon-2612.09832v1.pdf",
+    "sha256": "79b6e304484989340e873405f06aa57eca385e2b1c6c1c0d0cb787b16bb5d429",
+    "bytes": 337432,
+    "urls": [
+      "https://hexagonmath.org/pdf/2612.09832v1"
+    ],
+    "bundled": "hexagon-2612.09832v1.pdf"
+  },
+  "2612.09818v1": {
+    "path": "fulltext/hexagon-2612.09818v1.pdf",
+    "sha256": "44b474379e7d8c08c0f645d4906c8edae90980af1eb14b71ab0216dbff28cccb",
+    "bytes": 620430,
+    "urls": [
+      "https://hexagonmath.org/pdf/2612.09818v1"
+    ],
+    "bundled": "hexagon-2612.09818v1.pdf"
+  },
+  "2612.09803v1": {
+    "path": "fulltext/hexagon-2612.09803v1.pdf",
+    "sha256": "592759ff19cc97dfceac1679d7a92313e936f38ee14a3114fa0c811d77d2a427",
+    "bytes": 313562,
+    "urls": [
+      "https://hexagonmath.org/pdf/2612.09803v1"
+    ],
+    "bundled": "hexagon-2612.09803v1.pdf"
+  },
+  "25701936": {
+    "path": "fulltext/zenodo-25701936.pdf",
+    "sha256": "0274c3c5ab0364631286e055b25d10687aa11cfd2e9468bb36430bc5de33b136",
+    "bytes": 329693,
+    "urls": [
+      "https://zenodo.org/records/25701936/files/Manuscript.pdf?download=1"
+    ],
+    "bundled": "zenodo-25701936.pdf"
+  },
+  "2612.09764v1": {
+    "path": "fulltext/hexagon-2612.09764v1.pdf",
+    "sha256": "49fa86763aa4c02f5f3407cf44748348855c5392540ed454eaddcd56d3d62f53",
+    "bytes": 530590,
+    "urls": [
+      "https://hexagonmath.org/pdf/2612.09764v1"
+    ],
+    "bundled": "hexagon-2612.09764v1.pdf"
+  },
+  "2612.09769v1": {
+    "path": "fulltext/hexagon-2612.09769v1.pdf",
+    "sha256": "a775b4c08bcfaff6baea78167492acdfff852d65d1c8f21bd054a1c8517555ec",
+    "bytes": 495193,
+    "urls": [
+      "https://hexagonmath.org/pdf/2612.09769v1"
+    ],
+    "bundled": "hexagon-2612.09769v1.pdf"
+  },
+  "2612.09770v1": {
+    "path": "fulltext/hexagon-2612.09770v1.pdf",
+    "sha256": "b763a11f5a503059ffba7996b4d719a5802b7291f1f6329dc6f7553ec3b9b78c",
+    "bytes": 425034,
+    "urls": [
+      "https://hexagonmath.org/pdf/2612.09770v1"
+    ],
+    "bundled": "hexagon-2612.09770v1.pdf"
+  },
+  "2612.09751v1": {
+    "path": "fulltext/hexagon-2612.09751v1.pdf",
+    "sha256": "83eb05d44c5f63ff694c1453968f9a1656fd87090c5ae2063b4d67f04a32cd51",
+    "bytes": 309267,
+    "urls": [
+      "https://hexagonmath.org/pdf/2612.09751v1"
+    ],
+    "bundled": "hexagon-2612.09751v1.pdf"
+  },
+  "2612.09748v1": {
+    "path": "fulltext/hexagon-2612.09748v1.pdf",
+    "sha256": "6afaa71d83a9c827640a32fbd87d991d82f6c09c291921e19f3ebd93c77fef02",
+    "bytes": 536950,
+    "urls": [
+      "https://hexagonmath.org/pdf/2612.09748v1"
+    ],
+    "bundled": "hexagon-2612.09748v1.pdf"
+  },
+  "25701278": {
+    "path": "fulltext/zenodo-25701278.pdf",
+    "sha256": "f3a604994d3c1b6c129fb8904411b46255864bb95d578e052772e59d9e48cdb1",
+    "bytes": 264310,
+    "urls": [
+      "https://zenodo.org/records/25701278/files/P-371_Manuscript.pdf?download=1"
+    ],
+    "bundled": "zenodo-25701278.pdf"
+  },
+  "25699940": {
+    "path": "fulltext/zenodo-25699940.pdf",
+    "sha256": "772ce7620756b7d5c998ad6d13ad80e5659a8a5114a6572a10f842abf2277234",
+    "bytes": 236155,
+    "urls": [
+      "https://zenodo.org/records/25699940/files/Manuscript.pdf?download=1"
+    ],
+    "bundled": "zenodo-25699940.pdf"
+  },
+  "25698506": {
+    "path": "fulltext/zenodo-25698506.pdf",
+    "sha256": "0f0e137aa4c936c7267053ba4b69e70a512e3448e15e2fc67181f416f85629c7",
+    "bytes": 259992,
+    "urls": [
+      "https://zenodo.org/records/25698506/files/Manuscript.pdf?download=1"
+    ],
+    "bundled": "zenodo-25698506.pdf"
+  },
+  "25662933": {
+    "path": "fulltext/zenodo-25662933.pdf",
+    "sha256": "f300ed3c11d4e3d509222a4a166d3a9caabb3661fe6590562c41d24f5d9b902c",
+    "bytes": 315287,
+    "urls": [
+      "https://zenodo.org/records/25662933/files/P-270_Manuscript.pdf?download=1"
+    ],
+    "bundled": "zenodo-25662933.pdf"
+  },
+  "25660878": {
+    "path": "fulltext/zenodo-25660878.pdf",
+    "sha256": "cf3485bc879f30fb62dbf0daedd5839820163703284bac3e3be32d9d00e7b25a",
+    "bytes": 211621,
+    "urls": [
+      "https://zenodo.org/records/25660878/files/P-255_Manuscript.pdf?download=1"
+    ],
+    "bundled": "zenodo-25660878.pdf"
   }
 }

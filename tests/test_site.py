@@ -76,6 +76,28 @@ class ResearchSite(unittest.TestCase):
         self.assertEqual((dist/"papers/hexagon-2612.04167v1/P-184.tex").read_bytes(),
                          (ROOT/"paper-tex/P-184.tex").read_bytes())
 
+    def test_verified_changed_title_versions_keep_canonical_page(self):
+        self.build({"SITE_URL": "https://example.org"})
+        root = ROOT / "dist/papers"
+        import hashlib, json
+        rows = json.loads((ROOT/"data/public-records.json").read_text())
+        manifest = json.loads((ROOT/"data/pdf-manifest.json").read_text())
+        for latest, old in (("25660878", "25469238"), ("25662933", "25497962")):
+            current = next(r for r in rows if r["key"] == latest)
+            prior = next(r for r in rows if r["key"] == old)
+            self.assertEqual(current["version_lineage"], prior["version_lineage"])
+            page = root / ("zenodo-" + old)
+            self.assertFalse((root / ("zenodo-" + latest)).exists())
+            for filename in ("index.html", "index.md"):
+                body = (page / filename).read_text()
+                self.assertIn(current["title"], body)
+                self.assertIn(latest, body)
+                self.assertIn(old, body)
+            self.assertEqual(hashlib.sha256((page/"manuscript.pdf").read_bytes()).hexdigest(),
+                             manifest[latest]["sha256"])
+        # The related but independent circuit-depth result must remain a separate work.
+        self.assertTrue((root/"zenodo-25703407/index.html").is_file())
+
     def test_bundled_manuscript_and_archive_attribution(self):
         self.build({"SITE_URL": "https://example.org"})
         root=ROOT/"dist/papers"

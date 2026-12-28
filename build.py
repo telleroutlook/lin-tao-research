@@ -41,15 +41,17 @@ def category(t):
  return 'other'
 names={'number':'Number theory & algebra','quantum':'Quantum theory','physics':'Mathematical physics','other':'Analysis & computation'}
 source_page=lambda r: r.get('recordUrl') or ('https://zenodo.org/records/'+r['key'] if r['source']=='Zenodo' else 'https://doi.org/'+r['doi'])
-g=[]; bytitle={}; bydoi={}; byconcept={}
+g=[]; bytitle={}; bydoi={}; byconcept={}; bylineage={}
 for r in records:
  r['title']=clean(r['title'])
- dupe=(bydoi.get(r['doi']) if r.get('doi') else None) or bytitle.get(norm(r['title'])) or (byconcept.get(r.get('concept')) if r.get('concept') else None)
+ # version_lineage is a local, explicitly verified same-record relationship, not a publisher concept ID.
+ dupe=(bydoi.get(r['doi']) if r.get('doi') else None) or (bylineage.get(r['version_lineage']) if r.get('version_lineage') else None) or bytitle.get(norm(r['title'])) or (byconcept.get(r.get('concept')) if r.get('concept') else None)
  if dupe is None:
   dupe=[];g.append(dupe)
  dupe.append(r);bytitle[norm(r['title'])]=dupe
  if r.get('doi'):bydoi[r['doi']]=dupe
  if r.get('concept'):byconcept[r['concept']]=dupe
+ if r.get('version_lineage'):bylineage[r['version_lineage']]=dupe
 def line_date(v):
  if not v:return ''
  from datetime import date
