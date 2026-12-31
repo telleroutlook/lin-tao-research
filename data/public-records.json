@@ -5126,5 +5126,225 @@
     "supplement_url": "https://hexagonmath.org/src/2612.08105v1/files",
     "public_tex": "P-120.tex",
     "public_tex_sha256": "7c4e4d40282a86accd241d7ae60386193e949ac1d147d2d771084f1434144cf0"
+  },
+  {
+    "source": "Hexagon",
+    "key": "2612.13378v1",
+    "doi": "",
+    "identifier": "hexagon:2612.13378v1",
+    "title": "Sharp finite-observation discrimination of a DC signal against unknown damped oscillatory modes",
+    "date": "2026-12-31",
+    "type": "preprint",
+    "version": "v1",
+    "description": "A constant signal is to be distinguished from zero in the presence of at most $L$ real damped oscillatory modes in each of two independently admissible worlds. Decay rates and positive frequencies range over fixed compact bands bounded away from zero; amplitudes are bounded and permit a neighborhood of zero. Put $d=4L$. For sufficiently short positive windows $T$ and small drift gaps $s$, every predetermined menu of at most $d$ scalar time tags admits an exact null--alternative alias, uniformly even for arbitrarily clustered tags. Conversely, $d+1$ equally spaced tags distinguish distinct constant components on every positive horizon. On short windows their worst-case absolute separation, and that of the entire continuous record, are both of order $sT^d$. The grid lower bound uses a discrete annihilating polynomial, including repeated roots; the matching separation upper bound uses a legal two-world Lagrange construction with fixed interior poles. The same fixed pair proves an independent Gaussian hard-budget converse for adaptive randomized policies, matched in order by repeated measurements on the fixed grid: for fixed error probability, the required trial count is $\\Theta(1+\\sigma^2/(s^2T^{8L}))$. Independent bounded constant calibration residuals give an exact all-time ambiguity threshold $s\\le 2\\varepsilon_{\\rm DC}$; above it the effective separation is obtained by replacing $s$ with $s-2\\varepsilon_{\\rm DC}$. These statements concern an idealized scalar model, not any spacecraft measurement or apparatus.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2612.13378v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2612.13378v1",
+    "supplement_url": "https://hexagonmath.org/src/2612.13378v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2612.13381v1",
+    "doi": "",
+    "identifier": "hexagon:2612.13381v1",
+    "title": "Hard-budget certification of extreme squeezing with an unknown axis: exponential versus linear paired-homodyne trial cost",
+    "date": "2026-12-31",
+    "type": "preprint",
+    "version": "v1",
+    "description": "We determine the asymptotic minimax number of paired homodyne trials required to certify a centered squeezed Gaussian state with known squeezing strength $r$, known fixed nonzero imperfect efficiency, and an unknown fixed squeezing axis. Each trial measures one signal quadrature and an independent, exactly matched vacuum reference with an arbitrary common positive predictable gain. The null consists of all fixed centered classical Gaussian covariances, without an energy bound. For any fixed nontrivial pair of error probabilities, the minimum deterministic hard cap is $\\Theta(e^r)$ for predetermined angles and $\\Theta(r)$ for adaptive angles as $r\\to\\infty$. A held-out grid construction avoids a growing multiple-testing penalty. An adaptive fractional-moment contraction avoids a growing stagewise confidence penalty. For the lower bounds we use the full raw data at unit gain; the adaptive bound uses an auxiliary likelihood-height and component observation to obtain an exactly uniform nested-interval posterior under a legal classical null, followed by a trajectory hitting bound and stopped joint relative entropy. This is an order theorem for the specified measurement contract, not a claim of optimal leading constants, general quantum measurement optimality, or apparatus feasibility.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2612.13381v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2612.13381v1",
+    "supplement_url": "https://hexagonmath.org/src/2612.13381v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2612.13395v1",
+    "doi": "",
+    "identifier": "hexagon:2612.13395v1",
+    "title": "Finite low-energy conductance cannot uniformly identify curvature mismatch without a regularity prior",
+    "date": "2026-12-31",
+    "type": "preprint",
+    "version": "v1",
+    "description": "Different thermal and bias curvatures are a familiar signature of residual interactions in local Fermi-liquid transport. We ask whether finitely many exact low-energy differential conductances can distinguish an incompatible quadratic law from the entire effective class of even, energy-only elastic transmission probabilities. For every fixed finite menu of distinct symmetric-bias and positive-temperature tags, and every interior baseline, we construct one legal smooth transmission per energy scale reproducing all exact data, with a fixed, sufficiently large menu-dependent bound on its second derivative. The construction rests on independence of centered logistic kernels, including coincident higher poles, and a compactly supported Gram right inverse. In contrast, a common local modulus of continuity of curvature and an independently anchored baseline give uniform separation of order the square of the energy scale for a rank-two menu. For an origin Hölder modulus of exponent $\\alpha$, the necessary and sufficient growth order of its budget for exact aliasing is $h^{-\\alpha}$. Without a baseline anchor, two tags of unequal second moments admit exact aliases even under a fixed smoothness budget; we identify the general affine rank condition and the equal-moment exception. These results concern an effective inverse problem, not microscopic causal scattering realization or a new Fermi-liquid curvature ratio.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2612.13395v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2612.13395v1",
+    "supplement_url": "https://hexagonmath.org/src/2612.13395v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2612.13396v1",
+    "doi": "",
+    "identifier": "hexagon:2612.13396v1",
+    "title": "Exact finite-data spectral aliases for a fixed-source Yukawa interaction with constrained positive nuclear charge",
+    "date": "2026-12-31",
+    "type": "preprint",
+    "version": "v1",
+    "description": "Can arbitrarily many but finitely many exact atomic energy levels, together with independently known exact nuclear charge moments, exclude a weak additional interaction? In a nonrelativistic one-electron central model with a uniform spherical nuclear reference charge, we prove that the answer is negative for every fixed finite selection of negative $s$-wave eigenvalues and even charge moments. For any nonempty interior radial interval, a single fixed nonzero compact neutron source and a fixed Yukawa range, every sufficiently small signed coupling can be concealed by a smooth charge perturbation supported in that interval. The charge stays positive, its total and specified moments are unchanged, and the electronic eigenvalues agree exactly, with their ordinal labels preserved. The decisive rank statement is local: squares of solutions of the interior quadratic Schrödinger equation at distinct energies are independent modulo all polynomials. A third-order squared equation, polynomial elimination and a Vandermonde inversion prove this for every positive nuclear radius. Compact Poisson controls implement the moment constraints exactly; a weighted Gram right inverse and analytic implicit function theorem then give the nonlinear equality. The exterior total potentials remain different. An independent rational Wronskian diagnostic probes terminating auxiliary oscillator modes. The conclusion concerns local identifiability in the stated model, not uniform coupling bounds, isotope-chain experiments, or relativistic many-body spectroscopy.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2612.13396v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2612.13396v1",
+    "supplement_url": "https://hexagonmath.org/src/2612.13396v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2612.13407v1",
+    "doi": "",
+    "identifier": "hexagon:2612.13407v1",
+    "title": "Absolute radial recoil-wavefront bias from relative nonlinear Rabi scans: sharp deterministic precision with an on-axis anchor",
+    "date": "2026-12-31",
+    "type": "preprint",
+    "version": "v1",
+    "description": "Intensity-dependent selection of atoms makes a radial wavefront contribution to recoil a normalized weighted average. We study whether a complete relative scan can determine its absolute value at the working intensity, given a precisely known truncated thermal cloud, a calibrated Gaussian-beam Rabi selection law and one independently trusted on-axis value. For arbitrary real radial profiles with fixed positive $C^2$ jet caps in squared radius, exact scans are injective after anchoring, despite the absence of the zeroth transformed moment. With deterministic uniform scan noise $\\delta$, the minimax absolute-bias error is of sharp order $[\\log\\log(1/\\delta)/\\log(1/\\delta)]^4$. The upper proof extracts moments by oversampled polynomial interpolation entirely within the measured squared-pulse interval, then uses a signed Fejér-power endpoint kernel whose first moment vanishes exactly. The lower proof constructs anchored, weighted Legendre profiles that are factorially invisible throughout the scan, including the exactly normalized baseline subtraction. Achieving error $\\varepsilon$ consequently requires and, up to constants in the exponent, is guaranteed by precision $\\exp[-\\Theta(\\varepsilon^{-1/4}\\log(1/\\varepsilon))]$. This is an information bound for a fixed radial model, not an experimental performance estimate.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2612.13407v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2612.13407v1",
+    "supplement_url": "https://hexagonmath.org/src/2612.13407v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2612.13409v1",
+    "doi": "",
+    "identifier": "hexagon:2612.13409v1",
+    "title": "When a Kerr–Newman Heun termination frequency is not a mode: a certified angular and exterior radial obstruction",
+    "date": "2026-12-31",
+    "type": "preprint",
+    "version": "v1",
+    "description": "A frequency equation obtained from the highest-power termination condition of a confluent Heun equation is not by itself a spectral condition for a charged massive scalar on Kerr--Newman spacetime. We establish a counterexample at the subextremal parameters $M=1$, $a=4/5$, $Q=1/2$, scalar charge $q=1$, and azimuthal number $m=1$, using Heun degree $N=0$. Outward interval contractions certify an isolated unsquared termination root at the real-frequency superradiance threshold, with mass approximately $0.608366039128794$ and positive imaginary frequency approximately $0.00198255076324$. A resolvent and Schur-complement bound for the regular angular spectrum separates the lowest angular eigenvalue from the radial accessory value by more than $1.9398$ in real part. Independently, an integrated exterior radial identity excludes even nonpolynomial ingoing and decaying modes at that exact frequency. A second, parametric interval contraction and a combination of real and imaginary radial identities extend the exclusion to an explicit nonempty segment of algebraic roots strictly inside the frequency superradiance window. The result concerns these roots, not the existence of other unstable modes, a true global stability boundary, or a maximum physical growth rate. Two standalone interval checkers accompany the proof.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2612.13409v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2612.13409v1",
+    "supplement_url": "https://hexagonmath.org/src/2612.13409v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2612.13420v1",
+    "doi": "",
+    "identifier": "hexagon:2612.13420v1",
+    "title": "Density Damping without Free-Streaming Scattering at Critical Expansion: The three-dimensional repulsive Vlasov–Poisson equation",
+    "date": "2026-12-31",
+    "type": "preprint",
+    "version": "v1",
+    "description": "We study the critically expanding, repulsive Newtonian Vlasov--Poisson system on the fixed three-dimensional torus, with scale factor $a(t)=t^{1/2}$ and the Poisson velocity equilibrium of Fajman and Urban. The exact logarithmic transport clock produces a growing interaction coefficient $Q(\\tau)=4\\pi\\sqrt{t_0}\\,e^{\\tau/2}$. The density Volterra resolvent reduces to an order-zero Bessel equation. We construct arbitrarily small analytic initial perturbations, neutral and compatible with nonnegative total initial density, for which the linear density contrast damps with envelope $e^{-(b+1/8)\\tau}$, where $b=\\theta_0$ is the equilibrium width in the unit spatial mode. Nevertheless the exact free-streaming profile fails to converge in phase-space $L^2$ for $0<b\\le1/8$. A Hilbert-space double integration by parts separates a boundary oscillation of size $e^{(1/8-b)\\tau}$ from an exponentially decaying residual: the profile is bounded but non-Cauchy at equality and has unbounded peaks below it. For this family ordinary $L^2$ scattering holds precisely for $b>1/8$, whereas absolute integrability of the profile forcing holds precisely for $b>3/8$. We distinguish physical density, contrast, and two force conventions, and prove exponential divergence of absolute resolvent and echo majorants used in the subcritical strategy. These are linear and proof-method results, not a nonlinear instability, damping, or scattering theorem.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2612.13420v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2612.13420v1",
+    "supplement_url": "https://hexagonmath.org/src/2612.13420v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2612.13423v1",
+    "doi": "",
+    "identifier": "hexagon:2612.13423v1",
+    "title": "A Uniform Direction Symmetrizer for a Uniaxial Shear-Relaxation Shock Family",
+    "date": "2026-12-31",
+    "type": "preprint",
+    "version": "v1",
+    "description": "For a fixed shear-only Israel–Stewart-type model at the tuned operating point, an explicit smooth positive direction symmetrizer controls the constrained nine-field frozen local-rest-frame symbol on the closed uniaxial shock-state range, in fact on $0\\le R\\le1/3$. Positive diagonal symmetrization of the squared velocity block and a basis-free lift control the triple zero and all repeated positive modes. Squared nonzero characteristic speeds lie strictly between $1/7$ and $319/320$; the exact rational shifted-determinant bounds corroborate the analytic proof. This establishes normalized frozen LRF strong hyperbolicity only, not nonlinear open-state well-posedness, arbitrary foliation, or shock stability.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2612.13423v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2612.13423v1",
+    "supplement_url": "https://hexagonmath.org/src/2612.13423v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2612.13429v1",
+    "doi": "",
+    "identifier": "hexagon:2612.13429v1",
+    "title": "Additive bandwidth and temporal-mode-rank costs in coherent two-photon cascade capture",
+    "date": "2026-12-31",
+    "type": "preprint",
+    "version": "v1",
+    "description": "We consider the exact normalized indistinguishable-photon target of a lossless unidirectional Markov ladder with identical carrier frequencies and fixed positive intermediate and upper amplitude decay rates $a,b$. Optimal unlimited-resource capture by time reversal is known. We instead determine the joint leading cost of imposing a hard single-photon detuning band $[-B,B]$ on both legs and limiting the symmetric input to at most $r$ temporal modes. With $\\eta=b/(2a)-1\\ne0$, the optimal capture probability satisfies $$1-P_{B,r}=\\frac{2b}{\\pi B}+\\frac{16\\eta^2}{3\\pi^4(1+\\eta)^3r^3}+o(B^{-1}+r^{-3})$$ along every joint limit $B,r\\to\\infty$. The two costs are additive, not merely bounded by their maximum and sum. A Bessel boundary problem gives the rank spectrum, while the discontinuity on the temporal axes is a separable rank-one term: removing it leaves a kernel with a square-integrable weak derivative. A rank-two perturbation and frequency-tail estimate then control the coupled crossover. The exceptional product case $b=2a$ pays only the bandwidth loss for every $r\\ge1$. The theorem does not assume that photons are distinguishable or count marginal transmission twice, and it is limited to the ideal coherent normalized input problem, not hardware or an arbitrary delayed mirror.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2612.13429v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2612.13429v1",
+    "supplement_url": "https://hexagonmath.org/src/2612.13429v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2612.13431v1",
+    "doi": "",
+    "identifier": "hexagon:2612.13431v1",
+    "title": "The sharp finite-time precision cost of witnessing negative spectral weight",
+    "date": "2026-12-31",
+    "type": "preprint",
+    "version": "v1",
+    "description": "A signed response model can have a small spectrally separated negative component while producing nearly the same finite-time records as a normalized nonnegative spectrum. We determine the sharp logarithmic cost of detecting it with energy-normalized compactly supported drives. For negative mass $\\epsilon$ below a known positive spectral band, the minimax signal satisfies $\\log(1/D)\\sim (d/\\gamma_d)\\log(1/\\epsilon)\\log(\\log(1/\\epsilon)/\\gamma_d)$, uniformly even when the separation shrinks. Here $d=2$ for real retarded-response drives and $d=1$ for a separately calibrated complex one-sided spectral quadratic response; $\\gamma_d$ is the explicit Chebyshev extrapolation distance in the corresponding spectral variable. One designed smooth pulse attains this rate against the entire positive class. The converse uses two fixed normalized spectra with exact moments matched through the maximal permitted order, and holds even for arbitrary adaptive or randomized collections of drives. Every frozen finite menu instead has exact aliases for sufficiently small negative weight. For a fixed gap, sublogarithmic observation duration still forces superpolynomial precision, whereas logarithmic duration suffices for polynomial precision. We give the resulting sharp leading sample exponent under an explicitly stated independent Gaussian readout model and show why allowing a vanishing spectral gap without a prior removes any uniform nonzero tolerance. This quantifies the price of finite-time filtering under a fixed drive norm; a signed response hypothesis is not asserted to be a physical negative-norm quantum state.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2612.13431v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2612.13431v1",
+    "supplement_url": "https://hexagonmath.org/src/2612.13431v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
   }
 ]
