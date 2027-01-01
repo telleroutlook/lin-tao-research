@@ -5346,5 +5346,467 @@
         "orcid": "https://orcid.org/0009-0004-1291-515X"
       }
     ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.00084v1",
+    "doi": "",
+    "identifier": "hexagon:2701.00084v1",
+    "title": "Local-phase-stable reflection negativity in the quadratic lattice 3450 model",
+    "date": "2027-01-01",
+    "type": "preprint",
+    "version": "v1",
+    "description": "We construct two negative electric-field reflection directions in the spatially uniform quadratic zero-flux Wilson-overlap \\(3450\\) model on the unit square AP/AP torus. Both holonomy angles are integrated with the complex chiral weight and all nonstatic lattice frequencies are retained. The Rayleigh values are bounded above by \\(-c a^{24}\\) on a two-dimensional subspace detected by fourteen physical windows. A certified six-degree moment witness supplies the sign. The scaled Gram is unchanged by gauge-invariant, translation-invariant, reflection-compatible phase changes that fix the flat weight and have uniformly exponentially local mixed derivatives. A toron-dependent nonlocal phase that fixes the same flat weight can reverse the sign of the constructed witness, without establishing positivity for other tests. The conclusions concern the quadratic model, not the full non-Gaussian integral or a nonzero negative norm in the continuum.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.00084v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.00084v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.00084v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.00086v1",
+    "doi": "",
+    "identifier": "hexagon:2701.00086v1",
+    "title": "Effective weight-aspect orthogonality for Siegel Poincaré series by primitive lattice heights",
+    "date": "2027-01-01",
+    "type": "preprint",
+    "version": "v1",
+    "description": "We give an explicit all-genus weight-aspect error bound for the Fourier coefficients of normalized full-level Siegel Poincaré series. Instead of estimating matrix Bessel functions on unbounded unimodular orbits, we group the original series by primitive bottom-row lattices, sum the unimodular-basis factor by a Gaussian dual-lattice estimate, and bound the remaining height zeta sum using successive minima. With an explicit constant and baseline weight $k_0=(5g+3)/2$, the error is bounded by $C_{g,T}\\exp(2\\pi y\\operatorname{Tr}S)y^{-(k-k_0)}$ for every $y\\ge1$. For an individual nonzero rank $r$ of the bottom-left block the power is $r(k-k_0)$. Optimizing $y$ gives a superexponential fixed-index weight-aspect bound and a computable nonvanishing threshold, simultaneously for any finite set of inequivalent indices and nonzero coefficient combinations. This quantitatively strengthens the qualitative direct argument for weight-aspect orthogonality, while avoiding the single-large-eigenvalue summability route. It is not a sharp weight threshold, a matrix-Bessel decay theorem, or a result on theta-series denominators.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.00086v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.00086v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.00086v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.00092v1",
+    "doi": "",
+    "identifier": "hexagon:2701.00092v1",
+    "title": "Exact denominator obstructions to the cuspidal projection of genus-two Siegel modular forms through weight 28",
+    "date": "2027-01-01",
+    "type": "preprint",
+    "version": "v1",
+    "description": "We give the exact integer denominator of the Petersson cuspidal projection on the entire Fourier-integral full-level genus-two Siegel modular-form lattice for every even weight from four through 28. The obstruction image is cyclic in this range, including weights with a two-dimensional elliptic cusp space. One primitive linear congruence in the first boundary coefficients gives the denominator of every input. The prime 2 never occurs; 3 occurs at weights 24 and 28 precisely when the second rank-one coefficient is not divisible by 3. We identify the genuine Siegel--Klingen complement by a single Hecke operator via a rational Sylvester equation and use Igusa's full integral generators and exact normal forms, independent of any choice of elliptic eigenbasis. Earlier published Klingen coefficients are independent checks. The exact Niemeier theta projection formula and the explicit coprime-factor formulas for four initial weights are retained. No general cyclicity or higher-genus result is claimed.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.00092v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.00092v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.00092v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.00096v1",
+    "doi": "",
+    "identifier": "hexagon:2701.00096v1",
+    "title": "Robust classical-memory exclusion in a thermal qubit collision experiment",
+    "date": "2027-01-01",
+    "type": "preprint",
+    "version": "v1",
+    "description": "Two equal-gap qubits undergo two identical excitation-preserving partial swaps. An intermediate measurement discards the system qubit and independently reprepares it in the Gibbs state, while the environment qubit is retained. Fixed Pauli preparation and readout settings yield a conditional contrast of rank three; any comparator with at most three persistent classical states has contrast rank at most two, even with access to the selected middle flag. The full joint recorded distributions separate by at least \\(1/64\\) in maximum preparation- and readout-stratified total variation. A two-axis version excludes a classical bit by \\(3\\sqrt{10}/256\\). Both witnesses admit comparators matching the stipulated middle and terminal marginals. In fact the unnormalized flag map excludes every classical memory size in the trusted fixed-instrument model: a negative partial-transpose witness yields a uniform separation of at least \\(0.01986\\) in the same joint metric. For a known independent flip of the middle flag, we determine the exact classical-compatibility threshold \\((207-6\\sqrt{139})/290\\), with an explicit physical classical match at equality. A fixed hard trial count grows as the inverse square of the distance below threshold. No setting leak, hardware performance or general process-class claim is implied.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.00096v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.00096v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.00096v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.00120v1",
+    "doi": "",
+    "identifier": "hexagon:2701.00120v1",
+    "title": "Stable doubled interpolation of reflected Gaussian spectral bins at finite budget and noise",
+    "date": "2027-01-01",
+    "type": "preprint",
+    "version": "v1",
+    "description": "We study deterministic common-centre observations of exactly reflected Gaussian transition spectra on arbitrary known finite grids. With $m$ centres and joint absolute-sum directional error at most $\\delta$ per centre, a fixed near-equidistant centre design gives dimension-uniform risk at most $\\exp[-2m\\log m+O(m)]+\\delta\\exp[O(m)]$. For moderate transition gaps, at most one nearly coincident shifted node is removed; for arbitrarily small positive gaps, the ill-conditioned paired separation cancels at the actual midpoint evaluation. A matching exact-data adaptive lower bound and a continuum noise obstruction give the sharp leading joint logarithmic exponent $\\min(2,a)$ when $\\delta=\\exp(-am\\log m)$, $a>0$ fixed. This is a finite reflected transition model, not a gravitational realization or a sharp subleading two-parameter risk formula.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.00120v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.00120v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.00120v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.00122v1",
+    "doi": "",
+    "identifier": "hexagon:2701.00122v1",
+    "title": "Exact microscopic ambiguity of a rigid multi-reservoir spin-down model with unknown initial lags",
+    "date": "2027-01-01",
+    "type": "preprint",
+    "version": "v1",
+    "description": "In a constant-coupling multi-reservoir rotation model, we ask whether a complete exact normal-component trajectory determines the individual relaxation rates and inertia fractions when the initial superfluid lags are unknown. With known normal fraction, nonzero constant torque, absolute initial total angular momentum and full visibility of all decay modes, we prove exact identification for at most two reservoirs and a local exact $(N-2)$-dimensional ambiguity for $N\\ge3$. The two rate invariants are the product and reciprocal sum. A rank-one secular formula reconstructs positive inertia fractions and actual initial lags for every nearby admissible rate list in the fiber. An explicit three-reservoir example has positive lags throughout the mathematical trajectory. A prescribed normal-only impulse is a different calibration and removes this ambiguity.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.00122v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.00122v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.00122v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.00133v1",
+    "doi": "",
+    "identifier": "hexagon:2701.00133v1",
+    "title": "Exact membership-query complexity for duality-invariant finite charge subgroups",
+    "date": "2027-01-01",
+    "type": "preprint",
+    "version": "v1",
+    "description": "For a promised duality-invariant Lagrangian subgroup of the finite symplectic charge module $(\\mathbb Z/N\\mathbb Z)^2$, we determine the exact number of predetermined calibrated charge-membership queries needed to recover the subgroup. Splitting into local electric-magnetic eigenlines turns mixed charge queries into rectangles on a product of discrete chains. A corner-fiber counting argument proves the sharp nonadaptive cost $\\sum_{p\\equiv1\\ (4)}\\lceil(a_p+1)/2\\rceil$, where $a_p$ are prime exponents of $N$. Full pure electric and magnetic membership records are insufficient in the presence of a split prime. Adaptive costs have logarithmic bounds but need not attain the binary information bound: products of three, five and ten ternary factors have exact costs five, nine and seventeen. An ideal finite Weyl expectation realizes the membership bit; this is a subgroup observability result, not an experimental one-shot or physical phase classification.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.00133v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.00133v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.00133v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.00136v1",
+    "doi": "",
+    "identifier": "hexagon:2701.00136v1",
+    "title": "Sharp spectral tails for local energy in free scalar fields under spatial and spacetime sampling",
+    "date": "2027-01-01",
+    "type": "preprint",
+    "version": "v1",
+    "description": "We give a nonasymptotic spectral-tail upper bound for the actual spatially smeared local energy of the massless free scalar derivative field in \\(1+1\\) dimensions. For a compactly supported Gevrey-\\(s\\) weight, \\(s>1\\), the positive tail is bounded by \\(C\\exp(-c E^{1/s})\\) in the vacuum and uniformly over normal states with a controlled stretched-exponential moment of the total global energy. In particular the estimate holds for all states in a fixed global-energy cutoff, with no particle-number restriction despite the gapless infrared spectrum. The key is a weighted quadratic Fock mapping estimate: transport has an energy-relative bound independent of particle count, while weighted pair-kernel bounds and exact commutators provide the same control for creation and annihilation. For every \\(s>1\\) and fixed nontrivial compact observation interval we construct a nonnegative Gevrey-\\(s\\) weight which admits no positive-tail upper estimate with a strictly larger stretch exponent. Positivity of its Fourier transform permits a true two-particle path lower bound on the even spectral moments. We extend the weighted method to the actual minimally coupled massive or massless free scalar in every spatial dimension $d\\ge2$ with compact spacetime smearing: temporal Gevrey regularity suffices with any smooth compact spatial weight, essential self-adjointness follows on the physical Fock core, and the uniform energy-capped tail has the same exponent. Almost opposite momenta with a fixed small transverse mismatch retain a positive pair path despite the complete energy-density cancellation. For explicit weights, two-sided exponential-power probability bounds hold at every sufficiently large energy, by a moment ratio argument without assuming moment determinacy. Finally the complete-density vacuum variance in the sharp-time limit grows as $\\log(1/\\ell)$ for $d=2$ and $\\ell^{-(d-2)}$ for $d>2$ with exact leading constants. These are fixed-support spectral estimates, not a pointwise asymptotic tail constant or a higher-dimensional sharp-time operator-existence claim.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.00136v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.00136v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.00136v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.00158v1",
+    "doi": "",
+    "identifier": "hexagon:2701.00158v1",
+    "title": "Matching source sectors and finite spectral ambiguity for fixed commuting reflected operators",
+    "date": "2027-01-01",
+    "type": "preprint",
+    "version": "v1",
+    "description": "For two fixed commuting local Hermitian sources in a finite Gaussian site-pair model, exact vector reflection makes the spectral record of pure hidden extensions a linear image of the simplex of matching irreducible source sectors. A single matching type fixes all records; for known sources, exact recovery is a row-span condition. We construct an exact two-sector alias for every predetermined finite centre and target-boost menu even with complete signed directions and entire other-centre reflected curves. For approximate reflection, the smallest positive intertwining singular value controls the error linearly, with sharp local order. Without a uniform gap, one true matching sector and vanishing, equal measured residual norms still allow exact equality of these finite records with a separated target cross-bin. These are finite-model rigidity and instability results, not gravitational state realization or gluing.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.00158v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.00158v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.00158v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.00161v1",
+    "doi": "",
+    "identifier": "hexagon:2701.00161v1",
+    "title": "When analytic inelastic form-factor bounds are sharp: Entire completion and the global-growth obstruction",
+    "date": "2027-01-01",
+    "type": "preprint",
+    "version": "v1",
+    "description": "When an elastic scattering channel becomes inelastic, a Watson-phase constraint on form factors is weakened, but the full form-factor Gram inequality imposes a changing cost in both quadratures. We derive an exact first-variation formula for the complete weighted scalar Hardy--Gram optimum and show that it can have either sign. We then establish both signs for a genuine analytic, pole-free, symmetric unitary two-channel right-cut partial-wave family with relativistic thresholds, treating the phase and modulus as coupled and holding the weight fixed within each comparison. For a narrow elastic band and sufficiently small elastic weighting the relaxed optimum gives a strictly increasing lower bound relative to an attainable decoupled two-channel baseline. For a sufficiently large elastic weighting a real constant-source analytic two-channel production vector gives a strictly decreasing feasible spectral cost relative to that same baseline. Thus the actual constrained infimum changes in opposite directions, both of order the squared coupling, without assuming that an optimal scalar form factor has an analytic second channel. We further prove exact equality of the scalar and genuine analytic two-channel infima with unrestricted real entire sources, by weighted dense completion of the second channel at every small positive coupling. Thus the physical-in-this-class weak-coupling derivative is precisely the relaxed quadratic. In contrast, imposing global polynomial bounds on the entire source vector forces constant sources at these weights and yields a strictly higher first-order optimum for every positive elastic weight. The gap is proved from the distinct high-energy behavior of the optimal scalar tangent and every constant-source tangent. The model is not a crossing-complete local quantum field theory; neither the unrestricted complex growth nor the purpose-chosen weights are asserted to be compatible with all microscopic QCD constraints.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.00161v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.00161v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.00161v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.00165v1",
+    "doi": "",
+    "identifier": "hexagon:2701.00165v1",
+    "title": "Sharp precision of a separated spectral-bin overlap from bounded relative boosts",
+    "date": "2027-01-01",
+    "type": "preprint",
+    "version": "v1",
+    "description": "A finite range of relative boosts probes a cross spectral measure through its Fourier transform. We quantify the limitation for one bin of a positive area operator under an explicit spectral envelope: two separated symmetric bands, fixed uniform diagonal measures, and normalized orthogonal vectors. With deterministic complex error at most $\\delta$ per observation, the optimal worst-case bin error $R_\\delta$ satisfies $\\log(1/R_\\delta)\\sim\\atanh(g)\\log(1/\\delta)/\\log\\log(1/\\delta)$, where $g\\in(0,1)$ is the normalized half-gap. An explicit Legendre witness gives the lower bound even for the entire noisy boost window. An exact trigonometric implementation of a polynomial approximant attains the matching constant using finitely many predetermined tags. This result is conditional on the spectral envelope; realizability in a particular gravitational source algebra is not assumed or established.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.00165v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.00165v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.00165v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.00167v1",
+    "doi": "",
+    "identifier": "hexagon:2701.00167v1",
+    "title": "Coupling-uniform exclusion of vacuum entanglement harvesting near zero detector gap: pairs and arbitrary finite arrays",
+    "date": "2027-01-01",
+    "type": "preprint",
+    "version": "v1",
+    "description": "For two spatially smeared Unruh--DeWitt qubits coupled to the free scalar vacuum with strictly spacelike interaction supports, we prove an open nonzero low-gap region of exact output separability, uniformly over both coupling strengths, including arbitrarily weak and arbitrarily strong coupling. The sufficient criterion requires bounded integrated one-particle smear norms and a uniformly positive two-field covariance at zero gap. A diagonal congruence compensates for the vanishing partial-transpose eigenvalues on the zero-coupling axes. Gaussian conditional averaging at zero gap supplies a uniform strict scaled positivity margin. Small-coupling Fock estimates and a bounded spin-gap perturbation estimate at large coupling preserve this margin at nonzero gaps. The criterion applies uniformly to a fixed smooth spatial-profile family approaching null contact, and to a shrinking scale-invariant massless family with fixed dimensionless smearing. We also identify the cubic Wick sector of the sixth-order coherence and show explicitly how a nonzero three-bridge coefficient is compatible with exact absence of entanglement. For any finite array we prove a fully separable nonzero-gap window uniformly in all couplings, rather than inferring multipartite separability from partial transposes. A local conjugate-smear commutator bound supplies a covariance floor independent of array size and arrangement for physical translated probes. The sufficient gap window depends explicitly on size: an exponential sufficient bound holds for massive arrays and massless line arrays with summable instantaneous correlations. We also prove an array-size-independent individual gap cutoff for exact full separability at sufficiently weak coupling for each finite array. The entire coupling-filtered leading Gram matrix equals a strictly interior complex Gaussian product mixture, with a necessary local commutator correction to the variance. These results do not cover the pointlike limit, arbitrarily large gaps, or fixed nonzero gap and coupling as the array size diverges.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.00167v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.00167v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.00167v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.00178v1",
+    "doi": "",
+    "identifier": "hexagon:2701.00178v1",
+    "title": "Gaussian-centre and boost budgets for reflected transition spectra",
+    "date": "2027-01-01",
+    "type": "preprint",
+    "version": "v1",
+    "description": "For a bounded finite Hermitian transition model with Gaussian area preparation and reflected Boltzmann amplitudes, we characterize the information in complete signed directional gap spectra and sampled reflected overlaps. Arbitrary finite prescribed menus can fail to determine a reflected gap bin on a common positive grid chosen after the menu. On a given grid, an exact shifted-centre identity and a row-span criterion characterize recovery, including fixed-design Lipschitz stability. On a known equispaced $N$-level grid the optimized full-vector budgets are $3m+p\\ge N$ for $m$ centres and $p$ target boosts, and $4m+p\\ge N+1$ when full reflected curves are also supplied at every other centre. These are statements about the finite transition interface, not gravitational source realization or state gluing.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.00178v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.00178v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.00178v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.00188v1",
+    "doi": "",
+    "identifier": "hexagon:2701.00188v1",
+    "title": "Sharp gapless spectral-bin precision with unequal power-law marginals",
+    "date": "2027-01-01",
+    "type": "preprint",
+    "version": "v1",
+    "description": "Bounded relative boosts probe a cross spectral measure through its Fourier transform. We study the precision of one gapless spectral bin when the two known diagonal laws may differ: their geometric-mean density is comparable to $|x|^\\alpha$ with fixed $\\alpha\\ge0$ at the bin boundary. For deterministic complex error at most $\\delta$ per reading, the minimax bin error is of order $(\\log\\log(1/\\delta)/\\log(1/\\delta))^{\\alpha+1}$. A normalized Jacobi witness gives the lower bound even for the entire noisy Fourier window, preserving both marginal laws and exact vector orthogonality. A positive trigonometric kernel and an exact sine transformation attain the rate with finitely many predetermined tags. The result concerns an explicit spectral envelope, not realization of that envelope in a gravitational source algebra.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.00188v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.00188v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.00188v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.00189v1",
+    "doi": "",
+    "identifier": "hexagon:2701.00189v1",
+    "title": "Fixed-source pure extensions and spectral-bin precision",
+    "date": "2027-01-01",
+    "type": "preprint",
+    "version": "v1",
+    "description": "Can bounded relative-boost observations be severely ill-conditioned when the source operators, the pure incoming state, and both diagonal spectral laws are held fixed? In a finite full-matrix model, pure extensions of the incoming state form the rays of its represented multiplicity space. We construct one pair of unitary sources for multiplicity two whose entire zero-overlap-conditioned extension fiber has exact deterministic spectral-bin risk $|\\cB(P)|\\min(h,\\delta)$. Here $P$ is a real polynomial of unit short-arc norm, $\\cB$ its upper-half coefficient sum, $h$ an explicit coefficient cap, and $\\delta$ the absolute noise bound. A Chebyshev choice yields local slope $\\frac12\\binom{d-1}{(d-1)/2}(d/T)^d(1+O_T(d^{-1}))$ for odd degree $d$ and fixed dimensionless boost range $T$, with saturation $ (2d)^{-1}(1+O_T(d^{-1}))$. This is a fixed-source conditioning result in a stipulated matrix model, not a realization of gravitational matching or gluing.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.00189v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.00189v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.00189v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.00213v1",
+    "doi": "",
+    "identifier": "hexagon:2701.00213v1",
+    "title": "Sharp local noise amplification for a discrete spectral-bin overlap",
+    "date": "2027-01-01",
+    "type": "preprint",
+    "version": "v1",
+    "description": "A bounded Fourier window of relative boosts can identify a discrete cross spectral measure in exact arithmetic, yet the noise amplification of an individual spectral bin need not be comparable to its finest level spacing. We consider an explicit equispaced prior with known identical uniform marginals and orthogonal normalized vectors on a positive area operator. For fixed dimensionless boost range $T>0$ and even level count $d+1$, the optimal local deterministic error slope is $\\tfrac12\\binom{d-1}{(d-1)/2}(d/T)^d(1+O_T(d^{-1/2}))$ as odd $d\\to\\infty$. An odd Chebyshev polynomial on a short circular arc gives the lower bound even from the entire noisy window; interpolation at $d+1$ actual Chebyshev--Lobatto tags gives the matching prefactor. The result is uniform in an explicit small-noise range and is conditional on the stipulated discrete spectral model.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.00213v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.00213v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.00213v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.00212v1",
+    "doi": "",
+    "identifier": "hexagon:2701.00212v1",
+    "title": "Sharp dimension-uniform noisy recovery of reflected Gaussian cross-bins",
+    "date": "2027-01-01",
+    "type": "preprint",
+    "version": "v1",
+    "description": "We study a finite Gaussian reflected-transition interface when each centre measurement returns the full signed directional spectrum with bounded joint total-variation error. Even with a known grid and common known source pair, the dimension-uniform minimax error of a target cross-bin is of order $\\delta\\log(1/\\delta)/\\log\\log(1/\\delta)$. A finite Chebyshev menu attains this rate. The matching lower bound holds for the entire corrupted continuum, by localized Fej\\'er polynomials realized through positive squared edges of bounded Hermitian sources. This is a finite exact-reflection model, not a physical gravitational gluing or realizability theorem.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.00212v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.00212v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.00212v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.00291v1",
+    "doi": "",
+    "identifier": "hexagon:2701.00291v1",
+    "title": "A Certified Adjoint-Sector Spectral Lower Bound for the Five-Dimensional Weinkove Shrinker",
+    "date": "2027-01-01",
+    "type": "preprint",
+    "version": "v1",
+    "description": "We quantify the adjoint-sector positivity of the weighted self-adjoint Yang--Mills--DeTurck linearization about the five-dimensional Weinkove shrinker. In the similarity-time normalization of Greilhuber and Wallauch, the entire adjoint \\((1,1)\\) isotype has negative-generator spectral bottom at least \\(63/500>1/8\\). The proof uses the exact coupled radial matrices of both parities, positive exterior form estimates, and rational piecewise-affine lower bounds that control the full continuum residual. Rounded block Schur elimination is certified in exact arithmetic. A second calculation using polynomial integration and integer determinants verifies the same threshold independently. The bound concerns the complete adjoint sector, not a truncated trial space; it does not determine the global positive gap or establish nonlinear stability.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.00291v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.00291v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.00291v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.00295v1",
+    "doi": "",
+    "identifier": "hexagon:2701.00295v1",
+    "title": "A Sharp Phase–Dephasing Tradeoff for Rapid Synchronous Control of a Scalar Vacuum Mediator",
+    "date": "2027-01-01",
+    "type": "preprint",
+    "version": "v1",
+    "description": "We consider two gapless qubits coupled linearly to the vacuum of a massless scalar field in four-dimensional Minkowski spacetime. The qubits undergo synchronous periodic square-wave sign reversals with full period \\(h\\) and a fixed smooth compact time envelope. Their identical compact radial spatial smears may shrink at an arbitrary rate as \\(h\\to0\\), but remain disjoint at fixed center distance \\(L\\). We derive the exact reduced channel and prove that its coherent \\(ZZ\\) angle \\(\\theta\\) and the one-sign local dephasing exponent \\(\\Gamma\\) obey \\[ |\\theta|\\le \\frac{h}{2\\pi L}\\Gamma+C_p h^p \\qquad(p>0), \\] uniformly in the spatial scale. Bounded dephasing therefore forces a vanishing angle of order at most \\(h\\). This order is attainable: a fixed smooth shell-convolved radial profile and a commensurately tuned shrinking radius yield a nonzero limit of \\(\\theta/h\\) and a finite positive limit of \\(\\Gamma\\). The restriction follows from exact causal transfer and vacuum spectral densities, rather than an instantaneous interaction or a minimum pulse spacing. It concerns the specified scalar model and control family only.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.00295v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.00295v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.00295v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.00296v1",
+    "doi": "",
+    "identifier": "hexagon:2701.00296v1",
+    "title": "A Sharp Normalized Boundary Stability Margin for Ultra-Relativistic Ideal-Gas Shocks",
+    "date": "2027-01-01",
+    "type": "preprint",
+    "version": "v1",
+    "description": "We quantify the loss of boundary conditioning for a strong planar shock of the special-relativistic Euler equations. For the gamma-law gas with $\\gamma=4/3$ and fixed upstream density and pressure $n_0=1$, $p_0=1/100$, we specify Euclidean norms in dimensionless physical trace and flux coordinates. The minimum singular value $m(\\Gamma_0)$ of the full linearized Rankine--Hugoniot map over the normalized closed frequency hemisphere satisfies \\[ \\lim_{\\Gamma_0\\to\\infty}\\Gamma_0^2 m(\\Gamma_0)=\\frac{3}{208\\sqrt{111}}, \\] where $\\Gamma_0$ is the upstream Lorentz factor. The proof retains the baryon, entropy, vorticity and acoustic modes. A nonvanishing left eigenrow describes the entire stable trace space, even at coalescence and glancing. An exact physical flux elimination identifies a positive glancing slack proportional to $\\Gamma_0^{-2}$, and a half-plane factorization proves that no other frequency gives a smaller leading margin. The result concerns normalized linear boundary conditioning, rather than a new qualitative stability criterion or a nonlinear stability time scale.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.00296v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.00296v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.00296v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.00297v1",
+    "doi": "",
+    "identifier": "hexagon:2701.00297v1",
+    "title": "Intrinsic Boundary Rank at Parallel and Perpendicular Fast Glancing in One Relativistic MHD Shock",
+    "date": "2027-01-01",
+    "type": "preprint",
+    "version": "v1",
+    "description": "At one exact finite warm shock of ideal relativistic magnetohydrodynamics we prove that fast-magnetosonic glancing need not entail loss of intrinsic physical boundary rank. At the field-parallel tangential direction an isolated ordinary fast double root is certified by exact polynomial elimination; its limiting stable flux hyperplane is transverse to the genuine front jump. At the field-perpendicular direction five advective roots coincide, but a continuous incoming left eigenrow gives a unique stable trace limit for joint angular and complex-frequency approaches. The least singular value in the specified flux-and-displacement norm exceeds $1/21$ at that seam and $1/42$ locally. These are two local certificates in the same shock, not an all-angle or global stability classification.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.00297v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.00297v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.00297v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
   }
 ]
