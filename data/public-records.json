@@ -1,6 +1,94 @@
 [
   {
     "source": "Hexagon",
+    "key": "2701.00032v1",
+    "doi": "",
+    "identifier": "hexagon:2701.00032v1",
+    "title": "When does Ramsey calibration pay for itself? Minimax certification of two-qubit dephasing gain",
+    "date": "2027-01-01",
+    "type": "preprint",
+    "version": "v1",
+    "description": "Certifying the sign of an encoding gain is a different task from reconstructing a noise spectrum. We study this distinction in a fixed two-line Gaussian dephasing model with known equal marginal spectra and a sunk Ramsey calibration bound. At equal measurement costs, direct Hahn testing attains the exact finite-budget minimax risk even against history-dependent Ramsey durations. With different per-shot prices and a deterministic hard expenditure cap, even allowing adaptive selection and early stopping, the minimax leading total cost has a sharp break-even: a Ramsey shot must cost less than $1.602\\%$ of a Hahn shot to improve the leading cost. The optimal indirect design uses two windows, at approximately $0.4694T$ and $T$, with roughly $62.62\\%$ of shots at the shorter window. We give a constructive least-favorable pair, a uniform Bernoulli testing proof, and an exact rational certificate of the continuous-duration optimum. The conclusions concern this ideal two-line model, not hardware wall-clock cost or process fidelity.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.00032v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.00032v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.00032v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.00030v1",
+    "doi": "",
+    "identifier": "hexagon:2701.00030v1",
+    "title": "Sharp finite-window reflection criteria from joint calibrated Laplace responses",
+    "date": "2027-01-01",
+    "type": "preprint",
+    "version": "v1",
+    "description": "A lower group delay or a nonzero prompt reflection coefficient does not ensure a uniformly observable echo under finite receiver time. We give an exact alternative for a scalar causal contractive signal port: one calibrated interior Laplace value $R(\\sigma)=z$ determines precisely the attainable matched-amplitude disk in a window of length $T$, with pseudohyperbolic radius $e^{-\\sigma T}$. A single prescribed truncated exponential input and matched output attains the minimax separation of two such calibrated classes; whenever the disks overlap, passive delay-network realizations give identical complete receiver records for every causal input in the window. In particular, for reflection with $|R(\\sigma)|\\ge r$ versus transparency, the optimal guaranteed amplitude is $\\max(0,(r-e^{-\\sigma T})/(1-r e^{-\\sigma T}))$, and the squared norm has the corresponding squared value. We derive exact bounded-error thresholds, show how to approximate the calibration with finite observations, and extend the criterion to the known dispersive propagation factor of a massive Klein-Gordon signal port via a causal, quantitatively bounded inverse. For joint anchors we additionally prove an exact Pick blind-time criterion, a single certifying waveform whenever it fails, and matching linear onset for every strictly feasible nonzero anchor vector. These are finite-time results for calibrated linear amplitude ports, not a claim about all microscopic scattering boundaries or strict band-limited pulses.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.00030v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.00030v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.00030v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.00013v1",
+    "doi": "",
+    "identifier": "hexagon:2701.00013v1",
+    "title": "The sharp one-sided logarithmic threshold for local energy regularity in vacuum quantum field theory",
+    "date": "2027-01-01",
+    "type": "preprint",
+    "version": "v1",
+    "description": "We determine the exact integrability boundary for high-energy regularity of strictly local bounded operators in a relativistic vacuum net. For a nonnegative nondecreasing energy weight $\\theta$, divergence of $\\int_1^\\infty\\theta(E)E^{-2}dE$ forces any bounded local $A$ with $e^{\\theta(H)}A\\Omega$ finite to be scalar. Only the energy distribution of $A\\Omega$ is constrained; no restriction on $A^*\\Omega$ is needed. The proof applies the classical one-sided Levinson gap theorem to the signed commutator spectral measure after compact spectral convolution. For finite logarithmic integral we construct compact-time probability smoothings with arbitrarily small localization overhead that realize the prescribed decay, giving a strong-* approximation of every bounded operator in a smaller double cone. For subadditive weights on this side of the threshold these approximants preserve the weighted energy domain as bounded maps in both adjoint directions. In particular $E/\\log^p(e+E)$ has exact boundary $p=1$, not the exponential scale alone. We further show that phase-space compactness of the damped local map, in a properly infinite local algebra, is compatible with norm-one high-energy tail maps and a residual set of arbitrarily slow individual tails along subsequences. We separate this result from the nuclearity bound and from the norm of an energy-domain-preserving local operator. No mass gap or free-field form-factor formula is needed for the threshold.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.00013v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.00013v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.00013v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.00012v1",
+    "doi": "",
+    "identifier": "hexagon:2701.00012v1",
+    "title": "Uniform threshold renormalization and the first spectral variation of the sinh-Gordon two-particle form factor",
+    "date": "2027-01-01",
+    "type": "preprint",
+    "version": "v1",
+    "description": "We separate the weak-coupling threshold singularity of the normalized sinh-Gordon minimal two-particle form factor from a uniformly analytic remainder. In the convention $a=\\pi\\min(B,1-B)$, we prove $F_a(\\theta)=\\theta/(\\theta+ia)\\exp R_a(\\theta)$ with $R_a=O(a)$ uniformly on the real line and every fixed sufficiently narrow complex strip after removing the rational factor. Its first variation is uniform, with real part $\\operatorname{Re}\\partial_a R_0(\\theta)=(1+\\theta/\\sinh\\theta)/\\pi$. Consequently the first coupled spectral variation of $|F_a|^2$ contains a negative threshold atom in addition to the ordinary continuous derivative: it is $2(1+\\theta/\\sinh\\theta)d\\theta/\\pi-\\pi\\delta_0$ on the full relative-rapidity line. The result gives a sharp two-variable threshold crossover and the correction to time-smeared two-particle spectral norms. It is not a claim of a new nonrelativistic scattering limit or a full interacting quantum energy inequality. We also give an exact weighted Watson gauge reduction, with a capacitary criterion on the form core: weight asymmetry alone is not the global spectral-gap criterion. The argument requires no modular-nuclearity estimate or matrix scattering rigidity.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.00012v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.00012v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.00012v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
     "key": "2612.12728v1",
     "doi": "",
     "identifier": "hexagon:2612.12728v1",
