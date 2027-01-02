@@ -5896,5 +5896,555 @@
         "orcid": "https://orcid.org/0009-0004-1291-515X"
       }
     ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.01118v1",
+    "doi": "",
+    "identifier": "hexagon:2701.01118v1",
+    "title": "A Uniform Detuning Floor for Two Principal Near-Extremal Kerr Modes",
+    "date": "2027-01-02",
+    "type": "preprint",
+    "version": "v1",
+    "description": "The leading near-horizon frequency ladder of Kerr predicts cancellation in the cubic signed combination $2\\omega_{220}-\\overline{\\omega}_{220}-\\omega_{221}$, whereas exterior reflection produces a nonzero floor in the matched equation. We prove that the floor persists for the actual separated spin-$-2$, $\\ell=m=2$ boundary problem at sufficiently small positive distance from extremality. A uniformly normalized radial Wronskian differs from the two-power matching equation by $O(\\sqrt{\\varepsilon})$, where $\\varepsilon=\\sqrt{1-a^2}$ in mass-one units, uniformly over the complex scaled frequency disks and the winding reflection phase. Rouché’s theorem then locates two simple local principal roots, and their detuning divided by the first overtone damping is bounded above and strictly away from zero. The result is local in spin and concerns frequencies only.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.01118v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.01118v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.01118v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.01152v1",
+    "doi": "",
+    "identifier": "hexagon:2701.01152v1",
+    "title": "Uniform Signed Greybody Stability for a Fixed Scalar Kerr Mode",
+    "date": "2027-01-02",
+    "type": "preprint",
+    "version": "v1",
+    "description": "For the mass-one scalar Kerr mode $\\ell=m=2$ on any fixed compact positive frequency band, we prove a spin-uniform Lipschitz bound for signed absorption under sufficiently small real compact exterior $L^1$ radial perturbations. The bound includes the superradiant threshold and does not depend on perturbation location or width beyond a fixed exterior radius. An exact interaction transfer reduces the question to vacuum reflection. We control the physical ingoing solution in the bounded surface-gravity scaling and in the intermediate superradiant wedge, retaining both reflected powers and their phase. The latter uses an oscillatory horizon amplitude estimate and an actual Whittaker-to-exterior transfer. Combined with quantitative mode stability away from the threshold, these give the required uniform vacuum amplification bound.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.01152v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.01152v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.01152v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.01160v1",
+    "doi": "",
+    "identifier": "hexagon:2701.01160v1",
+    "title": "Moving a Third Low-Frequency Tag under Unknown Dispersive Calibration",
+    "date": "2027-01-02",
+    "type": "preprint",
+    "version": "v1",
+    "description": "We determine the sharp fixed-confidence error for a three-reading real Stieltjes experiment with unknown common gain and offset, a prescribed moving third scale, and a positive spectral class with fixed low-energy anchors. For fixed $0<\\alpha<1$, the reading scales are $hy,2hy,Hy$, where $h=\\delta^{1/(2+\\alpha)}$, $y$ is one uniform private seed, and $3h\\le H\\le H_*$ lies in a fixed low-frequency slab. For a compatible interior class with zero regular linear anchor and nonzero regular quadratic anchor, the radius is uniformly comparable to $\\min\\{1,H^\\alpha\\log(1/h)/(1+\\log(H/h))\\}$. The upper bound follows from the real Hilbert remainder and the exact divided determinant. For the lower bound, an aligned physical gain direction and moment-preserving whole-band Cauchy repairs yield one legal preseed parameter family with exact near-reading fibers. Optimizing this prescribed family gives the order $h^\\alpha\\log(1/h)$; moving the third tag farther away does not improve that order.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.01160v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.01160v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.01160v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.01166v1",
+    "doi": "",
+    "identifier": "hexagon:2701.01166v1",
+    "title": "A Gaussian Microscopic Charge Law for Side-Coupled Ising Chains with Long-Range XX Interaction",
+    "date": "2027-01-02",
+    "type": "preprint",
+    "version": "v1",
+    "description": "We prove a Gaussian microscopic limit for the normalized tracial autocorrelation of a local partial-isometry charge in a resonant side-coupled Ising chain with unnormalized power-law XX interaction. For fixed $0<\\alpha\\le1/2$, on the inverse square-root interaction-variance scale $t=s/(|K|\\sqrt{S_N})$, the limiting correlation is $e^{-2s^2}$, including the logarithmic endpoint $\\alpha=1/2$. The full nearest-neighbor ZZ interaction, arbitrary bounded longitudinal pins and uniformly bounded on-site Pauli Markov jump rates remain active. A comparison with the exact diagonal XX evolution controls the coherent error by distinct spin-flip masks and the dissipative error by a same-mask signed tracial cancellation. A contractive adjoint Duhamel formula then proves the limit uniformly on compact scaled-time intervals. The observable is a local infinite-temperature charge correlation, not a long-time sector survival probability.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.01166v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.01166v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.01166v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.01191v1",
+    "doi": "",
+    "identifier": "hexagon:2701.01191v1",
+    "title": "Coherent-Center Calibration and the Finite Null-Cone Clock",
+    "date": "2027-01-02",
+    "type": "preprint",
+    "version": "v1",
+    "description": "Can a positive receiver reproduce the classical area-loss values at the nominal centers of coherent preparations of a quantized null cone? We consider a fixed-density, capped incoming cone, classically restricted to one exact geodesic polarization and one smooth angular section, with all radial pairs in a finite cosine menu quantized. For every such menu containing a nonconstant mode, we construct physical parameters and two preparations, a vacuum and a phase-randomized coherent ring, for which the answer is negative even for the unweighted spherical area loss. The full positive uncut clock has finite expectation on these preparations, and the calibration gap persists under a sufficiently large finite clock spectral cap. The key estimate controls the spectral exponential of an arbitrary positive semidefinite quadratic bounded strictly by the identity, including singular and noncommuting partial focusing matrices. In the constructed overlap the Weyl area-loss operator is itself positive. The obstruction is to the additional bare-center calibration requirement, not to Weyl quantization or the full gravitational theory.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.01191v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.01191v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.01191v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.01194v1",
+    "doi": "",
+    "identifier": "hexagon:2701.01194v1",
+    "title": "Weyl operators for recovered nonlinear null-cone profiles: a fixed-momentum fibre construction",
+    "date": "2027-01-02",
+    "type": "preprint",
+    "version": "v1",
+    "description": "We construct genuine Weyl operators for the nonlinear recovered geodesic position and velocity profiles in a restricted two-polarization null-cone sector. At fixed nonzero cyclic momentum, the first coordinate is essentially self-adjoint on compact smooth tests. Both velocity symbols define symmetric closable operators on the same domain, and the self-adjoint position family is strongly differentiable there away from zero geodesic time. A positive log-moment representation controls the off-diagonal position kernel and yields bounded mixed momentum derivatives, which suffice for a vanishing cutoff commutator and a deficiency-space proof. The second velocity has additional exponential kernel decay through both strong and weak wall regimes. The uncut spectral exponential sandwich required for the focusing product remains unresolved.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.01194v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.01194v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.01194v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.01195v1",
+    "doi": "",
+    "identifier": "hexagon:2701.01195v1",
+    "title": "Identical Glauber populations and distinct quantum relaxation gaps: homogeneous and weak-link Ising chains",
+    "date": "2027-01-02",
+    "type": "preprint",
+    "version": "v1",
+    "description": "Two local Lindblad lifts of the same open zero-field Ising heat-bath chain have identical population dynamics but different full relaxation gaps. For the homogeneous chain we obtain the exact classical Perron–Frobenius gap and identify a global-flip coherence controlling the coherent quantum gap at weak dephasing. With one weak bond an additional side-flip coherence has a decay rate quadratic in the bond strength, with a fourth-order remainder uniform in both segment lengths. One full mismatch-block decomposition and a length-uniform conservative comparison yield the exact competition of these branches in the stated weak-dephasing regime; the resolved lift remains uniformly gapped, even at the cut. This is a spectral comparison of distinct quantum generators, not two unravelings or a thermodynamic transition.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.01195v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.01195v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.01195v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.01198v1",
+    "doi": "",
+    "identifier": "hexagon:2701.01198v1",
+    "title": "Exact Spin-Sign Ambiguity of Two Kerr Polarization Subrings",
+    "date": "2027-01-02",
+    "type": "preprint",
+    "version": "v1",
+    "description": "Can the normalized complex polarization modes of the direct and first indirect images identify the sign of Kerr spin? We prove an exact nonidentifiability result for a stationary equatorial thin ring at radius six in unit-mass Kerr with spins $a=\\pm 1/2$, viewed on the axis. The emitter is at rest in the local zero-angular-momentum frame, and a single unrestricted magnetic direction is shared by both image branches. With fixed positive linear-polarization fraction and no Faraday effects, an open dense set of ordered normalized $\\beta_2$ pairs is attainable for both spin signs. We certify the actual null-ray branches and construct the common field by a two-dimensional linear inverse after exact polarization transport. The resulting worst-case signed-spin absolute error and randomized sign-classification error are both $1/2$ even without measurement noise. The conclusion concerns only the two normalized modes, not full images or constrained plasma models.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.01198v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.01198v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.01198v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.01193v1",
+    "doi": "",
+    "identifier": "hexagon:2701.01193v1",
+    "title": "A below-threshold defining Higgs mode at the five-dimensional Weinkove shrinker",
+    "date": "2027-01-02",
+    "type": "preprint",
+    "version": "v1",
+    "description": "We study the scalar linearization in the real defining representation of $\\mathrm{SO}(5)$ about the five-dimensional Weinkove Yang--Mills shrinker with zero background Higgs field. In unscaled similarity variables its autonomous limiting generator is a covariant Gaussian Ornstein--Uhlenbeck operator. We identify the entire simultaneous-rotation defining isotype as a two-channel radial system, determine its Friedrichs form, and prove that its spectral bottom $\\lambda_{\\rm def}$ satisfies $0<\\lambda_{\\rm def}<19/200<1/8$. The upper bound follows from a smooth physical trial field and two independently reproducible rational integral certificates including the full radial tail. In particular, a uniform decay exponent $1/8$ fails on this scalar isotype. This is a linear, representation-specific result, not a coupled nonlinear stability statement.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.01193v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.01193v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.01193v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.01215v1",
+    "doi": "",
+    "identifier": "hexagon:2701.01215v1",
+    "title": "Weak-Loss Spectral Threshold of an Active Boundary Oscillator",
+    "date": "2027-01-02",
+    "type": "preprint",
+    "version": "v1",
+    "description": "A passive finite wave layer can have divergent driven impedance at the bare frequency of an attached oscillator without supplying a large stability margin to the coupled system. For a unit scalar layer with weak bulk loss $\\eta$ and an active unit boundary mass, we determine the threshold for the entire energy-generator spectrum. The critical gain is $\\gamma_H=\\eta(c_*+\\beta\\eta^2+O(\\eta^4))$, where the second conservative mode uniquely determines $c_*$ and $\\beta<0$. The fixed gain ray $\\gamma=c_*\\eta$ is unstable at cubic order, whereas the real passive impedance at the bare frequency grows as $1/\\eta$. The proof includes uniform exclusion of high-frequency instability and exact rational enclosures, without a modal truncation. The conclusion concerns the specified linear scalar model, not stellar dynamics or semigroup decay.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.01215v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.01215v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.01215v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.01216v1",
+    "doi": "",
+    "identifier": "hexagon:2701.01216v1",
+    "title": "A Sharp Slow-Spin Ballistic Escape Threshold in Kerr",
+    "date": "2027-01-02",
+    "type": "preprint",
+    "version": "v1",
+    "description": "Negative Killing energy of one daughter does not ensure escape of its partner. We consider equatorial Kerr with a specified local drift motivated by the slow-spin Blandford--Znajek field, and an instantaneous equal-unit-mass two-body split followed by unforced timelike geodesics. The splitting strength $\\sigma$ is the squared spatial momentum of either daughter in the parent rest frame. Over all allowed split radii and equatorial directions with positive upstream energy, we require direct escape and negative-energy capture. The sharp threshold satisfies $\\lim_{a\\downarrow0}a^2\\sigma_{\\min}(a)=16+4\\sqrt{17}$. An actual outer radial barrier imposes a uniform constraint on the normalized escaping momentum; a zero-angular-momentum construction attains the limiting bound with strict escape and capture margins. This is a ballistic kinematic result under prescribed local fields, not a global magnetosphere or plasma-magnetization theorem.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.01216v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.01216v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.01216v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.01218v1",
+    "doi": "",
+    "identifier": "hexagon:2701.01218v1",
+    "title": "A Uniform Variational Remainder for Higgs Dressing of a Fixed BPST Instanton",
+    "date": "2027-01-02",
+    "type": "preprint",
+    "version": "v1",
+    "description": "For a fixed four-dimensional BPST connection of radius $\\rho$, we minimize the defining-doublet Higgs energy with kinetic coefficient $1/2$, quartic coefficient $\\lambda/4$, and fixed framed vacuum $ve_\\infty$. We prove that the infimum is $\\pi^2 v^2\\rho^2+(\\lambda\\pi^2 v^4/2)\\rho^4\\log(1/\\rho)+O_{v,\\lambda}(\\rho^4)$. The logarithmic coefficient and the covariantly harmonic massless profile are known from constrained-instanton calculations. Our purpose is to give direct two-sided variational bounds uniform over all admissible doublets, without assuming a radial minimizer or solving perturbative field equations. A global pointwise inequality for the clamped norm deficit controls the nonlinear potential from below using the exact Dirichlet orthogonality and the ordinary Euclidean Kato--Sobolev bound. A smooth trial in a fixed physical annulus attains the matching order. The gauge field is not varied.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.01218v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.01218v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.01218v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.01219v1",
+    "doi": "",
+    "identifier": "hexagon:2701.01219v1",
+    "title": "Gaussian calibration of null-cone area loss: direct effects versus joint phase-space readout",
+    "date": "2027-01-02",
+    "type": "preprint",
+    "version": "v1",
+    "description": "We determine the least isotropic Gaussian correction of a nominal classical-center response in an exact finite polarized null-cone model. Direct positive scalar receivers and positive effects have distinct sharp thresholds, the latter involving an amplitude constraint from the retained constant radial momentum. By contrast, an actual covariant phase-space readout with an arbitrary density seed, followed by reporting the unmodified classical scalar loss, requires Gaussian variance at least one per real canonical coordinate. The joint-readout necessity holds for each fixed smooth angular cap: the global response has a full-support Fourier--Stieltjes measure on its observed coordinates, which forces a Gaussian noise marginal and hence the canonical uncertainty bound. The actual positive uncut clock remains finite on the coherent preparations, with uniform bounded-center approximation after finite spectral projection. This is target-only calibration, not randomization of the preparations or a universal gravitational measurement limitation.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.01219v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.01219v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.01219v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.01235v1",
+    "doi": "",
+    "identifier": "hexagon:2701.01235v1",
+    "title": "Finite-frequency nonidentifiability of null spin memory with complete Bondi endpoint data",
+    "date": "2027-01-02",
+    "type": "preprint",
+    "version": "v1",
+    "description": "In the vacuum Bondi asymptotic constraint model, we construct two real smooth compact radiation histories with identical full-sky complex strain and news coefficients at any prescribed finite set of nonzero frequencies. Their complete angular mass-aspect histories and both full corrected angular-momentum aspects at nonradiative endpoints also coincide, yet their purely null spin memories are nonzero and opposite. The construction uses electric--magnetic overlap in a degree-two harmonic and subsequent disjoint magnetic pulses to cancel the actual nonlinear endpoint change. The positive news energy can be arbitrarily small. This is an exact finite-observation obstruction for the stated asymptotic equations, without asserting a global spacetime realization or stationary endpoints.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.01235v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.01235v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.01235v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.01236v1",
+    "doi": "",
+    "identifier": "hexagon:2701.01236v1",
+    "title": "Observational identifiability of the Euler contribution to gravitational entropy",
+    "date": "2027-01-02",
+    "type": "preprint",
+    "version": "v1",
+    "description": "The completed four-dimensional Euler action shifts absolute gravitational entropy without changing smooth fixed-topology dynamics. We show that its unknown coupling is exactly nonidentifiable from normalized topology-preserving observations and smooth generalized-entropy derivatives, and quantify the resulting absolute-entropy ambiguity. A conditional cross-topology observation model identifies the coupling from calibrated relative sector weights, whereas unknown sector-preparation factors restore an exact ambiguity even across multiple settings. The result separates the known topological entropy shift from the extra physical normalization needed to observe it; it does not assume that a gravitational topology sum defines measurable probabilities.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.01236v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.01236v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.01236v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.01237v1",
+    "doi": "",
+    "identifier": "hexagon:2701.01237v1",
+    "title": "A uniform low-frequency branch of the Kerr Mano–Suzuki–Takasugi recurrence near extremality",
+    "date": "2027-01-02",
+    "type": "preprint",
+    "version": "v1",
+    "description": "For the gravitational mode $s=-2$, $\\ell=m=2$ of subextremal Kerr, we prove that the actual Mano--Suzuki--Takasugi recurrence has a bilateral minimal solution at a renormalized angular momentum $\\nu=2-107\\epsilon^2/210+O(\\epsilon^3)$, with a common low-frequency interval and remainder constant as the spin approaches extremality. After removing inverse powers of the horizon separation, the two infinite tails are analytic contractions. The six remaining sites form a matched tridiagonal determinant with two singular rows. Scaling those rows and canceling their coupled poles yields a simple-root equation for the rescaled displacement $d=(\\nu-2)/\\epsilon^2$, to which a uniform Rouché argument applies. The second-order coefficient is known from fixed-spin perturbation theory; the result here is actual minimal-solution existence and a rigorous uniform remainder, not a bound on scattering amplitudes or on the extremal-coordinate recurrence.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.01237v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.01237v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.01237v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.01238v1",
+    "doi": "",
+    "identifier": "hexagon:2701.01238v1",
+    "title": "A Certified Strict KSW Contour for a Finite Taub–Bolt Saddle",
+    "date": "2027-01-02",
+    "type": "preprint",
+    "version": "v1",
+    "description": "We give an explicit continuum certificate for the existence of a smooth strictly Kontsevich--Segal--Witten (KSW) allowable contour of a nonreal Taub--Bolt saddle at a finite biaxial Bianchi IX boundary with reduced volume $125$, cosmological constant $3$, and anisotropy $3$. The algebraic saddle is isolated with unsquared endpoint verification. A four-inequality polynomial formulation of the angle test, together with outward interval Bernstein bounds on 4096 segments, verifies the entire contour, including its regular cap. A natural quadratic contour to the same saddle fails KSW. The result concerns this finite Dirichlet boundary, not the gravitational integration cycle or a general anisotropy bound.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.01238v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.01238v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.01238v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.01239v1",
+    "doi": "",
+    "identifier": "hexagon:2701.01239v1",
+    "title": "A Quartic-Degenerate Local Hawking–Moss Branch with Two Gravitating Scalars",
+    "date": "2027-01-02",
+    "type": "preprint",
+    "version": "v1",
+    "description": "We determine the side of a quartic-degenerate local bifurcation in a regular compact \\(O(4)\\)-invariant Euclidean Einstein--two-scalar system. For a specified positive portal coupling, the cubic solvability coefficient vanishes and the first nonzero mass displacement is \\(1492\\varepsilon^4/715275\\), strictly positive. A regular-pole contraction and an equatorial implicit-function argument establish an actual analytic branch rather than a formal ansatz. The coefficient is computed with the moving proper-time pole retained and independently verified in conformal gauge, including the gravitational constraint. This is a local bifurcation, not a global decay or action-dominance criterion.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.01239v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.01239v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.01239v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.01241v1",
+    "doi": "",
+    "identifier": "hexagon:2701.01241v1",
+    "title": "The Principal Taylor Radius of a Scalar Two-Logarithm Memory Inverse",
+    "date": "2027-01-02",
+    "type": "preprint",
+    "version": "v1",
+    "description": "We determine the exact Taylor convergence radius of the principal inverse of a fixed scalar two-logarithm memory kernel. The nearest accessible conjugate folds occur at modulus between $0.50184467167628306813$ and $0.50184467167628306847$. The proof combines a certified critical-point enclosure with a boundary inequality on a rectangle whose right edge contains the actual critical points. Rouché's theorem constructs a unique simple inverse on the entire disk, and a horizontal interior approach establishes that the folds are singularities of that germ. Two finite directed-interval computations are provided. The result concerns the stipulated scalar analytic model, not a constitutive or multicomponent hydrodynamic theory.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.01241v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.01241v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.01241v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.01260v1",
+    "doi": "",
+    "identifier": "hexagon:2701.01260v1",
+    "title": "Interior Grazing and a Sharp Sobolev Obstruction in Relativistic Magnetic Specular Transport",
+    "date": "2027-01-02",
+    "type": "preprint",
+    "version": "v1",
+    "description": "We construct an exact fixed-time grazing fold for passive relativistic transport with a uniform magnetic field and specular momentum reflection in a three-dimensional ball. The fold lies in the interior of the full six-dimensional phase space. The reflection impulse survives composition to a common initial time, and a smooth nonnegative datum supported away from the wall yields a continuous solution with local Sobolev regularity exactly $W^{1,q}$ for $1\\le q<2$, including logarithmic failure at $q=2$. A positive instantaneous kinetic distance to boundary grazing cannot regularize this interior singularity: it stays bounded away from zero at the observation point while its contact value tends to zero. The result concerns passive characteristics, not interacting kinetic equations.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.01260v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.01260v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.01260v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.01261v1",
+    "doi": "",
+    "identifier": "hexagon:2701.01261v1",
+    "title": "Bare joint calibration of null-cone area loss: exact minimax error and a critical mean-clock budget",
+    "date": "2027-01-02",
+    "type": "preprint",
+    "version": "v1",
+    "description": "For an exact finite polarized null-cone sector we determine the uniform error of a displacement-covariant joint phase-space measurement, with arbitrary density seed, reporting the unsmoothed classical area-loss function on nominal coherent inputs. The error infimum has an explicit angular integral formula and is not attained: the optimal sequence squeezes the constant radial momentum while leaving the other pairs in vacuum. A conditional mean of the actual positive uncut clock on the seed preserves this infimum above an explicit critical budget, and strictly increases it below that budget whenever feasible. Equality at the critical budget holds if a strictly lower-clock state exists; we construct such a state for the genuine two-pair thin-cut model.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.01261v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.01261v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.01261v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.01262v1",
+    "doi": "",
+    "identifier": "hexagon:2701.01262v1",
+    "title": "A Dirichlet Airy Crossover for Driven Continuum-Edge Absorption",
+    "date": "2027-01-02",
+    "type": "preprint",
+    "version": "v1",
+    "description": "We study a forced scalar phase-mixing envelope on a finite interval, with an exactly linear continuum frequency, spatial Dirichlet conditions, and smooth driving equal to one near the lower edge. As the diffusion tends to zero, the absorption has a universal edge-detuning profile. We prove convergence of the full rescaled derivative energy, locally uniformly in detuning, by comparison with an explicit half-line Airy solution and control of both cutoff-commutator terms. The limiting absorption outside the continuum is asymptotic to $1/(\\sqrt{2}|q|^{3/2})$, while well inside it tends to $\\pi$. At the edge itself the exact value is $\\pi/6$, one sixth of the interior normalization; neglecting the homogeneous Dirichlet correction instead gives $\\pi/2$. The theorem concerns the stipulated driven scalar boundary problem, not a damping rate or a complete magnetohydrodynamic model.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.01262v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.01262v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.01262v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.01276v1",
+    "doi": "",
+    "identifier": "hexagon:2701.01276v1",
+    "title": "A certified switch of the principal inverse radius in a logarithmic–rational scalar kernel",
+    "date": "2027-01-02",
+    "type": "preprint",
+    "version": "v1",
+    "description": "We consider the inverse Taylor germ of a stipulated scalar equation with a principal logarithmic kernel mixed with a rational kernel. On the exact parameter interval $[0.0685113,0.0685114]$, we prove that its convergence radius is the smaller modulus of one real and two conjugate nonreal critical values. A parameter-dependent polygon excludes every nearer singularity of the principal germ, and a strict curvature certificate proves accessibility of the active folds. The radius increases and then decreases across a unique switch lying between $0.06851134234605$ and $0.06851134234607$. At the switch all three distinct square-root singularities lie on the same convergence circle. Two outward-rounded interval certificates, using distinct logarithm evaluations and root and contour tests, accompany the proof. The conclusion concerns this scalar model and the stated local parameter interval only.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.01276v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.01276v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.01276v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.01278v1",
+    "doi": "",
+    "identifier": "hexagon:2701.01278v1",
+    "title": "Logarithmic phase in the conditional absorption sensitivity of a near-extremal Kerr mode",
+    "date": "2027-01-02",
+    "type": "preprint",
+    "version": "v1",
+    "description": "We study the instantaneous frequency sensitivity of the local principal spin $-2$, $\\ell=m=2$ fundamental Kerr quasinormal mode along a stipulated single-mode absorption trajectory. Although the leading near-extremal scaling cancels the apparent divergence of the spin derivative, the sensitivity has no unique limit: exterior reflection generates a nonconstant compact logarithmic-phase cluster set. The key estimate transfers the reflected matching equation to the actual separated spectral root with a controlled logarithmic derivative. We establish holomorphic boundary data, use a fixed physical overlap point on each relative complex extremality disk, and apply Cauchy's estimate to a uniform root error. The cluster set has strictly positive diameter even though the reflection coefficient is small. The result also holds under the alternative instantaneous complex-frequency flux ratio of May et al.; it concerns the specified local spectral branch, not full nonlinear evolution.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.01278v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.01278v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.01278v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
+  },
+  {
+    "source": "Hexagon",
+    "key": "2701.01279v1",
+    "doi": "",
+    "identifier": "hexagon:2701.01279v1",
+    "title": "Directional density persistence and mixing in prescribed triaxial magnetic transport",
+    "date": "2027-01-02",
+    "type": "preprint",
+    "version": "v1",
+    "description": "For a relativistic collisionless particle distribution on a prescribed expanding Bianchi I torus with a constant coordinate magnetic two-form, we prove a directional dichotomy for transverse spatial density contrast at a fixed unequal expansion tuple. Every fixed transverse Fourier mode with a nonzero component along the slower-expanding transverse axis decays, whereas pure faster-axis modes converge and may have nonzero limits. The proof combines exact magnetic displacement identities with an action-dependent finite-time phase twist preserving momentum volume. The twist yields an absolutely continuous limiting angular distribution without assuming a differentiable asymptotic scattering chart. Smooth nonnegative examples establish persistence and disprove uniform mixing over a class bounded only in support and amplitude. The result concerns passive transport, not self-consistent nonlinear damping.",
+    "description_kind": "author_abstract",
+    "license": "cc-by-4.0",
+    "recordUrl": "https://hexagonmath.org/2701.01279v1",
+    "externalPdf": "https://hexagonmath.org/pdf/2701.01279v1",
+    "supplement_url": "https://hexagonmath.org/src/2701.01279v1",
+    "authors": [
+      {
+        "name": "Lin Tao",
+        "orcid": "https://orcid.org/0009-0004-1291-515X"
+      }
+    ]
   }
 ]
